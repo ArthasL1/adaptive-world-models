@@ -1,0 +1,64 @@
+{
+  "experiment": "cartpole_pilot_v1",
+  "domain": "cartpole",
+  "task": "swingup",
+  "data": {
+    "seed": 20261018,
+    "episodes_per_environment": 6,
+    "support_episodes": 2,
+    "steps": 200,
+    "action_hold": 5
+  },
+  "model": {"width": 64},
+  "training": {
+    "seeds": [0],
+    "iterations": 300,
+    "meta_batch_size": 4,
+    "support_size": 32,
+    "query_size": 64,
+    "inner_steps": 3,
+    "inner_lr": 0.01,
+    "outer_lr": 0.001,
+    "validate_every": 50,
+    "timeout_seconds": 900
+  },
+  "evaluation": {
+    "budgets": [20, 100, 200],
+    "horizons": [1, 5, 10, 20],
+    "learning_rates": [0.001, 0.01, 0.05],
+    "adaptation_steps": [1, 3, 5],
+    "validation_budget": 100,
+    "rollout_stride": 20
+  },
+  "environments": {
+    "train": [
+      {"id": "train_nominal", "actuator_scale": 1.0, "damping_addition": 0.05},
+      {"id": "train_gain_low", "actuator_scale": 0.6, "damping_addition": 0.05},
+      {"id": "train_gain_mid_low", "actuator_scale": 0.8, "damping_addition": 0.05},
+      {"id": "train_gain_mid_high", "actuator_scale": 1.2, "damping_addition": 0.05},
+      {"id": "train_gain_high", "actuator_scale": 1.4, "damping_addition": 0.05},
+      {"id": "train_damping_low", "actuator_scale": 1.0, "damping_addition": 0.0},
+      {"id": "train_damping_mid_low", "actuator_scale": 1.0, "damping_addition": 0.02},
+      {"id": "train_damping_mid_high", "actuator_scale": 1.0, "damping_addition": 0.1},
+      {"id": "train_damping_high", "actuator_scale": 1.0, "damping_addition": 0.2}
+    ],
+    "validation": [
+      {"id": "val_gain", "actuator_scale": 0.7, "damping_addition": 0.05},
+      {"id": "val_damping", "actuator_scale": 1.0, "damping_addition": 0.15}
+    ],
+    "test_id": [
+      {"id": "test_gain", "actuator_scale": 1.1, "damping_addition": 0.05},
+      {"id": "test_damping", "actuator_scale": 1.0, "damping_addition": 0.075}
+    ],
+    "test_composition": [
+      {"id": "test_low_low", "actuator_scale": 0.6, "damping_addition": 0.0},
+      {"id": "test_low_high", "actuator_scale": 0.6, "damping_addition": 0.2},
+      {"id": "test_high_low", "actuator_scale": 1.4, "damping_addition": 0.0},
+      {"id": "test_high_high", "actuator_scale": 1.4, "damping_addition": 0.2}
+    ],
+    "test_ood": [
+      {"id": "test_gain_ood", "actuator_scale": 1.7, "damping_addition": 0.05},
+      {"id": "test_damping_ood", "actuator_scale": 1.0, "damping_addition": 0.3}
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+"""Matched-architecture pooled training and full second-order MAML."""
+
+import copy
+import json
+import time
+from collections import OrderedDict
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from .adaptation import adapt, prediction_loss
+from .data import fit_normalization, sample_batch, transitions
+from .evaluation import checkpoint_score
+from .models import DynamicsModel
+
+
+def train(dataset: dict, config: dict, seed: int, output: Path, device: torch.device) -> dict:
+    torch.manual_seed(seed)
+    normalization = fit_normalization(dataset["train"])
+    example = dataset["train"][0]
+    initial = DynamicsModel(
+        example["states"].shape[-1],
+        example["actions"].shape[-1],
+        config["model"]["width"],
+        normalization,
+    ).to(device)
+    models = {method: copy.deepcopy(initial) for method in ("pretrained", "maml", "random_init")}
+    settings = config["training"]
+    support_episodes = config["data"]["support_episodes"]
+    train_tasks = dataset["train"]
+    support_pools = [transitions(task, 0, support_episodes) for task in train_tasks]
+    query_pools = [transitions(task, support_episodes, len(task["states"])) for task in train_tasks]
+    all_pools = [transitions(task, 0, len(task["states"])) for task in train_tasks]
+    output.mkdir(parents=True, exist_ok=True)
+    for method in ("pretrained", "maml"):
+        model = models[method]
+        rng = np.random.default_rng(seed)
+        optimizer = torch.optim.Adam(model.parameters(), lr=settings["outer_lr"])
+        best_score, best_state, best_iteration = float("inf"), None, None
+        started = time.monotonic()
+        log_path = output / f"{method}_training.jsonl"
+        with log_path.open("w", encoding="utf-8") as log:
+            for iteration in range(1, settings["iterations"] + 1):
+                if time.monotonic() - started > settings["timeout_seconds"]:
+                    raise TimeoutError(f"{method} exceeded its configured training timeout")
+                optimizer.zero_grad()
+                losses = []
+                indices = rng.choice(len(train_tasks), settings["meta_batch_size"], replace=False)
+                for index in indices:
+                    if method == "maml":
+                        support = sample_batch(support_pools[index], settings["support_size"], rng)
+                        query = sample_batch(query_pools[index], settings["query_size"], rng)
+                        parameters = adapt(
+                            model,
+                            support,
+                            settings["inner_lr"],
+                            settings["inner_steps"],
+                            create_graph=True,
+                        )
+                        loss = prediction_loss(model, parameters, query)
+                    else:
+                        batch = sample_batch(
+                            all_pools[index], settings["support_size"] + settings["query_size"], rng
+                        )
+                        loss = prediction_loss(model, OrderedDict(model.named_parameters()), batch)
+                    if not torch.isfinite(loss):
+                        raise FloatingPointError(f"Nonfinite {method} loss")
+                    (loss / len(indices)).backward()
+                    losses.append(float(loss.detach()))
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0, error_if_nonfinite=True)
+                optimizer.step()
+                if (
+                    iteration % settings["validate_every"] == 0
+                    or iteration == settings["iterations"]
+                ):
+                    score = checkpoint_score(model, dataset["validation"], config)
+                    record = {
+                        "iteration": iteration,
+                        "loss": float(np.mean(losses)),
+                        "validation_post_adaptation_nmse": score,
+                        "elapsed_seconds": time.monotonic() - started,
+                    }
+                    log.write(json.dumps(record) + "\n")
+                    log.flush()
+                    print(
+                        f"{method} seed={seed} step={iteration} validation={score:.6f}", flush=True
+                    )
+                    if score < best_score:
+                        best_score, best_state, best_iteration = (
+                            score,
+                            copy.deepcopy(model.state_dict()),
+                            iteration,
+                        )
+        if best_state is None:
+            raise FloatingPointError(f"No valid {method} checkpoint")
+        model.load_state_dict(best_state)
+        torch.save(
+            {
+                "state_dict": best_state,
+                "seed": seed,
+                "method": method,
+                "best_iteration": best_iteration,
+                "validation_score": best_score,
+                "elapsed_seconds": time.monotonic() - started,
+            },
+            output / f"{method}.pt",
+        )
+    torch.save(
+        {"state_dict": models["random_init"].state_dict(), "seed": seed}, output / "random_init.pt"
+    )
+    return models

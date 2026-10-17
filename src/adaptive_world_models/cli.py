@@ -1,0 +1,108 @@
+"""Command-line entry points for reproducible data collection and pilot experiments."""
+
+import argparse
+import csv
+import importlib.metadata
+import json
+import platform
+import subprocess
+import time
+from datetime import UTC, datetime
+from pathlib import Path
+
+import torch
+
+from .config import config_hash, load_config
+from .data import collect, load_dataset
+from .evaluation import evaluate
+from .plotting import plot_results
+from .training import train
+
+
+def provenance(config: dict, manifest: dict, device: torch.device) -> dict:
+    def git(*arguments):
+        result = subprocess.run(["git", *arguments], capture_output=True, text=True, check=False)
+        return result.stdout.strip()
+
+    return {
+        "created_utc": datetime.now(UTC).isoformat(),
+        "config": config,
+        "config_hash": config_hash(config),
+        "data_manifest": manifest,
+        "git_commit": git("rev-parse", "HEAD"),
+        "git_dirty": bool(git("status", "--porcelain")),
+        "python": platform.python_version(),
+        "platform": platform.platform(),
+        "device": str(device),
+        "cuda_available": torch.cuda.is_available(),
+        "dependencies": {
+            name: importlib.metadata.version(name)
+            for name in ("torch", "numpy", "dm-control", "mujoco", "matplotlib")
+        },
+        "interpretation": "Pipeline pilot only; not evidence of superiority or novelty.",
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    for command in ("collect", "run"):
+        subparser = subparsers.add_parser(command)
+        subparser.add_argument("--config", type=Path, required=True)
+        subparser.add_argument("--data", type=Path, required=True)
+        if command == "run":
+            subparser.add_argument("--output", type=Path, required=True)
+            subparser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    plot_parser = subparsers.add_parser("plot")
+    plot_parser.add_argument("--results", type=Path, required=True)
+    plot_parser.add_argument("--output", type=Path, required=True)
+    arguments = parser.parse_args()
+    if arguments.command == "plot":
+        print(plot_results(arguments.results, arguments.output))
+        return
+    config = load_config(arguments.config)
+    if arguments.command == "collect":
+        collect(config, arguments.data)
+        return
+    if arguments.output.exists():
+        raise FileExistsError(f"Refusing to overwrite run: {arguments.output}")
+    arguments.output.mkdir(parents=True)
+    torch.set_num_threads(1)
+    torch.use_deterministic_algorithms(True)
+    if arguments.device == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("CUDA was requested but is unavailable")
+    device = torch.device(arguments.device)
+    dataset, manifest = load_dataset(arguments.data, config, device)
+    metadata = provenance(config, manifest, device)
+    metadata_path = arguments.output / "provenance.json"
+    metadata_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+    all_rows, selected_settings = [], {}
+    started = time.monotonic()
+    try:
+        for seed in config["training"]["seeds"]:
+            models = train(dataset, config, seed, arguments.output / f"seed_{seed}", device)
+            rows, settings = evaluate(models, dataset, config, seed)
+            all_rows.extend(rows)
+            selected_settings[str(seed)] = settings
+        csv_path = arguments.output / "metrics.csv"
+        with csv_path.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(all_rows[0]))
+            writer.writeheader()
+            writer.writerows(all_rows)
+        (arguments.output / "adaptation_selection.json").write_text(
+            json.dumps(selected_settings, indent=2), encoding="utf-8"
+        )
+        plot_results(csv_path, arguments.output)
+        metadata["status"] = "completed"
+        print(f"Completed pilot: {csv_path}", flush=True)
+    except Exception as error:
+        metadata["status"] = "failed"
+        metadata["error_type"] = type(error).__name__
+        raise
+    finally:
+        metadata["elapsed_seconds"] = time.monotonic() - started
+        metadata_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

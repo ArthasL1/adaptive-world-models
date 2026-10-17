@@ -1,0 +1,43 @@
+"""Configuration loading and dataset protocol validation."""
+
+import hashlib
+import json
+from pathlib import Path
+
+
+def config_hash(config: dict) -> str:
+    return hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
+
+
+def validate_config(config: dict) -> None:
+    seen_ids, seen_parameters = set(), set()
+    required = {"train", "validation", "test_id", "test_composition", "test_ood"}
+    if set(config["environments"]) != required:
+        raise ValueError(f"Expected exactly these environment splits: {sorted(required)}")
+    for split, environments in config["environments"].items():
+        if not environments:
+            raise ValueError(f"Empty environment split: {split}")
+        for environment in environments:
+            identifier = environment["id"]
+            parameters = (environment["actuator_scale"], environment["damping_addition"])
+            if identifier in seen_ids or parameters in seen_parameters:
+                raise ValueError("Environment identifiers and parameter pairs must be disjoint")
+            if parameters[0] <= 0 or parameters[1] < 0:
+                raise ValueError("Actuator scale must be positive and added damping nonnegative")
+            seen_ids.add(identifier)
+            seen_parameters.add(parameters)
+    data = config["data"]
+    if not 0 < data["support_episodes"] < data["episodes_per_environment"]:
+        raise ValueError("Both support and query episodes are required")
+    if max(config["evaluation"]["budgets"]) > data["support_episodes"] * data["steps"]:
+        raise ValueError("A support budget exceeds the available transitions")
+    if max(config["evaluation"]["horizons"]) > data["steps"]:
+        raise ValueError("A rollout horizon exceeds the trajectory length")
+    if min(config["evaluation"]["budgets"]) < 1:
+        raise ValueError("Support budgets must be positive")
+
+
+def load_config(path: str | Path) -> dict:
+    config = json.loads(Path(path).read_text(encoding="utf-8"))
+    validate_config(config)
+    return config
