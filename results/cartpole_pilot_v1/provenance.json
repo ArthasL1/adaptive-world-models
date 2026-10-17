@@ -1,0 +1,818 @@
+{
+  "created_utc": "2026-10-17T23:44:04.791147+00:00",
+  "config": {
+    "experiment": "cartpole_pilot_v1",
+    "domain": "cartpole",
+    "task": "swingup",
+    "data": {
+      "seed": 20261018,
+      "episodes_per_environment": 6,
+      "support_episodes": 2,
+      "steps": 200,
+      "action_hold": 5
+    },
+    "model": {
+      "width": 64
+    },
+    "training": {
+      "seeds": [
+        0
+      ],
+      "iterations": 300,
+      "meta_batch_size": 4,
+      "support_size": 32,
+      "query_size": 64,
+      "inner_steps": 3,
+      "inner_lr": 0.01,
+      "outer_lr": 0.001,
+      "validate_every": 50,
+      "timeout_seconds": 900
+    },
+    "evaluation": {
+      "budgets": [
+        20,
+        100,
+        200
+      ],
+      "horizons": [
+        1,
+        5,
+        10,
+        20
+      ],
+      "learning_rates": [
+        0.001,
+        0.01,
+        0.05
+      ],
+      "adaptation_steps": [
+        1,
+        3,
+        5
+      ],
+      "validation_budget": 100,
+      "rollout_stride": 20
+    },
+    "environments": {
+      "train": [
+        {
+          "id": "train_nominal",
+          "actuator_scale": 1.0,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "train_gain_low",
+          "actuator_scale": 0.6,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "train_gain_mid_low",
+          "actuator_scale": 0.8,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "train_gain_mid_high",
+          "actuator_scale": 1.2,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "train_gain_high",
+          "actuator_scale": 1.4,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "train_damping_low",
+          "actuator_scale": 1.0,
+          "damping_addition": 0.0
+        },
+        {
+          "id": "train_damping_mid_low",
+          "actuator_scale": 1.0,
+          "damping_addition": 0.02
+        },
+        {
+          "id": "train_damping_mid_high",
+          "actuator_scale": 1.0,
+          "damping_addition": 0.1
+        },
+        {
+          "id": "train_damping_high",
+          "actuator_scale": 1.0,
+          "damping_addition": 0.2
+        }
+      ],
+      "validation": [
+        {
+          "id": "val_gain",
+          "actuator_scale": 0.7,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "val_damping",
+          "actuator_scale": 1.0,
+          "damping_addition": 0.15
+        }
+      ],
+      "test_id": [
+        {
+          "id": "test_gain",
+          "actuator_scale": 1.1,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "test_damping",
+          "actuator_scale": 1.0,
+          "damping_addition": 0.075
+        }
+      ],
+      "test_composition": [
+        {
+          "id": "test_low_low",
+          "actuator_scale": 0.6,
+          "damping_addition": 0.0
+        },
+        {
+          "id": "test_low_high",
+          "actuator_scale": 0.6,
+          "damping_addition": 0.2
+        },
+        {
+          "id": "test_high_low",
+          "actuator_scale": 1.4,
+          "damping_addition": 0.0
+        },
+        {
+          "id": "test_high_high",
+          "actuator_scale": 1.4,
+          "damping_addition": 0.2
+        }
+      ],
+      "test_ood": [
+        {
+          "id": "test_gain_ood",
+          "actuator_scale": 1.7,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "test_damping_ood",
+          "actuator_scale": 1.0,
+          "damping_addition": 0.3
+        }
+      ]
+    }
+  },
+  "config_hash": "258a0df09a6b71d863db59f8ea162d3ec7037a317acca25862bb8358fdcabb81",
+  "data_manifest": {
+    "schema_version": 1,
+    "config_hash": "258a0df09a6b71d863db59f8ea162d3ec7037a317acca25862bb8358fdcabb81",
+    "collection_seed": 20261018,
+    "state_representation": "Flattened official observations in insertion order",
+    "policy": "Uniform actions held for a fixed number of control steps",
+    "support_episodes": 2,
+    "files": [
+      {
+        "id": "train_nominal",
+        "actuator_scale": 1.0,
+        "damping_addition": 0.05,
+        "split": "train",
+        "path": "train_nominal.npz",
+        "sha256": "c61bc5d81b47e0b275de6d2618eb7bf599fbb466fd7fff2376fd7723d0baaed6",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.8616771697998047,
+          -1.0,
+          -0.7592743635177612,
+          -2.4299442768096924,
+          -4.632047176361084
+        ],
+        "state_max": [
+          1.8963326215744019,
+          -0.35382702946662903,
+          0.9353109002113342,
+          3.3450474739074707,
+          3.1897530555725098
+        ],
+        "mean_reward": 0.015930918268738794
+      },
+      {
+        "id": "train_gain_low",
+        "actuator_scale": 0.6,
+        "damping_addition": 0.05,
+        "split": "train",
+        "path": "train_gain_low.npz",
+        "sha256": "b4b48d7dc30c965df09c8e3b0d233c57c366da161cdf1468036c842f93a1085e",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.8471219539642334,
+          -1.0,
+          -0.4777166247367859,
+          -1.8441673517227173,
+          -1.500738263130188
+        ],
+        "state_max": [
+          1.360681414604187,
+          -0.8785139918327332,
+          0.2844580411911011,
+          1.2392542362213135,
+          2.126742362976074
+        ],
+        "mean_reward": 0.004042646810093151
+      },
+      {
+        "id": "train_gain_mid_low",
+        "actuator_scale": 0.8,
+        "damping_addition": 0.05,
+        "split": "train",
+        "path": "train_gain_mid_low.npz",
+        "sha256": "3655b896db08aa75b7600aebabb1e6d6d262cbacd1c7f659a978ac746f49f2e1",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -0.3876914083957672,
+          -1.0,
+          -0.3444564640522003,
+          -0.9534637928009033,
+          -4.111553192138672
+        ],
+        "state_max": [
+          1.8763140439987183,
+          -0.5495039820671082,
+          0.8354911208152771,
+          2.653275489807129,
+          1.7337110042572021
+        ],
+        "mean_reward": 0.0063919783234076665
+      },
+      {
+        "id": "train_gain_mid_high",
+        "actuator_scale": 1.2,
+        "damping_addition": 0.05,
+        "split": "train",
+        "path": "train_gain_mid_high.npz",
+        "sha256": "0e2042e8b7ab29af7c7c4c96cc720502bee892f93fdaccb85be73d9c7702556d",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.862091302871704,
+          -1.0,
+          -0.5280304551124573,
+          -3.311589002609253,
+          -3.0172500610351562
+        ],
+        "state_max": [
+          1.8564472198486328,
+          -0.7528902292251587,
+          0.65814608335495,
+          2.7486987113952637,
+          2.500169277191162
+        ],
+        "mean_reward": 0.012295647484354319
+      },
+      {
+        "id": "train_gain_high",
+        "actuator_scale": 1.4,
+        "damping_addition": 0.05,
+        "split": "train",
+        "path": "train_gain_high.npz",
+        "sha256": "13a1663d39effdf1423130ef8a61de45747710e1c696f994cd8bfe90fccb9d3c",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.8728532791137695,
+          -1.0,
+          -0.9992550015449524,
+          -3.409182071685791,
+          -4.393117904663086
+        ],
+        "state_max": [
+          1.8842588663101196,
+          -0.03859315812587738,
+          0.8507136106491089,
+          2.8400375843048096,
+          5.631537437438965
+        ],
+        "mean_reward": 0.03645624949750975
+      },
+      {
+        "id": "train_damping_low",
+        "actuator_scale": 1.0,
+        "damping_addition": 0.0,
+        "split": "train",
+        "path": "train_damping_low.npz",
+        "sha256": "d773cc608465938253de8bfcbf9560e1af2d73931fefaa4eceb9f1746869a5ca",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -0.5058532357215881,
+          -1.0,
+          -0.7819622755050659,
+          -1.2346253395080566,
+          -7.660471439361572
+        ],
+        "state_max": [
+          1.8785001039505005,
+          0.10629710555076599,
+          0.9999813437461853,
+          3.363276720046997,
+          2.4227685928344727
+        ],
+        "mean_reward": 0.01710091615932826
+      },
+      {
+        "id": "train_damping_mid_low",
+        "actuator_scale": 1.0,
+        "damping_addition": 0.02,
+        "split": "train",
+        "path": "train_damping_mid_low.npz",
+        "sha256": "5350f1bae61c2f443e8de501081837eee90b5ccf8255468436b29837705482a4",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.89102303981781,
+          -0.9999998807907104,
+          -0.8097688555717468,
+          -2.922895908355713,
+          -4.8385233879089355
+        ],
+        "state_max": [
+          1.8785905838012695,
+          -0.1810571402311325,
+          0.9834725856781006,
+          2.8840157985687256,
+          3.7191274166107178
+        ],
+        "mean_reward": 0.021183888489230595
+      },
+      {
+        "id": "train_damping_mid_high",
+        "actuator_scale": 1.0,
+        "damping_addition": 0.1,
+        "split": "train",
+        "path": "train_damping_mid_high.npz",
+        "sha256": "b1baea7cb913eb9f04a85a0ad4dc345ca8974c4cf19a3ad739e9bca2a2ed6022",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.828549861907959,
+          -1.0,
+          -0.4742528200149536,
+          -1.992628574371338,
+          -1.9718478918075562
+        ],
+        "state_max": [
+          1.8465806245803833,
+          -0.8594229817390442,
+          0.5112652778625488,
+          2.159777879714966,
+          1.7893507480621338
+        ],
+        "mean_reward": 0.006678180882303361
+      },
+      {
+        "id": "train_damping_high",
+        "actuator_scale": 1.0,
+        "damping_addition": 0.2,
+        "split": "train",
+        "path": "train_damping_high.npz",
+        "sha256": "77fb90134526726b04985b0b2cf30e3f5b7ff696a51b7757aff5216618ec204c",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.822952151298523,
+          -1.0,
+          -0.3093819320201874,
+          -2.2059450149536133,
+          -1.3361283540725708
+        ],
+        "state_max": [
+          1.5240076780319214,
+          -0.9509378671646118,
+          0.2714298963546753,
+          1.6589514017105103,
+          1.2282612323760986
+        ],
+        "mean_reward": 0.0027722741939762217
+      },
+      {
+        "id": "val_gain",
+        "actuator_scale": 0.7,
+        "damping_addition": 0.05,
+        "split": "validation",
+        "path": "val_gain.npz",
+        "sha256": "55a90ae4643d62d021e2a58121bdb1162f5191e6a33e22fc9b071b5fd59877f0",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.8383362293243408,
+          -1.0,
+          -0.6944212317466736,
+          -2.016324996948242,
+          -1.4718449115753174
+        ],
+        "state_max": [
+          0.9019365310668945,
+          -0.7195687294006348,
+          0.370779424905777,
+          0.9717515110969543,
+          2.5411453247070312
+        ],
+        "mean_reward": 0.006676606993521575
+      },
+      {
+        "id": "val_damping",
+        "actuator_scale": 1.0,
+        "damping_addition": 0.15,
+        "split": "validation",
+        "path": "val_damping.npz",
+        "sha256": "850f03a64cace10b0845d0f22290cc12f7ad1675fa1d5ec4f0ebff522438cee9",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.5249115228652954,
+          -1.0,
+          -0.29027336835861206,
+          -2.0810325145721436,
+          -2.456148862838745
+        ],
+        "state_max": [
+          1.8444222211837769,
+          -0.8742603659629822,
+          0.48545733094215393,
+          2.78137469291687,
+          1.5532945394515991
+        ],
+        "mean_reward": 0.00409242056427802
+      },
+      {
+        "id": "test_gain",
+        "actuator_scale": 1.1,
+        "damping_addition": 0.05,
+        "split": "test_id",
+        "path": "test_gain.npz",
+        "sha256": "b3e44d85d4d3bef9db1942f8961dc2f7c7a4657110c434e6ab54393e99bca3b8",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.8964498043060303,
+          -1.0,
+          -0.9111181497573853,
+          -3.2578117847442627,
+          -3.52113676071167
+        ],
+        "state_max": [
+          0.1200355514883995,
+          -0.41214519739151,
+          0.5040587186813354,
+          1.414036750793457,
+          4.896427154541016
+        ],
+        "mean_reward": 0.0201057441344287
+      },
+      {
+        "id": "test_damping",
+        "actuator_scale": 1.0,
+        "damping_addition": 0.075,
+        "split": "test_id",
+        "path": "test_damping.npz",
+        "sha256": "36464371af404469132fcb15ac31f66cdbc6b58591d4d3e4938007c1accb0c65",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.845525860786438,
+          -1.0,
+          -0.7668681144714355,
+          -2.6106045246124268,
+          -2.415159225463867
+        ],
+        "state_max": [
+          0.3828929662704468,
+          -0.6418046951293945,
+          0.4166152775287628,
+          1.692600131034851,
+          3.2566161155700684
+        ],
+        "mean_reward": 0.01158327317858794
+      },
+      {
+        "id": "test_low_low",
+        "actuator_scale": 0.6,
+        "damping_addition": 0.0,
+        "split": "test_composition",
+        "path": "test_low_low.npz",
+        "sha256": "12d0ab7e0d93762d6801647c02227c163b5e705125b48ccebd3723ee760a8a46",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.85207200050354,
+          -1.0,
+          -0.8146218061447144,
+          -2.0453500747680664,
+          -1.8357267379760742
+        ],
+        "state_max": [
+          1.3577591180801392,
+          -0.5799925327301025,
+          0.5374314785003662,
+          1.435491919517517,
+          3.0108935832977295
+        ],
+        "mean_reward": 0.010200007133084438
+      },
+      {
+        "id": "test_low_high",
+        "actuator_scale": 0.6,
+        "damping_addition": 0.2,
+        "split": "test_composition",
+        "path": "test_low_high.npz",
+        "sha256": "39c9aba8a2600527d19ccfaf18a601ccdefb50265cd57336c7697b298ac7228f",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.0494807958602905,
+          -1.0,
+          -0.13856622576713562,
+          -1.1069687604904175,
+          -0.7117135524749756
+        ],
+        "state_max": [
+          1.114423394203186,
+          -0.9903531670570374,
+          0.12259294837713242,
+          1.4961214065551758,
+          0.7715036273002625
+        ],
+        "mean_reward": 0.0005880801388676613
+      },
+      {
+        "id": "test_high_low",
+        "actuator_scale": 1.4,
+        "damping_addition": 0.0,
+        "split": "test_composition",
+        "path": "test_high_low.npz",
+        "sha256": "a8dcade4e216a38d15364f6302aafd525486403652e15f94e3c2e21bd7224929",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.900917410850525,
+          -1.0,
+          -0.999915599822998,
+          -3.490750789642334,
+          -4.47752046585083
+        ],
+        "state_max": [
+          1.1169395446777344,
+          0.7876757383346558,
+          0.9642906785011292,
+          3.1456234455108643,
+          7.555693626403809
+        ],
+        "mean_reward": 0.05722236779875999
+      },
+      {
+        "id": "test_high_high",
+        "actuator_scale": 1.4,
+        "damping_addition": 0.2,
+        "split": "test_composition",
+        "path": "test_high_high.npz",
+        "sha256": "8c24b130d7f22e55efc703322a91d5184b46373a537140155e9137996e2f081e",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.888634443283081,
+          -1.0,
+          -0.3019321858882904,
+          -3.168093204498291,
+          -3.409365653991699
+        ],
+        "state_max": [
+          1.8931108713150024,
+          -0.8815422058105469,
+          0.4721052348613739,
+          3.0636508464813232,
+          3.025023937225342
+        ],
+        "mean_reward": 0.005965861630481646
+      },
+      {
+        "id": "test_gain_ood",
+        "actuator_scale": 1.7,
+        "damping_addition": 0.05,
+        "split": "test_ood",
+        "path": "test_gain_ood.npz",
+        "sha256": "48bb621b49f3105a5bb16eb3b2f36f89c80c0ff0c179d1a6dd02375a61203d98",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.9257179498672485,
+          -1.0,
+          -0.9999986886978149,
+          -4.205818176269531,
+          -5.819484233856201
+        ],
+        "state_max": [
+          1.8711968660354614,
+          0.006898084655404091,
+          0.7847316265106201,
+          2.6886649131774902,
+          5.914825916290283
+        ],
+        "mean_reward": 0.03106500279130979
+      },
+      {
+        "id": "test_damping_ood",
+        "actuator_scale": 1.0,
+        "damping_addition": 0.3,
+        "split": "test_ood",
+        "path": "test_damping_ood.npz",
+        "sha256": "b8f47fded59c23f8a155c3ec0b3dca41095a571f68350fa40930a9b6de2defad",
+        "state_shape": [
+          6,
+          201,
+          5
+        ],
+        "action_shape": [
+          6,
+          200,
+          1
+        ],
+        "state_min": [
+          -1.5093251466751099,
+          -1.0,
+          -0.25631535053253174,
+          -1.5724546909332275,
+          -2.988645315170288
+        ],
+        "state_max": [
+          1.8866840600967407,
+          -0.9662916660308838,
+          0.2574499249458313,
+          3.0710411071777344,
+          0.9199386835098267
+        ],
+        "mean_reward": 0.001416259172124156
+      }
+    ]
+  },
+  "git_commit": "95abab4ee30fdfed96daa01064bf419a9b0e27c9",
+  "git_dirty": false,
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "device": "cpu",
+  "cuda_available": true,
+  "dependencies": {
+    "torch": "2.7.1+cu126",
+    "numpy": "2.5.4",
+    "dm-control": "1.0.49",
+    "mujoco": "3.16.0",
+    "matplotlib": "3.11.2"
+  },
+  "interpretation": "Pipeline pilot only; not evidence of superiority or novelty.",
+  "status": "completed",
+  "elapsed_seconds": 5.625
+}

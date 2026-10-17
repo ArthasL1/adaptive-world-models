@@ -1,0 +1,14 @@
+{
+  "metrics_reproduced_exactly": true,
+  "adaptation_settings_reproduced_exactly": true,
+  "independent_training_seeds": 1,
+  "test_environment_count": 8,
+  "metric_rows": 480,
+  "metrics_sha256": "ff6a214672141e9b0d1fea6380dded1c2a6ff669e9624210872e0781dcf3a76c",
+  "source_commit": "95abab4ee30fdfed96daa01064bf419a9b0e27c9",
+  "unit_tests_passed": 8,
+  "lint": "passed",
+  "dependency_check": "passed",
+  "cuda_available": true,
+  "pilot_device": "cpu"
+}

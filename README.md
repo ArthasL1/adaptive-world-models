@@ -13,7 +13,8 @@ This repository starts with state-based dynamics prediction in the official Deep
 - Source training includes single-factor changes around a nominal configuration.
 - Tests separate held-out single-factor configurations, unseen combinations of seen factor levels, and out-of-range factor levels.
 - The few-shot protocol and physical interventions are our extensions, not an official DMC leaderboard protocol.
-- Initial experiments are pipeline pilots. They do not establish novelty or a performance advantage.
+- The initial pilot has completed, with eight correctness tests passing and identical metrics on a repeated CPU run. It does not establish novelty or a performance advantage.
+- See the [pilot result note](docs/pilot_results.md) and [recorded results](results/cartpole_pilot_v1).
 
 ## Installation
 
@@ -21,11 +22,11 @@ Use a dedicated virtual environment. The initial local environment uses Python 3
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu126
+.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 ```
 
-The CUDA wheel is optional. CPU execution is sufficient for the initial small MLP pilot. Exact tested package versions are recorded in `requirements-lock.txt` once environment validation completes.
+The lock file records the tested Windows environment, including a CUDA 12.6 PyTorch wheel. CPU execution is sufficient for the initial small MLP pilot. For another platform, install an appropriate PyTorch build and resolve `pyproject.toml`, then record a separate platform lock.
 
 ## Reproduce the pilot
 
@@ -54,6 +55,10 @@ Outputs include dataset checksums, run provenance, source training logs, model c
 9. Lower prediction error alone does not demonstrate better control performance.
 
 See [the research plan](docs/research_plan.md), [protocol](docs/protocol.md), and [experiment log](docs/experiment_log.md).
+
+## Version control
+
+The private remote is `ArthasL1/adaptive-world-models`. Initial publication uses the authenticated GitHub connector. Local and remote commit identities are verified before advancing local references. Ordinary terminal `git push` still requires a separate Git credential-manager login; no credentials are stored in this repository. Data and checkpoints stay local, while compact result snapshots are versioned.
 
 ## References
 
