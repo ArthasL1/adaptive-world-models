@@ -59,6 +59,16 @@ def validate_config(config: dict) -> None:
         raise ValueError("A rollout horizon exceeds the trajectory length")
     if min(config["evaluation"]["budgets"]) < 1:
         raise ValueError("Support budgets must be positive")
+    if objective := config["training"].get("outer_objective"):
+        if objective["mode"] not in ("single_step", "teacher_forced", "open_loop"):
+            raise ValueError("Unknown outer objective mode")
+        if (
+            not isinstance(objective["horizon"], int)
+            or not 1 <= objective["horizon"] <= data["steps"]
+        ):
+            raise ValueError("Invalid outer objective horizon")
+        if objective["mode"] == "single_step" and objective["horizon"] != 1:
+            raise ValueError("Single-step outer objective requires horizon 1")
     if selection := config.get("checkpoint_selection"):
         if not 1 <= selection["horizon"] <= selection["window_horizon"] <= data["steps"]:
             raise ValueError("Invalid checkpoint prediction/window horizon")

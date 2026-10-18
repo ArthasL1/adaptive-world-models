@@ -10,8 +10,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .adaptation import adapt, prediction_loss
-from .data import fit_normalization, sample_batch, transitions
+from .adaptation import adapt, prediction_loss, sequence_loss
+from .data import fit_normalization, sample_batch, sequence_pool, transitions
 from .evaluation import checkpoint_score
 from .models import DynamicsModel
 
@@ -40,8 +40,16 @@ def train(dataset: dict, config: dict, seed: int, output: Path, device: torch.de
     support_episodes = config["data"]["support_episodes"]
     train_tasks = dataset["train"]
     support_pools = [transitions(task, 0, support_episodes) for task in train_tasks]
-    query_pools = [transitions(task, support_episodes, len(task["states"])) for task in train_tasks]
-    all_pools = [transitions(task, 0, len(task["states"])) for task in train_tasks]
+    objective = settings.get("outer_objective", {"mode": "single_step", "horizon": 1})
+    mode, horizon = objective["mode"], objective["horizon"]
+
+    def outer_pool(task, start):
+        if mode == "single_step":
+            return transitions(task, start, len(task["states"]))
+        return sequence_pool(task, start, len(task["states"]), horizon)
+
+    query_pools = [outer_pool(task, support_episodes) for task in train_tasks]
+    all_pools = [outer_pool(task, 0) for task in train_tasks]
     output.mkdir(parents=True, exist_ok=True)
     for method in ("pretrained", "maml"):
         model = models[method]
@@ -49,6 +57,7 @@ def train(dataset: dict, config: dict, seed: int, output: Path, device: torch.de
         optimizer = torch.optim.Adam(model.parameters(), lr=settings["outer_lr"])
         best_score, best_state, best_iteration = float("inf"), None, None
         started = time.monotonic()
+        sample_digest, outer_target_terms = hashlib.sha256(), 0
         log_path = output / f"{method}_training.jsonl"
         with log_path.open("w", encoding="utf-8") as log:
             for iteration in range(1, settings["iterations"] + 1):
@@ -58,6 +67,7 @@ def train(dataset: dict, config: dict, seed: int, output: Path, device: torch.de
                 losses = []
                 indices = rng.choice(len(train_tasks), settings["meta_batch_size"], replace=False)
                 for index in indices:
+                    sample_digest.update(int(index).to_bytes(4, "little"))
                     if method == "maml":
                         support = sample_batch(
                             support_pools[index],
@@ -66,6 +76,8 @@ def train(dataset: dict, config: dict, seed: int, output: Path, device: torch.de
                             nested=settings.get("nested_support", False),
                         )
                         query = sample_batch(query_pools[index], settings["query_size"], rng)
+                        for tensor in support:
+                            sample_digest.update(tensor.detach().cpu().numpy().tobytes())
                         parameters = adapt(
                             model,
                             support,
@@ -73,7 +85,7 @@ def train(dataset: dict, config: dict, seed: int, output: Path, device: torch.de
                             settings["inner_steps"],
                             create_graph=True,
                         )
-                        loss = prediction_loss(model, parameters, query)
+                        batch = query
                     else:
                         batch = sample_batch(
                             all_pools[index],
@@ -83,7 +95,17 @@ def train(dataset: dict, config: dict, seed: int, output: Path, device: torch.de
                             ),
                             rng,
                         )
-                        loss = prediction_loss(model, OrderedDict(model.named_parameters()), batch)
+                        parameters = OrderedDict(model.named_parameters())
+                    if mode == "single_step":
+                        anchors = batch[:2]
+                        outer_target_terms += len(batch[0])
+                        loss = prediction_loss(model, parameters, batch)
+                    else:
+                        anchors = (batch[0][:, 0], batch[1][:, 0])
+                        outer_target_terms += int(batch[2].sum())
+                        loss = sequence_loss(model, parameters, batch, mode)
+                    for tensor in anchors:
+                        sample_digest.update(tensor.detach().cpu().numpy().tobytes())
                     if not torch.isfinite(loss):
                         raise FloatingPointError(f"Nonfinite {method} loss")
                     (loss / len(indices)).backward()
@@ -127,6 +149,9 @@ def train(dataset: dict, config: dict, seed: int, output: Path, device: torch.de
                 "final_state_sha256": final_state_hash,
                 "selected_state_sha256": state_hash(best_state),
                 "checkpoint_selection": config.get("checkpoint_selection", {"mode": "legacy"}),
+                "outer_objective": objective,
+                "sample_stream_sha256": sample_digest.hexdigest(),
+                "outer_target_terms": outer_target_terms,
                 "source_transition_draws": settings["iterations"]
                 * settings["meta_batch_size"]
                 * (

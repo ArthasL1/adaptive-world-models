@@ -8,9 +8,9 @@ import pytest
 import torch
 from torch import nn
 
-from adaptive_world_models.adaptation import adapt, prediction_loss
+from adaptive_world_models.adaptation import adapt, prediction_loss, sequence_loss
 from adaptive_world_models.config import dataset_hash, load_config, validate_config
-from adaptive_world_models.data import fit_normalization, sample_batch, transitions
+from adaptive_world_models.data import fit_normalization, sample_batch, sequence_pool, transitions
 from adaptive_world_models.environments import make_environment, observation_vector, reset_episode
 from adaptive_world_models.evaluation import evaluate, rollout_errors, support_batch
 from adaptive_world_models.stability import describe_errors, episode_errors
@@ -238,3 +238,77 @@ def test_stability_rollouts_do_not_teacher_force_and_preserve_bad_episodes():
     assert report["nonfinite_episodes"] == 1
     assert report["episodes_above_threshold"] == 2
     assert report["nmse"] == float("inf")
+
+
+@pytest.mark.parametrize("mode", ["teacher_forced", "open_loop"])
+def test_horizon_one_sequence_loss_and_meta_gradient_equal_original(mode):
+    model = ScalarModel()
+    task = {
+        "states": torch.tensor([1.0, 2.0, 3.0], dtype=torch.float64).reshape(1, 3, 1),
+        "actions": torch.zeros(1, 2, 1, dtype=torch.float64),
+    }
+    support = transitions(task, 0, 1)
+    parameters = adapt(model, support, 0.1, 3, create_graph=True)
+    original = prediction_loss(model, parameters, support)
+    extended = sequence_loss(model, parameters, sequence_pool(task, 0, 1, 1), mode)
+    assert torch.equal(original, extended)
+    before = torch.autograd.grad(original, model.weight, retain_graph=True)[0]
+    after = torch.autograd.grad(extended, model.weight)[0]
+    assert torch.equal(before, after)
+
+
+def test_sequence_sampling_preserves_anchors_rng_and_episode_partition_boundaries():
+    task = {
+        "states": torch.arange(44.0).reshape(4, 11, 1),
+        "actions": torch.arange(40.0).reshape(4, 10, 1),
+    }
+    flat = transitions(task, 2, 4)
+    sequences = sequence_pool(task, 2, 4, 4)
+    rng_a, rng_b = np.random.default_rng(7), np.random.default_rng(7)
+    single, multi = sample_batch(flat, 12, rng_a), sample_batch(sequences, 12, rng_b)
+    assert torch.equal(single[0], multi[0][:, 0])
+    assert torch.equal(single[1], multi[1][:, 0])
+    assert rng_a.integers(1000) == rng_b.integers(1000)
+    states, actions, valid = sequences
+    assert valid.sum().item() == 2 * (7 * 4 + 3 + 2 + 1)
+    assert states[0, 0].item() == 22 and states[10, 0].item() == 33
+    for index in range(20):
+        length = min(4, 10 - index % 10)
+        episode, step = 2 + index // 10, index % 10
+        assert valid[index].tolist() == [j < length for j in range(4)]
+        assert torch.equal(
+            states[index, : length + 1], task["states"][episode, step : step + length + 1]
+        )
+        assert torch.equal(actions[index, :length], task["actions"][episode, step : step + length])
+
+
+def test_multistep_meta_gradient_through_all_predictions_matches_analytic_derivative():
+    model = ScalarModel()
+    support = tuple(torch.tensor([[x]], dtype=torch.float64) for x in (1, 0, 2))
+    parameters = adapt(model, support, 0.1, 1, create_graph=True)
+    states = torch.tensor([2.0, 3.0, 4.0, 5.0], dtype=torch.float64).reshape(1, 4, 1)
+    batch = (states, torch.zeros(1, 3, 1), torch.ones(1, 3, dtype=torch.bool))
+    loss = sequence_loss(model, parameters, batch, "open_loop")
+    w = 1.2
+    expected_loss = sum((2 * w**t - (t + 2)) ** 2 for t in (1, 2, 3)) / 3
+    expected_gradient = (
+        sum(2 * (2 * w**t - (t + 2)) * 2 * t * w ** (t - 1) * 0.8 for t in (1, 2, 3)) / 3
+    )
+    assert loss.item() == pytest.approx(expected_loss)
+    gradient = torch.autograd.grad(loss, model.weight)[0]
+    assert gradient.item() == pytest.approx(expected_gradient)
+    # Predictions use 2*w**t, never the intermediate true states 3 and 4.
+    assert model.weight.item() == 1.0
+
+
+@pytest.mark.parametrize("mode", ["teacher_forced", "open_loop"])
+def test_sequence_loss_masks_padding_before_prediction_and_counts_only_valid_targets(mode):
+    model = ScalarModel()
+    states = torch.tensor(
+        [[[1.0], [2.0], [3.0]], [[4.0], [5.0], [float("nan")]]], dtype=torch.float64
+    )
+    actions = torch.tensor([[[0.0], [0.0]], [[0.0], [float("nan")]]], dtype=torch.float64)
+    valid = torch.tensor([[True, True], [True, False]])
+    loss = sequence_loss(model, dict(model.named_parameters()), (states, actions, valid), mode)
+    assert loss.item() == pytest.approx(1.0 if mode == "teacher_forced" else 2.0)
+    assert torch.isfinite(torch.autograd.grad(loss, model.weight)[0])

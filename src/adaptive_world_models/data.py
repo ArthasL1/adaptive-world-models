@@ -144,6 +144,27 @@ def transitions(task: dict, start: int, stop: int) -> tuple[torch.Tensor, ...]:
     )
 
 
+def sequence_pool(task: dict, start: int, stop: int, horizon: int) -> tuple:
+    """One anchor per transition; truncate at episode ends without crossing partitions.
+
+    The flattened anchor ordering matches ``transitions`` exactly. Padded values
+    are excluded by the mask and must never enter a loss or autoregressive step.
+    """
+    states, actions = task["states"][start:stop], task["actions"][start:stop]
+    steps = actions.shape[1]
+    if not 1 <= horizon <= steps:
+        raise ValueError("Sequence horizon must fit within an episode")
+    indices = torch.arange(steps, device=states.device)[:, None] + torch.arange(
+        horizon + 1, device=states.device
+    )
+    valid = indices[:, :-1] < steps
+    return (
+        states[:, indices.clamp_max(steps)].flatten(0, 1),
+        actions[:, indices[:, :-1].clamp_max(steps - 1)].flatten(0, 1),
+        valid.repeat(len(states), 1),
+    )
+
+
 def fit_normalization(training_tasks: list[dict]) -> dict[str, torch.Tensor]:
     batches = [transitions(task, 0, len(task["states"])) for task in training_tasks]
     states = torch.cat([batch[0] for batch in batches])
