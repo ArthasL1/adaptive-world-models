@@ -18,6 +18,7 @@ def plot_results(csv_path: Path, output: Path) -> Path:
         "maml": "MAML",
         "finetune": "Pretrain + fine-tune",
         "frozen": "Frozen",
+        "maml_frozen": "MAML, no updates",
         "random_init": "Random init + adapt",
         "persistence": "Persistence",
     }
@@ -34,20 +35,48 @@ def plot_results(csv_path: Path, output: Path) -> Path:
                 if row["split"] == split and row["method"] == method and int(row["horizon"]) == 10
             ]
             budgets = sorted({int(row["support_budget"]) for row in selected})
-            averages = [
-                np.mean(
-                    [float(row["nmse"]) for row in selected if int(row["support_budget"]) == budget]
+            if not budgets:
+                continue
+            seeds = sorted({row["seed"] for row in selected})
+            seed_means = np.asarray(
+                [
+                    [
+                        np.mean(
+                            [
+                                float(row["nmse"])
+                                for row in selected
+                                if int(row["support_budget"]) == budget and row["seed"] == seed
+                            ]
+                        )
+                        for budget in budgets
+                    ]
+                    for seed in seeds
+                ]
+            )
+            averages = seed_means.mean(0)
+            line = axis.plot(
+                budgets,
+                averages,
+                marker="o",
+                label=label,
+                linestyle="--" if method in ("frozen", "maml_frozen") else "-",
+            )[0]
+            if len(seeds) > 1:
+                spread = seed_means.std(0, ddof=1)
+                axis.fill_between(
+                    budgets,
+                    np.maximum(averages - spread, 1e-9),
+                    averages + spread,
+                    alpha=0.12,
+                    color=line.get_color(),
                 )
-                for budget in budgets
-            ]
-            axis.plot(budgets, averages, marker="o", label=label)
         axis.set_title(title, fontsize=10)
         axis.set_xlabel("Target transitions")
         axis.set_yscale("log")
         axis.grid(alpha=0.25)
     axes[0].set_ylabel("10-step normalized state MSE")
     axes[-1].legend(fontsize=7)
-    figure.suptitle("Cartpole pipeline pilot: descriptive environment means, no uncertainty claim")
+    figure.suptitle("Cartpole diagnostic: environment means; shading = training-seed SD")
     figure.tight_layout()
     output.mkdir(parents=True, exist_ok=True)
     path = output / "adaptation_curve.png"

@@ -9,6 +9,19 @@ def config_hash(config: dict) -> str:
     return hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
 
 
+def dataset_hash(config: dict) -> str:
+    """Identify collection inputs independently of training and evaluation settings."""
+    return config_hash(
+        {
+            "domain": config["domain"],
+            "task": config["task"],
+            "data": config["data"],
+            # Collection seeds depend on environment traversal order.
+            "environments": list(config["environments"].items()),
+        }
+    )
+
+
 def validate_config(config: dict) -> None:
     seen_ids, seen_parameters = set(), set()
     required = {"train", "validation", "test_id", "test_composition", "test_ood"}
@@ -27,6 +40,17 @@ def validate_config(config: dict) -> None:
             seen_ids.add(identifier)
             seen_parameters.add(parameters)
     data = config["data"]
+    reset_mode = data.get("reset_mode", "official")
+    if reset_mode not in ("official", "stratified"):
+        raise ValueError("Unknown reset mode")
+    if reset_mode == "stratified":
+        if config["domain"] != "cartpole" or config["task"] != "swingup":
+            raise ValueError("Stratified resets are defined only for cartpole/swingup")
+        if (
+            data["support_episodes"] % 4
+            or (data["episodes_per_environment"] - data["support_episodes"]) % 4
+        ):
+            raise ValueError("Each partition must contain a multiple of four angle strata")
     if not 0 < data["support_episodes"] < data["episodes_per_environment"]:
         raise ValueError("Both support and query episodes are required")
     if max(config["evaluation"]["budgets"]) > data["support_episodes"] * data["steps"]:

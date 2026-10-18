@@ -9,10 +9,10 @@ import torch
 from torch import nn
 
 from adaptive_world_models.adaptation import adapt, prediction_loss
-from adaptive_world_models.config import load_config, validate_config
+from adaptive_world_models.config import dataset_hash, load_config, validate_config
 from adaptive_world_models.data import fit_normalization, transitions
-from adaptive_world_models.environments import make_environment, observation_vector
-from adaptive_world_models.evaluation import rollout_errors, support_batch
+from adaptive_world_models.environments import make_environment, observation_vector, reset_episode
+from adaptive_world_models.evaluation import evaluate, rollout_errors, support_batch
 
 
 class ScalarModel(nn.Module):
@@ -107,3 +107,73 @@ def test_physical_interventions_change_matched_trajectories(field, value):
         finally:
             env.close()
     assert np.linalg.norm(trajectories[0] - trajectories[1]) > 1e-3
+
+
+def test_data_identity_excludes_training_but_includes_collection_order():
+    config = load_config(Path(__file__).parents[1] / "configs/cartpole_pilot.json")
+    original = dataset_hash(config)
+    config["training"]["seeds"] = [0, 1, 2]
+    config["evaluation"]["learning_rates"] = [0.1]
+    assert dataset_hash(config) == original
+    config["environments"] = dict(reversed(list(config["environments"].items())))
+    assert dataset_hash(config) != original
+
+
+def test_stratified_resets_cover_each_partition_and_preserve_physics():
+    config = {"reset_mode": "stratified", "support_episodes": 4}
+    env = make_environment(
+        "cartpole", "swingup", {"actuator_scale": 0.6, "damping_addition": 0.2}, 7
+    )
+    gear, damping = env.physics.model.actuator_gear.copy(), env.physics.model.dof_damping.copy()
+    states = []
+    try:
+        for episode in range(12):
+            states.append(observation_vector(reset_episode(env, config, episode, 100 + episode)))
+            np.testing.assert_array_equal(env.physics.model.actuator_gear, gear)
+            np.testing.assert_array_equal(env.physics.model.dof_damping, damping)
+        for partition in (states[:4], states[4:8], states[8:]):
+            assert partition[0][1] > 0.96
+            assert partition[1][2] > 0.96
+            assert partition[2][1] < -0.96
+            assert partition[3][2] < -0.96
+    finally:
+        env.close()
+
+
+def test_frozen_maml_uses_meta_initialization_and_never_adapts(monkeypatch):
+    from adaptive_world_models import evaluation
+
+    class ScaledIntegrator(ActionIntegrator):
+        def __init__(self, amount):
+            super().__init__()
+            self.amount = nn.Parameter(torch.tensor(float(amount)))
+
+        def forward(self, states, actions):
+            return states + actions * self.amount
+
+    selected = {"selected": {"learning_rate": 0.1, "steps": 1}}
+    monkeypatch.setattr(evaluation, "select_adaptation", lambda *args: selected)
+    monkeypatch.setattr(evaluation, "adapt", lambda model, *args: {"amount": model.amount + 10})
+    models = {
+        "pretrained": ScaledIntegrator(1),
+        "maml": ScaledIntegrator(2),
+        "random_init": ScaledIntegrator(0),
+    }
+    task = {
+        "id": "synthetic",
+        "states": torch.arange(4.0).reshape(1, 4, 1).repeat(2, 1, 1),
+        "actions": torch.ones(2, 3, 1),
+    }
+    dataset = {key: [task] for key in ("validation", "test_id", "test_composition", "test_ood")}
+    config = {
+        "data": {"support_episodes": 1},
+        "evaluation": {"budgets": [1, 2], "horizons": [1], "rollout_stride": 1},
+    }
+    rows, _ = evaluate(models, dataset, config, seed=0)
+    frozen = [row for row in rows if row["method"] == "maml_frozen"]
+    assert all(
+        row["nmse"] == 1 and row["adaptation_steps"] == 0 and row["learning_rate"] == 0
+        for row in frozen
+    )
+    assert all(row["nmse"] == 0 for row in rows if row["method"] == "frozen")
+    assert models["maml"].amount.item() == 2

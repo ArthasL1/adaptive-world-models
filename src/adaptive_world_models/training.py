@@ -110,3 +110,22 @@ def train(dataset: dict, config: dict, seed: int, output: Path, device: torch.de
         {"state_dict": models["random_init"].state_dict(), "seed": seed}, output / "random_init.pt"
     )
     return models
+
+
+def load_models(directory: Path, config: dict, device: torch.device) -> dict:
+    """Load a completed run for validation-only retuning without retraining."""
+    models = {}
+    for method in ("pretrained", "maml", "random_init"):
+        checkpoint = torch.load(directory / f"{method}.pt", map_location=device, weights_only=True)
+        state = checkpoint["state_dict"]
+        normalization = {
+            key: state[key] for key in ("state_mean", "state_std", "delta_mean", "delta_std")
+        }
+        state_dim = len(state["state_mean"])
+        action_dim = state["network.0.weight"].shape[1] - state_dim
+        model = DynamicsModel(state_dim, action_dim, config["model"]["width"], normalization).to(
+            device
+        )
+        model.load_state_dict(state)
+        models[method] = model
+    return models

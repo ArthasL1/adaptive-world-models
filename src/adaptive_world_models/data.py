@@ -7,8 +7,25 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .config import config_hash
-from .environments import make_environment, observation_vector
+from .config import config_hash, dataset_hash
+from .environments import make_environment, observation_vector, reset_episode
+
+
+def coverage(states: np.ndarray) -> dict:
+    """Describe visited transition inputs; repeated terminal states are excluded."""
+    inputs = states[:, :-1].reshape(-1, states.shape[-1])
+    angles = np.arctan2(inputs[:, 2], inputs[:, 1])
+    counts, _ = np.histogram(angles, bins=np.linspace(-np.pi, np.pi, 13))
+    return {
+        "transitions": len(inputs),
+        "angle_bin_counts": counts.tolist(),
+        "occupied_angle_bins_of_12": int(np.count_nonzero(counts)),
+        "upright_fraction_cos_gt_0_8": float(np.mean(inputs[:, 1] > 0.8)),
+        "upper_half_fraction": float(np.mean(inputs[:, 1] > 0)),
+        "cart_boundary_fraction_abs_x_gt_1_7": float(np.mean(np.abs(inputs[:, 0]) > 1.7)),
+        "state_min": inputs.min(0).tolist(),
+        "state_max": inputs.max(0).tolist(),
+    }
 
 
 def file_hash(path: Path) -> str:
@@ -25,11 +42,13 @@ def collect(config: dict, destination: Path) -> dict:
     destination.mkdir(parents=True, exist_ok=True)
     data_config = config["data"]
     manifest = {
-        "schema_version": 1,
+        "schema_version": 2,
         "config_hash": config_hash(config),
+        "dataset_hash": dataset_hash(config),
         "collection_seed": data_config["seed"],
         "state_representation": "Flattened official observations in insertion order",
         "policy": "Uniform actions held for a fixed number of control steps",
+        "reset_mode": data_config.get("reset_mode", "official"),
         "support_episodes": data_config["support_episodes"],
         "files": [],
     }
@@ -42,7 +61,7 @@ def collect(config: dict, destination: Path) -> dict:
             rng = np.random.default_rng(seed)
             env = make_environment(config["domain"], config["task"], specification, seed)
             try:
-                time_step = env.reset()
+                time_step = reset_episode(env, data_config, episode, seed)
                 episode_states = [observation_vector(time_step)]
                 episode_actions, episode_rewards = [], []
                 action_spec = env.action_spec()
@@ -86,6 +105,8 @@ def collect(config: dict, destination: Path) -> dict:
                 "state_min": states.min(axis=(0, 1)).tolist(),
                 "state_max": states.max(axis=(0, 1)).tolist(),
                 "mean_reward": float(np.mean(rewards)),
+                "coverage_support": coverage(states[: data_config["support_episodes"]]),
+                "coverage_query": coverage(states[data_config["support_episodes"] :]),
             }
         )
         print(f"Collected {split}/{specification['id']}: {states.shape}", flush=True)
@@ -95,7 +116,8 @@ def collect(config: dict, destination: Path) -> dict:
 
 def load_dataset(directory: Path, config: dict, device: torch.device) -> tuple[dict, dict]:
     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
-    if manifest["config_hash"] != config_hash(config):
+    expected = dataset_hash(config) if "dataset_hash" in manifest else config_hash(config)
+    if manifest.get("dataset_hash", manifest["config_hash"]) != expected:
         raise ValueError("Dataset configuration hash mismatch")
     result = {key: [] for key in config["environments"]}
     for record in manifest["files"]:

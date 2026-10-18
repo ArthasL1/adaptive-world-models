@@ -112,16 +112,25 @@ def evaluate(models: dict, dataset: dict, config: dict, seed: int) -> tuple[list
     for split in ("test_id", "test_composition", "test_ood"):
         for index, task in enumerate(dataset[split]):
             for budget in config["evaluation"]["budgets"]:
-                batch = support_batch(task, support_episodes, budget, seed * 1000 + index)
-                for method in ("persistence", "frozen", "finetune", "maml", "random_init"):
+                support_seed = config["evaluation"].get("support_seed", seed * 1000)
+                batch = support_batch(task, support_episodes, budget, support_seed + index)
+                for method in (
+                    "persistence",
+                    "frozen",
+                    "finetune",
+                    "maml_frozen",
+                    "maml",
+                    "random_init",
+                ):
                     source = {
                         "finetune": "pretrained",
                         "frozen": "pretrained",
                         "persistence": "pretrained",
+                        "maml_frozen": "maml",
                     }.get(method, method)
                     model = models[source]
                     selected = settings[source]["selected"]
-                    if method in ("frozen", "persistence"):
+                    if method in ("frozen", "maml_frozen", "persistence"):
                         parameters = OrderedDict(model.named_parameters())
                         learning_rate, steps = 0.0, 0
                     else:

@@ -20,3 +20,19 @@ def observation_vector(time_step) -> np.ndarray:
     return np.concatenate(
         [np.asarray(value).reshape(-1) for value in time_step.observation.values()]
     ).astype(np.float32)
+
+
+def reset_episode(env, data_config: dict, episode: int, seed: int):
+    """Optional custom initial-state distribution, followed by physical trajectories."""
+    time_step = env.reset()
+    if data_config.get("reset_mode", "official") == "official":
+        return time_step
+    # Each disjoint partition cycles through four strata, independently jittered.
+    # A separate stream leaves action draws unchanged by reset-policy details.
+    rng = np.random.default_rng(np.random.SeedSequence([seed, 271828]))
+    centers = np.array([0.0, np.pi / 2, np.pi, -np.pi / 2])
+    angle = centers[episode % 4] + rng.uniform(-np.pi / 12, np.pi / 12)
+    with env.physics.reset_context():
+        env.physics.data.qpos[:] = [rng.uniform(-0.5, 0.5), angle]
+        env.physics.data.qvel[:] = [rng.uniform(-0.5, 0.5), rng.uniform(-1.0, 1.0)]
+    return time_step._replace(observation=env.task.get_observation(env.physics))
