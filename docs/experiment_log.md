@@ -52,3 +52,12 @@
 - Full MAML training took about 5.5 times the support-aligned MAML loop time. No consistent stability or superiority claim is supported. See `alignment_results.md` for tables, caveats, costs, and reproduction.
 - Next hypothesis: an open-loop multi-step outer query loss, with a comparable pooled-training baseline and unchanged target-data evaluation.
 
+## 2026-10-18: Multi-step outer-loss ablation
+
+- Completed three predeclared source objectives with seeds 0/1/2 for exact MAML and pooled training: original one-step, teacher-forced losses on matched ten-step fragments, and differentiable open-loop losses on those same fragments. Source commit: `c47ff3a2a1db613ac6833ac6fb9e6b6cf3eaa158`.
+- Kept every original task/support/anchor sample, source normalization, 1500-iteration budget, checkpoint selector, and one-step inner/deployment update unchanged. Sample-stream hashes match, and teacher/open-loop target counts match. Extra target-term exposure is about 9.55 times the one-step outer loss; it is not equal source compute.
+- All three new one-step seeds exactly reproduce the previous fully aligned states, losses, metrics, and episode errors. Twenty-two tests and Ruff pass. All runs completed; 5,184 primary and 2,592 long-rollout rows were archived with zero nonfinite episode predictions.
+- Open-loop MAML increases aggregate H100 mean error by 1.14% despite reducing seed SD. Mean seed p95 rises from 2.7603 to 2.8795 and the maximum episode error from 4.7619 to 5.1284. Ordinary fine-tuning improves single-factor H100 but worsens combinations and out-of-range shifts; its aggregate error rises 4.41%.
+- The matched teacher-forcing control also fails to improve overall H100 error. The isolated teacher-to-open-loop contrast is mixed. Neither extra supervision nor recursive ten-step training establishes better overall adapted-model stability.
+- Frozen pooled H100 improves while adapted pooled H100 worsens, motivating a future validation-only diagnosis of how deployment updates affect multistep error. This is a hypothesis, not an established explanation of MAML's result. Keep the single-step adapted baseline and preserve all negative results; see `multistep_loss_results.md`.
+

@@ -1,0 +1,143 @@
+{
+  "0": {
+    "pretrained": {
+      "selected": {
+        "learning_rate": 0.1,
+        "steps": 20,
+        "validation_nmse_h10": 0.0014603650197386742
+      },
+      "candidates": [
+        {
+          "learning_rate": 0.1,
+          "steps": 20,
+          "validation_nmse_h10": 0.0014603650197386742
+        }
+      ],
+      "selection_mode": "fixed_prior_validation_choice"
+    },
+    "maml": {
+      "selected": {
+        "learning_rate": 0.1,
+        "steps": 20,
+        "validation_nmse_h10": 0.0008976574463304132
+      },
+      "candidates": [
+        {
+          "learning_rate": 0.1,
+          "steps": 20,
+          "validation_nmse_h10": 0.0008976574463304132
+        }
+      ],
+      "selection_mode": "fixed_prior_validation_choice"
+    },
+    "random_init": {
+      "selected": {
+        "learning_rate": 0.2,
+        "steps": 20,
+        "validation_nmse_h10": 0.03207625821232796
+      },
+      "candidates": [
+        {
+          "learning_rate": 0.2,
+          "steps": 20,
+          "validation_nmse_h10": 0.03207625821232796
+        }
+      ],
+      "selection_mode": "fixed_prior_validation_choice"
+    }
+  },
+  "1": {
+    "pretrained": {
+      "selected": {
+        "learning_rate": 0.1,
+        "steps": 20,
+        "validation_nmse_h10": 0.0014804473903495818
+      },
+      "candidates": [
+        {
+          "learning_rate": 0.1,
+          "steps": 20,
+          "validation_nmse_h10": 0.0014804473903495818
+        }
+      ],
+      "selection_mode": "fixed_prior_validation_choice"
+    },
+    "maml": {
+      "selected": {
+        "learning_rate": 0.1,
+        "steps": 20,
+        "validation_nmse_h10": 0.0009771255136001855
+      },
+      "candidates": [
+        {
+          "learning_rate": 0.1,
+          "steps": 20,
+          "validation_nmse_h10": 0.0009771255136001855
+        }
+      ],
+      "selection_mode": "fixed_prior_validation_choice"
+    },
+    "random_init": {
+      "selected": {
+        "learning_rate": 0.2,
+        "steps": 20,
+        "validation_nmse_h10": 0.03499499708414078
+      },
+      "candidates": [
+        {
+          "learning_rate": 0.2,
+          "steps": 20,
+          "validation_nmse_h10": 0.03499499708414078
+        }
+      ],
+      "selection_mode": "fixed_prior_validation_choice"
+    }
+  },
+  "2": {
+    "pretrained": {
+      "selected": {
+        "learning_rate": 0.1,
+        "steps": 20,
+        "validation_nmse_h10": 0.0015982157201506197
+      },
+      "candidates": [
+        {
+          "learning_rate": 0.1,
+          "steps": 20,
+          "validation_nmse_h10": 0.0015982157201506197
+        }
+      ],
+      "selection_mode": "fixed_prior_validation_choice"
+    },
+    "maml": {
+      "selected": {
+        "learning_rate": 0.1,
+        "steps": 20,
+        "validation_nmse_h10": 0.0010933981975540519
+      },
+      "candidates": [
+        {
+          "learning_rate": 0.1,
+          "steps": 20,
+          "validation_nmse_h10": 0.0010933981975540519
+        }
+      ],
+      "selection_mode": "fixed_prior_validation_choice"
+    },
+    "random_init": {
+      "selected": {
+        "learning_rate": 0.2,
+        "steps": 20,
+        "validation_nmse_h10": 0.033833496272563934
+      },
+      "candidates": [
+        {
+          "learning_rate": 0.2,
+          "steps": 20,
+          "validation_nmse_h10": 0.033833496272563934
+        }
+      ],
+      "selection_mode": "fixed_prior_validation_choice"
+    }
+  }
+}

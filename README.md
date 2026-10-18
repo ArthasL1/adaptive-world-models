@@ -13,9 +13,10 @@ This repository starts with state-based dynamics prediction in the official Deep
 - Source training includes single-factor changes around a nominal configuration.
 - Tests separate held-out single-factor configurations, unseen combinations of seen factor levels, and out-of-range factor levels.
 - The few-shot protocol and physical interventions are our extensions, not an official DMC leaderboard protocol.
-- The initial pilot, coverage diagnostic, and controlled alignment ladder have completed. Sixteen correctness tests pass. The latest study separates checkpoint horizon, source support size, and inner-optimizer alignment, with three seeds and 100-step rollout diagnostics.
+- The initial pilot, coverage diagnostic, alignment ladder, and multi-step outer-loss ablation have completed. Twenty-two correctness tests pass. The latest study compares one-step, matched-supervision teacher-forced, and ten-step open-loop source objectives for both MAML and ordinary fine-tuning, with three seeds and 100-step tail diagnostics.
 - MAML benefits from adaptation but has no established advantage over ordinary fine-tuning. Results depend on source training length, the adaptation regime, and the test shift.
-- See the [alignment and stability analysis](docs/alignment_results.md), [latest artifacts](results/cartpole_alignment_v3), [coverage analysis](docs/coverage_diagnostic_results.md), and preserved [initial pilot](docs/pilot_results.md).
+- The tested ten-step outer loss does not improve overall post-adaptation H100 error or episode tails. Lower seed dispersion alone does not establish better prediction stability.
+- See the [multi-step loss analysis](docs/multistep_loss_results.md), [latest artifacts](results/cartpole_multistep_v4), [alignment analysis](docs/alignment_results.md), [coverage analysis](docs/coverage_diagnostic_results.md), and preserved [initial pilot](docs/pilot_results.md).
 
 ## Installation
 
@@ -51,7 +52,7 @@ The [fixed diagnostic plan](docs/coverage_diagnostic_plan.md) specifies four con
 
 ## Evaluation rules
 
-The latest [alignment plan](docs/alignment_plan.md) fixes deployment settings from prior validation and matches checkpoint-scoring starts across horizons. Its [result note](docs/alignment_results.md#reproduction) gives reproduction commands. Improving short-horizon validation error has not established reliable long-rollout stability or a consistent MAML advantage.
+The [alignment plan](docs/alignment_plan.md) fixes deployment settings from prior validation and matches checkpoint-scoring starts across horizons. The subsequent [outer-loss plan](docs/multistep_loss_plan.md) keeps those settings and isolates recursive prediction from additional source supervision. Its [result note](docs/multistep_loss_results.md#reproduction) gives reproduction commands. Neither update alignment nor the tested ten-step outer loss has established consistent long-rollout stability or a MAML advantage.
 
 1. Environment configurations do not overlap across splits.
 2. Support and query come from different episodes.
