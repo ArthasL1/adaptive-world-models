@@ -1,6 +1,7 @@
 """Matched-architecture pooled training and full second-order MAML."""
 
 import copy
+import hashlib
 import json
 import time
 from collections import OrderedDict
@@ -13,6 +14,15 @@ from .adaptation import adapt, prediction_loss
 from .data import fit_normalization, sample_batch, transitions
 from .evaluation import checkpoint_score
 from .models import DynamicsModel
+
+
+def state_hash(state: dict) -> str:
+    digest = hashlib.sha256()
+    for name, tensor in sorted(state.items()):
+        digest.update(name.encode())
+        digest.update(str((str(tensor.dtype), tuple(tensor.shape))).encode())
+        digest.update(tensor.detach().cpu().contiguous().numpy().tobytes())
+    return digest.hexdigest()
 
 
 def train(dataset: dict, config: dict, seed: int, output: Path, device: torch.device) -> dict:
@@ -49,7 +59,12 @@ def train(dataset: dict, config: dict, seed: int, output: Path, device: torch.de
                 indices = rng.choice(len(train_tasks), settings["meta_batch_size"], replace=False)
                 for index in indices:
                     if method == "maml":
-                        support = sample_batch(support_pools[index], settings["support_size"], rng)
+                        support = sample_batch(
+                            support_pools[index],
+                            settings["support_size"],
+                            rng,
+                            nested=settings.get("nested_support", False),
+                        )
                         query = sample_batch(query_pools[index], settings["query_size"], rng)
                         parameters = adapt(
                             model,
@@ -61,7 +76,12 @@ def train(dataset: dict, config: dict, seed: int, output: Path, device: torch.de
                         loss = prediction_loss(model, parameters, query)
                     else:
                         batch = sample_batch(
-                            all_pools[index], settings["support_size"] + settings["query_size"], rng
+                            all_pools[index],
+                            settings.get(
+                                "pooled_batch_size",
+                                settings["support_size"] + settings["query_size"],
+                            ),
+                            rng,
                         )
                         loss = prediction_loss(model, OrderedDict(model.named_parameters()), batch)
                     if not torch.isfinite(loss):
@@ -94,6 +114,7 @@ def train(dataset: dict, config: dict, seed: int, output: Path, device: torch.de
                         )
         if best_state is None:
             raise FloatingPointError(f"No valid {method} checkpoint")
+        final_state_hash = state_hash(model.state_dict())
         model.load_state_dict(best_state)
         torch.save(
             {
@@ -103,6 +124,18 @@ def train(dataset: dict, config: dict, seed: int, output: Path, device: torch.de
                 "best_iteration": best_iteration,
                 "validation_score": best_score,
                 "elapsed_seconds": time.monotonic() - started,
+                "final_state_sha256": final_state_hash,
+                "selected_state_sha256": state_hash(best_state),
+                "checkpoint_selection": config.get("checkpoint_selection", {"mode": "legacy"}),
+                "source_transition_draws": settings["iterations"]
+                * settings["meta_batch_size"]
+                * (
+                    settings["support_size"] + settings["query_size"]
+                    if method == "maml"
+                    else settings.get(
+                        "pooled_batch_size", settings["support_size"] + settings["query_size"]
+                    )
+                ),
             },
             output / f"{method}.pt",
         )

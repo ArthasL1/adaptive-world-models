@@ -10,9 +10,10 @@ from torch import nn
 
 from adaptive_world_models.adaptation import adapt, prediction_loss
 from adaptive_world_models.config import dataset_hash, load_config, validate_config
-from adaptive_world_models.data import fit_normalization, transitions
+from adaptive_world_models.data import fit_normalization, sample_batch, transitions
 from adaptive_world_models.environments import make_environment, observation_vector, reset_episode
 from adaptive_world_models.evaluation import evaluate, rollout_errors, support_batch
+from adaptive_world_models.stability import describe_errors, episode_errors
 
 
 class ScalarModel(nn.Module):
@@ -25,15 +26,17 @@ class ScalarModel(nn.Module):
         return states * self.weight
 
 
-def test_exact_maml_gradient_includes_inner_hessian():
+@pytest.mark.parametrize("steps", [1, 3, 20])
+def test_exact_maml_gradient_includes_inner_hessian(steps):
     model = ScalarModel()
     tensor = lambda value: torch.tensor([[value]], dtype=torch.float64)
     support = (tensor(1), tensor(0), tensor(2))
     query = (tensor(2), tensor(0), tensor(1))
-    adapted = adapt(model, support, learning_rate=0.1, steps=1, create_graph=True)
+    adapted = adapt(model, support, learning_rate=0.1, steps=steps, create_graph=True)
     (gradient,) = torch.autograd.grad(prediction_loss(model, adapted, query), model.weight)
-    # w' = 0.8*w + 0.4; d[(2*w' - 1)^2]/dw at w=1 is 4.48.
-    assert gradient.item() == pytest.approx(4.48)
+    # After k updates: w' = 2 + (w - 2) * 0.8**k.
+    expected = 4 * (2 * (2 - 0.8**steps) - 1) * 0.8**steps
+    assert gradient.item() == pytest.approx(expected)
     assert model.weight.item() == 1.0
 
 
@@ -177,3 +180,61 @@ def test_frozen_maml_uses_meta_initialization_and_never_adapts(monkeypatch):
     )
     assert all(row["nmse"] == 0 for row in rows if row["method"] == "frozen")
     assert models["maml"].amount.item() == 2
+
+
+def test_nested_source_sampling_preserves_query_and_next_task_randomness():
+    pool = (torch.arange(400).reshape(-1, 1),) * 3
+    rng_small, rng_large = np.random.default_rng(42), np.random.default_rng(42)
+    small = sample_batch(pool, 32, rng_small, nested=True)
+    large = sample_batch(pool, 100, rng_large, nested=True)
+    assert torch.equal(small[0], large[0][:32])
+    assert torch.equal(sample_batch(pool, 64, rng_small)[0], sample_batch(pool, 64, rng_large)[0])
+    assert rng_small.integers(9) == rng_large.integers(9)
+
+
+def test_checkpoint_horizons_use_same_windows_and_explicit_adaptation(monkeypatch):
+    from adaptive_world_models import evaluation
+
+    calls = []
+
+    def fake_adapt(model, batch, lr, steps):
+        calls.append((lr, steps, len(batch[0])))
+        return {}
+
+    monkeypatch.setattr(evaluation, "adapt", fake_adapt)
+    task = {
+        "states": torch.tensor([0.0, 1.0, 2.0, 30.0, 4.0, 50.0, 6.0])
+        .reshape(1, 7, 1)
+        .repeat(2, 1, 1),
+        "actions": torch.ones(2, 6, 1),
+    }
+    config = {
+        "data": {"support_episodes": 1},
+        "evaluation": {"validation_budget": 2, "rollout_stride": 2},
+        "checkpoint_selection": {
+            "horizon": 1,
+            "window_horizon": 3,
+            "learning_rate": 0.1,
+            "steps": 20,
+        },
+    }
+    assert evaluation.checkpoint_score(ActionIntegrator(), [task], config) == pytest.approx(729 / 2)
+    config["checkpoint_selection"]["horizon"] = 3
+    assert evaluation.checkpoint_score(ActionIntegrator(), [task], config) == pytest.approx(
+        (729 + 2025) / 2
+    )
+    assert calls == [(0.1, 20, 2), (0.1, 20, 2)]
+
+
+def test_stability_rollouts_do_not_teacher_force_and_preserve_bad_episodes():
+    task = {
+        "states": torch.arange(101.0).reshape(1, 101, 1).repeat(3, 1, 1),
+        "actions": torch.ones(3, 100, 1),
+    }
+    task["states"][1:, 1:100] = 999
+    errors = episode_errors(ActionIntegrator(), {}, task, 1, [100])
+    assert errors[100] == [0.0, 0.0]
+    report = describe_errors([0.0, 2.0, float("inf")], threshold=1.0)
+    assert report["nonfinite_episodes"] == 1
+    assert report["episodes_above_threshold"] == 2
+    assert report["nmse"] == float("inf")

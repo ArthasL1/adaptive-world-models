@@ -156,6 +156,12 @@ def fit_normalization(training_tasks: list[dict]) -> dict[str, torch.Tensor]:
     }
 
 
-def sample_batch(batch: tuple, count: int, rng: np.random.Generator) -> tuple:
-    indices = rng.choice(len(batch[0]), size=count, replace=False)
+def sample_batch(batch: tuple, count: int, rng: np.random.Generator, nested=False) -> tuple:
+    if count > len(batch[0]):
+        raise ValueError("Sample count exceeds the transition pool")
+    indices = (
+        rng.permutation(len(batch[0]))[:count]
+        if nested
+        else rng.choice(len(batch[0]), size=count, replace=False)
+    )
     return tuple(value[indices] for value in batch)

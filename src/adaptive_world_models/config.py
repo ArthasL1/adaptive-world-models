@@ -59,6 +59,16 @@ def validate_config(config: dict) -> None:
         raise ValueError("A rollout horizon exceeds the trajectory length")
     if min(config["evaluation"]["budgets"]) < 1:
         raise ValueError("Support budgets must be positive")
+    if selection := config.get("checkpoint_selection"):
+        if not 1 <= selection["horizon"] <= selection["window_horizon"] <= data["steps"]:
+            raise ValueError("Invalid checkpoint prediction/window horizon")
+        if selection["learning_rate"] <= 0 or selection["steps"] < 0:
+            raise ValueError("Invalid checkpoint adaptation settings")
+    if stability := config.get("stability"):
+        if max(stability["horizons"]) > data["steps"]:
+            raise ValueError("Stability horizon exceeds the query trajectory")
+        if stability["budget"] > data["support_episodes"] * data["steps"]:
+            raise ValueError("Stability support budget exceeds the available transitions")
 
 
 def load_config(path: str | Path) -> dict:

@@ -26,11 +26,15 @@ def rollout_errors(
     horizons: list,
     stride: int,
     persistence: bool = False,
+    window_horizon: int | None = None,
 ) -> dict[int, float]:
     states = task["states"][support_episodes:]
     actions = task["actions"][support_episodes:]
     maximum = max(horizons)
-    starts = list(range(0, actions.shape[1] - maximum + 1, stride))
+    window_horizon = maximum if window_horizon is None else window_horizon
+    if window_horizon < maximum:
+        raise ValueError("Window horizon must cover every prediction horizon")
+    starts = list(range(0, actions.shape[1] - window_horizon + 1, stride))
     if not starts:
         raise ValueError("No complete query rollout is available")
     predictions = torch.cat([states[:, start] for start in starts])
@@ -47,6 +51,7 @@ def rollout_errors(
 
 def checkpoint_score(model, tasks: list[dict], config: dict) -> float:
     errors = []
+    selection = config.get("checkpoint_selection")
     for index, task in enumerate(tasks):
         batch = support_batch(
             task,
@@ -55,8 +60,24 @@ def checkpoint_score(model, tasks: list[dict], config: dict) -> float:
             1234 + index,
         )
         parameters = adapt(
-            model, batch, config["training"]["inner_lr"], config["training"]["inner_steps"]
+            model,
+            batch,
+            selection["learning_rate"] if selection else config["training"]["inner_lr"],
+            selection["steps"] if selection else config["training"]["inner_steps"],
         )
+        if selection:
+            errors.append(
+                rollout_errors(
+                    model,
+                    parameters,
+                    task,
+                    config["data"]["support_episodes"],
+                    [selection["horizon"]],
+                    config["evaluation"]["rollout_stride"],
+                    window_horizon=selection["window_horizon"],
+                )[selection["horizon"]]
+            )
+            continue
         query = transitions(task, config["data"]["support_episodes"], len(task["states"]))
         with torch.no_grad():
             prediction = functional_call(model, parameters, query[:2])
@@ -64,11 +85,14 @@ def checkpoint_score(model, tasks: list[dict], config: dict) -> float:
     return float(np.mean(errors))
 
 
-def select_adaptation(model, validation_tasks: list[dict], config: dict) -> dict:
+def select_adaptation(model, validation_tasks: list[dict], config: dict, method=None) -> dict:
     settings = config["evaluation"]
+    fixed = settings.get("fixed_adaptation", {}).get(method)
+    learning_rates = [fixed["learning_rate"]] if fixed else settings["learning_rates"]
+    step_counts = [fixed["steps"]] if fixed else settings["adaptation_steps"]
     scores = []
-    for learning_rate in settings["learning_rates"]:
-        for steps in settings["adaptation_steps"]:
+    for learning_rate in learning_rates:
+        for steps in step_counts:
             errors = []
             for index, task in enumerate(validation_tasks):
                 support = support_batch(
@@ -99,12 +123,16 @@ def select_adaptation(model, validation_tasks: list[dict], config: dict) -> dict
     if not finite:
         raise FloatingPointError("All adaptation settings failed on validation data")
     best = min(finite, key=lambda value: value["validation_nmse_h10"])
-    return {"selected": best, "candidates": scores}
+    return {
+        "selected": best,
+        "candidates": scores,
+        "selection_mode": "fixed_prior_validation_choice" if fixed else "validation_grid",
+    }
 
 
 def evaluate(models: dict, dataset: dict, config: dict, seed: int) -> tuple[list, dict]:
     settings = {
-        method: select_adaptation(models[method], dataset["validation"], config)
+        method: select_adaptation(models[method], dataset["validation"], config, method)
         for method in ("pretrained", "maml", "random_init")
     }
     rows = []

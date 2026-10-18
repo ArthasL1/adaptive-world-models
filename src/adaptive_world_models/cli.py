@@ -16,6 +16,7 @@ from .config import config_hash, dataset_hash, load_config
 from .data import collect, file_hash, load_dataset
 from .evaluation import evaluate
 from .plotting import plot_results
+from .stability import evaluate_stability
 from .training import load_models, train
 
 
@@ -83,6 +84,8 @@ def main() -> None:
             raise ValueError("Checkpoint source run did not complete")
         if any(source["config"][key] != config[key] for key in ("training", "model")):
             raise ValueError("Training/model configuration differs from checkpoint source")
+        if source["config"].get("checkpoint_selection") != config.get("checkpoint_selection"):
+            raise ValueError("Checkpoint selection differs from checkpoint source")
         if dataset_hash(source["config"]) != dataset_hash(config):
             raise ValueError("Checkpoint source used different collection settings")
         if source["data_manifest"]["files"] != manifest["files"]:
@@ -99,6 +102,7 @@ def main() -> None:
     metadata_path = arguments.output / "provenance.json"
     metadata_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
     all_rows, selected_settings = [], {}
+    stability_rows, stability_details = [], []
     started = time.monotonic()
     try:
         for seed in config["training"]["seeds"]:
@@ -109,6 +113,10 @@ def main() -> None:
             rows, settings = evaluate(models, dataset, config, seed)
             all_rows.extend(rows)
             selected_settings[str(seed)] = settings
+            if "stability" in config:
+                rows, details = evaluate_stability(models, dataset, config, seed, settings)
+                stability_rows.extend(rows)
+                stability_details.extend(details)
         csv_path = arguments.output / "metrics.csv"
         with csv_path.open("w", encoding="utf-8", newline="") as handle:
             writer = csv.DictWriter(handle, fieldnames=list(all_rows[0]))
@@ -118,6 +126,16 @@ def main() -> None:
             json.dumps(selected_settings, indent=2), encoding="utf-8"
         )
         plot_results(csv_path, arguments.output)
+        if stability_rows:
+            with (arguments.output / "stability.csv").open(
+                "w", encoding="utf-8", newline=""
+            ) as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(stability_rows[0]))
+                writer.writeheader()
+                writer.writerows(stability_rows)
+            (arguments.output / "stability_details.json").write_text(
+                json.dumps(stability_details, indent=2), encoding="utf-8"
+            )
         metadata["status"] = "completed"
         print(f"Completed pilot: {csv_path}", flush=True)
     except Exception as error:
