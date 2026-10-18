@@ -13,9 +13,9 @@ This repository starts with state-based dynamics prediction in the official Deep
 - Source training includes single-factor changes around a nominal configuration.
 - Tests separate held-out single-factor configurations, unseen combinations of seen factor levels, and out-of-range factor levels.
 - The few-shot protocol and physical interventions are our extensions, not an official DMC leaderboard protocol.
-- The initial pilot and a three-seed coverage diagnostic have completed. Eleven correctness tests pass. The new comparison includes MAML with zero target updates, a training-length ablation, and validation-only retuning.
+- The initial pilot, coverage diagnostic, and controlled alignment ladder have completed. Sixteen correctness tests pass. The latest study separates checkpoint horizon, source support size, and inner-optimizer alignment, with three seeds and 100-step rollout diagnostics.
 - MAML benefits from adaptation but has no established advantage over ordinary fine-tuning. Results depend on source training length, the adaptation regime, and the test shift.
-- See the [three-seed analysis](docs/coverage_diagnostic_results.md), [diagnostic artifacts](results/cartpole_diagnostic_v2), and preserved [initial pilot](docs/pilot_results.md).
+- See the [alignment and stability analysis](docs/alignment_results.md), [latest artifacts](results/cartpole_alignment_v3), [coverage analysis](docs/coverage_diagnostic_results.md), and preserved [initial pilot](docs/pilot_results.md).
 
 ## Installation
 
@@ -50,6 +50,8 @@ The [fixed diagnostic plan](docs/coverage_diagnostic_plan.md) specifies four con
 `awm evaluate` reuses saved checkpoints, verifies their data and training configuration, and changes only validation-based adaptation selection. Dataset identity is independent of training seeds and hyperparameters. The older dataset manifest format remains supported for its original configuration.
 
 ## Evaluation rules
+
+The latest [alignment plan](docs/alignment_plan.md) fixes deployment settings from prior validation and matches checkpoint-scoring starts across horizons. Its [result note](docs/alignment_results.md#reproduction) gives reproduction commands. Improving short-horizon validation error has not established reliable long-rollout stability or a consistent MAML advantage.
 
 1. Environment configurations do not overlap across splits.
 2. Support and query come from different episodes.

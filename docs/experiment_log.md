@@ -42,3 +42,13 @@
 - Eleven correctness tests and Ruff pass. All 480 original seed-zero metric rows reproduce exactly. See `coverage_diagnostic_results.md` for variability, limitations, costs, and reproduction commands.
 - Next: isolate checkpoint horizon, align meta-training/deployment adaptation settings, and test multi-step losses with matched target-data budgets. Retain these environments as development diagnostics and freeze a fresh final test before method selection.
 
+## 2026-10-18: Controlled checkpoint and adaptation alignment
+
+- Completed four predeclared conditions with seeds 0/1/2: matched H1 selector, H10 selector, 100-sample source support, and full learning-rate/step-count alignment. Source commit: `475c283a08e4597eb18a22e806db0912584b849e`.
+- Sixteen correctness tests passed, including 20-step exact meta-gradients and 100-step open-loop diagnostics. Model-state hashes prove that changing checkpoint horizon did not change optimizer trajectories; pooled training stayed fixed across all conditions.
+- Archived 6,912 primary and 3,456 long-rollout metrics, with episode details and no nonfinite episode predictions.
+- Checkpoint horizon and source support size alone had little effect. Full update alignment reduced primary H10 mean errors by 13.0%, 2.35%, and 2.00% relative to support-size alignment, but only two of three seeds improved per split.
+- At H100, full alignment improved single-factor and out-of-range means but worsened unseen-combination error by 9.0%. The adaptation-harm count fell from 11/24 to 3/24 while the frozen model became much worse; absolute tail exceedances did not improve.
+- Full MAML training took about 5.5 times the support-aligned MAML loop time. No consistent stability or superiority claim is supported. See `alignment_results.md` for tables, caveats, costs, and reproduction.
+- Next hypothesis: an open-loop multi-step outer query loss, with a comparable pooled-training baseline and unchanged target-data evaluation.
+
