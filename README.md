@@ -13,8 +13,9 @@ This repository starts with state-based dynamics prediction in the official Deep
 - Source training includes single-factor changes around a nominal configuration.
 - Tests separate held-out single-factor configurations, unseen combinations of seen factor levels, and out-of-range factor levels.
 - The few-shot protocol and physical interventions are our extensions, not an official DMC leaderboard protocol.
-- The initial pilot has completed, with eight correctness tests passing and identical metrics on a repeated CPU run. It does not establish novelty or a performance advantage.
-- See the [pilot result note](docs/pilot_results.md) and [recorded results](results/cartpole_pilot_v1).
+- The initial pilot and a three-seed coverage diagnostic have completed. Eleven correctness tests pass. The new comparison includes MAML with zero target updates, a training-length ablation, and validation-only retuning.
+- MAML benefits from adaptation but has no established advantage over ordinary fine-tuning. Results depend on source training length, the adaptation regime, and the test shift.
+- See the [three-seed analysis](docs/coverage_diagnostic_results.md), [diagnostic artifacts](results/cartpole_diagnostic_v2), and preserved [initial pilot](docs/pilot_results.md).
 
 ## Installation
 
@@ -41,6 +42,12 @@ Run from the repository root:
 Collection refuses to overwrite nonempty datasets. Runs refuse to overwrite existing output directories. Choose a new versioned path for a new experiment.
 
 Outputs include dataset checksums, run provenance, source training logs, model checkpoints, validation-only adaptation selection, per-environment metrics, and PNG/PDF figures.
+
+## Reproduce the three-seed diagnostic
+
+The [fixed diagnostic plan](docs/coverage_diagnostic_plan.md) specifies four conditions and their limitations. Run the commands in its [result note](docs/coverage_diagnostic_results.md#reproduction). The expanded protocol uses stratified simulator resets and twelve shorter episodes while keeping 1,200 transitions per configuration. It is a custom initial-state distribution, not the standard swing-up reset benchmark.
+
+`awm evaluate` reuses saved checkpoints, verifies their data and training configuration, and changes only validation-based adaptation selection. Dataset identity is independent of training seeds and hyperparameters. The older dataset manifest format remains supported for its original configuration.
 
 ## Evaluation rules
 

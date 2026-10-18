@@ -32,3 +32,13 @@
 5. Freeze a new final test grid before the main study, because the current test grid is now a development diagnostic.
 6. Add the second DMC environment after the Cartpole protocol is stable.
 
+## 2026-10-18: Three-seed coverage and adaptation diagnostic
+
+- Completed the coverage/control/training-length/search matrix in `coverage_diagnostic_plan.md` using clean source commit `fd17118a8788f7c88ac58aeb750436e23cef11b7`.
+- Improved source upright occupancy from 0% to 14.89% in support pools and 15.51% in query pools, with the same total transition count. Resets and episode lengths differ, so this is not a causal comparison of training coverage alone.
+- Added and verified frozen MAML; ran seeds 0/1/2 with fixed target support samples, six baselines, three budgets, and four horizons. Archived 6,912 primary metrics and 864 adaptation-path diagnostics.
+- On unseen combinations at budget 100/horizon 10, MAML's broad-data gap changes from +5.63% after 300 iterations to -1.00% after 1500 with the original adaptation grid. Validation-only expanded retuning changes the gap to +15.92%, favoring fine-tuning; both methods' absolute composition errors improve.
+- Frozen-model controls show that short-run initialization quality accounts for much of the gap. Retrospective losses also reveal support/query generalization failure in one single-factor shift and worsening long rollouts despite better one-step error in the high-gain out-of-range shift.
+- Eleven correctness tests and Ruff pass. All 480 original seed-zero metric rows reproduce exactly. See `coverage_diagnostic_results.md` for variability, limitations, costs, and reproduction commands.
+- Next: isolate checkpoint horizon, align meta-training/deployment adaptation settings, and test multi-step losses with matched target-data budgets. Retain these environments as development diagnostics and freeze a fresh final test before method selection.
+

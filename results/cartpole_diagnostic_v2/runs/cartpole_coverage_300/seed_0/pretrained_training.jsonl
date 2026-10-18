@@ -1,0 +1,6 @@
+{"iteration": 50, "loss": 0.39322562143206596, "validation_post_adaptation_nmse": 0.00023645419423701242, "elapsed_seconds": 0.10899999999674037}
+{"iteration": 100, "loss": 0.3717212490737438, "validation_post_adaptation_nmse": 0.00021471970103448257, "elapsed_seconds": 0.20300000003771856}
+{"iteration": 150, "loss": 0.1611761562526226, "validation_post_adaptation_nmse": 0.0001716792321531102, "elapsed_seconds": 0.2970000000204891}
+{"iteration": 200, "loss": 0.13247448951005936, "validation_post_adaptation_nmse": 0.0001320196570304688, "elapsed_seconds": 0.39000000001396984}
+{"iteration": 250, "loss": 0.088679657317698, "validation_post_adaptation_nmse": 0.00010531249063205905, "elapsed_seconds": 0.48399999999674037}
+{"iteration": 300, "loss": 0.05938909016549587, "validation_post_adaptation_nmse": 9.199136547977105e-05, "elapsed_seconds": 0.5780000000377186}
