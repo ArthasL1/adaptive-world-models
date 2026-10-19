@@ -11,13 +11,14 @@ This repository starts with state-based dynamics prediction in the official Deep
 - Initial environment: `cartpole/swingup`.
 - Changes: actuator gear multiplier and additive generalized-coordinate damping.
 - Source training includes single-factor changes around a nominal configuration.
-- Tests separate held-out single-factor configurations, unseen combinations of seen factor levels, and out-of-range factor levels.
+- Tests separate held-out single-factor configurations, combinations, and out-of-range factor levels. The latest independent grid also includes new intermediate factor values within the source ranges.
 - The few-shot protocol and physical interventions are our extensions, not an official DMC leaderboard protocol.
-- The initial pilot, coverage diagnostic, alignment ladder, multi-step outer-loss ablation, sine positive control, and repeated-support diagnostic have completed. Twenty-eight scientific correctness checks have passed, including shared-core sine meta-gradients and exact diagnostic update paths.
+- The initial pilot, coverage diagnostic, alignment ladder, multi-step outer-loss ablation, sine positive control, repeated-support diagnostic, and sealed independent revalidation test have completed. Thirty-two distinct scientific correctness checks have passed across these studies, including shared-core sine meta-gradients, exact update paths, selection integrity, and historical data separation.
 - The sine positive control demonstrates few-shot MAML gains in all three seeds against validation-tuned pooled pretraining with the same source label count. At five updates, MAML MSE is 0.5443/0.2300/0.0910 for K=5/10/20, versus 2.1631/1.7413/1.3135 for pooled fine-tuning. Fixed-rate repeated updates can still become unstable.
-- Cartpole has no established consistent MAML advantage. Ten support draws substantially change the sample-budget curve; long adaptation can lower support loss while worsening independent queries. Smaller rates help some development shifts but harm the current single-factor validation tasks.
+- Cartpole now shows a conditional MAML advantage on a fresh grid with unchanged checkpoints: in-range combination H100 error is 6.8%/15.5%/16.3% lower at K=20/100/200, with all three seeds agreeing. Out-of-range aggregate advantages disappear, and mean seed maxima can be worse even when mean error and p95 improve. Earlier development failures remain preserved.
+- Expanded validation includes 14 new tasks and ten support draws. All 54 selections still choose rate 0.1 and 20 updates, so retuning itself causes no improvement. The choices were committed before collecting 28 independent test tasks; ten draws from the same support pool are not ten independent collections.
 - The tested ten-step outer loss does not improve overall post-adaptation H100 error or episode tails. Lower seed dispersion alone does not establish better prediction stability.
-- See the [sine reproduction](docs/sinusoid_reproduction_results.md), [Cartpole support-budget analysis](docs/cartpole_budget_diagnostic_results.md), and [task suitability memo](docs/task_suitability.md). Earlier [multi-step loss](docs/multistep_loss_results.md), [alignment](docs/alignment_results.md), [coverage](docs/coverage_diagnostic_results.md), and [initial pilot](docs/pilot_results.md) results remain preserved.
+- See the latest [expanded-validation results](docs/cartpole_revalidation_results.md), [sine reproduction](docs/sinusoid_reproduction_results.md), [Cartpole support-budget analysis](docs/cartpole_budget_diagnostic_results.md), and [task suitability memo](docs/task_suitability.md). Earlier [multi-step loss](docs/multistep_loss_results.md), [alignment](docs/alignment_results.md), [coverage](docs/coverage_diagnostic_results.md), and [initial pilot](docs/pilot_results.md) results remain preserved.
 - Task and dataset choices remain open. Prioritize identifiable hidden task variation, representative support/query data, and competitive context/identification baselines before extending to a second robot or visual domain.
 
 ## Installation
@@ -78,6 +79,10 @@ See [the research plan](docs/research_plan.md), [protocol](docs/protocol.md), an
 ```
 
 The Cartpole diagnostic requires the saved single-step checkpoints and coverage-v2 data from the prior study. Use new output paths for reruns. The sine experiment is a paper-informed PyTorch reproduction, not an exact execution of the original TensorFlow program. All nonfinite or unfavorable task outcomes remain in the result tables. Existing Cartpole test groups have been inspected repeatedly and are development diagnostics; future final evaluation requires new tasks and episodes.
+
+## Reproduce expanded validation and the independent test
+
+Follow the [revalidation protocol](docs/cartpole_revalidation_plan.md) and the [full reproduction instructions](docs/cartpole_revalidation_results.md#verification-cost-and-reproduction). Source models stay fixed; selection is completed and archived before test collection. The historical-data audit rejects previously generated streams and test tasks, so a full deterministic rerun requires a separate clean checkout with the original source artifacts, not just a new output path in this populated workspace. Existing local outputs can be reanalyzed directly into a new result directory. The independent test was untouched at selection time; after this report it is development evidence for any future method changes.
 
 ## Version control
 

@@ -5,8 +5,8 @@
 - Origin Skill: academic-research-suite / experiment-agent
 - Origin Mode: plan
 - Origin Date: 2026-10-19
-- Verification Status: updated from completed pilots and sine positive control; future interventions remain untested
-- Version Label: research_plan_v2
+- Verification Status: updated from the completed sealed independent test; mechanistic interventions remain untested
+- Version Label: research_plan_v3
 
 ## Objective
 
@@ -18,7 +18,7 @@ Determine when few-shot adaptation of world models benefits from a meta-learned 
 - H2: Benefits may weaken for combinations or magnitudes poorly represented in source training.
 - H3: Lower one-step error does not necessarily imply lower long-horizon error.
 
-H1 now has a positive control in the [sine regression reproduction](sinusoid_reproduction_results.md), but no consistent Cartpole advantage has been established. H2 remains a hypothesis requiring a controlled source-task-distribution intervention. The Cartpole diagnostics supply examples consistent with H3; they do not identify a unique cause. These are not claims of novelty or guaranteed positive results.
+H1 has a positive control in the [sine regression reproduction](sinusoid_reproduction_results.md) and conditional support from the [independent Cartpole test](cartpole_revalidation_results.md): in-range combination H100 favors MAML in all three seeds at every evaluated budget, while out-of-range mean advantages disappear. Expanded validation selected the same settings as before, so it did not cause a performance improvement. H2 still requires a controlled source-task-distribution intervention for causal interpretation. The Cartpole diagnostics supply examples consistent with H3; they do not identify a unique cause. These are not claims of novelty or guaranteed positive results.
 
 ## Deliverables
 
@@ -36,7 +36,7 @@ The group/topic email deadline was 2026-10-04. Submission status and instructor 
 
 ## Milestones
 
-- 2026-10-18 to 2026-10-25: setup, pipeline pilots, sine positive control, and repeated-support diagnostic completed; broaden validation shift types and support sampling before another method change.
+- 2026-10-18 to 2026-10-25: setup, pipeline pilots, sine positive control, repeated-support diagnostic, expanded validation, and the sealed independent test completed; preserve all prior negative findings.
 - 2026-10-26 to 2026-11-08: test one controlled task/support intervention, evaluate identifiability and a context baseline, and assess a second domain using the same suitability gate.
 - 2026-11-09 to 2026-11-22: composition experiments, independent seeds, ablations, first report draft.
 - 2026-11-23 to 2026-12-05: finalize experiments, presentation, and report.
@@ -49,4 +49,6 @@ The local GPU is an NVIDIA GeForce RTX 3050 with 6 GB VRAM. Start with a small r
 ## Decision criteria
 
 The first milestone succeeds when the pipeline produces finite, reproducible measurements and passes scientific correctness tests. Success does not require MAML to win. Interpret failures and negative results before changing the hypothesis or test distribution. Any later protocol revision receives a new version and a documented reason.
+
+The next controlled question concerns support identifiability and query coverage: use matched state/action probes across physical parameters, independently collected support pools, a support-only context/identification baseline, and a labeled parameter oracle. Keep a later source-task-diversity intervention separate. The completed independent test cannot be reused as an untouched final test after these findings inform new choices. Retain MAML as the primary method and apply the same suitability criteria before choosing another robot or visual task.
 

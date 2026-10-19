@@ -245,11 +245,11 @@ def figures(summary, task_rows, output):
             ax.set_title(title)
             ax.set_ylabel(metric.replace("_nmse", " NMSE").upper())
             ax.grid(alpha=0.2)
-    axes[0, -1].legend(fontsize=8)
+    fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="lower center", ncol=4)
     fig.suptitle(
         "Independent tasks: expanded validation frozen before test collection\nMean +/- training-seed SD; ten support draws per task; H10 and H100 use different start cohorts"
     )
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     for ext in ("png", "pdf"):
         fig.savefig(output / f"independent_test.{ext}", dpi=180)
     plt.close(fig)
@@ -272,11 +272,11 @@ def figures(summary, task_rows, output):
             )
             ax.set_title(title)
             ax.set_ylabel(metric.replace("_nmse", " NMSE").upper())
-            ax.set_yscale("log")
+            ax.set_ylim(0, 1.15 * max(float(np.max(line.get_ydata())) for line in ax.lines))
             ax.grid(alpha=0.2)
     axes[0, -1].legend()
     fig.suptitle(
-        "Selection-protocol ladder at K=100\nAll strategies specified before test; no test-based winner selection"
+        "Selection-protocol ladder at K=100\nAll strategies specified before test; vertical axes start at zero"
     )
     fig.tight_layout()
     for ext in ("png", "pdf"):
@@ -313,8 +313,19 @@ def figures(summary, task_rows, output):
         ax.set_xlabel("Actuator gain multiplier")
         ax.set_ylabel("Added damping")
         ax.set_title(metric.replace("_nmse", " NMSE").upper())
-        ax.legend(fontsize=8)
         fig.colorbar(scatter, ax=ax, label="log10(MAML / fine-tuning): blue favors MAML")
+    from matplotlib.lines import Line2D
+
+    fig.legend(
+        handles=[
+            Line2D([], [], linestyle="none", marker=marker, color="gray", label=label)
+            for marker, label in zip(
+                ("o", "s", "^"), ("Single", "Combination", "Out of range"), strict=True
+            )
+        ],
+        loc="outside lower center",
+        ncol=3,
+    )
     fig.suptitle(
         "Conditional task map at K=100: expanded validation\nEach point averages three training seeds and ten support draws; associations are not causal effects"
     )
@@ -348,6 +359,26 @@ def main():
     rows = read_csv(args.run / "test_metrics.csv")
     identity = ("seed", "method", "strategy", "environment", "budget", "support_resample")
     assert len(rows) == len({tuple(r[k] for k in identity) for r in rows}) == 25200
+    same_settings = {}
+    repeated_settings_checks = 0
+    for r in rows:
+        key = tuple(
+            r[k]
+            for k in (
+                "seed",
+                "method",
+                "environment",
+                "budget",
+                "support_resample",
+                "learning_rate",
+                "steps",
+            )
+        )
+        result = {k: v for k, v in r.items() if k != "strategy"}
+        if key in same_settings:
+            assert result == same_settings[key]
+            repeated_settings_checks += 1
+        same_settings[key] = result
     protocol = validation["config"]
     for r in rows:
         if r["strategy"] == "legacy_fixed":
@@ -407,7 +438,9 @@ def main():
             "unchanged_source_checkpoints_and_execution_code": True,
             "raw_metrics_lossless_csv_archive": True,
             "all_stages_completed_from_clean_source": True,
+            "identical_settings_produce_identical_metrics_across_strategies": True,
         },
+        "repeated_settings_checks": repeated_settings_checks,
         "validation_rows": len(validation_rows),
         "test_rows": len(rows),
         "nonfinite_h100_episode_predictions_in_primary_strategy": sum(
