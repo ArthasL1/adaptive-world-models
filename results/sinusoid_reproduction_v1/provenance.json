@@ -1,0 +1,107 @@
+{
+  "created_utc": "2026-10-19T04:54:13.865971+00:00",
+  "config": {
+    "experiment": "sinusoid_reproduction_v1",
+    "model": {
+      "width": 40,
+      "activation": "relu",
+      "normalization": "none",
+      "initialization": "truncated_normal_std_0.01_at_2_std"
+    },
+    "task": {
+      "amplitude": [
+        0.1,
+        5.0
+      ],
+      "phase": [
+        0.0,
+        3.141592653589793
+      ],
+      "input_range": [
+        -5.0,
+        5.0
+      ],
+      "function": "amplitude * sin(x - phase)"
+    },
+    "training": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "iterations": 70000,
+      "meta_batch_size": 25,
+      "support_size": 10,
+      "query_size": 10,
+      "inner_steps": 1,
+      "inner_lr": 0.01,
+      "outer_lr": 0.001,
+      "log_every": 5000,
+      "timeout_seconds": 1800,
+      "data_seed_offset": 10000
+    },
+    "evaluation": {
+      "validation_seed": 2026101901,
+      "test_seed": 2026101902,
+      "validation_tasks": 200,
+      "test_tasks": 600,
+      "query_size": 100,
+      "budgets": [
+        5,
+        10,
+        20
+      ],
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        10
+      ],
+      "learning_rates": [
+        0.0001,
+        0.0003,
+        0.001,
+        0.003,
+        0.01,
+        0.03,
+        0.1,
+        0.3
+      ],
+      "rate_selection_step": 5
+    }
+  },
+  "config_hash": "46764cf56b54b317452a28c939ef89f3b42c53913b7050ee72aaf6b9ca8d6534",
+  "data_manifest": {
+    "validation": {
+      "sha256": "6c5a0798f5e9e5023ea05342b1b4854254441ebd854725f786b0ad1e16da4c36",
+      "tasks": 200,
+      "seed": 2026101901,
+      "path": "validation.npz"
+    },
+    "test": {
+      "sha256": "485dfe11d297c3d424c2e8abad61c729701473663e0083d2f600a63472d8b3c5",
+      "tasks": 600,
+      "seed": 2026101902,
+      "path": "test.npz"
+    }
+  },
+  "git_commit": "3aba754ec96c47ed42de234936ee24d83964284e",
+  "git_dirty": false,
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "device": "cpu",
+  "cuda_available": true,
+  "dependencies": {
+    "torch": "2.7.1+cu126",
+    "numpy": "2.5.4",
+    "dm-control": "1.0.49",
+    "mujoco": "3.16.0",
+    "matplotlib": "3.11.2"
+  },
+  "interpretation": "Paper-informed sine regression reproduction; not a bitwise TensorFlow reproduction.",
+  "smoke_source_validation_only": false,
+  "status": "completed",
+  "elapsed_seconds": 907.75
+}

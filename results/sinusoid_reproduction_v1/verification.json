@@ -1,0 +1,118 @@
+{
+  "analysis_script_sha256": "f054d66879ad0724f7e03f1ebefc2ecb5a2bff90fc8cf3c589485183ab2baf13",
+  "helper_script_sha256": "c28ac772bde245041d95254e55e07beedc90093141965477fe14ae97f7bf5849",
+  "source_commit": "3aba754ec96c47ed42de234936ee24d83964284e",
+  "archived_input_hashes": [
+    {
+      "path": "provenance.json",
+      "sha256": "414a1dbfe3e852cbf7ce738d672f60fc2de126a62c88c90fd88f38470e5021a2"
+    },
+    {
+      "path": "training_metadata.json",
+      "sha256": "4383348c32847e9f3c68322dda991e3575e5b4c0802c9ea183af02c942cc6a19"
+    },
+    {
+      "path": "seed_0/adaptation_selection.json",
+      "sha256": "517024f643e30f1bfc317f042d85e6f75a6f3a9ea0a4032583f67f65fdb4d857"
+    },
+    {
+      "path": "seed_0/maml_training.jsonl",
+      "sha256": "44567fd4c10fa3673012b4e3294805e375475b3894f9462ce05cabef7c3d7c40"
+    },
+    {
+      "path": "seed_0/pretrained_support_training.jsonl",
+      "sha256": "1f560a8a85ba40937cd8eaed555c41d1746fc81adbb3d914190218bab7ad638c"
+    },
+    {
+      "path": "seed_0/pretrained_training.jsonl",
+      "sha256": "62967841913b3b662cd2acbbe6a0580dce4b9c2c277e7af1121179365f13c1f6"
+    },
+    {
+      "path": "seed_1/adaptation_selection.json",
+      "sha256": "2d19f19e7ea3ed3d522d41069ab331d1d027a67a584f1386f9fe40159d0a9675"
+    },
+    {
+      "path": "seed_1/maml_training.jsonl",
+      "sha256": "539a0869708a54bc08050739a8a6e782e629c830e30103d90d6ee0065cdec5b9"
+    },
+    {
+      "path": "seed_1/pretrained_support_training.jsonl",
+      "sha256": "dcd94d4d8cbf84a8e637fb970a8b3096225aec9b61d198a87e94c5e050631c64"
+    },
+    {
+      "path": "seed_1/pretrained_training.jsonl",
+      "sha256": "10eace9bba746fabf70bee1131dcf17e31609c4868012ac8e967e8052e8f6969"
+    },
+    {
+      "path": "seed_2/adaptation_selection.json",
+      "sha256": "b437c6a011b9bb3c8f4225beedf487c1c7c4e2c8bb980417264a56d02e91ce9e"
+    },
+    {
+      "path": "seed_2/maml_training.jsonl",
+      "sha256": "306ab7f7d5d56452bb1954d08426bc185f3e638b9b38b9938ff48838727e2290"
+    },
+    {
+      "path": "seed_2/pretrained_support_training.jsonl",
+      "sha256": "b220ac9f6a696d99576cb33a0e8d15235c6132f37356b56865d3b52d685c3ad4"
+    },
+    {
+      "path": "seed_2/pretrained_training.jsonl",
+      "sha256": "e393f850d00bb498d0dca66e0b576784f5a91b0e8f7eefe0fe50fc9e9fc3d79e"
+    }
+  ],
+  "archived_curve_hashes": {
+    "seed_0/maml_paper_rate_tasks.csv": "98a76393267939c6b74ca79f6b0da2259473f212c3f7750b548811c5dbf781a6",
+    "seed_0/maml_validation_rate_tasks.csv": "f95dcfc02e2a6237e049c51c09ffecf1750c5801cc53f00f1f6823502773aa10",
+    "seed_0/pretrained_paper_rate_tasks.csv": "b07d012f2833436b95b5ac3c3f451b102a86b697b120a0629d5cef1f6656ce3d",
+    "seed_0/pretrained_validation_rate_tasks.csv": "9b1bdfa9a5f010f95ef74409150d1089f63dae95c581a8091bd20640c3c0b860",
+    "seed_0/pretrained_support_paper_rate_tasks.csv": "1604b577f38283ac0df16109aeeefde6e4a1ecbc12eaad41ea933fc4be2a4e8b",
+    "seed_0/pretrained_support_validation_rate_tasks.csv": "e932b3e2943017b65ab2ca68160718323bb787b48c5c740dc12af7707bd741ba",
+    "seed_0/random_init_paper_rate_tasks.csv": "9a1a39c4d62480626885c60508058f9438cbc2ba104595b10e1f7ec3f4dd37c6",
+    "seed_0/random_init_validation_rate_tasks.csv": "dc018be9764be15f8b04970bde1ea3949c95e966514c93d72ff4b6fcfbbfb8af",
+    "seed_1/maml_paper_rate_tasks.csv": "2e187b3ca99bbde79c5c6d5d329b9953d9ca1d222b41c8bb595e817c4971b5b9",
+    "seed_1/maml_validation_rate_tasks.csv": "c5fc0764d69668ffdd644e8aa5c90826e78f4ad7fd01eb1ad5f5d863f721852a",
+    "seed_1/pretrained_paper_rate_tasks.csv": "48b5477795673aeb43871e5fac7f5e9619c3203a8d1b30881b3dec976639d4e2",
+    "seed_1/pretrained_validation_rate_tasks.csv": "13bb4790f2fb669ff86078eea320505fed6489e1ed1aa2b6a2fbd28468b745c2",
+    "seed_1/pretrained_support_paper_rate_tasks.csv": "0b812c5d387142af70d26253e83f305eb9faa3e8c974e7cf7c93602ce1263605",
+    "seed_1/pretrained_support_validation_rate_tasks.csv": "0b812c5d387142af70d26253e83f305eb9faa3e8c974e7cf7c93602ce1263605",
+    "seed_1/random_init_paper_rate_tasks.csv": "88ca8ff030fa829dec9d06ca93b4c1eda4afa20a9a7a6f4bce46fa7e2f519f1c",
+    "seed_1/random_init_validation_rate_tasks.csv": "6229cd296790df3a09b6ddca779ecb9d896bb424b61daf64233577bfcc09ff9a",
+    "seed_2/maml_paper_rate_tasks.csv": "fc22e30b5d02d9db0fef8711397553a523dd401c1f3fa15e42965052d6a7a470",
+    "seed_2/maml_validation_rate_tasks.csv": "fc22e30b5d02d9db0fef8711397553a523dd401c1f3fa15e42965052d6a7a470",
+    "seed_2/pretrained_paper_rate_tasks.csv": "b8d002a3dbe02e46fcecac14415382ccfe16f4314f06d89360a79ca15d524176",
+    "seed_2/pretrained_validation_rate_tasks.csv": "07dcc1ef47f783ef5d48a16ccabed49478a3f4b530a5904d6800086866c75fb8",
+    "seed_2/pretrained_support_paper_rate_tasks.csv": "a7a0667cd511e39506fcecdcbd6430289b53231f3b0dcb2a80eb3205f39cbf89",
+    "seed_2/pretrained_support_validation_rate_tasks.csv": "3139ef4e1a1ad78ba2c7d185525643043d49aa64d64e156128f683e44d5af584",
+    "seed_2/random_init_paper_rate_tasks.csv": "f16305acae5e9ca6129cb54e451786275948d8d6ae25f2268788361e31038b44",
+    "seed_2/random_init_validation_rate_tasks.csv": "f49fa81052f6f5a41b57d61ca4b8512f9690ab58df511dfd0e7a5b2db0678b4f"
+  },
+  "raw_curve_hashes": {
+    "seed_0/test_curves.npz": "2c02b9456b756ec486b650efbad5d75cd94d96ae11a48ff77a0512cc9134f086",
+    "seed_1/test_curves.npz": "3770c376adff183c85c9326025dc7e8d44357ccd859ae017eb6076af4dafdeb2",
+    "seed_2/test_curves.npz": "a8eb1ea89cf4e0dea05a60f442180592af4edefa362c0c9707fead33c203a8e2"
+  },
+  "checkpoint_hashes": {
+    "seed_0/maml.pt": "53b45521a73202fb85b7cc3bfdb392a7885de4f6a4976cf77d6736f5cf573386",
+    "seed_0/pretrained.pt": "b98c72f5118989c0cc67edd6589696247ee09f5a55e4b0074b4518d77b70c750",
+    "seed_0/pretrained_support.pt": "5d2901274430bf67f04aee091f48b923162a03b69ffa84e3052de694a702ecda",
+    "seed_0/random_init.pt": "83ec686bb877c58a945191786a2343ec8ede2c6e82f27e2b050ed46849d5b892",
+    "seed_1/maml.pt": "1d8266b96e777d9668f318d7a064f23a3541cf899df23955cf30bca9a429e238",
+    "seed_1/pretrained.pt": "e2947154dd2d266e7c9d7e939086edc631fb0094fc8e55c5530466f7529fc5e1",
+    "seed_1/pretrained_support.pt": "2b91076d2280f7dc3509e55bf79bfb2522df4c4d9b9d9abffdc50b96c3940b4b",
+    "seed_1/random_init.pt": "d8e37fa10c7f3a2135142a4005934c532cd7d3617be8bfdf8a0dbb7ff643a940",
+    "seed_2/maml.pt": "12bde1520dc455041beffa29c33f900e3f685de0038845c68e785a4f9637fa16",
+    "seed_2/pretrained.pt": "c4ac40bfcb65d60b61e65d8b0eb50dccf550bfbd8d14b146bab46f000945a1f0",
+    "seed_2/pretrained_support.pt": "490a83fd24db2e00d243aed6aa8700355cc7416e0d0cac38c321b6b9ea55f130",
+    "seed_2/random_init.pt": "9084c934ebdc25831106746e661134a9cda3d25af630f1f5d38da069df121e2c"
+  },
+  "checks": {
+    "clean_completed_source": true,
+    "matched_source_streams": true,
+    "validation_only_rate_selection": true,
+    "fixed_final_checkpoints": true,
+    "data_hashes_verified": true,
+    "all_task_curves_lossless_float32_csv_roundtrip": true
+  },
+  "per_seed_metric_rows": 792,
+  "interpretation": "Known-task-family positive control, not universal MAML superiority or exact TensorFlow numeric replication."
+}

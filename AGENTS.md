@@ -3,6 +3,7 @@
 - Communicate with the user in Chinese. Write every repository artifact in English, including code, comments, documentation, logs, figures, reports, and commit messages.
 - Research question: Can MAML adapt a world model to held-out combinations of physical dynamics changes with fewer target transitions than ordinary pretraining and fine-tuning?
 - Preserve MAML as the primary method. Label first-order approximations explicitly.
+- Task families and datasets are revisable. Select them for identifiable task variation, meaningful support/query transfer, and fair baselines; do not choose final benchmarks based on observed test wins.
 - Use the project-local `.venv`. Do not modify other projects or their environments.
 - Keep source environments, validation environments, and test environments separate. Keep support and query trajectories disjoint.
 - Fit normalization on source training data only. Select checkpoints and adaptation settings on validation data only.

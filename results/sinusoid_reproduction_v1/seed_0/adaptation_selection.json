@@ -1,0 +1,70 @@
+{
+  "maml": {
+    "5": {
+      "learning_rate": 0.003,
+      "validation_mse": 0.6841893196105957,
+      "selection_step": 5
+    },
+    "10": {
+      "learning_rate": 0.003,
+      "validation_mse": 0.4108229875564575,
+      "selection_step": 5
+    },
+    "20": {
+      "learning_rate": 0.01,
+      "validation_mse": 0.2347516268491745,
+      "selection_step": 5
+    }
+  },
+  "pretrained": {
+    "5": {
+      "learning_rate": 0.01,
+      "validation_mse": 2.210909128189087,
+      "selection_step": 5
+    },
+    "10": {
+      "learning_rate": 0.01,
+      "validation_mse": 1.9182748794555664,
+      "selection_step": 5
+    },
+    "20": {
+      "learning_rate": 0.03,
+      "validation_mse": 1.5779074430465698,
+      "selection_step": 5
+    }
+  },
+  "pretrained_support": {
+    "5": {
+      "learning_rate": 0.01,
+      "validation_mse": 2.229299545288086,
+      "selection_step": 5
+    },
+    "10": {
+      "learning_rate": 0.01,
+      "validation_mse": 1.9392672777175903,
+      "selection_step": 5
+    },
+    "20": {
+      "learning_rate": 0.03,
+      "validation_mse": 1.6153478622436523,
+      "selection_step": 5
+    }
+  },
+  "random_init": {
+    "5": {
+      "learning_rate": 0.01,
+      "validation_mse": 4.316021919250488,
+      "selection_step": 5
+    },
+    "10": {
+      "learning_rate": 0.03,
+      "validation_mse": 4.293041229248047,
+      "selection_step": 5
+    },
+    "20": {
+      "learning_rate": 0.03,
+      "validation_mse": 4.27000617980957,
+      "selection_step": 5
+    }
+  }
+}

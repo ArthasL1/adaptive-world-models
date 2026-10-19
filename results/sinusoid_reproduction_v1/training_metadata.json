@@ -1,0 +1,107 @@
+{
+  "0": {
+    "pretrained_support": {
+      "seed": 0,
+      "method": "pretrained_support",
+      "iteration": 70000,
+      "checkpoint_rule": "fixed_final_iteration",
+      "elapsed_seconds": 56.125,
+      "state_sha256": "3814ef9bd920cdc39f14736c983dbbeef97aab14e726117d4f755f08af48c508",
+      "sample_stream_sha256": "e95ce0d06eb40329a0a6efdcaaa4fc31cff178cd576d0850765d2d17209e1091",
+      "source_tasks": 1750000,
+      "source_label_uses": 17500000
+    },
+    "pretrained": {
+      "seed": 0,
+      "method": "pretrained",
+      "iteration": 70000,
+      "checkpoint_rule": "fixed_final_iteration",
+      "elapsed_seconds": 59.98399999999674,
+      "state_sha256": "55950c65dd1495845a34a0ca8b40d5f3f93bfbf11b3f0f33ca7aa857ba8e895c",
+      "sample_stream_sha256": "e95ce0d06eb40329a0a6efdcaaa4fc31cff178cd576d0850765d2d17209e1091",
+      "source_tasks": 1750000,
+      "source_label_uses": 35000000
+    },
+    "maml": {
+      "seed": 0,
+      "method": "maml",
+      "iteration": 70000,
+      "checkpoint_rule": "fixed_final_iteration",
+      "elapsed_seconds": 152.875,
+      "state_sha256": "b4b1d45882b8fc513e6b6cb374f439786339b3e594686dba7301664721059425",
+      "sample_stream_sha256": "e95ce0d06eb40329a0a6efdcaaa4fc31cff178cd576d0850765d2d17209e1091",
+      "source_tasks": 1750000,
+      "source_label_uses": 35000000
+    }
+  },
+  "1": {
+    "pretrained_support": {
+      "seed": 1,
+      "method": "pretrained_support",
+      "iteration": 70000,
+      "checkpoint_rule": "fixed_final_iteration",
+      "elapsed_seconds": 58.65600000001723,
+      "state_sha256": "67b334ce4af4d97e7f451fd37b276c3748c5ceedc2b5d49b579674d3e4c3bb33",
+      "sample_stream_sha256": "349155740eb0bd54d8539cc89580119f0322e4f7b2df692ef5a7102a0f2a968e",
+      "source_tasks": 1750000,
+      "source_label_uses": 17500000
+    },
+    "pretrained": {
+      "seed": 1,
+      "method": "pretrained",
+      "iteration": 70000,
+      "checkpoint_rule": "fixed_final_iteration",
+      "elapsed_seconds": 63.42199999996228,
+      "state_sha256": "85458f3b7ce9f96176af77cf20b1d1d1b234c765444c5a84c57475819310634b",
+      "sample_stream_sha256": "349155740eb0bd54d8539cc89580119f0322e4f7b2df692ef5a7102a0f2a968e",
+      "source_tasks": 1750000,
+      "source_label_uses": 35000000
+    },
+    "maml": {
+      "seed": 1,
+      "method": "maml",
+      "iteration": 70000,
+      "checkpoint_rule": "fixed_final_iteration",
+      "elapsed_seconds": 163.89000000001397,
+      "state_sha256": "1d8523f0d0a16f47c0f7e2479a3a8e5a30b6212ba303415e282c10e523ea3b34",
+      "sample_stream_sha256": "349155740eb0bd54d8539cc89580119f0322e4f7b2df692ef5a7102a0f2a968e",
+      "source_tasks": 1750000,
+      "source_label_uses": 35000000
+    }
+  },
+  "2": {
+    "pretrained_support": {
+      "seed": 2,
+      "method": "pretrained_support",
+      "iteration": 70000,
+      "checkpoint_rule": "fixed_final_iteration",
+      "elapsed_seconds": 67.56300000002375,
+      "state_sha256": "1cfa150c68e5cf2de60492536be6b9f5b3f05f9af4662ee91939424436126136",
+      "sample_stream_sha256": "779c95f1c25186200acf9d579029a5a04e3e5f02691e056ef13fa6a14646ec15",
+      "source_tasks": 1750000,
+      "source_label_uses": 17500000
+    },
+    "pretrained": {
+      "seed": 2,
+      "method": "pretrained",
+      "iteration": 70000,
+      "checkpoint_rule": "fixed_final_iteration",
+      "elapsed_seconds": 70.53100000001723,
+      "state_sha256": "bdc3367ec1b30b175d9b721cf38cb9f3a69e1e6440fca042477944915ab12e41",
+      "sample_stream_sha256": "779c95f1c25186200acf9d579029a5a04e3e5f02691e056ef13fa6a14646ec15",
+      "source_tasks": 1750000,
+      "source_label_uses": 35000000
+    },
+    "maml": {
+      "seed": 2,
+      "method": "maml",
+      "iteration": 70000,
+      "checkpoint_rule": "fixed_final_iteration",
+      "elapsed_seconds": 181.78099999995902,
+      "state_sha256": "e6ed82420e72e78307c131aa546c5914320aad97e607dd20bb3779ea39365a4d",
+      "sample_stream_sha256": "779c95f1c25186200acf9d579029a5a04e3e5f02691e056ef13fa6a14646ec15",
+      "source_tasks": 1750000,
+      "source_label_uses": 35000000
+    }
+  }
+}

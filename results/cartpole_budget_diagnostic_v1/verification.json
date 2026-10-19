@@ -1,0 +1,43 @@
+{
+  "analysis_script_sha256": "b9a34906d5a23dbbb09268e085be092ce6c5963a06865fef4260296fa93c0c1d",
+  "helper_script_sha256": "c28ac772bde245041d95254e55e07beedc90093141965477fe14ae97f7bf5849",
+  "source_commit": "62aabb534714da22f1387c7bd3fb5e026576e9b8",
+  "raw_metrics_sha256": "72e2bdb01897463cc7441416978e2ff4ea6e647746d1fe69912c1ad818d83abd",
+  "archived_metrics_hashes": {
+    "seed_0/maml_validation_metrics.csv": "ffef580c601b9f7ee35893ed99b51bfac16d3c0987216e34ca87e90b59afbb8d",
+    "seed_0/maml_test_id_metrics.csv": "24a84631e2c37296c22a3e6b66b9877089807948ec51fc145078e5e29b4dd202",
+    "seed_0/maml_test_composition_metrics.csv": "aa3d69500491819c45633d87fb65e88007297254193758c078769560d5c1b79b",
+    "seed_0/maml_test_ood_metrics.csv": "3861bb23d9531344e20a1e14f445fcb2c9a28398cacdd43f69bf2a5ad1ada5e7",
+    "seed_0/pretrained_validation_metrics.csv": "5e08900b6de60c22435053843af12562d460a078f3b0c3957a878c3fe42cb54a",
+    "seed_0/pretrained_test_id_metrics.csv": "c627da168aae41359496b3d6e916579e9a5b64cbadd1388fadbb821f70322d93",
+    "seed_0/pretrained_test_composition_metrics.csv": "69bf9d4d8fa02967b7cd06e8d5df3b428da0589b6716bfe298422e046bf85f42",
+    "seed_0/pretrained_test_ood_metrics.csv": "ebf282881b8967ef9f36f04b582d5801ea086a750ee3688731c4702562cf0959",
+    "seed_1/maml_validation_metrics.csv": "70fd27dfd1350d1703c7d0e93dbabb87cb12dad3e670395be69323cadbb9c18e",
+    "seed_1/maml_test_id_metrics.csv": "2ea7a879aad9f7acafd86a894735b6ed1ed9cfac6c8c5901825486ce49ac4a3d",
+    "seed_1/maml_test_composition_metrics.csv": "319b9b092ff1a64eff76a30f3a7bff7bc527f813ce59e5c3b05e6644f1547ea4",
+    "seed_1/maml_test_ood_metrics.csv": "0dd292cbb58e6f675895353d398f387b115e44406b619f9b0a079abb71a49bcf",
+    "seed_1/pretrained_validation_metrics.csv": "c20f081f771ddcf64e6ade3f8aee09f941c56627d51c7f2a386bc916736a9aab",
+    "seed_1/pretrained_test_id_metrics.csv": "719d1c4033256db088adf44f1b9161b1b581c01630cb3049dc0ee97777e40433",
+    "seed_1/pretrained_test_composition_metrics.csv": "4b6bfba064c32e169a345d471beb53b3fcb3a7e1f8d949f6528dc41d3ae44b39",
+    "seed_1/pretrained_test_ood_metrics.csv": "7456ecf38759738e5fe2aa6e7992cd27abb498e515671b596181dbb86287f5db",
+    "seed_2/maml_validation_metrics.csv": "aa92b75cc37341d383556f31eae46645adb2b9091846471f4d7534162d1fcc3d",
+    "seed_2/maml_test_id_metrics.csv": "9175d3a6e279beba027e2697818765510f425eeb35ef6c9d8623a0a93c0faca3",
+    "seed_2/maml_test_composition_metrics.csv": "1aca61a41725c654d937a619bd4bfe7f7e8c79f62c10354590167058af208e84",
+    "seed_2/maml_test_ood_metrics.csv": "8e8fb7a701ce4cfe79f50fb87e7e0bfc2cb4fc83be506d703917300300af45e9",
+    "seed_2/pretrained_validation_metrics.csv": "c418a525edbe682f3ed243e25568c3b70d3bb48026e7a72a11dbe6863d409229",
+    "seed_2/pretrained_test_id_metrics.csv": "33b674245a0c78698e4b14c209363688a2622f555abdb272b114ae83c072894c",
+    "seed_2/pretrained_test_composition_metrics.csv": "75cdda0bbe1c100f180e4464167f57d3231bb8e64d18265f7614ad85fd843ba9",
+    "seed_2/pretrained_test_ood_metrics.csv": "96a9b34cd28c8a790b305910fb5311249d06ff7e286b9afff1c77b753b866a47"
+  },
+  "baseline_metrics_sha256": "794895d2b3a6bb2294c87653f20d2c2ff90108dcc2cfafda687f02021ef37eac",
+  "baseline_stability_sha256": "610d401c2ba18398dbc07f346bc753e2e2144f1ea0f5f17b9b9c3d94c4a29ee8",
+  "exactly_reproduced_baseline_rows": 336,
+  "diagnostic_rows": 21600,
+  "nonfinite_h100_episodes": 0,
+  "checks": {
+    "completed_clean_run": true,
+    "exact_original_support_reproduction": true,
+    "unique_expected_diagnostic_rows": true
+  },
+  "interpretation": "Repeated supports on fixed validation/development environments are not independent training seeds or a new final test."
+}

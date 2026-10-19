@@ -221,6 +221,8 @@ def main():
             actual = lookup[r["seed"], method, r["environment"], r["support_budget"]]
             assert float(actual[f"h{r['horizon']}_nmse"]) == float(r["nmse"])
             checks += 1
+    assert checks == 336
+    archived_metrics = {}
     for seed in (0, 1, 2):
         destination = args.output / f"seed_{seed}"
         destination.mkdir()
@@ -234,6 +236,8 @@ def main():
                         if r["seed"] == str(seed) and r["split"] == split and r["method"] == method
                     ],
                 )
+                path = destination / f"{method}_{split}_metrics.csv"
+                archived_metrics[path.relative_to(args.output).as_posix()] = sha256(path)
     shutil.copy2(args.run / "provenance.json", args.output / "provenance.json")
     seeds, summary = aggregate(rows)
     for name, records in (
@@ -245,8 +249,10 @@ def main():
     figures(summary, args.output)
     verification = {
         "analysis_script_sha256": sha256(Path(__file__)),
+        "helper_script_sha256": sha256(Path(__file__).with_name("analyze_alignment.py")),
         "source_commit": metadata["git_commit"],
         "raw_metrics_sha256": sha256(args.run / "metrics.csv"),
+        "archived_metrics_hashes": archived_metrics,
         "baseline_metrics_sha256": sha256(args.baseline / "metrics.csv"),
         "baseline_stability_sha256": sha256(args.baseline / "stability.csv"),
         "exactly_reproduced_baseline_rows": checks,

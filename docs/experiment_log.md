@@ -23,7 +23,7 @@
 - Nominal random-action trajectories remained below the upright configuration; improve coverage before interpreting broader robot-control implications.
 - Saved compact result artifacts under `results/cartpole_pilot_v1`; raw data and checkpoints remain in ignored local directories.
 
-## Next experiment decisions
+## Historical next experiment decisions after the initial pilot
 
 1. Add MAML without target updates as a control to separate initialization quality from adaptation benefit.
 2. Review collection coverage and define a broader, shared behavior policy.
@@ -60,4 +60,21 @@
 - Open-loop MAML increases aggregate H100 mean error by 1.14% despite reducing seed SD. Mean seed p95 rises from 2.7603 to 2.8795 and the maximum episode error from 4.7619 to 5.1284. Ordinary fine-tuning improves single-factor H100 but worsens combinations and out-of-range shifts; its aggregate error rises 4.41%.
 - The matched teacher-forcing control also fails to improve overall H100 error. The isolated teacher-to-open-loop contrast is mixed. Neither extra supervision nor recursive ten-step training establishes better overall adapted-model stability.
 - Frozen pooled H100 improves while adapted pooled H100 worsens, motivating a future validation-only diagnosis of how deployment updates affect multistep error. This is a hypothesis, not an established explanation of MAML's result. Keep the single-step adapted baseline and preserve all negative results; see `multistep_loss_results.md`.
+
+## 2026-10-19: Sine regression positive control
+
+- Audited the MAML paper and pinned official source; documented the paper/code inner-rate difference, source-label accounting, and larger independent query set. Reused the existing exact-MAML adaptation/loss functions with tested independent-task batching.
+- Completed seeds 0/1/2, 70,000 iterations each for MAML, matched-label pooled pretraining, and official-support-style pooled pretraining. Clean training source: `3aba754ec96c47ed42de234936ee24d83964284e`. Total run time: 907.8 seconds on CPU.
+- On 600 held-out functions with validation-selected rates and five updates, MAML MSE is 0.5443/0.2300/0.0910 at K=5/10/20, versus pooled-all 2.1631/1.7413/1.3135. Every seed supports the advantage; zero-update MAML and pooled errors are similar. A shared fixed rate of 0.01 also gives a clear one-update advantage.
+- Retained a negative result: fixed-rate K=5 MAML has very large five-update mean error and one seed/task becomes nonfinite at updates 7-10; fixed-rate K=10 also has extreme finite errors at ten updates. Validation-tuned test curves are finite. This is a conditional positive control, not unrestricted adaptation stability.
+- Four new sine checks passed with the previous 22 checks. Archived 792 per-seed metric rows, all function/update errors in 24 losslessly verified float32 CSV tables, source/evaluation hashes, selections, and inspected plots. See `sinusoid_reproduction_results.md`.
+
+## 2026-10-19: Repeated-support Cartpole diagnosis
+
+- After the positive control, reused three existing single-step model seeds without retraining. Compared two methods, ten nested supports, three budgets, two fixed rates, and six update snapshots across validation and development environments. Clean diagnostic source: `62aabb534714da22f1387c7bd3fb5e026576e9b8`.
+- Two diagnostic checks passed, bringing the tested scientific checks to 28. All 336 comparable original metrics reproduce exactly. Archived 21,600 unique diagnostic rows; run time 310.9 seconds; no nonfinite H100 episodes.
+- The original MAML combination H10 curve (0.003672/0.006450/0.023507 at K=20/100/200) becomes 0.033325/0.017000/0.019407 after averaging ten support draws. The mean reversal reflects reduction of bad small-support outcomes, not uniform improvement: 18/30 paired seed/draw comparisons still worsen from 20 to 100.
+- Out-of-range nonmonotonicity persists in 27/30 paired comparisons for both methods and is concentrated in the high-gain environment. Later adaptation can keep lowering support loss while query one-step and rollout errors rise. Initial gradient alignment generally improves with more samples on combination tasks, so a universally corrupted first gradient is unsupported.
+- A smaller rate improves combination rollouts but worsens the existing single-factor validation results. No new deployment setting was selected from the development tests. See `cartpole_budget_diagnostic_results.md` for controls, variation, and limitations.
+- Next: broaden validation shift types and repeated-support selection with fresh tasks/episodes while fixing the existing source models; reserve a new final test grid. Examine support identifiability and a context baseline, then isolate task diversity in a separate intervention. Keep dataset and application choices open under `task_suitability.md`.
 

@@ -4,13 +4,13 @@
 
 - Origin Skill: academic-research-suite / experiment-agent
 - Origin Mode: plan
-- Origin Date: 2026-10-18
-- Verification Status: UNVERIFIED
-- Version Label: code_plan_v1
+- Origin Date: 2026-10-19
+- Verification Status: updated from completed pilots and sine positive control; future interventions remain untested
+- Version Label: research_plan_v2
 
 ## Objective
 
-Evaluate few-shot adaptation of world models to compositional dynamics changes. Keep MAML as the primary method and compare it with strong ordinary fine-tuning under matched target interaction budgets.
+Determine when few-shot adaptation of world models benefits from a meta-learned initialization. Keep MAML as the primary method and compare it with strong ordinary fine-tuning under matched target interaction budgets. Treat compositional dynamics changes as one important regime, alongside in-distribution task adaptation and extrapolation. Task and dataset choices remain revisable according to the [task suitability criteria](task_suitability.md).
 
 ## Hypotheses
 
@@ -18,7 +18,7 @@ Evaluate few-shot adaptation of world models to compositional dynamics changes. 
 - H2: Benefits may weaken for combinations or magnitudes poorly represented in source training.
 - H3: Lower one-step error does not necessarily imply lower long-horizon error.
 
-These hypotheses are untested. They are not claims of novelty or expected positive results.
+H1 now has a positive control in the [sine regression reproduction](sinusoid_reproduction_results.md), but no consistent Cartpole advantage has been established. H2 remains a hypothesis requiring a controlled source-task-distribution intervention. The Cartpole diagnostics supply examples consistent with H3; they do not identify a unique cause. These are not claims of novelty or guaranteed positive results.
 
 ## Deliverables
 
@@ -36,8 +36,8 @@ The group/topic email deadline was 2026-10-04. Submission status and instructor 
 
 ## Milestones
 
-- 2026-10-18 to 2026-10-25: environment setup, tests, first complete pilot.
-- 2026-10-26 to 2026-11-08: improve collection coverage, tune validation settings, add a second domain.
+- 2026-10-18 to 2026-10-25: setup, pipeline pilots, sine positive control, and repeated-support diagnostic completed; broaden validation shift types and support sampling before another method change.
+- 2026-10-26 to 2026-11-08: test one controlled task/support intervention, evaluate identifiability and a context baseline, and assess a second domain using the same suitability gate.
 - 2026-11-09 to 2026-11-22: composition experiments, independent seeds, ablations, first report draft.
 - 2026-11-23 to 2026-12-05: finalize experiments, presentation, and report.
 - 2026-12-06: submit the final report.

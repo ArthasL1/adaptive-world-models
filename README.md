@@ -13,10 +13,12 @@ This repository starts with state-based dynamics prediction in the official Deep
 - Source training includes single-factor changes around a nominal configuration.
 - Tests separate held-out single-factor configurations, unseen combinations of seen factor levels, and out-of-range factor levels.
 - The few-shot protocol and physical interventions are our extensions, not an official DMC leaderboard protocol.
-- The initial pilot, coverage diagnostic, alignment ladder, and multi-step outer-loss ablation have completed. Twenty-two correctness tests pass. The latest study compares one-step, matched-supervision teacher-forced, and ten-step open-loop source objectives for both MAML and ordinary fine-tuning, with three seeds and 100-step tail diagnostics.
-- MAML benefits from adaptation but has no established advantage over ordinary fine-tuning. Results depend on source training length, the adaptation regime, and the test shift.
+- The initial pilot, coverage diagnostic, alignment ladder, multi-step outer-loss ablation, sine positive control, and repeated-support diagnostic have completed. Twenty-eight scientific correctness checks have passed, including shared-core sine meta-gradients and exact diagnostic update paths.
+- The sine positive control demonstrates few-shot MAML gains in all three seeds against validation-tuned pooled pretraining with the same source label count. At five updates, MAML MSE is 0.5443/0.2300/0.0910 for K=5/10/20, versus 2.1631/1.7413/1.3135 for pooled fine-tuning. Fixed-rate repeated updates can still become unstable.
+- Cartpole has no established consistent MAML advantage. Ten support draws substantially change the sample-budget curve; long adaptation can lower support loss while worsening independent queries. Smaller rates help some development shifts but harm the current single-factor validation tasks.
 - The tested ten-step outer loss does not improve overall post-adaptation H100 error or episode tails. Lower seed dispersion alone does not establish better prediction stability.
-- See the [multi-step loss analysis](docs/multistep_loss_results.md), [latest artifacts](results/cartpole_multistep_v4), [alignment analysis](docs/alignment_results.md), [coverage analysis](docs/coverage_diagnostic_results.md), and preserved [initial pilot](docs/pilot_results.md).
+- See the [sine reproduction](docs/sinusoid_reproduction_results.md), [Cartpole support-budget analysis](docs/cartpole_budget_diagnostic_results.md), and [task suitability memo](docs/task_suitability.md). Earlier [multi-step loss](docs/multistep_loss_results.md), [alignment](docs/alignment_results.md), [coverage](docs/coverage_diagnostic_results.md), and [initial pilot](docs/pilot_results.md) results remain preserved.
+- Task and dataset choices remain open. Prioritize identifiable hidden task variation, representative support/query data, and competitive context/identification baselines before extending to a second robot or visual domain.
 
 ## Installation
 
@@ -65,6 +67,17 @@ The [alignment plan](docs/alignment_plan.md) fixes deployment settings from prio
 9. Lower prediction error alone does not demonstrate better control performance.
 
 See [the research plan](docs/research_plan.md), [protocol](docs/protocol.md), and [experiment log](docs/experiment_log.md).
+
+## Reproduce the positive control and support-budget diagnostic
+
+```powershell
+.\.venv\Scripts\python.exe -m adaptive_world_models.sinusoid --config configs/sinusoid_reproduction.json --output outputs/sinusoid_reproduction_v1
+.\.venv\Scripts\python.exe scripts/analyze_sinusoid.py --run outputs/sinusoid_reproduction_v1 --output results/sinusoid_reproduction_v1
+.\.venv\Scripts\python.exe -m adaptive_world_models.budget_diagnostic --output outputs/cartpole_budget_diagnostic_v1
+.\.venv\Scripts\python.exe scripts/analyze_budget_diagnostic.py --run outputs/cartpole_budget_diagnostic_v1 --output results/cartpole_budget_diagnostic_v1
+```
+
+The Cartpole diagnostic requires the saved single-step checkpoints and coverage-v2 data from the prior study. Use new output paths for reruns. The sine experiment is a paper-informed PyTorch reproduction, not an exact execution of the original TensorFlow program. All nonfinite or unfavorable task outcomes remain in the result tables. Existing Cartpole test groups have been inspected repeatedly and are development diagnostics; future final evaluation requires new tasks and episodes.
 
 ## Version control
 

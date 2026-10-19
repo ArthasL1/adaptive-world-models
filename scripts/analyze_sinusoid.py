@@ -12,7 +12,7 @@ from torch.func import functional_call
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from analyze_alignment import read_json, sha256, write_csv
+from analyze_alignment import read_csv, read_json, sha256, write_csv
 
 from adaptive_world_models.sinusoid import SineRegressor, adapt_tasks, batch, load_evaluation
 
@@ -40,18 +40,24 @@ def figures(summary, source, output):
                 y = np.array([r["mean"] for r in rows])
                 sd = np.array([r["sd"] for r in rows])
                 line = ax.plot(x, np.where(np.isfinite(y), y, np.nan), marker=".", label=label)[0]
-                ax.fill_between(
-                    x, np.maximum(y - sd, 1e-8), y + sd, alpha=0.12, color=line.get_color()
-                )
+                finite = np.isfinite(y) & np.isfinite(sd)
+                lower, upper = np.full_like(y, np.nan), np.full_like(y, np.nan)
+                lower[finite] = np.maximum(y[finite] - sd[finite], 1e-8)
+                upper[finite] = y[finite] + sd[finite]
+                ax.fill_between(x, lower, upper, alpha=0.12, color=line.get_color())
                 if not np.isfinite(y).all():
                     ax.text(
                         0.03,
-                        0.03,
+                        0.95,
                         "Nonfinite outcomes retained in tables",
                         transform=ax.transAxes,
                         fontsize=7,
+                        va="top",
                     )
             ax.set_yscale("log")
+            displayed = np.concatenate([line.get_ydata() for line in ax.lines])
+            positive = displayed[np.isfinite(displayed) & (displayed > 0)]
+            ax.set_ylim(bottom=float(positive.min()) * 0.5)
             ax.set_title(
                 f"K={budget}; {'fixed alpha=0.01' if row == 0 else 'validation-selected alpha'}",
                 fontsize=10,
@@ -135,7 +141,7 @@ def main():
     assert config["training"]["seeds"] == [0, 1, 2]
     metadata = read_json(args.run / "training_metadata.json")
     inputs, seed_rows, pairs, validation_rows = [], [], [], []
-    curves = {}
+    curves, archived_curves = {}, {}
     for record in provenance["data_manifest"].values():
         path = args.run / "data" / record["path"]
         assert sha256(path) == record["sha256"]
@@ -208,7 +214,22 @@ def main():
                                     "tasks": len(errors),
                                 }
                             )
-                    write_csv(destination / f"{method}_{protocol}_tasks.csv", task_rows)
+                    curve_path = destination / f"{method}_{protocol}_tasks.csv"
+                    write_csv(curve_path, task_rows)
+                    restored = read_csv(curve_path)
+                    for budget in config["evaluation"]["budgets"]:
+                        records = [r for r in restored if int(r["budget"]) == budget]
+                        assert [int(r["task"]) for r in records] == list(range(600))
+                        values = np.array(
+                            [[float(r[f"mse_{s}"]) for s in range(11)] for r in records],
+                            dtype=np.float32,
+                        )
+                        np.testing.assert_array_equal(
+                            values, curves[seed, method, budget, protocol]
+                        )
+                    archived_curves[curve_path.relative_to(args.output).as_posix()] = sha256(
+                        curve_path
+                    )
         for method in ("pretrained", "pretrained_support"):
             for budget in config["evaluation"]["budgets"]:
                 for protocol in ("paper_rate", "validation_rate"):
@@ -268,6 +289,7 @@ def main():
         "helper_script_sha256": sha256(Path(__file__).with_name("analyze_alignment.py")),
         "source_commit": provenance["git_commit"],
         "archived_input_hashes": inputs,
+        "archived_curve_hashes": archived_curves,
         "raw_curve_hashes": {
             str(p.relative_to(args.run)).replace("\\", "/"): sha256(p)
             for p in args.run.glob("seed_*/test_curves.npz")
@@ -282,6 +304,7 @@ def main():
             "validation_only_rate_selection": True,
             "fixed_final_checkpoints": True,
             "data_hashes_verified": True,
+            "all_task_curves_lossless_float32_csv_roundtrip": True,
         },
         "per_seed_metric_rows": len(seed_rows),
         "interpretation": "Known-task-family positive control, not universal MAML superiority or exact TensorFlow numeric replication.",
