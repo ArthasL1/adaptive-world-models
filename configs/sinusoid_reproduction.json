@@ -1,0 +1,7 @@
+{
+  "experiment": "sinusoid_reproduction_v1",
+  "model": {"width": 40, "activation": "relu", "normalization": "none", "initialization": "truncated_normal_std_0.01_at_2_std"},
+  "task": {"amplitude": [0.1, 5.0], "phase": [0.0, 3.141592653589793], "input_range": [-5.0, 5.0], "function": "amplitude * sin(x - phase)"},
+  "training": {"seeds": [0, 1, 2], "iterations": 70000, "meta_batch_size": 25, "support_size": 10, "query_size": 10, "inner_steps": 1, "inner_lr": 0.01, "outer_lr": 0.001, "log_every": 5000, "timeout_seconds": 1800, "data_seed_offset": 10000},
+  "evaluation": {"validation_seed": 2026101901, "test_seed": 2026101902, "validation_tasks": 200, "test_tasks": 600, "query_size": 100, "budgets": [5, 10, 20], "steps": [0, 1, 2, 3, 5, 10], "learning_rates": [0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3], "rate_selection_step": 5}
+}

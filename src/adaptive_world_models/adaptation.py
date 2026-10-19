@@ -40,8 +40,12 @@ def sequence_loss(model, parameters, batch, mode: str):
     return total / (valid.sum() * states.shape[-1])
 
 
-def adapt(model, batch, learning_rate: float, steps: int, create_graph: bool = False):
-    parameters = OrderedDict(model.named_parameters())
+def adapt(
+    model, batch, learning_rate: float, steps: int, create_graph: bool = False, parameters=None
+):
+    """Adapt named weights, optionally starting from supplied differentiable fast weights."""
+    if parameters is None:
+        parameters = OrderedDict(model.named_parameters())
     for _ in range(steps):
         loss = prediction_loss(model, parameters, batch)
         gradients = torch.autograd.grad(loss, tuple(parameters.values()), create_graph=create_graph)

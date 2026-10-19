@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/cbfinn/maml",
+  "revision": "a7f45f1bcd7457fe97b227a21e89b8a82cc5fa49",
+  "files": [
+    {
+      "path": "main.py",
+      "url": "https://raw.githubusercontent.com/cbfinn/maml/a7f45f1bcd7457fe97b227a21e89b8a82cc5fa49/main.py",
+      "sha256": "a3549e7b41b96116f2ac7fb0a8f90a32035ee0eb660dd38855e034200863ce2f"
+    },
+    {
+      "path": "maml.py",
+      "url": "https://raw.githubusercontent.com/cbfinn/maml/a7f45f1bcd7457fe97b227a21e89b8a82cc5fa49/maml.py",
+      "sha256": "f5c686a54ad9ca3f31cc43f395ed672e6d97aebd2fd7c6d7964ad7396d03fffc"
+    },
+    {
+      "path": "data_generator.py",
+      "url": "https://raw.githubusercontent.com/cbfinn/maml/a7f45f1bcd7457fe97b227a21e89b8a82cc5fa49/data_generator.py",
+      "sha256": "30551603a8d0e21de125149d21244387bb8d83c71f45205f6dfcedc7d4a49d97"
+    },
+    {
+      "path": "utils.py",
+      "url": "https://raw.githubusercontent.com/cbfinn/maml/a7f45f1bcd7457fe97b227a21e89b8a82cc5fa49/utils.py",
+      "sha256": "5c0d0627a1384912abb064b6a0a8292403ea63554650712a19a2284a3baabfbf"
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/cbfinn/maml/a7f45f1bcd7457fe97b227a21e89b8a82cc5fa49/README.md",
+      "sha256": "b25a4124885f9d00ff57af71beba38a505b6cd76f7c59de95194e3b8817f4161"
+    }
+  ]
+}
