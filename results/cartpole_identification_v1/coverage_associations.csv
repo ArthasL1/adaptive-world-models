@@ -1,0 +1,10 @@
+split,method,budget,task_pool_cases,spearman_rho,interpretation
+test_single,maml,100,24,0.3869565217391304,"Exploratory association; task parameters, trajectories, and pooled repeats are confounded; no significance claim."
+test_single,finetune,100,24,0.5130434782608695,"Exploratory association; task parameters, trajectories, and pooled repeats are confounded; no significance claim."
+test_single,ridge_head,100,24,0.568695652173913,"Exploratory association; task parameters, trajectories, and pooled repeats are confounded; no significance claim."
+test_composition,maml,100,36,0.4401544401544402,"Exploratory association; task parameters, trajectories, and pooled repeats are confounded; no significance claim."
+test_composition,finetune,100,36,0.37142857142857144,"Exploratory association; task parameters, trajectories, and pooled repeats are confounded; no significance claim."
+test_composition,ridge_head,100,36,0.3655083655083656,"Exploratory association; task parameters, trajectories, and pooled repeats are confounded; no significance claim."
+test_ood,maml,100,24,0.7843478260869564,"Exploratory association; task parameters, trajectories, and pooled repeats are confounded; no significance claim."
+test_ood,finetune,100,24,0.7121739130434783,"Exploratory association; task parameters, trajectories, and pooled repeats are confounded; no significance claim."
+test_ood,ridge_head,100,24,0.7078260869565216,"Exploratory association; task parameters, trajectories, and pooled repeats are confounded; no significance claim."

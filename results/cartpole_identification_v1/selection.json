@@ -1,0 +1,71 @@
+{
+  "selections": {
+    "0/20": {
+      "penalty": 0.1,
+      "validation_h10": 0.0050435950526864165
+    },
+    "0/100": {
+      "penalty": 0.1,
+      "validation_h10": 0.004501105363589077
+    },
+    "0/200": {
+      "penalty": 0.1,
+      "validation_h10": 0.004580022114371079
+    },
+    "1/20": {
+      "penalty": 0.1,
+      "validation_h10": 0.004952209987499777
+    },
+    "1/100": {
+      "penalty": 0.1,
+      "validation_h10": 0.004494390433440761
+    },
+    "1/200": {
+      "penalty": 0.1,
+      "validation_h10": 0.004602595156433785
+    },
+    "2/20": {
+      "penalty": 0.1,
+      "validation_h10": 0.004705013970023073
+    },
+    "2/100": {
+      "penalty": 0.1,
+      "validation_h10": 0.0043161566199058955
+    },
+    "2/200": {
+      "penalty": 0.1,
+      "validation_h10": 0.00443849074488551
+    }
+  },
+  "validation_sha256": "4a4d3e3c2804d7b6b073bfa67dd97a21d6425533ecf22b74f7f89c78fe834249",
+  "checkpoint_hashes": {
+    "seed_0/maml.pt": "eda66d325518c935b144dee2d14ab3ef3718c7f9d53305aee75ad9bd6cbdb306",
+    "seed_0/pretrained.pt": "3f29fde855a552dad860fdb954eb45b9f8ba8750edab1d7881ab809e9ed07aa7",
+    "seed_0/random_init.pt": "bdf9bdc3d384b00cdbb85e04d8171c048c3defd30261e9b4ea40eee416c3f673",
+    "seed_1/maml.pt": "018d15dea4a346ca2d6a609a0b356aa87d280b111aea48651daeca0b3157d435",
+    "seed_1/pretrained.pt": "8dc5d499577c2422bd863b26b2ceb8748592a4087584081f0b587c606d2f383f",
+    "seed_1/random_init.pt": "2b5946926d2d9e90f45c41d05f46c1e9a6354b7e175ca1301b4dd4f932dfc88c",
+    "seed_2/maml.pt": "1c63969ee4f30df6f6555c5ae307ec07453663e5f38799488011dd3b02e57cae",
+    "seed_2/pretrained.pt": "c5108fa83f8aa31ce3a80b75b3d6f0a58845e3c0236cd660c478862189e18e52",
+    "seed_2/random_init.pt": "3bb02b4ebe34f93a0942fff2aa9f01f947bd736a9fc1cc323037b1a817896637"
+  },
+  "code_hashes": {
+    "adaptation.py": "80c98d6f05dd40a19e624f4349513b65d478d4163c4cc9679a8c44b4f200da94",
+    "budget_diagnostic.py": "e990b52933b8b41c1c813253d298896f831ac9e2ba6eeba9aeb29d2a6cf239d7",
+    "cli.py": "5ec0ec4526e70159369c05c3b0784d730d8699c447f10eb23e54f01b337b2a15",
+    "config.py": "cf5b81fae71a0ee39e13969c595bc05469f161a01fa3c06e089fcec695d4b42a",
+    "data.py": "0811a294bcece3e5f4e28232cdb066ba6251b86e48f65773dca8d7d257d88890",
+    "environments.py": "6bbd68a96e3b7d7e622e3e97c4d5b5422f81c9fe1e87bf21d04bcb9440011368",
+    "evaluation.py": "c466221f7a73ee883a93fda4649a3d7fc4e1a8607ce0fca6bd738efa5972f875",
+    "identification.py": "5df8667443eafa286c876db5aa7349dc02a0e255b56a2f8ffb29853bd13a5e21",
+    "identification_run.py": "35a6a349a135ceed7778848a1b3f67af620cfdeb15fcb836dfb2ac402977666d",
+    "models.py": "0cd388f912921b73d80709ee7ed09d3ae776078aa1776ab3cdfc56745b0fbfbd",
+    "plotting.py": "edbde6d8409b218cd48f0abd51ed6529f3931ee2cf4c4f8f30bad35b1c88e980",
+    "revalidation.py": "f73be8ae04853d265309f0f134cce230db0564651fc1f92ab2f02af532dccaf9",
+    "sinusoid.py": "2cfa806fa54e1fe7e3f391afebbc31fab8d03cf83e30dd07f72d41d6f650494a",
+    "stability.py": "46a908c912b180362190f1c1c71ff7e7a884668dbbd1c5c2d82a267d22c3c70f",
+    "training.py": "291e251e9372af785433df422b0dda3e065b7b0d975e4663c7c92dddac2c2c30",
+    "__init__.py": "f648ddd2bb1aded127082e5b3f85c62749b4fe03a8a397363dd996dca531ba87"
+  },
+  "development_only": true
+}

@@ -119,3 +119,15 @@ def test_ridge_selection_weights_types_and_rejects_development_scores():
     rows[0]["split"] = "test_single"
     with pytest.raises(ValueError, match="validation only"):
         select_ridge(rows)
+
+
+def test_stationary_unexcited_support_has_no_parameter_information():
+    reference = PhysicsPredictor()
+    states = np.tile([0.0, 1.0, 0.0, 0.0, 0.0], (5, 1))
+    actions = np.zeros((5, 1))
+    try:
+        targets = reference.predict(states, actions, [1.55, 0.25])
+        _, diagnostic = identify(reference, (states, actions, targets), np.ones(5))
+        assert diagnostic["scaled_jacobian_min_singular"] < 1e-10
+    finally:
+        reference.close()

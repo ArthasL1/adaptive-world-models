@@ -1,0 +1,22 @@
+{
+  "source_commit": "3791fda6e1a38ee1121a619775894d1627491a87",
+  "analysis_sha256": "016f531e78a2e7f88f987a97a27d739bdc6ff084ca6847b391fd6c921ce1e85f",
+  "raw_hashes": {
+    "coverage.csv": "aeda18a49fa23aea7ea5f3b54921c2858bb1b980def4e210e9827b9b48c86590",
+    "learned_metrics.csv": "44973f3eaea17bb0102881f7da7ef42a16c79273603841d43a6bc303e466f0fe",
+    "matched_probes.csv": "73a79507f91bbb037a1ca5c0bbc4c955a0423b052f2f60fc0a7913fe7805ee3f",
+    "physical_metrics.csv": "9c9bfc473d7400b8e7075aed84fde003c519b8ba698d705f4824d6cdc3590b62",
+    "ridge_validation.csv": "4a4d3e3c2804d7b6b073bfa67dd97a21d6425533ecf22b74f7f89c78fe834249",
+    "selection.json": "e582a21ce92795184e01406c66c852fb8bd9838e5f85356e74b06ec13261aa40"
+  },
+  "counts": {
+    "ridge_validation": 1890,
+    "learned": 3780,
+    "physical": 252,
+    "support_cases": 252
+  },
+  "recomputed_selection": true,
+  "exact_historical_frozen_rows": 1512,
+  "nonfinite_learned_h100_outcomes": 0,
+  "interpretation": "Development diagnosis; three trained seeds and three new support pools; physical methods are privileged deterministic references."
+}

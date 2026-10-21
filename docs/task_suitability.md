@@ -4,9 +4,9 @@
 
 - Origin Skill: academic-research-suite / experiment-agent
 - Origin Mode: evidence synthesis and research planning
-- Origin Date: 2026-10-19
-- Verification Status: sine positive control and independent Cartpole evaluation completed; mechanistic recommendations remain hypotheses
-- Version Label: task_suitability_v2
+- Origin Date: 2026-10-21
+- Verification Status: independent-support and privileged identification diagnosis completed; learned-context recommendations remain hypotheses
+- Version Label: task_suitability_v3
 
 ## Research question
 
@@ -21,6 +21,8 @@ The [sine positive control](sinusoid_reproduction_results.md) establishes that t
 The earlier [Cartpole outer-loss study](multistep_loss_results.md) does not establish consistent MAML superiority or improved H100 stability. Sine success does not explain this gap by itself: the two experiments change the task distribution, architecture, loss scale, training budget, source-task count, and support/query structure simultaneously. In particular, drawing 1.75 million sine functions is different from repeatedly sampling transitions from nine physical configurations. This motivates a controlled task-diversity test; it does not prove diversity is the cause.
 
 The [new independent Cartpole test](cartpole_revalidation_results.md) provides conditional application evidence with the same checkpoints: MAML lowers combination H100 means in every seed at K=20/100/200. All 54 validation selections remain at the legacy rate/update setting, so the new result is not a tuning improvement. Out-of-range aggregate gains disappear; isolated near-nominal failures and worse extremes remain. Ten repeated support subsets reveal substantial extrapolation sensitivity. These observations favor investigating support information and query coverage, without asserting that either is already the proven cause.
+
+The subsequent [independent-support diagnosis](cartpole_identification_results.md) estimates physical parameters accurately even at K=20 when simulator structure is known. MAML also outperforms fine-tuning and a ridge residual head in group-mean H100 on the new support collections, including the out-of-range group. The change from the previous near-tie reflects new supports, not new source models. This strengthens the need to treat support collection as part of the task definition and to separate information available under a strong prior from information a learned model actually extracts. The ridge-head failure does not rule out richer context models.
 
 ## Suitability checks before naming a dataset
 
@@ -52,8 +54,8 @@ These priorities reflect identifiability, experimental control, and cost, not pr
 
 1. The [Cartpole support-resampling diagnostic](cartpole_budget_diagnostic_results.md) is complete, including exact reproduction of 336 original metrics. It demonstrates strong support variability, persistent out-of-range failures, and shift-dependent update sensitivity.
 2. Expanded validation and the fresh independent test are complete: 14 validation tasks, 28 test tasks, ten support draws, and unchanged source models. The selection seal was committed before test collection. No adapted strategy changed settings, so the selection ladder has zero performance differences. Preserve this negative selection result alongside the positive in-range MAML result. Separate later support-coverage and task-diversity interventions rather than changing all factors together.
-3. Before expensive model comparisons, test whether support-only identification predicts an independent query and whether an oracle has useful headroom. Use matched state/action probes across physical parameters to separate dynamics variation from occupancy differences.
-4. Compare exact MAML, validation-tuned pooled fine-tuning, frozen models, and a simple context/identification model on shared supports. Record source compute separately and use at least three training seeds plus repeated support draws.
+3. Matched state/action probes, three independent support pools, support-only privileged identification, a true-parameter oracle, and a ridge residual-head comparison are complete. Exact simulator structure makes the parameters identifiable in these noiseless complete-state tasks. Coverage/error associations remain descriptive and confounded; no neural failure mechanism is proved.
+4. Next compare a learned low-dimensional support context with exact MAML, validation-tuned pooled fine-tuning, and frozen models on shared supports, without true target parameter labels. Record source compute separately and use at least three training seeds plus independent support collections. Keep source-task-diversity interventions separate from context architecture changes.
 5. Once future choices are frozen, collect another new final task grid and new episodes. The latest test was independent for this round, but becomes development evidence for choices informed by its results. Add a second environment only after the protocol can distinguish the intended adaptation effect from support sampling variability.
 
 If MAML remains weaker under these controls, report that boundary and prioritize the stronger method for the application. The course project can still contribute a defensible comparison and explanation; a research contribution requires evidence beyond transferring an existing algorithm to an arbitrary partition of a known dataset.
