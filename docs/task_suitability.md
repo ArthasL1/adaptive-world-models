@@ -5,8 +5,8 @@
 - Origin Skill: academic-research-suite / experiment-agent
 - Origin Mode: evidence synthesis and research planning
 - Origin Date: 2026-10-21
-- Verification Status: sealed learned-context comparison completed; source-diversity and second-domain proposals remain hypotheses
-- Version Label: task_suitability_v4
+- Verification Status: sealed fixed-data diversity contrast completed; boundary-preserving and second-domain proposals remain hypotheses
+- Version Label: task_suitability_v5
 
 ## Research question
 
@@ -25,6 +25,8 @@ The [new independent Cartpole test](cartpole_revalidation_results.md) provides c
 The subsequent [independent-support diagnosis](cartpole_identification_results.md) estimates physical parameters accurately even at K=20 when simulator structure is known. MAML also outperforms fine-tuning and a ridge residual head in group-mean H100 on the new support collections, including the out-of-range group. The change from the previous near-tie reflects new supports, not new source models. This strengthens the need to treat support collection as part of the task definition and to separate information available under a strong prior from information a learned model actually extracts. The ridge-head failure does not rule out richer context models.
 
 The [sealed context comparison](cartpole_context_results.md) adds 28 further fresh task pairs and three independent support pools. The small support encoder has mixed benefits relative to a matched no-context model, and its K=100 errors barely change when input/delta pairing is broken. This corruption preserves marginals, so it does not rule out all environment information. MAML retains conditional few-shot gains, but all three seeds lose to fine-tuning out of range at K=20. Out-of-range p95 also rises from K=100 to K=200. These results favor an explicit source-diversity study, not an assumption that every task can be rescued by adding context.
+
+The [fixed-data diversity study](cartpole_diversity_results.md) does not rescue the primary small-support extrapolation endpoint. At 10,800 source transitions per arm, increasing from nine to 25 task values raises MAML K=20 out-of-range H100 mean by 7.19% and p95 by 11.92%, with all seeds agreeing, while reducing maxima slightly. This shows the value of evaluating mean, tail, and support sensitivity together. More distinct parameter values can coincide with less data at each task and lower mass at the parameter boundaries. A boundary-preserving interior-densification contrast is a more specific next question than assuming task count is the mechanism.
 
 ## Suitability checks before naming a dataset
 
@@ -57,7 +59,7 @@ These priorities reflect identifiability, experimental control, and cost, not pr
 1. The [Cartpole support-resampling diagnostic](cartpole_budget_diagnostic_results.md) is complete, including exact reproduction of 336 original metrics. It demonstrates strong support variability, persistent out-of-range failures, and shift-dependent update sensitivity.
 2. Expanded validation and the fresh independent test are complete: 14 validation tasks, 28 test tasks, ten support draws, and unchanged source models. The selection seal was committed before test collection. No adapted strategy changed settings, so the selection ladder has zero performance differences. Preserve this negative selection result alongside the positive in-range MAML result. Separate later support-coverage and task-diversity interventions rather than changing all factors together.
 3. Matched state/action probes, three independent support pools, support-only privileged identification, a true-parameter oracle, and a ridge residual-head comparison are complete. Exact simulator structure makes the parameters identifiable in these noiseless complete-state tasks. Coverage/error associations remain descriptive and confounded; no neural failure mechanism is proved.
-4. The learned-context comparison is complete with three seeds, new validation/test pairs, and independent support collections. Preserve its mixed results and the MAML small-support extrapolation failure. Next isolate source-task diversity under predeclared total transition and optimizer budgets, documenting per-task density. Keep joint-factor source coverage separate from task count, and retain unchanged architecture/loss/adaptation rules. A source-only centroid control may separately diagnose the encoder on validation data.
+4. Learned-context and fixed-data nine-versus-25-task comparisons are complete. Preserve both mixed/negative intervention results and conditional MAML advantages. Next consider a 17-task source allocation that preserves all data at nominal and four boundary anchors while splitting only the four interior anchor strata. Retain the same source episode bank, normalization, total transitions, model/loss/adaptation, and optimizer budget. This proposed diagnostic has not been trained. Source-collection replication and a validation-only centroid context remain separate questions.
 5. Once future choices are frozen, collect another new final task grid and new episodes. The latest test was independent for this round, but becomes development evidence for choices informed by its results. Add a second environment only after the protocol can distinguish the intended adaptation effect from support sampling variability.
 
 If MAML remains weaker under these controls, report that boundary and prioritize the stronger method for the application. The course project can still contribute a defensible comparison and explanation; a research contribution requires evidence beyond transferring an existing algorithm to an arbitrary partition of a known dataset.

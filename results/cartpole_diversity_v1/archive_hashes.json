@@ -1,0 +1,17 @@
+{
+  "diversity_comparison.pdf": "6ada2efb4e8ee1e649b202f405ff5a84bd12baad7515030b1815641896b4bde9",
+  "diversity_comparison.png": "1b4c0bc3f6548bceac1404ec784012950007e81a07786c86b51d40adf1fb9bde",
+  "integrity.json": "482ce6c12feb04dff99e589f95aa2a75531fa88ac248f65b9a8b8b57ddd14645",
+  "ood_k20_paired_episodes.csv": "0e7e60ca9e220e5ec2286c3199db97cebede4adfba3dc10609ce89468d267cab",
+  "ood_k20_task_summary.csv": "ad75f3322f8632ad72da7ae9756831b8cfdf7af30370848878eb66f88fafeac7",
+  "original_file_hashes.json": "6f50bf603999d822af286448830e96efac509d4324bdb380be049b49f337e8c4",
+  "paired_seed_contrasts.csv": "06172bda65228192e77efc79170de6002f2d08ab2f378e10b61d19d1ef825757",
+  "primary_paired_seeds.pdf": "62364f23e05333acbbf0eb4658ec8da50d4102cac957fe85746b44a815583c13",
+  "primary_paired_seeds.png": "5ee08435d648142c37e96cd54031bd70cf3dcfc13bc9e3e520eee88e6394f343",
+  "seed_summary.csv": "d59a643d7893725cf97df0384b2001ac00cf7ca3c7e443b2fc9508a03a01db3e",
+  "summary.csv": "22f60235943a7e8dfe0608a270c8d3dd8cfb929ea8f9f5f37bdee7a87604aea0",
+  "support_pool_summary.csv": "d99df22b1fcc7844bf4bb838cb7beae35523c686fd1f577d26cb79e5fab2fede",
+  "test_manifest.json": "7744bec2dd21241c2fbe5f3fdc7e006cce48d855589ddfc107b23f74a879f72d",
+  "test_metrics.csv.gz": "fc9feed6c4d42ac3e2f02e2931d5aa4a75d700026220404fede26efe07d0c1e8",
+  "test_provenance.json": "7ee423dd766325f69559a71a445006cfa86643b4b53844bd4ac453cf77381449"
+}

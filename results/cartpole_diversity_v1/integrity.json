@@ -1,0 +1,19 @@
+{
+  "rows": 6048,
+  "episode_outcomes": 48384,
+  "frozen_invariance_cases": 336,
+  "nonfinite_record_count": 0,
+  "test_seconds": 90.89100000006147,
+  "selection_commit": "7b1546f531d628f437b8477c4d5c2ab043ba1bc9",
+  "worst_episode": {
+    "condition": "tasks25",
+    "seed": "2",
+    "split": "test_ood",
+    "environment": "dt_ood_01",
+    "pool": "2",
+    "budget": "100",
+    "method": "finetune",
+    "episode": 0,
+    "h100_nmse": 23.49196434020996
+  }
+}
