@@ -1,0 +1,3 @@
+condition,task_count,transitions,support_transitions,query_transitions,actuator_scale_mean,actuator_scale_variance,actuator_scale_min,actuator_scale_max,damping_addition_mean,damping_addition_variance,damping_addition_min,damping_addition_max
+tasks9,9,10800,5400,5400,1.0,0.04444444444444443,0.6,1.4,0.06333333333333334,0.002977777777777778,0.0,0.2
+tasks25,25,10800,5400,5400,1.0,0.039081481481481474,0.6,1.4,0.06333333333333334,0.0027188148148148145,0.0,0.2
