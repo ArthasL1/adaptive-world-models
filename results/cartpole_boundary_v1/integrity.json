@@ -1,0 +1,21 @@
+{
+  "interpretation": "Development diagnostic on previously analyzed test tasks.",
+  "rows": 9072,
+  "episode_outcomes": 72576,
+  "frozen_invariance_cases": 504,
+  "exact_historical_replay_rows": 6048,
+  "nonfinite_record_count": 0,
+  "evaluation_seconds": 165.64000000001397,
+  "selection_commit": "1cda222d4d7f049907b639f7a4ab3debebc7560d",
+  "worst_episode": {
+    "condition": "tasks25",
+    "seed": "2",
+    "split": "test_ood",
+    "environment": "dt_ood_01",
+    "pool": "2",
+    "budget": "100",
+    "method": "finetune",
+    "episode": 0,
+    "h100_nmse": 23.49196434020996
+  }
+}

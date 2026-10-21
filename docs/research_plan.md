@@ -5,8 +5,8 @@
 - Origin Skill: academic-research-suite / experiment-agent
 - Origin Mode: plan
 - Origin Date: 2026-10-21
-- Verification Status: sealed fixed-data diversity contrast completed; boundary-preserving allocation and collection replication remain untested
-- Version Label: research_plan_v6
+- Verification Status: fixed-data and boundary-preserving diversity contrasts completed; collection robustness remains untested
+- Version Label: research_plan_v7
 
 ## Objective
 
@@ -36,8 +36,8 @@ The group/topic email deadline was 2026-10-04. Submission status and instructor 
 
 ## Milestones
 
-- 2026-10-18 to 2026-10-25: setup, pipeline pilots, sine positive control, repeated-support diagnostic, expanded validation, sealed independent test, independent-support identification diagnosis, learned-context comparison, and fixed-data source-diversity contrast completed; preserve all prior negative findings.
-- 2026-10-26 to 2026-11-08: test boundary-preserving source allocation and collection robustness under explicit data budgets, then assess a second domain using the same suitability gate.
+- 2026-10-18 to 2026-10-25: setup, pipeline pilots, sine positive control, repeated-support diagnostic, expanded validation, sealed independent test, independent-support identification diagnosis, learned-context comparison, fixed-data source-diversity contrast, and boundary-preserving follow-up completed; preserve all prior negative findings.
+- 2026-10-26 to 2026-11-08: test collection robustness and support-conditioned adaptation failures under explicit data budgets, then assess a second domain using the same suitability gate.
 - 2026-11-09 to 2026-11-22: composition experiments, independent seeds, ablations, first report draft.
 - 2026-11-23 to 2026-12-05: finalize experiments, presentation, and report.
 - 2026-12-06: submit the final report.
@@ -52,5 +52,5 @@ The first milestone succeeds when the pipeline produces finite, reproducible mea
 
 The [identification diagnosis](cartpole_identification_results.md) finds usable parameter information under an exact known physical model, a persistent learned-model gap, large support-pool variation, and no general stability benefit from a ridge residual head. MAML's aggregate H100 advantage persists across the three new support pools, but this is development evidence and does not prove a mechanism.
 
-The [fixed-data source-diversity comparison](cartpole_diversity_results.md) is now complete. Nine and 25 tasks share 10,800 source transitions, paired actions/initial states, normalization, initialization, training budgets, and unchanged model/loss/adaptation settings. At out-of-range K=20, every seed has worse H100 mean and p95 under 25 tasks, despite a slightly lower maximum; MAML remains better than corresponding fine-tuning. The allocation changes per-task density and boundary mass, so task count alone is not identified as the cause. The next concrete diagnostic is a 17-task allocation that keeps nominal and four boundary anchors at their original data mass while splitting only four interior strata. It can reuse the source episode bank and all existing training settings, but has not been run. Preserve the nine-task arm and record any later experiment as a new diagnostic; another untouched final test is required after decisions based on these results. Retain MAML as the primary method and the same suitability gate before adding another robot or visual domain.
+The [fixed-data source-diversity comparison](cartpole_diversity_results.md) is now complete. Nine and 25 tasks share 10,800 source transitions, paired actions/initial states, normalization, initialization, training budgets, and unchanged model/loss/adaptation settings. At out-of-range K=20, every seed has worse H100 mean and p95 under 25 tasks, despite a slightly lower maximum; MAML remains better than corresponding fine-tuning. The allocation changes per-task density and boundary mass, so task count alone is not identified as the cause. The [17-task boundary-preserving diagnostic](cartpole_boundary_results.md) is also complete. It partially recovers out-of-range K=20 mean/p95 relative to 25 tasks, but remains worse than nine in mean (+3.08%), p95 (+7.87%), and mean seed-wise maximum (+8.24%). Both tail measures worsen in all seeds versus nine; maxima worsen in all seeds versus 25. Restored boundary data are insufficient for general stability. Single-factor K=100/200 gains remain local benefits. Next freeze the existing settings and test collection robustness and support-conditioned adaptation failures, rather than treating task count as an established remedy. Preserve the nine-task arm and record any later experiment as a new diagnostic; another untouched final test is required after decisions based on these results. Retain MAML as the primary method and the same suitability gate before adding another robot or visual domain.
 
