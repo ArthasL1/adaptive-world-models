@@ -1,0 +1,20 @@
+{
+  "experiment": "cartpole_identification_v1",
+  "source_config": "configs/cartpole_multistep_single.json",
+  "source_checkpoints": "outputs/cartpole_multistep_single",
+  "source_data": "data/cartpole_coverage_v2",
+  "task_protocol": "configs/cartpole_revalidation.json",
+  "fixed_query_data": "data/cartpole_revalidation_v1",
+  "training_seeds": [0, 1, 2],
+  "support_pools": [0, 1, 2],
+  "budgets": [20, 100, 200],
+  "collection_seed": 150100101,
+  "support_seed": 350100101,
+  "probe_seed": 450100101,
+  "probe_count": 128,
+  "ridge_penalties": [0.001, 0.01, 0.1, 1.0, 10.0],
+  "adaptation": {"learning_rate": 0.1, "steps": 20},
+  "identification_max_evaluations": 12,
+  "timeout_seconds": 2400,
+  "interpretation": "Development diagnosis on previously inspected task pairs; physical identification and true-parameter simulation have privileged model structure."
+}
