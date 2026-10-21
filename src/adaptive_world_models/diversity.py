@@ -319,7 +319,7 @@ def train_condition(tasks, normalization, validation, protocol, condition, seed,
                 losses = []
                 for parent, child in schedule:
                     schedule_digest.update(bytes((parent, child)))
-                    task = task_lookup[parent, child if condition == "tasks25" else 0]
+                    task = task_lookup.get((parent, child), task_lookup[parent, 0])
                     support, query = sample_source(task, method, settings, seed, iteration)
                     for tensor in (*support, *query) if support is not None else query:
                         data_digest.update(tensor.numpy().tobytes())
