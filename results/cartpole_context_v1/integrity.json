@@ -1,0 +1,21 @@
+{
+  "record_count": 6048,
+  "episode_outcomes": 48384,
+  "support_invariant_task_seed_checks": 252,
+  "training_seconds": 63.0,
+  "test_seconds": 145.64099999994505,
+  "training_commit": "246ed4557f4dc4ade69f712584047708540cabb2",
+  "selection_commit_before_test": "a2e31f9539810d8bc042d011579bcd8e4dd83df0",
+  "test_metrics_sha256": "2cbe9cbc6f2a76ff7455c636759d724b6399ccc26558395115f2f98f9ff23c6e",
+  "nonfinite_record_count": 0,
+  "worst_episode": {
+    "seed": "1",
+    "split": "test_ood",
+    "environment": "ct_ood_06",
+    "pool": "2",
+    "budget": "20",
+    "method": "maml",
+    "episode": 5,
+    "h100_nmse": 23.759822845458984
+  }
+}

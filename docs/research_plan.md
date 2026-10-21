@@ -5,8 +5,8 @@
 - Origin Skill: academic-research-suite / experiment-agent
 - Origin Mode: plan
 - Origin Date: 2026-10-21
-- Verification Status: independent-support and privileged identification diagnosis completed; learned-context and task-diversity interventions remain untested
-- Version Label: research_plan_v4
+- Verification Status: sealed learned-context comparison completed; task-diversity intervention remains untested
+- Version Label: research_plan_v5
 
 ## Objective
 
@@ -36,8 +36,8 @@ The group/topic email deadline was 2026-10-04. Submission status and instructor 
 
 ## Milestones
 
-- 2026-10-18 to 2026-10-25: setup, pipeline pilots, sine positive control, repeated-support diagnostic, expanded validation, sealed independent test, and independent-support identification diagnosis completed; preserve all prior negative findings.
-- 2026-10-26 to 2026-11-08: test one controlled task/support intervention, evaluate identifiability and a context baseline, and assess a second domain using the same suitability gate.
+- 2026-10-18 to 2026-10-25: setup, pipeline pilots, sine positive control, repeated-support diagnostic, expanded validation, sealed independent test, independent-support identification diagnosis, and learned-context comparison completed; preserve all prior negative findings.
+- 2026-10-26 to 2026-11-08: pre-register and test a source-task-diversity intervention under explicit data budgets, then assess a second domain using the same suitability gate.
 - 2026-11-09 to 2026-11-22: composition experiments, independent seeds, ablations, first report draft.
 - 2026-11-23 to 2026-12-05: finalize experiments, presentation, and report.
 - 2026-12-06: submit the final report.
@@ -52,5 +52,5 @@ The first milestone succeeds when the pipeline produces finite, reproducible mea
 
 The [identification diagnosis](cartpole_identification_results.md) finds usable parameter information under an exact known physical model, a persistent learned-model gap, large support-pool variation, and no general stability benefit from a ridge residual head. MAML's aggregate H100 advantage persists across the three new support pools, but this is development evidence and does not prove a mechanism.
 
-The next controlled question is whether a learned low-dimensional support context can use that information more reliably without true parameter labels. Keep source data/model budgets explicit and preserve existing MAML/pooled controls. Separate a later source-task-diversity intervention from context architecture changes. The completed independent test cannot be reused as an untouched final test after these findings inform new choices. Retain MAML as the primary method and apply the same suitability criteria before choosing another robot or visual task.
+The [learned-context experiment](cartpole_context_results.md) is now complete. Its advantage over the matched no-context control is limited to certain shift types; shuffled-delta controls do not establish use of paired dynamics information. MAML improves most group means but fails against fine-tuning out of range at K=20, and more support can worsen p95. The next controlled question is source-task diversity. Fix the total source transition and optimizer-draw budgets before varying task count, document the resulting per-task density tradeoff, and separate joint-factor source coverage from task count. Keep architecture, loss, adaptation, and three training seeds fixed. A source-centroid context control can be a separate validation-only diagnosis. The completed independent test cannot be reused as an untouched final test after these findings inform new choices. Retain MAML as the primary method and apply the same suitability criteria before choosing another robot or visual task.
 
