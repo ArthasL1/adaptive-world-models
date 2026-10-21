@@ -1,0 +1,16 @@
+{
+  "checkpoints.json": "5a60cf64dd3171fb44178dc8f4d82f47e68912676ebfbc60374cc4e2dd737f08",
+  "protocol.json": "d180ff3324a4a54d62a7de9dc54c19247f645666f34db877b721b6762c659b57",
+  "seed_0_context_training.jsonl": "6cf211febccd36bb80cccb85aac28d1eb7c6c4e2520d06e834d7ddfd6767abeb",
+  "seed_0_no_context_training.jsonl": "78d4b2baae3f8751abc51aceb8e1b9fac87078d041134b3ecf24938d6f6a67c6",
+  "seed_1_context_training.jsonl": "135d5838c68290ea03f0c7826565bca829c334b1395138cdedd83f57a6949003",
+  "seed_1_no_context_training.jsonl": "fd8f0792a6f9952bdb7e09703fcaa3913e7a340af94a3f0a83a385a6345856b7",
+  "seed_2_context_training.jsonl": "236e5cfbcd721d9d4804e5c64f58b7398139dad4debfc13b724d4864f79ed87b",
+  "seed_2_no_context_training.jsonl": "33d31b1330c66256ad8018719c8743fed5a24b8a587e63cfa5ecb04bd3fe015a",
+  "selection_seal.json": "0b13ac3c521272662120f43d34984a8bfa08f215c3733786e4ca81a2a809a977",
+  "train_provenance.json": "e89a48682d59401af67e2cf1f6effa1ca24a4d1b2c4dff68099218b5006da3ed",
+  "validation_manifest.json": "3f17c1f3dbd16d67561ca40dc06741f9ccd89559281337266108954cc4c3c091",
+  "validation_metrics.csv.gz": "fbc1b8b71ea7a738e334f3f60493e0fdd77d6ce3a6fb2858c8fabf8a0980ce1e",
+  "uncompressed_validation_metrics_sha256": "2376fe64ea39193c58428ca09ac825cca36a39ab2410604ae0b72689ce019c71",
+  "original_validation_manifest_sha256": "1cbe8da7f77bad0998bc99c4d6387e1fb89680f852a168707893ca284931fdef"
+}
