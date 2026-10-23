@@ -1,0 +1,17 @@
+{
+  "experiment": "cartpole_replication_v1",
+  "reference_commit": "4f6bba9bc354aef751cdd1aca655d4bed48c271b",
+  "boundary_protocol": "configs/cartpole_boundary.json",
+  "boundary_run": "outputs/cartpole_boundary_v1",
+  "conditions": ["tasks9", "tasks17", "tasks25"],
+  "training_seeds": [0, 1, 2],
+  "collection_seeds": [410100101, 420100101, 430100101],
+  "smoke_collection_seed": 450100101,
+  "support_seed": 750100101,
+  "budgets": [20, 100],
+  "adaptation": {"learning_rate": 0.1, "steps": 20},
+  "timeout_seconds": 2400,
+  "primary": "Paired collection, out-of-range tasks, K=20: H100 mean, episode p95, seed-wise maximum",
+  "secondary": "K=100, all groups, teacher-forced one-step errors, full rollout curves, and crossed support/query collections",
+  "interpretation": "New trajectories on an inspected task grid; descriptive frozen-model replication, no tuning or method changes"
+}
