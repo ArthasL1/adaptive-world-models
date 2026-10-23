@@ -1,0 +1,23 @@
+{
+  "checkpoint_metadata.json": "454bdcf36daebd640982ab915eb1f5cb2eeda7deaaa0c85b0b5c9b65c75aa581",
+  "integrity.json": "1a855284e9705f24e4622847ea2df0769f7199706ed28d3f32773b39f8af4fc7",
+  "metrics.csv": "d27f1226092d712de60839c2f0655df0870a8a4f48f65767f78818cf60e945aa",
+  "normalization.json": "a50cd4268c3fbe8852f9a7a84013160cd5394c5661d5ef8e1a5d2e3de5c02deb",
+  "protocol.json": "6fb3add991e3a7c2394a45b475834444aba5c10821b8a6fe4a40ee6a90839b08",
+  "provenance.json": "f2d52dd4b959d78c21329ac7a55009becb0e418735766b10bb93b8de4d7a892e",
+  "seed_0_curves.csv.gz": "e3dfaa0d59fd18384d9a1e2fdb915d6cff13fe4e08e2167ac8dcbf5981f3dba0",
+  "seed_0_maml_training.jsonl": "6e61e0a32d6b8978e694eccf6679d1ad926e8cffdbf7c90c12995a5bc8c291fe",
+  "seed_0_pretrained_training.jsonl": "672925ab6b4296aff4eb971356305384ac3258dedee0ec500b95011e50519557",
+  "seed_1_curves.csv.gz": "ba1da412931951c58cf278de1ce0f30b7bd21a8eea7d11341c4c5ffcc916e8f6",
+  "seed_1_maml_training.jsonl": "be5fa346d4de808191f33aaff4752482fbead482b39c1ef25dc6d5061612e382",
+  "seed_1_pretrained_training.jsonl": "c4a3985ed5ba11c9adc09cabf51388bfc84c7cff70e04a2d71d955a923453b60",
+  "seed_2_curves.csv.gz": "8147e3317007b8cd436a4396ab4f6dd518fb8a0a6890f96c8cec6fbbc9032266",
+  "seed_2_maml_training.jsonl": "4ca97629669e64dbc1e2f8e7d235d7fd7e34c70beb23ff112ee600f57cdfc348",
+  "seed_2_pretrained_training.jsonl": "9f2be6f374539f6f4199593a361ddefe551ec1b42a62d1aee2f051b26d040229",
+  "seed_collection_summary.csv": "bb8a3b5fedfd5b18e1ed9fc2ca8fb5b00270a515fd6633946b15ee48c9d52781",
+  "seed_summary.csv": "ee89c27a4c33c305ccdeba6e325190788ea7cc174a8b713114896097be280fbf",
+  "summary.csv": "fc303079df214dfe343e1b1be372268f1b54064ee0e59fec3d2bec493562d861",
+  "support_samples.csv": "c4375c1a87e0c62f29d8e66fd7e8b536e65754b4973c62b9ded32581f19e6163",
+  "validation_h100.pdf": "bcf188da53a4ba2563d118e2949be5cf9a16e20a64711be22f2e04bf9bb63d39",
+  "validation_h100.png": "7646d73f0b9425e8746a8bbb9838996e98e5292f4617b0ea526e617bef3e06de"
+}

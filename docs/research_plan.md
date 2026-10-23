@@ -5,8 +5,8 @@
 - Origin Skill: academic-research-suite / experiment-agent
 - Origin Mode: plan
 - Origin Date: 2026-10-24
-- Verification Status: fixed-model collection replication completed; extrapolation gains remain unstable
-- Version Label: research_plan_v8
+- Verification Status: conservative-update gate completed; Cartpole method iteration closed; Reacher validation-only pilot completed
+- Version Label: research_plan_v9
 
 ## Objective
 
@@ -38,7 +38,7 @@ The group/topic email deadline was 2026-10-04. Submission status and instructor 
 
 - 2026-10-18 to 2026-10-25: setup, pipeline pilots, sine positive control, repeated-support diagnostic, expanded validation, sealed independent test, independent-support identification diagnosis, learned-context comparison, fixed-data source-diversity contrast, and boundary-preserving follow-up completed; preserve all prior negative findings.
 - 2026-10-24: three independent support/query collections completed with frozen 9/17/25-task models; local-versus-recursive discrepancy and support sensitivity measured without modifying methods.
-- 2026-10-26 to 2026-11-08: consider one bounded adaptation-strength control with validation-only selection, then assess a second domain using the same suitability gate. Do not extend source-task-count sweeps to pursue a favorable result.
+- 2026-10-26 to 2026-11-08: complete the Reacher feasibility assessment and freeze a formal second-domain protocol with matched validation tuning. Do not reopen Cartpole method sweeps.
 - 2026-11-09 to 2026-11-22: composition experiments, independent seeds, ablations, first report draft.
 - 2026-11-23 to 2026-12-05: finalize experiments, presentation, and report.
 - 2026-12-06: submit the final report.
@@ -57,5 +57,8 @@ The [fixed-data source-diversity comparison](cartpole_diversity_results.md) is n
 
 That proposed collection check is now complete in the [frozen-model replication](cartpole_replication_results.md). Three fresh support/query batches retain all checkpoints, normalization, and .1/20 adaptation, with K=20 primary and K=100 secondary. The original roughly 20% out-of-range MAML advantage does not replicate at comparable magnitude: K=20 H100 relative to fine-tuning changes by -2.37%/+1.81%/+17.68% for 9/17/25 tasks. All allocations have worse MAML aggregate p95/max, and rankings change across collections. In-range H100 advantages persist in every seed at both budgets. Adaptation often improves true-state one-step error while worsening recursive prediction; crossed collections reveal support sensitivity without proving a unique failure mechanism.
 
-Current decision: keep nine tasks as the reference and close the task-count sequence. Propose only one bounded conservative-update diagnostic before moving to Reacher: retain checkpoints and compare a validation-selected fraction of the adapted parameter displacement against the existing full update and frozen controls, applying the same rule to both MAML and ordinary fine-tuning. Use independent validation trajectories and explicitly include recursive means and tails in selection; do not tune on the replication grid. Preserve earlier update-setting and multi-step-loss findings, and abandon this intervention if it does not improve the stated validation target. No intervention or Reacher run has been started. Final application claims require fresh physical tasks and episodes after the method/protocol are frozen; new trajectories on old tasks are not an untouched-task final test.
+The final [conservative-update control](cartpole_conservative_results.md) is complete. Validation-sealed fractions improve MAML out-of-range K=20 aggregates but fail consistency and in-range harm guards; ordinary fine-tuning passes the identical gate. The source checkpoints remain unchanged. The primary scientific conclusion is conditional few-shot adaptation, not universal extrapolation robustness. Cartpole method iteration is now closed; retain the positive sine control, conditional Cartpole gains, and stronger conservative fine-tuning baseline in the course report.
 
+The [bounded Reacher transfer pilot](reacher_pilot_plan.md) has completed with three seeds, 300 training iterations, hidden shoulder/wrist actuator gains, and validation-only evaluation. It checks implementation, dynamics variation, coverage, and resources before a formal study. Current next step: freeze a bounded adaptation-validation protocol for both methods, including zero updates. No Cartpole-derived fraction is assumed to transfer, and no Reacher final test is used. The subsequent formal experiment must predeclare training budgets, matched validation tuning, and fresh final tasks with independent support/query collections. Do not choose tasks or protocols to force a favorable MAML result.
+
+The [completed Reacher pilot](reacher_pilot_results.md) confirms a finite, reproducible pipeline under three trained seeds and three validation collections. Frozen pooled prediction is the strongest aggregate H100 comparator at both budgets; the inherited full update is not yet a useful deployment choice. The next step is bounded matched validation of adaptation settings, explicitly retaining zero updates, before any formal independent test. No Reacher superiority or final-test claim follows from this pilot.

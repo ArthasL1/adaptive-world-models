@@ -1,0 +1,10 @@
+{
+  "records": 432,
+  "episode_step_predictions": 345600,
+  "nonfinite_entries": 0,
+  "matched_support_sets": 36,
+  "frozen_invariance_groups": 108,
+  "all_checkpoint_normalization_matches_source_only": true,
+  "elapsed_seconds": 101.48499999998603,
+  "interpretation": "Validation-only Reacher pipeline pilot; not independent test evidence or a control benchmark."
+}

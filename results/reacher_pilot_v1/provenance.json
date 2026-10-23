@@ -1,0 +1,1833 @@
+{
+  "created_utc": "2026-10-23T19:02:58.502623+00:00",
+  "config": {
+    "experiment": "reacher_pilot_v1",
+    "domain": "reacher",
+    "task": "easy",
+    "data": {
+      "episodes_per_environment": 12,
+      "support_episodes": 4,
+      "steps": 100,
+      "action_hold": 5,
+      "reset_mode": "official"
+    },
+    "model": {
+      "width": 64
+    },
+    "source_collection_seed": 570100101,
+    "validation_collection_seeds": [
+      580100101,
+      590100101,
+      600100101
+    ],
+    "training": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "iterations": 300,
+      "meta_batch_size": 4,
+      "support_size": 100,
+      "query_size": 64,
+      "inner_steps": 20,
+      "inner_lr": 0.1,
+      "outer_lr": 0.001,
+      "validate_every": 50,
+      "timeout_seconds": 180,
+      "pooled_batch_size": 164,
+      "nested_support": true,
+      "outer_objective": {
+        "mode": "single_step",
+        "horizon": 1
+      }
+    },
+    "checkpoint_selection": {
+      "horizon": 100,
+      "window_horizon": 100,
+      "learning_rate": 0.1,
+      "steps": 20
+    },
+    "evaluation": {
+      "validation_budget": 20,
+      "rollout_stride": 100,
+      "support_seed": 880100101,
+      "budgets": [
+        20,
+        100
+      ]
+    },
+    "adaptation": {
+      "learning_rate": 0.1,
+      "steps": 20
+    },
+    "timeout_seconds": 1200,
+    "source_tasks": [
+      {
+        "id": "rs_nominal",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rs_shoulder_0",
+        "shoulder_scale": 0.6,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rs_shoulder_1",
+        "shoulder_scale": 0.8,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rs_shoulder_2",
+        "shoulder_scale": 1.2,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rs_shoulder_3",
+        "shoulder_scale": 1.4,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rs_wrist_0",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 0.6
+      },
+      {
+        "id": "rs_wrist_1",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 0.8
+      },
+      {
+        "id": "rs_wrist_2",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 1.2
+      },
+      {
+        "id": "rs_wrist_3",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 1.4
+      }
+    ],
+    "validation_tasks": [
+      {
+        "id": "rv_single_0",
+        "group": "single",
+        "shoulder_scale": 0.7,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rv_single_1",
+        "group": "single",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 1.3
+      },
+      {
+        "id": "rv_composition_2",
+        "group": "composition",
+        "shoulder_scale": 0.75,
+        "wrist_scale": 1.25
+      },
+      {
+        "id": "rv_composition_3",
+        "group": "composition",
+        "shoulder_scale": 1.25,
+        "wrist_scale": 0.75
+      },
+      {
+        "id": "rv_ood_4",
+        "group": "ood",
+        "shoulder_scale": 0.45,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rv_ood_5",
+        "group": "ood",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 1.65
+      }
+    ]
+  },
+  "config_hash": "1c3418d8c4868435c9c2f47d4ddf184ae54c7f094e58ee491624ffc7fba9673a",
+  "data_manifest": {},
+  "git_commit": "fcfd645e88a6e18252b8c20cb057ab403e55f59e",
+  "git_dirty": false,
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "device": "cpu",
+  "cuda_available": true,
+  "dependencies": {
+    "torch": "2.7.1+cu126",
+    "numpy": "2.5.4",
+    "dm-control": "1.0.49",
+    "mujoco": "3.16.0",
+    "matplotlib": "3.11.2"
+  },
+  "interpretation": "Validation-only Reacher pipeline pilot; not independent test evidence or a control benchmark.",
+  "smoke": false,
+  "execution_settings": {
+    "experiment": "reacher_pilot_v1",
+    "domain": "reacher",
+    "task": "easy",
+    "data": {
+      "episodes_per_environment": 12,
+      "support_episodes": 4,
+      "steps": 100,
+      "action_hold": 5,
+      "reset_mode": "official"
+    },
+    "model": {
+      "width": 64
+    },
+    "source_collection_seed": 570100101,
+    "validation_collection_seeds": [
+      580100101,
+      590100101,
+      600100101
+    ],
+    "training": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "iterations": 300,
+      "meta_batch_size": 4,
+      "support_size": 100,
+      "query_size": 64,
+      "inner_steps": 20,
+      "inner_lr": 0.1,
+      "outer_lr": 0.001,
+      "validate_every": 50,
+      "timeout_seconds": 180,
+      "pooled_batch_size": 164,
+      "nested_support": true,
+      "outer_objective": {
+        "mode": "single_step",
+        "horizon": 1
+      }
+    },
+    "checkpoint_selection": {
+      "horizon": 100,
+      "window_horizon": 100,
+      "learning_rate": 0.1,
+      "steps": 20
+    },
+    "evaluation": {
+      "validation_budget": 20,
+      "rollout_stride": 100,
+      "support_seed": 880100101,
+      "budgets": [
+        20,
+        100
+      ]
+    },
+    "adaptation": {
+      "learning_rate": 0.1,
+      "steps": 20
+    },
+    "timeout_seconds": 1200,
+    "source_tasks": [
+      {
+        "id": "rs_nominal",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rs_shoulder_0",
+        "shoulder_scale": 0.6,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rs_shoulder_1",
+        "shoulder_scale": 0.8,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rs_shoulder_2",
+        "shoulder_scale": 1.2,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rs_shoulder_3",
+        "shoulder_scale": 1.4,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rs_wrist_0",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 0.6
+      },
+      {
+        "id": "rs_wrist_1",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 0.8
+      },
+      {
+        "id": "rs_wrist_2",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 1.2
+      },
+      {
+        "id": "rs_wrist_3",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 1.4
+      }
+    ],
+    "validation_tasks": [
+      {
+        "id": "rv_single_0",
+        "group": "single",
+        "shoulder_scale": 0.7,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rv_single_1",
+        "group": "single",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 1.3
+      },
+      {
+        "id": "rv_composition_2",
+        "group": "composition",
+        "shoulder_scale": 0.75,
+        "wrist_scale": 1.25
+      },
+      {
+        "id": "rv_composition_3",
+        "group": "composition",
+        "shoulder_scale": 1.25,
+        "wrist_scale": 0.75
+      },
+      {
+        "id": "rv_ood_4",
+        "group": "ood",
+        "shoulder_scale": 0.45,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rv_ood_5",
+        "group": "ood",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 1.65
+      }
+    ]
+  },
+  "code_hashes": {
+    "adaptation.py": "80c98d6f05dd40a19e624f4349513b65d478d4163c4cc9679a8c44b4f200da94",
+    "boundary.py": "1f3b57e37e71bdef9f72e8a52dc78765a2bb26386f511740b7f5c2fa43705b36",
+    "boundary_run.py": "14502c8d608e30024adfeb3ea79c805916143749506f71bf1fc888ed6bf01eae",
+    "budget_diagnostic.py": "e990b52933b8b41c1c813253d298896f831ac9e2ba6eeba9aeb29d2a6cf239d7",
+    "cli.py": "5ec0ec4526e70159369c05c3b0784d730d8699c447f10eb23e54f01b337b2a15",
+    "config.py": "cf5b81fae71a0ee39e13969c595bc05469f161a01fa3c06e089fcec695d4b42a",
+    "conservative.py": "da1d7f9606be51fa2d8825e98a661f428d240144b23d9af2076a845deae22a8b",
+    "context.py": "fbae4133bfb2f3893106332de6d4de68ffe202d095b7bf3de09337dbe66a883e",
+    "context_run.py": "e84e381d0a44e4b06650b3453df03ea0b7716fde02d6c1c82e73befc2db6776a",
+    "data.py": "0811a294bcece3e5f4e28232cdb066ba6251b86e48f65773dca8d7d257d88890",
+    "diversity.py": "b217ca65c4f8c633d4adcaa2eccbf4f7d0bb44f0a3e16f30b3ec9455328fa9b9",
+    "diversity_run.py": "a0ea9eb683d64a82dfbe97c6b56aca1b255f52a7b096f12986431caeff9948b5",
+    "environments.py": "6bbd68a96e3b7d7e622e3e97c4d5b5422f81c9fe1e87bf21d04bcb9440011368",
+    "evaluation.py": "c466221f7a73ee883a93fda4649a3d7fc4e1a8607ce0fca6bd738efa5972f875",
+    "identification.py": "5df8667443eafa286c876db5aa7349dc02a0e255b56a2f8ffb29853bd13a5e21",
+    "identification_run.py": "35a6a349a135ceed7778848a1b3f67af620cfdeb15fcb836dfb2ac402977666d",
+    "models.py": "0cd388f912921b73d80709ee7ed09d3ae776078aa1776ab3cdfc56745b0fbfbd",
+    "plotting.py": "edbde6d8409b218cd48f0abd51ed6529f3931ee2cf4c4f8f30bad35b1c88e980",
+    "reacher_pilot.py": "d2549f94586b24077e5291913459fda03b7a619248401ab7a2326ae8a05ec6ca",
+    "replication.py": "c4b50ed6f91af3b50938be6cd5aa388b14f122fb1c62f5fcd961f86e575352aa",
+    "revalidation.py": "f73be8ae04853d265309f0f134cce230db0564651fc1f92ab2f02af532dccaf9",
+    "sinusoid.py": "2cfa806fa54e1fe7e3f391afebbc31fab8d03cf83e30dd07f72d41d6f650494a",
+    "stability.py": "46a908c912b180362190f1c1c71ff7e7a884668dbbd1c5c2d82a267d22c3c70f",
+    "training.py": "291e251e9372af785433df422b0dda3e065b7b0d975e4663c7c92dddac2c2c30",
+    "__init__.py": "f648ddd2bb1aded127082e5b3f85c62749b4fe03a8a397363dd996dca531ba87"
+  },
+  "cartpole_checkpoint_lock": {
+    "tasks9_tasks25": {
+      "tasks25/seed_0/maml.pt": "0629fd1ea9b9aa5d1fe914a8dc91454eba720b2f3ce8e2baa81569b8b61d3f1d",
+      "tasks25/seed_0/pretrained.pt": "d2fe671fc33eb93822a4de9f70fd129a80b6bb992cf83e16dc4639b0f08338a2",
+      "tasks25/seed_0/random_init.pt": "c54791fa9d4b18dae361b1a37bfc1162e3cbf22e0a51868679a595b7466b9ebd",
+      "tasks25/seed_1/maml.pt": "9a14c0d693fa3802e156554c2ebad8d9a16617e4d326bd161e5bc4d1e43793e3",
+      "tasks25/seed_1/pretrained.pt": "af04407fc77a084ed8a3cb12bebe76ac42c3b9cf8d5665d8f83201462959f438",
+      "tasks25/seed_1/random_init.pt": "7dee8e75747340b2b366fc179d9a9278b5edd13eed39423380b478f40d0a4884",
+      "tasks25/seed_2/maml.pt": "105780e6264bbed1422f894b58092524bc750cb2585caad041839b3cd1b780df",
+      "tasks25/seed_2/pretrained.pt": "054db04e9a95ffd9341e280270e9eb0092a7349e36a4b06bf98beafc6a686a9c",
+      "tasks25/seed_2/random_init.pt": "a2870c628a0902b8c0854c4b33199ba72fa1ac8e9dff5352a62e09b8b527ec95",
+      "tasks9/seed_0/maml.pt": "193f7d429670111fbb93a42ae99449ed51ea1b1f23fc4a76154d2a71a1eea94d",
+      "tasks9/seed_0/pretrained.pt": "380ac97776a8c2df1ffb2d1110761dee4a5a984deecaff3cde4dba1f0bc5cebf",
+      "tasks9/seed_0/random_init.pt": "c54791fa9d4b18dae361b1a37bfc1162e3cbf22e0a51868679a595b7466b9ebd",
+      "tasks9/seed_1/maml.pt": "3c1fc8bcfb379214b4dd9b8d42106fc3eac644958019af452dcdce8136d04780",
+      "tasks9/seed_1/pretrained.pt": "3fa6e139b21cac5248b51cb0ca5423a45a66dc56f03a6b5debb6b1dab9e1c232",
+      "tasks9/seed_1/random_init.pt": "7dee8e75747340b2b366fc179d9a9278b5edd13eed39423380b478f40d0a4884",
+      "tasks9/seed_2/maml.pt": "d9bd56e8e311882de773463d452373fa23e2d14da49dca69226f1888c2c26485",
+      "tasks9/seed_2/pretrained.pt": "b155aeb0070429658eda02ffd8051d8fd4c6437689a032d8b09cbc5ec1492906",
+      "tasks9/seed_2/random_init.pt": "a2870c628a0902b8c0854c4b33199ba72fa1ac8e9dff5352a62e09b8b527ec95"
+    },
+    "tasks17": {
+      "tasks17/seed_0/maml.pt": "c73f9f14acb2454a4ab065c92ca49da8adc7e8252cd843afb56c1a1388b623d1",
+      "tasks17/seed_0/pretrained.pt": "d3bdbb3501bbfa16c05a7e41bb5b9129f99ee08ef53ac8a684370f5c5ceacfeb",
+      "tasks17/seed_0/random_init.pt": "c54791fa9d4b18dae361b1a37bfc1162e3cbf22e0a51868679a595b7466b9ebd",
+      "tasks17/seed_1/maml.pt": "88cf72865b0a18aa86dd16538d5503d00996e22e6e97ef677b066ca4e230a6e3",
+      "tasks17/seed_1/pretrained.pt": "17dbf23d365898d896aa1ebe69d13548829baf5229e0def7c2bd53a3856bb96b",
+      "tasks17/seed_1/random_init.pt": "7dee8e75747340b2b366fc179d9a9278b5edd13eed39423380b478f40d0a4884",
+      "tasks17/seed_2/maml.pt": "a872fb85398e474d5cc6ad2bfbe7dc9508c4fbb3a30d02ef170735bce082b032",
+      "tasks17/seed_2/pretrained.pt": "7b582ac455e4108b25668e81cb573d9a27f87240ea43a60a62986ac6228c068f",
+      "tasks17/seed_2/random_init.pt": "a2870c628a0902b8c0854c4b33199ba72fa1ac8e9dff5352a62e09b8b527ec95"
+    },
+    "boundary_protocol_hash": "6a8eb2c55e83ac5efb8dbb62febaa55f8743f141bb6e4b31dcaadb6350b770d5",
+    "boundary_selection_sha256": "3a91e3a5d28599d3a2014781f9f75aa5fb393eb0bbc473a82adbf26d84a7df0a"
+  },
+  "status": "completed",
+  "manifests": [
+    {
+      "domain": "reacher",
+      "task": "easy",
+      "schema_version": 1,
+      "collection_seed": 570100101,
+      "state_names": [
+        "shoulder_cos",
+        "shoulder_sin",
+        "wrist_cos",
+        "wrist_sin",
+        "shoulder_velocity",
+        "wrist_velocity"
+      ],
+      "support_episodes": 4,
+      "reset": "official",
+      "target_geometry": "Official randomized goal, excluded from joint dynamics state",
+      "historical_data": {
+        "data/cartpole_conservative_smoke_v1/validation/collection_0/manifest.json": "0b5184e0af9832b6e9ea27e8ba49dbf6250de13eb0511506fb1a187d1f4cb7ba",
+        "data/cartpole_conservative_smoke_v1/validation/collection_1/manifest.json": "896969098185494fef0bf1c428c7ec3439b7a9b57ee16c5f1de7b2b9e2ea68b8",
+        "data/cartpole_conservative_v1/test/collection_0/manifest.json": "daa831c0bee7e2d1d712d7e88b9e90df5018b32e4025e8a9bd1b0488463cab13",
+        "data/cartpole_conservative_v1/test/collection_1/manifest.json": "c28f2f1b6c4f3baf994d9d9ce4b11cafa22a2fd0768899bacda51503127cc0bb",
+        "data/cartpole_conservative_v1/test/collection_2/manifest.json": "e744cf04f993e619c981e24378518780832ac08bf6daf06ae61d116a03a8fba5",
+        "data/cartpole_conservative_v1/validation/collection_0/manifest.json": "8080a193291b677c099d31213366e6baecdfb1dc9486eabe9d3710ae2fb7b610",
+        "data/cartpole_conservative_v1/validation/collection_1/manifest.json": "77129fab4b04e29a7cdc19a7e0a15a4df5054ddf19a4774c31fea566b92f4a25",
+        "data/cartpole_conservative_v1/validation/collection_2/manifest.json": "7ff4072754b3b7b4f45673d6ab58535745f0507d50126ab62d57ec11a3b93d8c",
+        "data/cartpole_context_smoke_v1/validation/manifest.json": "b1d4dee0e23c21e765be73107887a900bb94cee2faa71f3c22a1a4c55efb5941",
+        "data/cartpole_context_v1/test/manifest.json": "afda1a74e4bc91be6a12fa42c5b343d73ec68064b47bb132ef883d97310c6099",
+        "data/cartpole_context_v1/validation/manifest.json": "1cbe8da7f77bad0998bc99c4d6387e1fb89680f852a168707893ca284931fdef",
+        "data/cartpole_coverage_v2/manifest.json": "560d88709b8795b75b0b0893303aca0e65c494d165a98b0fdf5c1047fad6f4c4",
+        "data/cartpole_diversity_smoke_v1/source/tasks25/manifest.json": "dffedbe9874630acbda04cb3ed989a75803c46f789a920610df3ddbaf80db7cf",
+        "data/cartpole_diversity_smoke_v1/source/tasks9/manifest.json": "43fb3d3e2abfa597e8b2260095470d01a6b0114b1837df0c98351c4437ae358e",
+        "data/cartpole_diversity_smoke_v1/validation/manifest.json": "c3a79f4b4517e78adb3e188c0956dc7ac539009454e7132d834a61ea2bda5527",
+        "data/cartpole_diversity_v1/source/tasks25/manifest.json": "5667adaff6f3f5d9eeec56ab1d5520b552ce405e4988f51c66f68558bfd3b58e",
+        "data/cartpole_diversity_v1/source/tasks9/manifest.json": "ee59932320d3378f02d2f8cda8ed9e606e675e51ffe0b38f9991102d11d18a73",
+        "data/cartpole_diversity_v1/test/manifest.json": "5d6ef379be31cc009e03b60128db34abc78eb48d6285f6776d89601719fb7031",
+        "data/cartpole_diversity_v1/validation/manifest.json": "68e717cf2fd087664e1b06780cd7e9c42d87dec97bbdca72c012a0e656d649ca",
+        "data/cartpole_identification_smoke_v1/manifest.json": "0f12fab7102932c0fc12f13c0fba58e029743667d7eac438c76795e7fd31e6f3",
+        "data/cartpole_identification_v1/manifest.json": "634df4c4f47269de704c4c31c9ea6fb776257eb08eb63d07e97916cd2bffc64c",
+        "data/cartpole_official_3seeds/manifest.json": "5528643c40269c0f73a03be566d7881ed6e7e369380b20ec98628a1de22312a8",
+        "data/cartpole_pilot_v1/manifest.json": "b3204d9a2012f91f2e68c9b4722fca88470561f66bbdc4f0ca05cbb9bdb4887c",
+        "data/cartpole_replication_smoke_v1/collection_0/manifest.json": "4cfa006e76fded38d07dc1662a0c51bca70bfc49bce397455ccf55513eed53d4",
+        "data/cartpole_replication_smoke_v2/collection_0/manifest.json": "d9b1518e057ec9252c8432fb9efe4dbef8aad562e75dfaa87e3bba4d2d49845e",
+        "data/cartpole_replication_smoke_v2/collection_1/manifest.json": "e191d8d999c319f7bf7a79bf4bc4be9d07abe3335d6f009c4d9ac7bbc25d37b9",
+        "data/cartpole_replication_v1/collection_0/manifest.json": "e87c0135deb7a78a4f50059a8072e03dc33b7ff07b6fb5c64e119fc6ce138811",
+        "data/cartpole_replication_v1/collection_1/manifest.json": "d7f9190b03c5086e4938addb0c20c637db4d05d22729c49cc7eca08bd91eec45",
+        "data/cartpole_replication_v1/collection_2/manifest.json": "d6bf64f440858bceb60a1f88a8484ad35b24c73637367789d27c030591de4552",
+        "data/cartpole_revalidation_smoke_v1/validation/manifest.json": "b78b900ebcc80ceee531363964da0bea15ab4fa3426c252711f6dfe458b17bc1",
+        "data/cartpole_revalidation_smoke_v2/validation/manifest.json": "ae3119928cb1db70781834fca8f0acdd429d65b747dc5520174c34eb6cdfe7c5",
+        "data/cartpole_revalidation_v1/test/manifest.json": "12a41ad7f228de19b4d2bfbb29ae121685a08addefc0a222a88929b2603b98e8",
+        "data/cartpole_revalidation_v1/validation/manifest.json": "9d8fa822a08d03cfd20ee9f3776428bae671cf7947f789f0e61ab4ca0bf110e4",
+        "data/reacher_pilot_smoke_v1/source/manifest_reacher.json": "938697627ea482420b88f94a6ef037f16b7cc5d787f9565f79d668eacad5caa1",
+        "data/reacher_pilot_smoke_v1/validation_0/manifest_reacher.json": "bfe7ab9ba00cbcabce22c9eb240372d67a2120164afbdb42e590b51ca6dfcc5b"
+      },
+      "files": [
+        {
+          "id": "rs_nominal",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.0,
+          "sha256": "a572b8b1de06247894c8077467e86cb95a4cefcecac3ff691b5ba58baffa8eae",
+          "path": "rs_nominal.npz",
+          "episode_seeds": [
+            570100101,
+            570100102,
+            570100103,
+            570100104,
+            570100105,
+            570100106,
+            570100107,
+            570100108,
+            570100109,
+            570100110,
+            570100111,
+            570100112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999977350234985,
+            -0.9999998807907104,
+            -0.9768038988113403,
+            -0.9999997019767761,
+            -4.536799907684326,
+            -4.927204608917236
+          ],
+          "state_max": [
+            0.999999463558197,
+            0.9999999403953552,
+            0.9999977946281433,
+            0.999995231628418,
+            4.243034839630127,
+            5.645056247711182
+          ]
+        },
+        {
+          "id": "rs_shoulder_0",
+          "shoulder_scale": 0.6,
+          "wrist_scale": 1.0,
+          "sha256": "7a70ac3fcaa93f4fd36c016a84c9b826a283e74c819b809c797db86fa0c2847d",
+          "path": "rs_shoulder_0.npz",
+          "episode_seeds": [
+            570110101,
+            570110102,
+            570110103,
+            570110104,
+            570110105,
+            570110106,
+            570110107,
+            570110108,
+            570110109,
+            570110110,
+            570110111,
+            570110112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9136660695075989,
+            -0.9999986290931702,
+            -0.9698920249938965,
+            -0.9999994039535522,
+            -2.789750814437866,
+            -4.707138538360596
+          ],
+          "state_max": [
+            0.9999969005584717,
+            0.9999998807907104,
+            0.9999986886978149,
+            0.9999988079071045,
+            2.876589775085449,
+            5.09857177734375
+          ]
+        },
+        {
+          "id": "rs_shoulder_1",
+          "shoulder_scale": 0.8,
+          "wrist_scale": 1.0,
+          "sha256": "af9f55f5eac4f9227d2eef943d3f06249f4d70135a8607753aa5f234244c5f6d",
+          "path": "rs_shoulder_1.npz",
+          "episode_seeds": [
+            570120101,
+            570120102,
+            570120103,
+            570120104,
+            570120105,
+            570120106,
+            570120107,
+            570120108,
+            570120109,
+            570120110,
+            570120111,
+            570120112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9902704358100891,
+            -0.9998958706855774,
+            -0.9741401076316833,
+            -0.9999996423721313,
+            -4.153777599334717,
+            -4.983675003051758
+          ],
+          "state_max": [
+            0.9999964833259583,
+            1.0,
+            0.9999314546585083,
+            0.9999814033508301,
+            3.641029119491577,
+            5.287524700164795
+          ]
+        },
+        {
+          "id": "rs_shoulder_2",
+          "shoulder_scale": 1.2,
+          "wrist_scale": 1.0,
+          "sha256": "d7adc41a289dcf815e3ef22397daf9b80c6909ce00663df4af34a0088bd25e41",
+          "path": "rs_shoulder_2.npz",
+          "episode_seeds": [
+            570130101,
+            570130102,
+            570130103,
+            570130104,
+            570130105,
+            570130106,
+            570130107,
+            570130108,
+            570130109,
+            570130110,
+            570130111,
+            570130112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999997615814209,
+            -0.9999685883522034,
+            -0.9707745909690857,
+            -0.999999463558197,
+            -5.545055389404297,
+            -5.482227802276611
+          ],
+          "state_max": [
+            0.9999998807907104,
+            0.999997079372406,
+            1.0,
+            0.9999995827674866,
+            5.798779010772705,
+            5.480865955352783
+          ]
+        },
+        {
+          "id": "rs_shoulder_3",
+          "shoulder_scale": 1.4,
+          "wrist_scale": 1.0,
+          "sha256": "e8811478b64af7149793da47f6de0363090df812248f23c2f6f17d3fabe60398",
+          "path": "rs_shoulder_3.npz",
+          "episode_seeds": [
+            570140101,
+            570140102,
+            570140103,
+            570140104,
+            570140105,
+            570140106,
+            570140107,
+            570140108,
+            570140109,
+            570140110,
+            570140111,
+            570140112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999980926513672,
+            -0.9999998211860657,
+            -0.964863657951355,
+            -0.9999991059303284,
+            -5.888343811035156,
+            -5.516868591308594
+          ],
+          "state_max": [
+            0.9999842643737793,
+            0.9999984502792358,
+            0.9999994039535522,
+            0.9999637603759766,
+            6.062616348266602,
+            5.611841678619385
+          ]
+        },
+        {
+          "id": "rs_wrist_0",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 0.6,
+          "sha256": "cc5aa08c39457e726ced9af4198cc0409bdf188829aa4e4c548abf09ad1534b0",
+          "path": "rs_wrist_0.npz",
+          "episode_seeds": [
+            570150101,
+            570150102,
+            570150103,
+            570150104,
+            570150105,
+            570150106,
+            570150107,
+            570150108,
+            570150109,
+            570150110,
+            570150111,
+            570150112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999995827674866,
+            -0.9999788403511047,
+            -0.9637254476547241,
+            -0.9999915957450867,
+            -4.5545525550842285,
+            -3.2419216632843018
+          ],
+          "state_max": [
+            0.9999997615814209,
+            0.9999995231628418,
+            0.999997079372406,
+            0.9999998211860657,
+            4.252470970153809,
+            3.2127573490142822
+          ]
+        },
+        {
+          "id": "rs_wrist_1",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 0.8,
+          "sha256": "d27a29301bb14847f029139ecb887f880439e67f4f67d786696d18f16e601d32",
+          "path": "rs_wrist_1.npz",
+          "episode_seeds": [
+            570160101,
+            570160102,
+            570160103,
+            570160104,
+            570160105,
+            570160106,
+            570160107,
+            570160108,
+            570160109,
+            570160110,
+            570160111,
+            570160112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.999988317489624,
+            -0.9999958872795105,
+            -0.9619794487953186,
+            -0.9999945163726807,
+            -4.067926406860352,
+            -4.710390090942383
+          ],
+          "state_max": [
+            0.9999924898147583,
+            0.9999896287918091,
+            0.999965488910675,
+            0.9999315142631531,
+            4.043409824371338,
+            4.208963871002197
+          ]
+        },
+        {
+          "id": "rs_wrist_2",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.2,
+          "sha256": "72aa2398db452d4807fabe23e632606d44b0309478acec9b6ae16d060cddaa3f",
+          "path": "rs_wrist_2.npz",
+          "episode_seeds": [
+            570170101,
+            570170102,
+            570170103,
+            570170104,
+            570170105,
+            570170106,
+            570170107,
+            570170108,
+            570170109,
+            570170110,
+            570170111,
+            570170112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999974370002747,
+            -0.9999967217445374,
+            -0.9743899703025818,
+            -0.9999999403953552,
+            -4.397270679473877,
+            -6.928187847137451
+          ],
+          "state_max": [
+            0.9999977946281433,
+            0.9999730587005615,
+            0.9999992251396179,
+            0.9999942779541016,
+            4.321656703948975,
+            6.364630222320557
+          ]
+        },
+        {
+          "id": "rs_wrist_3",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.4,
+          "sha256": "29350fe327295efb6c9dfef735d44d8c2a5ed2d46cd7f78ae8defa6436682359",
+          "path": "rs_wrist_3.npz",
+          "episode_seeds": [
+            570180101,
+            570180102,
+            570180103,
+            570180104,
+            570180105,
+            570180106,
+            570180107,
+            570180108,
+            570180109,
+            570180110,
+            570180111,
+            570180112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999992847442627,
+            -0.9998717904090881,
+            -0.976525068283081,
+            -0.9999876618385315,
+            -4.776392459869385,
+            -6.837944984436035
+          ],
+          "state_max": [
+            0.9999992847442627,
+            0.9999666810035706,
+            0.9999964237213135,
+            1.0,
+            4.226233959197998,
+            7.207828521728516
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "reacher",
+      "task": "easy",
+      "schema_version": 1,
+      "collection_seed": 580100101,
+      "state_names": [
+        "shoulder_cos",
+        "shoulder_sin",
+        "wrist_cos",
+        "wrist_sin",
+        "shoulder_velocity",
+        "wrist_velocity"
+      ],
+      "support_episodes": 4,
+      "reset": "official",
+      "target_geometry": "Official randomized goal, excluded from joint dynamics state",
+      "historical_data": {
+        "data/cartpole_conservative_smoke_v1/validation/collection_0/manifest.json": "0b5184e0af9832b6e9ea27e8ba49dbf6250de13eb0511506fb1a187d1f4cb7ba",
+        "data/cartpole_conservative_smoke_v1/validation/collection_1/manifest.json": "896969098185494fef0bf1c428c7ec3439b7a9b57ee16c5f1de7b2b9e2ea68b8",
+        "data/cartpole_conservative_v1/test/collection_0/manifest.json": "daa831c0bee7e2d1d712d7e88b9e90df5018b32e4025e8a9bd1b0488463cab13",
+        "data/cartpole_conservative_v1/test/collection_1/manifest.json": "c28f2f1b6c4f3baf994d9d9ce4b11cafa22a2fd0768899bacda51503127cc0bb",
+        "data/cartpole_conservative_v1/test/collection_2/manifest.json": "e744cf04f993e619c981e24378518780832ac08bf6daf06ae61d116a03a8fba5",
+        "data/cartpole_conservative_v1/validation/collection_0/manifest.json": "8080a193291b677c099d31213366e6baecdfb1dc9486eabe9d3710ae2fb7b610",
+        "data/cartpole_conservative_v1/validation/collection_1/manifest.json": "77129fab4b04e29a7cdc19a7e0a15a4df5054ddf19a4774c31fea566b92f4a25",
+        "data/cartpole_conservative_v1/validation/collection_2/manifest.json": "7ff4072754b3b7b4f45673d6ab58535745f0507d50126ab62d57ec11a3b93d8c",
+        "data/cartpole_context_smoke_v1/validation/manifest.json": "b1d4dee0e23c21e765be73107887a900bb94cee2faa71f3c22a1a4c55efb5941",
+        "data/cartpole_context_v1/test/manifest.json": "afda1a74e4bc91be6a12fa42c5b343d73ec68064b47bb132ef883d97310c6099",
+        "data/cartpole_context_v1/validation/manifest.json": "1cbe8da7f77bad0998bc99c4d6387e1fb89680f852a168707893ca284931fdef",
+        "data/cartpole_coverage_v2/manifest.json": "560d88709b8795b75b0b0893303aca0e65c494d165a98b0fdf5c1047fad6f4c4",
+        "data/cartpole_diversity_smoke_v1/source/tasks25/manifest.json": "dffedbe9874630acbda04cb3ed989a75803c46f789a920610df3ddbaf80db7cf",
+        "data/cartpole_diversity_smoke_v1/source/tasks9/manifest.json": "43fb3d3e2abfa597e8b2260095470d01a6b0114b1837df0c98351c4437ae358e",
+        "data/cartpole_diversity_smoke_v1/validation/manifest.json": "c3a79f4b4517e78adb3e188c0956dc7ac539009454e7132d834a61ea2bda5527",
+        "data/cartpole_diversity_v1/source/tasks25/manifest.json": "5667adaff6f3f5d9eeec56ab1d5520b552ce405e4988f51c66f68558bfd3b58e",
+        "data/cartpole_diversity_v1/source/tasks9/manifest.json": "ee59932320d3378f02d2f8cda8ed9e606e675e51ffe0b38f9991102d11d18a73",
+        "data/cartpole_diversity_v1/test/manifest.json": "5d6ef379be31cc009e03b60128db34abc78eb48d6285f6776d89601719fb7031",
+        "data/cartpole_diversity_v1/validation/manifest.json": "68e717cf2fd087664e1b06780cd7e9c42d87dec97bbdca72c012a0e656d649ca",
+        "data/cartpole_identification_smoke_v1/manifest.json": "0f12fab7102932c0fc12f13c0fba58e029743667d7eac438c76795e7fd31e6f3",
+        "data/cartpole_identification_v1/manifest.json": "634df4c4f47269de704c4c31c9ea6fb776257eb08eb63d07e97916cd2bffc64c",
+        "data/cartpole_official_3seeds/manifest.json": "5528643c40269c0f73a03be566d7881ed6e7e369380b20ec98628a1de22312a8",
+        "data/cartpole_pilot_v1/manifest.json": "b3204d9a2012f91f2e68c9b4722fca88470561f66bbdc4f0ca05cbb9bdb4887c",
+        "data/cartpole_replication_smoke_v1/collection_0/manifest.json": "4cfa006e76fded38d07dc1662a0c51bca70bfc49bce397455ccf55513eed53d4",
+        "data/cartpole_replication_smoke_v2/collection_0/manifest.json": "d9b1518e057ec9252c8432fb9efe4dbef8aad562e75dfaa87e3bba4d2d49845e",
+        "data/cartpole_replication_smoke_v2/collection_1/manifest.json": "e191d8d999c319f7bf7a79bf4bc4be9d07abe3335d6f009c4d9ac7bbc25d37b9",
+        "data/cartpole_replication_v1/collection_0/manifest.json": "e87c0135deb7a78a4f50059a8072e03dc33b7ff07b6fb5c64e119fc6ce138811",
+        "data/cartpole_replication_v1/collection_1/manifest.json": "d7f9190b03c5086e4938addb0c20c637db4d05d22729c49cc7eca08bd91eec45",
+        "data/cartpole_replication_v1/collection_2/manifest.json": "d6bf64f440858bceb60a1f88a8484ad35b24c73637367789d27c030591de4552",
+        "data/cartpole_revalidation_smoke_v1/validation/manifest.json": "b78b900ebcc80ceee531363964da0bea15ab4fa3426c252711f6dfe458b17bc1",
+        "data/cartpole_revalidation_smoke_v2/validation/manifest.json": "ae3119928cb1db70781834fca8f0acdd429d65b747dc5520174c34eb6cdfe7c5",
+        "data/cartpole_revalidation_v1/test/manifest.json": "12a41ad7f228de19b4d2bfbb29ae121685a08addefc0a222a88929b2603b98e8",
+        "data/cartpole_revalidation_v1/validation/manifest.json": "9d8fa822a08d03cfd20ee9f3776428bae671cf7947f789f0e61ab4ca0bf110e4",
+        "data/reacher_pilot_smoke_v1/source/manifest_reacher.json": "938697627ea482420b88f94a6ef037f16b7cc5d787f9565f79d668eacad5caa1",
+        "data/reacher_pilot_smoke_v1/validation_0/manifest_reacher.json": "bfe7ab9ba00cbcabce22c9eb240372d67a2120164afbdb42e590b51ca6dfcc5b",
+        "data/reacher_pilot_v1/source/manifest_reacher.json": "1f1f13c96f85d079236a4f387a85dbcac3aaa7c3034f25162ffb69f1a3df9f7d"
+      },
+      "files": [
+        {
+          "id": "rv_single_0",
+          "group": "single",
+          "shoulder_scale": 0.7,
+          "wrist_scale": 1.0,
+          "sha256": "575ae2c2f10ce677dc61bdd5aea9204100d81507972eabf048cff65b52bb8602",
+          "path": "rv_single_0.npz",
+          "episode_seeds": [
+            580100101,
+            580100102,
+            580100103,
+            580100104,
+            580100105,
+            580100106,
+            580100107,
+            580100108,
+            580100109,
+            580100110,
+            580100111,
+            580100112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999991655349731,
+            -0.999999463558197,
+            -0.9703122973442078,
+            -0.9999982118606567,
+            -3.1647822856903076,
+            -4.9027180671691895
+          ],
+          "state_max": [
+            0.9999970197677612,
+            0.9999935626983643,
+            0.9999999403953552,
+            0.9999992847442627,
+            3.092707872390747,
+            5.136634826660156
+          ]
+        },
+        {
+          "id": "rv_single_1",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.3,
+          "sha256": "c52be11ef3feda68f271e14ab0926bf473be2fa6a78b5816e596a122318604e7",
+          "path": "rv_single_1.npz",
+          "episode_seeds": [
+            580110101,
+            580110102,
+            580110103,
+            580110104,
+            580110105,
+            580110106,
+            580110107,
+            580110108,
+            580110109,
+            580110110,
+            580110111,
+            580110112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999999403953552,
+            -0.999903678894043,
+            -0.9826109409332275,
+            -0.9999994039535522,
+            -4.4892258644104,
+            -6.440014362335205
+          ],
+          "state_max": [
+            0.9997908473014832,
+            0.9999970197677612,
+            0.9999993443489075,
+            0.9999973773956299,
+            4.520341873168945,
+            6.685623645782471
+          ]
+        },
+        {
+          "id": "rv_composition_2",
+          "group": "composition",
+          "shoulder_scale": 0.75,
+          "wrist_scale": 1.25,
+          "sha256": "6c8ccba7e1a5e2b53d8d316eb11a23cd69435e0dd61117be494638ef39d929bf",
+          "path": "rv_composition_2.npz",
+          "episode_seeds": [
+            580120101,
+            580120102,
+            580120103,
+            580120104,
+            580120105,
+            580120106,
+            580120107,
+            580120108,
+            580120109,
+            580120110,
+            580120111,
+            580120112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9998540878295898,
+            -0.9995427131652832,
+            -0.9839265942573547,
+            -0.9999933838844299,
+            -3.4887659549713135,
+            -6.112293243408203
+          ],
+          "state_max": [
+            1.0,
+            0.999999463558197,
+            0.999974250793457,
+            0.9999988675117493,
+            3.489583969116211,
+            6.295966148376465
+          ]
+        },
+        {
+          "id": "rv_composition_3",
+          "group": "composition",
+          "shoulder_scale": 1.25,
+          "wrist_scale": 0.75,
+          "sha256": "721087a245c1b873dbc089c986bcaf4743b4fa73493c5fda8f5e58ebf5d415bc",
+          "path": "rv_composition_3.npz",
+          "episode_seeds": [
+            580130101,
+            580130102,
+            580130103,
+            580130104,
+            580130105,
+            580130106,
+            580130107,
+            580130108,
+            580130109,
+            580130110,
+            580130111,
+            580130112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -1.0,
+            -0.9999794363975525,
+            -0.9623708724975586,
+            -0.9999822378158569,
+            -5.988408088684082,
+            -3.801269292831421
+          ],
+          "state_max": [
+            0.9999682903289795,
+            0.9999979138374329,
+            0.9999985694885254,
+            0.9999972581863403,
+            5.408907413482666,
+            4.331197738647461
+          ]
+        },
+        {
+          "id": "rv_ood_4",
+          "group": "ood",
+          "shoulder_scale": 0.45,
+          "wrist_scale": 1.0,
+          "sha256": "b6f2b4d77458ca16a6e8a7bb6970e935dc64351f94e4d27d5773e4ab3a1c29ed",
+          "path": "rv_ood_4.npz",
+          "episode_seeds": [
+            580140101,
+            580140102,
+            580140103,
+            580140104,
+            580140105,
+            580140106,
+            580140107,
+            580140108,
+            580140109,
+            580140110,
+            580140111,
+            580140112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -1.0,
+            -0.9998749494552612,
+            -0.9710679650306702,
+            -0.9999996423721313,
+            -2.1145660877227783,
+            -5.081271171569824
+          ],
+          "state_max": [
+            1.0,
+            0.9999991655349731,
+            0.9999996423721313,
+            0.9999991655349731,
+            2.1593916416168213,
+            5.042816162109375
+          ]
+        },
+        {
+          "id": "rv_ood_5",
+          "group": "ood",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.65,
+          "sha256": "e0d755997df95ea96507da1ee74112eb40905f1c9658b82027b1f56d1bf301da",
+          "path": "rv_ood_5.npz",
+          "episode_seeds": [
+            580150101,
+            580150102,
+            580150103,
+            580150104,
+            580150105,
+            580150106,
+            580150107,
+            580150108,
+            580150109,
+            580150110,
+            580150111,
+            580150112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9998561143875122,
+            -0.9999987483024597,
+            -0.9892272353172302,
+            -0.9999974370002747,
+            -4.1620707511901855,
+            -8.243635177612305
+          ],
+          "state_max": [
+            0.9999995827674866,
+            0.9999927878379822,
+            0.9999990463256836,
+            1.0,
+            4.4714484214782715,
+            8.575727462768555
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "reacher",
+      "task": "easy",
+      "schema_version": 1,
+      "collection_seed": 590100101,
+      "state_names": [
+        "shoulder_cos",
+        "shoulder_sin",
+        "wrist_cos",
+        "wrist_sin",
+        "shoulder_velocity",
+        "wrist_velocity"
+      ],
+      "support_episodes": 4,
+      "reset": "official",
+      "target_geometry": "Official randomized goal, excluded from joint dynamics state",
+      "historical_data": {
+        "data/cartpole_conservative_smoke_v1/validation/collection_0/manifest.json": "0b5184e0af9832b6e9ea27e8ba49dbf6250de13eb0511506fb1a187d1f4cb7ba",
+        "data/cartpole_conservative_smoke_v1/validation/collection_1/manifest.json": "896969098185494fef0bf1c428c7ec3439b7a9b57ee16c5f1de7b2b9e2ea68b8",
+        "data/cartpole_conservative_v1/test/collection_0/manifest.json": "daa831c0bee7e2d1d712d7e88b9e90df5018b32e4025e8a9bd1b0488463cab13",
+        "data/cartpole_conservative_v1/test/collection_1/manifest.json": "c28f2f1b6c4f3baf994d9d9ce4b11cafa22a2fd0768899bacda51503127cc0bb",
+        "data/cartpole_conservative_v1/test/collection_2/manifest.json": "e744cf04f993e619c981e24378518780832ac08bf6daf06ae61d116a03a8fba5",
+        "data/cartpole_conservative_v1/validation/collection_0/manifest.json": "8080a193291b677c099d31213366e6baecdfb1dc9486eabe9d3710ae2fb7b610",
+        "data/cartpole_conservative_v1/validation/collection_1/manifest.json": "77129fab4b04e29a7cdc19a7e0a15a4df5054ddf19a4774c31fea566b92f4a25",
+        "data/cartpole_conservative_v1/validation/collection_2/manifest.json": "7ff4072754b3b7b4f45673d6ab58535745f0507d50126ab62d57ec11a3b93d8c",
+        "data/cartpole_context_smoke_v1/validation/manifest.json": "b1d4dee0e23c21e765be73107887a900bb94cee2faa71f3c22a1a4c55efb5941",
+        "data/cartpole_context_v1/test/manifest.json": "afda1a74e4bc91be6a12fa42c5b343d73ec68064b47bb132ef883d97310c6099",
+        "data/cartpole_context_v1/validation/manifest.json": "1cbe8da7f77bad0998bc99c4d6387e1fb89680f852a168707893ca284931fdef",
+        "data/cartpole_coverage_v2/manifest.json": "560d88709b8795b75b0b0893303aca0e65c494d165a98b0fdf5c1047fad6f4c4",
+        "data/cartpole_diversity_smoke_v1/source/tasks25/manifest.json": "dffedbe9874630acbda04cb3ed989a75803c46f789a920610df3ddbaf80db7cf",
+        "data/cartpole_diversity_smoke_v1/source/tasks9/manifest.json": "43fb3d3e2abfa597e8b2260095470d01a6b0114b1837df0c98351c4437ae358e",
+        "data/cartpole_diversity_smoke_v1/validation/manifest.json": "c3a79f4b4517e78adb3e188c0956dc7ac539009454e7132d834a61ea2bda5527",
+        "data/cartpole_diversity_v1/source/tasks25/manifest.json": "5667adaff6f3f5d9eeec56ab1d5520b552ce405e4988f51c66f68558bfd3b58e",
+        "data/cartpole_diversity_v1/source/tasks9/manifest.json": "ee59932320d3378f02d2f8cda8ed9e606e675e51ffe0b38f9991102d11d18a73",
+        "data/cartpole_diversity_v1/test/manifest.json": "5d6ef379be31cc009e03b60128db34abc78eb48d6285f6776d89601719fb7031",
+        "data/cartpole_diversity_v1/validation/manifest.json": "68e717cf2fd087664e1b06780cd7e9c42d87dec97bbdca72c012a0e656d649ca",
+        "data/cartpole_identification_smoke_v1/manifest.json": "0f12fab7102932c0fc12f13c0fba58e029743667d7eac438c76795e7fd31e6f3",
+        "data/cartpole_identification_v1/manifest.json": "634df4c4f47269de704c4c31c9ea6fb776257eb08eb63d07e97916cd2bffc64c",
+        "data/cartpole_official_3seeds/manifest.json": "5528643c40269c0f73a03be566d7881ed6e7e369380b20ec98628a1de22312a8",
+        "data/cartpole_pilot_v1/manifest.json": "b3204d9a2012f91f2e68c9b4722fca88470561f66bbdc4f0ca05cbb9bdb4887c",
+        "data/cartpole_replication_smoke_v1/collection_0/manifest.json": "4cfa006e76fded38d07dc1662a0c51bca70bfc49bce397455ccf55513eed53d4",
+        "data/cartpole_replication_smoke_v2/collection_0/manifest.json": "d9b1518e057ec9252c8432fb9efe4dbef8aad562e75dfaa87e3bba4d2d49845e",
+        "data/cartpole_replication_smoke_v2/collection_1/manifest.json": "e191d8d999c319f7bf7a79bf4bc4be9d07abe3335d6f009c4d9ac7bbc25d37b9",
+        "data/cartpole_replication_v1/collection_0/manifest.json": "e87c0135deb7a78a4f50059a8072e03dc33b7ff07b6fb5c64e119fc6ce138811",
+        "data/cartpole_replication_v1/collection_1/manifest.json": "d7f9190b03c5086e4938addb0c20c637db4d05d22729c49cc7eca08bd91eec45",
+        "data/cartpole_replication_v1/collection_2/manifest.json": "d6bf64f440858bceb60a1f88a8484ad35b24c73637367789d27c030591de4552",
+        "data/cartpole_revalidation_smoke_v1/validation/manifest.json": "b78b900ebcc80ceee531363964da0bea15ab4fa3426c252711f6dfe458b17bc1",
+        "data/cartpole_revalidation_smoke_v2/validation/manifest.json": "ae3119928cb1db70781834fca8f0acdd429d65b747dc5520174c34eb6cdfe7c5",
+        "data/cartpole_revalidation_v1/test/manifest.json": "12a41ad7f228de19b4d2bfbb29ae121685a08addefc0a222a88929b2603b98e8",
+        "data/cartpole_revalidation_v1/validation/manifest.json": "9d8fa822a08d03cfd20ee9f3776428bae671cf7947f789f0e61ab4ca0bf110e4",
+        "data/reacher_pilot_smoke_v1/source/manifest_reacher.json": "938697627ea482420b88f94a6ef037f16b7cc5d787f9565f79d668eacad5caa1",
+        "data/reacher_pilot_smoke_v1/validation_0/manifest_reacher.json": "bfe7ab9ba00cbcabce22c9eb240372d67a2120164afbdb42e590b51ca6dfcc5b",
+        "data/reacher_pilot_v1/source/manifest_reacher.json": "1f1f13c96f85d079236a4f387a85dbcac3aaa7c3034f25162ffb69f1a3df9f7d",
+        "data/reacher_pilot_v1/validation_0/manifest_reacher.json": "061b78486667d72bec106fc8f531dc03db8be43b895ce4828a15c66ffffa11c7"
+      },
+      "files": [
+        {
+          "id": "rv_single_0",
+          "group": "single",
+          "shoulder_scale": 0.7,
+          "wrist_scale": 1.0,
+          "sha256": "a4977c8bf1026cd90eea19ac03033ee639c45926fbb4a97580af80c879710c5d",
+          "path": "rv_single_0.npz",
+          "episode_seeds": [
+            590100101,
+            590100102,
+            590100103,
+            590100104,
+            590100105,
+            590100106,
+            590100107,
+            590100108,
+            590100109,
+            590100110,
+            590100111,
+            590100112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999999403953552,
+            -0.9999999403953552,
+            -0.977260947227478,
+            -0.9999991655349731,
+            -2.8824093341827393,
+            -5.322551727294922
+          ],
+          "state_max": [
+            0.9999956488609314,
+            1.0,
+            0.9999943971633911,
+            0.9999999403953552,
+            2.9990832805633545,
+            5.051540851593018
+          ]
+        },
+        {
+          "id": "rv_single_1",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.3,
+          "sha256": "c36a48acb086dadc00c4b28cc99b83cd8a58b468264af8816f970b6776923e2e",
+          "path": "rv_single_1.npz",
+          "episode_seeds": [
+            590110101,
+            590110102,
+            590110103,
+            590110104,
+            590110105,
+            590110106,
+            590110107,
+            590110108,
+            590110109,
+            590110110,
+            590110111,
+            590110112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999998807907104,
+            -0.9999984502792358,
+            -0.9854121208190918,
+            -0.9999999403953552,
+            -5.28074312210083,
+            -6.498997688293457
+          ],
+          "state_max": [
+            0.9999544620513916,
+            0.999998152256012,
+            1.0,
+            0.9999980330467224,
+            5.165568828582764,
+            6.399002552032471
+          ]
+        },
+        {
+          "id": "rv_composition_2",
+          "group": "composition",
+          "shoulder_scale": 0.75,
+          "wrist_scale": 1.25,
+          "sha256": "14a4ccf98facbef9bbaba4c41cebb5897e560cd5b2df98c4a971bb8c07ff3963",
+          "path": "rv_composition_2.npz",
+          "episode_seeds": [
+            590120101,
+            590120102,
+            590120103,
+            590120104,
+            590120105,
+            590120106,
+            590120107,
+            590120108,
+            590120109,
+            590120110,
+            590120111,
+            590120112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999997615814209,
+            -0.9999783635139465,
+            -0.9731132984161377,
+            -0.9999805092811584,
+            -3.4702093601226807,
+            -6.443551063537598
+          ],
+          "state_max": [
+            0.9999620914459229,
+            0.999986469745636,
+            0.9999995827674866,
+            0.9999998807907104,
+            3.9212727546691895,
+            6.584625244140625
+          ]
+        },
+        {
+          "id": "rv_composition_3",
+          "group": "composition",
+          "shoulder_scale": 1.25,
+          "wrist_scale": 0.75,
+          "sha256": "7975edbb02e2fc05c0953432dbab10836dc97721915ebe9dcd2a3de63380cbc5",
+          "path": "rv_composition_3.npz",
+          "episode_seeds": [
+            590130101,
+            590130102,
+            590130103,
+            590130104,
+            590130105,
+            590130106,
+            590130107,
+            590130108,
+            590130109,
+            590130110,
+            590130111,
+            590130112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999788403511047,
+            -0.9999943971633911,
+            -0.9692090749740601,
+            -0.9999738931655884,
+            -4.559624195098877,
+            -4.318767547607422
+          ],
+          "state_max": [
+            0.9999997019767761,
+            0.9999962449073792,
+            0.9999995827674866,
+            0.9999988079071045,
+            5.538148880004883,
+            4.616554260253906
+          ]
+        },
+        {
+          "id": "rv_ood_4",
+          "group": "ood",
+          "shoulder_scale": 0.45,
+          "wrist_scale": 1.0,
+          "sha256": "6e55e3b7fe1f80f52a8e76193d2745f47ddc7c7e1534875f5a8d2df0ed387728",
+          "path": "rv_ood_4.npz",
+          "episode_seeds": [
+            590140101,
+            590140102,
+            590140103,
+            590140104,
+            590140105,
+            590140106,
+            590140107,
+            590140108,
+            590140109,
+            590140110,
+            590140111,
+            590140112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -1.0,
+            -0.9999895095825195,
+            -0.9725819230079651,
+            -0.9999998807907104,
+            -2.47882342338562,
+            -4.940088748931885
+          ],
+          "state_max": [
+            0.8002908229827881,
+            0.9999820590019226,
+            1.0,
+            0.9999995827674866,
+            2.6610867977142334,
+            4.859513282775879
+          ]
+        },
+        {
+          "id": "rv_ood_5",
+          "group": "ood",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.65,
+          "sha256": "0d44e95cef36db4cca908cc3ac5fb6f1ca2fe6687bb0f8aea05e71453b76a2ca",
+          "path": "rv_ood_5.npz",
+          "episode_seeds": [
+            590150101,
+            590150102,
+            590150103,
+            590150104,
+            590150105,
+            590150106,
+            590150107,
+            590150108,
+            590150109,
+            590150110,
+            590150111,
+            590150112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.999995768070221,
+            -0.9999943375587463,
+            -0.9912737011909485,
+            -1.0,
+            -4.387709140777588,
+            -8.567959785461426
+          ],
+          "state_max": [
+            0.9999997019767761,
+            0.9999560713768005,
+            0.9999999403953552,
+            0.9999964237213135,
+            4.751401424407959,
+            8.346498489379883
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "reacher",
+      "task": "easy",
+      "schema_version": 1,
+      "collection_seed": 600100101,
+      "state_names": [
+        "shoulder_cos",
+        "shoulder_sin",
+        "wrist_cos",
+        "wrist_sin",
+        "shoulder_velocity",
+        "wrist_velocity"
+      ],
+      "support_episodes": 4,
+      "reset": "official",
+      "target_geometry": "Official randomized goal, excluded from joint dynamics state",
+      "historical_data": {
+        "data/cartpole_conservative_smoke_v1/validation/collection_0/manifest.json": "0b5184e0af9832b6e9ea27e8ba49dbf6250de13eb0511506fb1a187d1f4cb7ba",
+        "data/cartpole_conservative_smoke_v1/validation/collection_1/manifest.json": "896969098185494fef0bf1c428c7ec3439b7a9b57ee16c5f1de7b2b9e2ea68b8",
+        "data/cartpole_conservative_v1/test/collection_0/manifest.json": "daa831c0bee7e2d1d712d7e88b9e90df5018b32e4025e8a9bd1b0488463cab13",
+        "data/cartpole_conservative_v1/test/collection_1/manifest.json": "c28f2f1b6c4f3baf994d9d9ce4b11cafa22a2fd0768899bacda51503127cc0bb",
+        "data/cartpole_conservative_v1/test/collection_2/manifest.json": "e744cf04f993e619c981e24378518780832ac08bf6daf06ae61d116a03a8fba5",
+        "data/cartpole_conservative_v1/validation/collection_0/manifest.json": "8080a193291b677c099d31213366e6baecdfb1dc9486eabe9d3710ae2fb7b610",
+        "data/cartpole_conservative_v1/validation/collection_1/manifest.json": "77129fab4b04e29a7cdc19a7e0a15a4df5054ddf19a4774c31fea566b92f4a25",
+        "data/cartpole_conservative_v1/validation/collection_2/manifest.json": "7ff4072754b3b7b4f45673d6ab58535745f0507d50126ab62d57ec11a3b93d8c",
+        "data/cartpole_context_smoke_v1/validation/manifest.json": "b1d4dee0e23c21e765be73107887a900bb94cee2faa71f3c22a1a4c55efb5941",
+        "data/cartpole_context_v1/test/manifest.json": "afda1a74e4bc91be6a12fa42c5b343d73ec68064b47bb132ef883d97310c6099",
+        "data/cartpole_context_v1/validation/manifest.json": "1cbe8da7f77bad0998bc99c4d6387e1fb89680f852a168707893ca284931fdef",
+        "data/cartpole_coverage_v2/manifest.json": "560d88709b8795b75b0b0893303aca0e65c494d165a98b0fdf5c1047fad6f4c4",
+        "data/cartpole_diversity_smoke_v1/source/tasks25/manifest.json": "dffedbe9874630acbda04cb3ed989a75803c46f789a920610df3ddbaf80db7cf",
+        "data/cartpole_diversity_smoke_v1/source/tasks9/manifest.json": "43fb3d3e2abfa597e8b2260095470d01a6b0114b1837df0c98351c4437ae358e",
+        "data/cartpole_diversity_smoke_v1/validation/manifest.json": "c3a79f4b4517e78adb3e188c0956dc7ac539009454e7132d834a61ea2bda5527",
+        "data/cartpole_diversity_v1/source/tasks25/manifest.json": "5667adaff6f3f5d9eeec56ab1d5520b552ce405e4988f51c66f68558bfd3b58e",
+        "data/cartpole_diversity_v1/source/tasks9/manifest.json": "ee59932320d3378f02d2f8cda8ed9e606e675e51ffe0b38f9991102d11d18a73",
+        "data/cartpole_diversity_v1/test/manifest.json": "5d6ef379be31cc009e03b60128db34abc78eb48d6285f6776d89601719fb7031",
+        "data/cartpole_diversity_v1/validation/manifest.json": "68e717cf2fd087664e1b06780cd7e9c42d87dec97bbdca72c012a0e656d649ca",
+        "data/cartpole_identification_smoke_v1/manifest.json": "0f12fab7102932c0fc12f13c0fba58e029743667d7eac438c76795e7fd31e6f3",
+        "data/cartpole_identification_v1/manifest.json": "634df4c4f47269de704c4c31c9ea6fb776257eb08eb63d07e97916cd2bffc64c",
+        "data/cartpole_official_3seeds/manifest.json": "5528643c40269c0f73a03be566d7881ed6e7e369380b20ec98628a1de22312a8",
+        "data/cartpole_pilot_v1/manifest.json": "b3204d9a2012f91f2e68c9b4722fca88470561f66bbdc4f0ca05cbb9bdb4887c",
+        "data/cartpole_replication_smoke_v1/collection_0/manifest.json": "4cfa006e76fded38d07dc1662a0c51bca70bfc49bce397455ccf55513eed53d4",
+        "data/cartpole_replication_smoke_v2/collection_0/manifest.json": "d9b1518e057ec9252c8432fb9efe4dbef8aad562e75dfaa87e3bba4d2d49845e",
+        "data/cartpole_replication_smoke_v2/collection_1/manifest.json": "e191d8d999c319f7bf7a79bf4bc4be9d07abe3335d6f009c4d9ac7bbc25d37b9",
+        "data/cartpole_replication_v1/collection_0/manifest.json": "e87c0135deb7a78a4f50059a8072e03dc33b7ff07b6fb5c64e119fc6ce138811",
+        "data/cartpole_replication_v1/collection_1/manifest.json": "d7f9190b03c5086e4938addb0c20c637db4d05d22729c49cc7eca08bd91eec45",
+        "data/cartpole_replication_v1/collection_2/manifest.json": "d6bf64f440858bceb60a1f88a8484ad35b24c73637367789d27c030591de4552",
+        "data/cartpole_revalidation_smoke_v1/validation/manifest.json": "b78b900ebcc80ceee531363964da0bea15ab4fa3426c252711f6dfe458b17bc1",
+        "data/cartpole_revalidation_smoke_v2/validation/manifest.json": "ae3119928cb1db70781834fca8f0acdd429d65b747dc5520174c34eb6cdfe7c5",
+        "data/cartpole_revalidation_v1/test/manifest.json": "12a41ad7f228de19b4d2bfbb29ae121685a08addefc0a222a88929b2603b98e8",
+        "data/cartpole_revalidation_v1/validation/manifest.json": "9d8fa822a08d03cfd20ee9f3776428bae671cf7947f789f0e61ab4ca0bf110e4",
+        "data/reacher_pilot_smoke_v1/source/manifest_reacher.json": "938697627ea482420b88f94a6ef037f16b7cc5d787f9565f79d668eacad5caa1",
+        "data/reacher_pilot_smoke_v1/validation_0/manifest_reacher.json": "bfe7ab9ba00cbcabce22c9eb240372d67a2120164afbdb42e590b51ca6dfcc5b",
+        "data/reacher_pilot_v1/source/manifest_reacher.json": "1f1f13c96f85d079236a4f387a85dbcac3aaa7c3034f25162ffb69f1a3df9f7d",
+        "data/reacher_pilot_v1/validation_0/manifest_reacher.json": "061b78486667d72bec106fc8f531dc03db8be43b895ce4828a15c66ffffa11c7",
+        "data/reacher_pilot_v1/validation_1/manifest_reacher.json": "a5de55f005d292646a327ffa1ec3e2a3dabb8560b9f35adc745a8e8f218a7637"
+      },
+      "files": [
+        {
+          "id": "rv_single_0",
+          "group": "single",
+          "shoulder_scale": 0.7,
+          "wrist_scale": 1.0,
+          "sha256": "621d7daf854b29d4beb114242a77239c6c4f08464196ca088da3b1169bc11d04",
+          "path": "rv_single_0.npz",
+          "episode_seeds": [
+            600100101,
+            600100102,
+            600100103,
+            600100104,
+            600100105,
+            600100106,
+            600100107,
+            600100108,
+            600100109,
+            600100110,
+            600100111,
+            600100112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9788327813148499,
+            -0.9998942017555237,
+            -0.973027765750885,
+            -0.9999997615814209,
+            -3.0642051696777344,
+            -4.885240077972412
+          ],
+          "state_max": [
+            0.9999998807907104,
+            0.999993622303009,
+            0.9989672303199768,
+            0.999999463558197,
+            3.4525787830352783,
+            5.5050225257873535
+          ]
+        },
+        {
+          "id": "rv_single_1",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.3,
+          "sha256": "b4e44afb706f76943eaaf385c53f889e73c69ebc0b37dc220f92add8109aad95",
+          "path": "rv_single_1.npz",
+          "episode_seeds": [
+            600110101,
+            600110102,
+            600110103,
+            600110104,
+            600110105,
+            600110106,
+            600110107,
+            600110108,
+            600110109,
+            600110110,
+            600110111,
+            600110112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999998211860657,
+            -0.9999999403953552,
+            -0.9728175401687622,
+            -0.9999313950538635,
+            -4.626604080200195,
+            -6.4841132164001465
+          ],
+          "state_max": [
+            0.9999994039535522,
+            0.9999764561653137,
+            0.9999974370002747,
+            0.9999961256980896,
+            4.106679439544678,
+            6.562617301940918
+          ]
+        },
+        {
+          "id": "rv_composition_2",
+          "group": "composition",
+          "shoulder_scale": 0.75,
+          "wrist_scale": 1.25,
+          "sha256": "89a5dbd74cebcab103f5aa817781546435f0fa04f3e890722659899dd789c627",
+          "path": "rv_composition_2.npz",
+          "episode_seeds": [
+            600120101,
+            600120102,
+            600120103,
+            600120104,
+            600120105,
+            600120106,
+            600120107,
+            600120108,
+            600120109,
+            600120110,
+            600120111,
+            600120112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9961737394332886,
+            -0.9999780654907227,
+            -0.9850823283195496,
+            -0.9998484253883362,
+            -3.868821382522583,
+            -6.370544910430908
+          ],
+          "state_max": [
+            0.9999995231628418,
+            0.9999634623527527,
+            0.9999997019767761,
+            0.9999998211860657,
+            3.434499502182007,
+            6.487308502197266
+          ]
+        },
+        {
+          "id": "rv_composition_3",
+          "group": "composition",
+          "shoulder_scale": 1.25,
+          "wrist_scale": 0.75,
+          "sha256": "cb6a73834a9247560ae8772c280576a9f6f4cff3384439dcd96b9af1a87cf66e",
+          "path": "rv_composition_3.npz",
+          "episode_seeds": [
+            600130101,
+            600130102,
+            600130103,
+            600130104,
+            600130105,
+            600130106,
+            600130107,
+            600130108,
+            600130109,
+            600130110,
+            600130111,
+            600130112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999964833259583,
+            -0.9999999403953552,
+            -0.9581950902938843,
+            -0.9999868273735046,
+            -5.423472881317139,
+            -3.828188896179199
+          ],
+          "state_max": [
+            0.9999982714653015,
+            0.9999916553497314,
+            0.9999993443489075,
+            0.9999996423721313,
+            5.459918975830078,
+            4.490729331970215
+          ]
+        },
+        {
+          "id": "rv_ood_4",
+          "group": "ood",
+          "shoulder_scale": 0.45,
+          "wrist_scale": 1.0,
+          "sha256": "63e323baf9634cd8339a51d4c1b6b5046d2753c6fbf67d9349e4d970445826c9",
+          "path": "rv_ood_4.npz",
+          "episode_seeds": [
+            600140101,
+            600140102,
+            600140103,
+            600140104,
+            600140105,
+            600140106,
+            600140107,
+            600140108,
+            600140109,
+            600140110,
+            600140111,
+            600140112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999891519546509,
+            -0.9999966025352478,
+            -0.9744054675102234,
+            -1.0,
+            -1.9083894491195679,
+            -4.890860557556152
+          ],
+          "state_max": [
+            0.999904453754425,
+            0.9817145466804504,
+            0.9999651312828064,
+            0.9999991059303284,
+            2.3906168937683105,
+            4.969452857971191
+          ]
+        },
+        {
+          "id": "rv_ood_5",
+          "group": "ood",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.65,
+          "sha256": "7996f3ec311e2e373200fce0693bb05dbef7796d395e573a9312ef684f86687d",
+          "path": "rv_ood_5.npz",
+          "episode_seeds": [
+            600150101,
+            600150102,
+            600150103,
+            600150104,
+            600150105,
+            600150106,
+            600150107,
+            600150108,
+            600150109,
+            600150110,
+            600150111,
+            600150112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9998964071273804,
+            -0.9999856948852539,
+            -0.9950147271156311,
+            -0.9999982118606567,
+            -4.8679914474487305,
+            -8.288412094116211
+          ],
+          "state_max": [
+            0.9999995231628418,
+            0.9999998211860657,
+            0.9999999403953552,
+            1.0,
+            4.113828182220459,
+            8.919535636901855
+          ]
+        }
+      ]
+    }
+  ],
+  "data_hashes": {
+    "source/manifest_reacher.json": "1f1f13c96f85d079236a4f387a85dbcac3aaa7c3034f25162ffb69f1a3df9f7d",
+    "source/rs_nominal.npz": "a572b8b1de06247894c8077467e86cb95a4cefcecac3ff691b5ba58baffa8eae",
+    "source/rs_shoulder_0.npz": "7a70ac3fcaa93f4fd36c016a84c9b826a283e74c819b809c797db86fa0c2847d",
+    "source/rs_shoulder_1.npz": "af9f55f5eac4f9227d2eef943d3f06249f4d70135a8607753aa5f234244c5f6d",
+    "source/rs_shoulder_2.npz": "d7adc41a289dcf815e3ef22397daf9b80c6909ce00663df4af34a0088bd25e41",
+    "source/rs_shoulder_3.npz": "e8811478b64af7149793da47f6de0363090df812248f23c2f6f17d3fabe60398",
+    "source/rs_wrist_0.npz": "cc5aa08c39457e726ced9af4198cc0409bdf188829aa4e4c548abf09ad1534b0",
+    "source/rs_wrist_1.npz": "d27a29301bb14847f029139ecb887f880439e67f4f67d786696d18f16e601d32",
+    "source/rs_wrist_2.npz": "72aa2398db452d4807fabe23e632606d44b0309478acec9b6ae16d060cddaa3f",
+    "source/rs_wrist_3.npz": "29350fe327295efb6c9dfef735d44d8c2a5ed2d46cd7f78ae8defa6436682359",
+    "validation_0/manifest_reacher.json": "061b78486667d72bec106fc8f531dc03db8be43b895ce4828a15c66ffffa11c7",
+    "validation_0/rv_composition_2.npz": "6c8ccba7e1a5e2b53d8d316eb11a23cd69435e0dd61117be494638ef39d929bf",
+    "validation_0/rv_composition_3.npz": "721087a245c1b873dbc089c986bcaf4743b4fa73493c5fda8f5e58ebf5d415bc",
+    "validation_0/rv_ood_4.npz": "b6f2b4d77458ca16a6e8a7bb6970e935dc64351f94e4d27d5773e4ab3a1c29ed",
+    "validation_0/rv_ood_5.npz": "e0d755997df95ea96507da1ee74112eb40905f1c9658b82027b1f56d1bf301da",
+    "validation_0/rv_single_0.npz": "575ae2c2f10ce677dc61bdd5aea9204100d81507972eabf048cff65b52bb8602",
+    "validation_0/rv_single_1.npz": "c52be11ef3feda68f271e14ab0926bf473be2fa6a78b5816e596a122318604e7",
+    "validation_1/manifest_reacher.json": "a5de55f005d292646a327ffa1ec3e2a3dabb8560b9f35adc745a8e8f218a7637",
+    "validation_1/rv_composition_2.npz": "14a4ccf98facbef9bbaba4c41cebb5897e560cd5b2df98c4a971bb8c07ff3963",
+    "validation_1/rv_composition_3.npz": "7975edbb02e2fc05c0953432dbab10836dc97721915ebe9dcd2a3de63380cbc5",
+    "validation_1/rv_ood_4.npz": "6e55e3b7fe1f80f52a8e76193d2745f47ddc7c7e1534875f5a8d2df0ed387728",
+    "validation_1/rv_ood_5.npz": "0d44e95cef36db4cca908cc3ac5fb6f1ca2fe6687bb0f8aea05e71453b76a2ca",
+    "validation_1/rv_single_0.npz": "a4977c8bf1026cd90eea19ac03033ee639c45926fbb4a97580af80c879710c5d",
+    "validation_1/rv_single_1.npz": "c36a48acb086dadc00c4b28cc99b83cd8a58b468264af8816f970b6776923e2e",
+    "validation_2/manifest_reacher.json": "b7bd0ad6503e2a69e73d20d7ecde9e27616c60c380dd338c4037fcc89feb9bd2",
+    "validation_2/rv_composition_2.npz": "89a5dbd74cebcab103f5aa817781546435f0fa04f3e890722659899dd789c627",
+    "validation_2/rv_composition_3.npz": "cb6a73834a9247560ae8772c280576a9f6f4cff3384439dcd96b9af1a87cf66e",
+    "validation_2/rv_ood_4.npz": "63e323baf9634cd8339a51d4c1b6b5046d2753c6fbf67d9349e4d970445826c9",
+    "validation_2/rv_ood_5.npz": "7996f3ec311e2e373200fce0693bb05dbef7796d395e573a9312ef684f86687d",
+    "validation_2/rv_single_0.npz": "621d7daf854b29d4beb114242a77239c6c4f08464196ca088da3b1169bc11d04",
+    "validation_2/rv_single_1.npz": "b4e44afb706f76943eaaf385c53f889e73c69ebc0b37dc220f92add8109aad95"
+  },
+  "collection_seconds": 17.15700000000652,
+  "elapsed_seconds": 101.48499999998603,
+  "records": 432,
+  "official_implementation_hashes": {
+    "reacher.py": "ee829f7f1130664f650144188ddefb7349d74e3102ac6337b37bac7d23612a78",
+    "reacher.xml": "849e1e3dd8e79b8f5796bd6e32b0d7a51b916355584402d8f803d74ad35ad193"
+  },
+  "output_hashes": {
+    "metrics.csv": "d27f1226092d712de60839c2f0655df0870a8a4f48f65767f78818cf60e945aa",
+    "seed_0/maml.pt": "1b7aae5cc4fa397e4c10b99833117d1492668421aaa7e22b5cd44d14a3247674",
+    "seed_0/maml_training.jsonl": "560ed858915eb1e078d1969a28518dbf4735144c3cf3b28bf114898e5f0f8e41",
+    "seed_0/pretrained.pt": "57881cb041da89d3a63fd23d7c3722df92c12ce464a22774102a62049653055b",
+    "seed_0/pretrained_training.jsonl": "416e738217b6ed7daab5c33a323fe8edb0e5428dd3a01773dc04f5148e97d02c",
+    "seed_0/random_init.pt": "7947b0447a5b4f682c203a144009557d11d1bd9cd5a5ad2e4e64dd98d663fb83",
+    "seed_0_curves.csv": "cda65958111643733c8682a02634a407460cd66cd3d257f08b9e9cf1180c11a9",
+    "seed_0_metrics.csv": "7279cb2d81121922035180f83a01f6203b4676e16d97335c99fbdc6d249cf22a",
+    "seed_0_supports.csv": "b92342e8bdc196bff257f1f9c547f9c821519ae4ce595e37e0cc521558989201",
+    "seed_0_traces.npz": "749be1c69805cb675f368d55217b433fd7ec1a9a7d920066298f5a616b0bfd88",
+    "seed_1/maml.pt": "b708f065fcbbff22e629fb7a53d660912f6f3b71935ae7644367fad0ff6f85e1",
+    "seed_1/maml_training.jsonl": "19fe067c85b0d840bdd952f61b4838596401258100eef542949780e96ffd2e91",
+    "seed_1/pretrained.pt": "a05c818c68abdf5a354b3920849969d31bec974f14055714af22fa4cba07fe9a",
+    "seed_1/pretrained_training.jsonl": "43f966aa5a2fc33f23ed38193b6bba19873ff0456fa3d9b645e3b6a8c02eedb6",
+    "seed_1/random_init.pt": "8cb058d27693ee77aa7f40f5b715b8a3ff83107454992bd97b65c3e237b7abbd",
+    "seed_1_curves.csv": "29d90a36cdb1e2d88dfbb9be518ef1604af5e12ea522c278bfb1f8138a26b1b5",
+    "seed_1_metrics.csv": "ac9e1b15694baa1bab576b469afd0f38057586f39d78a407bb6d109c134fdb34",
+    "seed_1_supports.csv": "c00a2228b3c1edaebb6e810ba62c6629b4c0bb86aaf867132a4bc691627f3b45",
+    "seed_1_traces.npz": "2dea029d299c08132c9e538aa9a03dfcfd9fae757f4868e0fa519b2712334900",
+    "seed_2/maml.pt": "5ee084fb6173a51ccefcf8964c7ed2abaef9a21d4ae3e8eeaa74882d6f789985",
+    "seed_2/maml_training.jsonl": "a641ff1c18166993e90a56f0e7a113e29b350f3858368a152e9d21a53c0f1a5f",
+    "seed_2/pretrained.pt": "6965dd4c504688251c3c6692cab45288803954821937009ea1ce1427a2f119e1",
+    "seed_2/pretrained_training.jsonl": "97f954165c9f8293761439f1f7cda86370be5478041a365f95aa9947b8071175",
+    "seed_2/random_init.pt": "6220167129cbb607540f6a6a6fe5bb5adc7d413ea335c2c5f96b96835d934ac6",
+    "seed_2_curves.csv": "bf1fe274897df1fd38aa2fd9781a49d773f8618e1160ba5fe50c037310530d57",
+    "seed_2_metrics.csv": "d5fb724ada622b6b6c4849f7ccc9bddc976112a29dcca5ae730c766ea2578410",
+    "seed_2_supports.csv": "c28127133c99b883c5fa934751066b7fe4801d3ea15ad082c221f38bae602d36",
+    "seed_2_traces.npz": "cb14753bb08da1d590d699996c6f6822f57b7b9bdb98fbf37fd1305f48a2309b"
+  }
+}

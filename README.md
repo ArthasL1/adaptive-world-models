@@ -13,7 +13,7 @@ This repository starts with state-based dynamics prediction in the official Deep
 - Source training includes single-factor changes around a nominal configuration.
 - Tests separate held-out single-factor configurations, combinations, and out-of-range factor levels. The latest independent grid also includes new intermediate factor values within the source ranges.
 - The few-shot protocol and physical interventions are our extensions, not an official DMC leaderboard protocol.
-- The initial pilot, coverage diagnostic, alignment ladder, multi-step outer-loss ablation, sine positive control, repeated-support diagnostic, sealed independent revalidation test, independent-support identification diagnosis, sealed learned-context comparison, fixed-data task-diversity contrasts, and frozen-model collection replication have completed. All 66 scientific correctness tests passed in the latest full suite, including shared-core sine meta-gradients, exact update paths, selection integrity, historical data separation, physical replay, support identification, and recursive error decomposition.
+- The initial pilot, coverage diagnostic, alignment ladder, multi-step outer-loss ablation, sine positive control, repeated-support diagnostic, sealed independent revalidation test, independent-support identification diagnosis, sealed learned-context comparison, fixed-data task-diversity contrasts, and frozen-model collection replication have completed. All 81 scientific correctness tests passed in the latest full suite, including shared-core sine meta-gradients, exact update paths, selection integrity, historical data separation, physical replay, support identification, and recursive error decomposition.
 - The sine positive control demonstrates few-shot MAML gains in all three seeds against validation-tuned pooled pretraining with the same source label count. At five updates, MAML MSE is 0.5443/0.2300/0.0910 for K=5/10/20, versus 2.1631/1.7413/1.3135 for pooled fine-tuning. Fixed-rate repeated updates can still become unstable.
 - Cartpole now shows a conditional MAML advantage on a fresh grid with unchanged checkpoints: in-range combination H100 error is 6.8%/15.5%/16.3% lower at K=20/100/200, with all three seeds agreeing. Out-of-range aggregate advantages disappear, and mean seed maxima can be worse even when mean error and p95 improve. Earlier development failures remain preserved.
 - Expanded validation includes 14 new tasks and ten support draws. All 54 selections still choose rate 0.1 and 20 updates, so retuning itself causes no improvement. The choices were committed before collecting 28 independent test tasks; ten draws from the same support pool are not ten independent collections.
@@ -23,8 +23,10 @@ This repository starts with state-based dynamics prediction in the official Deep
 - A fixed-data source-diversity contrast is now complete: nine versus 25 tasks, 10,800 transitions per arm, identical model/loss/adaptation and training budgets, three seeds, and a sealed fresh test. At K=20 out of range, 25-task MAML raises H100 mean by 7.19% and p95 by 11.92% in every seed, while lowering the mean seed-wise maximum by 3.12%. MAML still beats corresponding ordinary fine-tuning in every seed. Denser source discretization did not improve this primary endpoint; reduced boundary mass and per-task density remain hypotheses.
 - The tested ten-step outer loss does not improve overall post-adaptation H100 error or episode tails. Lower seed dispersion alone does not establish better prediction stability.
 - The boundary-preserving 17-task follow-up retains 10,800 transitions and all training settings. At out-of-range K=20 it reduces mean/p95 relative to 25 tasks but remains worse than nine: +3.08% mean, +7.87% p95, and +8.24% mean seed-wise maximum. Both tail measures worsen in every seed versus nine, and maxima worsen in every seed versus 25. MAML still beats matching fine-tuning in mean in all seeds, with a 19.95% aggregate reduction. This reused grid is a development diagnostic; all 6,048 historical records reproduce exactly.
-- The latest frozen-model replication collects three fresh support/query batches (100,800 transitions) on the inspected 28-task grid, retaining all 9/17/25-task checkpoints, three trained seeds, and .1/20 adaptation. At out-of-range K=20, MAML H100 relative to fine-tuning changes by -2.37%/+1.81%/+17.68%; its p95 and maxima are worse in all allocations. The earlier roughly 20% advantage does not replicate at comparable magnitude. In-range H100 gains persist in every seed at K=20/100, while lower true-state one-step error can coexist with worse recursive prediction. Crossed support/query evaluation shows substantial support-conditioned sensitivity, without identifying a unique cause. No method change or Reacher experiment was started.
-- See the latest [collection replication and error decomposition](docs/cartpole_replication_results.md), [boundary-preserving results](docs/cartpole_boundary_results.md), [fixed-data diversity results](docs/cartpole_diversity_results.md), [learned-context results](docs/cartpole_context_results.md), [identification and independent-support results](docs/cartpole_identification_results.md), [expanded-validation results](docs/cartpole_revalidation_results.md), [sine reproduction](docs/sinusoid_reproduction_results.md), [Cartpole support-budget analysis](docs/cartpole_budget_diagnostic_results.md), and [task suitability memo](docs/task_suitability.md). Earlier [multi-step loss](docs/multistep_loss_results.md), [alignment](docs/alignment_results.md), [coverage](docs/coverage_diagnostic_results.md), and [initial pilot](docs/pilot_results.md) results remain preserved.
+- The frozen-model replication collects three fresh support/query batches (100,800 transitions) on the inspected 28-task grid, retaining all 9/17/25-task checkpoints, three trained seeds, and .1/20 adaptation. At out-of-range K=20, MAML H100 relative to fine-tuning changes by -2.37%/+1.81%/+17.68%; its p95 and maxima are worse in all allocations. The earlier roughly 20% advantage does not replicate at comparable magnitude. In-range H100 gains persist in every seed at K=20/100, while lower true-state one-step error can coexist with worse recursive prediction. Crossed support/query evaluation shows substantial support-conditioned sensitivity, without identifying a unique cause. No method change or Reacher experiment was started in that round.
+- The sealed conservative-update control is complete with six unchanged nine-task checkpoints, 18 new validation and 28 new test configurations, and three independent collections per split. Validation selects displacement fractions MAML .5/1 and fine-tuning .25/.5 for K=20/100. At out-of-range K=20, MAML lowers H100 mean/p95/max by 10.90%/30.08%/28.99%, but worsens one seed, one collection, and in-range means. It fails the predeclared gate; fine-tuning passes. Cartpole method iteration is now closed, preserving the stronger baseline and all negative evidence.
+- The Reacher transfer pilot is complete: three seeds, 300 training iterations, nine source tasks, six validation tasks, and three validation collections. Hidden shoulder/wrist gains change joint dynamics; state and action dimensions are 6/2. All 432 cases are finite, but frozen pooled pretraining has the lowest aggregate H100 in every validation group at K=20/100. No Reacher final test has been collected; domain-specific matched adaptation validation is still required.
+- See the latest [Reacher pilot results](docs/reacher_pilot_results.md), [conservative-update results and Cartpole closure](docs/cartpole_conservative_results.md), [collection replication and error decomposition](docs/cartpole_replication_results.md), [boundary-preserving results](docs/cartpole_boundary_results.md), [fixed-data diversity results](docs/cartpole_diversity_results.md), [learned-context results](docs/cartpole_context_results.md), [identification and independent-support results](docs/cartpole_identification_results.md), [expanded-validation results](docs/cartpole_revalidation_results.md), [sine reproduction](docs/sinusoid_reproduction_results.md), [Cartpole support-budget analysis](docs/cartpole_budget_diagnostic_results.md), and [task suitability memo](docs/task_suitability.md). Earlier [multi-step loss](docs/multistep_loss_results.md), [alignment](docs/alignment_results.md), [coverage](docs/coverage_diagnostic_results.md), and [initial pilot](docs/pilot_results.md) results remain preserved.
 - Task and dataset choices remain open. Prioritize identifiable hidden task variation, representative support/query data, and competitive context/identification baselines before extending to a second robot or visual domain.
 
 ## Installation
@@ -168,3 +170,34 @@ Full deterministic recollection requires the recorded execution commit, retained
 source artifacts, and a separate checkout; the stream audit rejects already used
 seeds. Reanalyze retained local outputs into a new result directory instead of
 overwriting an archive. Raw traces stay local and compact outcomes are versioned.
+
+
+## Conservative adaptation and Reacher transfer
+
+The [conservative-update plan](docs/cartpole_conservative_plan.md) fixes endpoint
+fractions, validation-only selection, and the stopping gate. Its complete
+[results](docs/cartpole_conservative_results.md) retain partial MAML benefits and
+the stronger fine-tuning improvement. Source checkpoints remain unchanged.
+
+```powershell
+.\.venv\Scripts\python.exe -m adaptive_world_models.conservative validation
+.\.venv\Scripts\python.exe scripts/analyze_conservative.py validation --output results/cartpole_conservative_selection_v1
+# Commit the validation archive before fresh-test collection.
+.\.venv\Scripts\python.exe -m adaptive_world_models.conservative test
+.\.venv\Scripts\python.exe scripts/analyze_conservative.py test --output results/cartpole_conservative_v1
+```
+
+The [Reacher transfer plan](docs/reacher_pilot_plan.md) uses hidden shoulder/wrist
+actuator gains and a six-component joint state. Its first bounded experiment is
+validation-only, with three seeds and 300 training iterations; no final-test data
+are collected. It reuses the MAML core, not Cartpole weights or selected fractions.
+
+```powershell
+.\.venv\Scripts\python.exe -m adaptive_world_models.reacher_pilot
+.\.venv\Scripts\python.exe scripts/analyze_reacher_pilot.py --output results/reacher_pilot_v1
+```
+
+Existing datasets/output directories are protected. Reanalysis uses a new result
+path. A deterministic full rerun requires the recorded source revision and a
+separate checkout with the needed historical artifacts; collecting genuinely new
+data requires disjoint seeds and a newly recorded protocol.
