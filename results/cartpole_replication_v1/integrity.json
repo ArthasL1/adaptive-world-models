@@ -1,0 +1,12 @@
+{
+  "primary_rows": 6048,
+  "crossed_rows": 18144,
+  "trace_cases_verified": 18144,
+  "episode_step_predictions": 14515200,
+  "frozen_invariance_cases": 1512,
+  "nonfinite_trace_entries": 0,
+  "maximum_identity_relative_gap": 3.452119585745095e-07,
+  "source_commit": "d25cb64e77790124eec67f002054275ec7b3ba3b",
+  "elapsed_seconds": 310.31299999996554,
+  "interpretation": "Fresh trajectory replication on previously studied physical task configurations."
+}

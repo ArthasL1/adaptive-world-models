@@ -4,9 +4,9 @@
 
 - Origin Skill: academic-research-suite / experiment-agent
 - Origin Mode: plan
-- Origin Date: 2026-10-21
-- Verification Status: fixed-data and boundary-preserving diversity contrasts completed; collection robustness remains untested
-- Version Label: research_plan_v7
+- Origin Date: 2026-10-24
+- Verification Status: fixed-model collection replication completed; extrapolation gains remain unstable
+- Version Label: research_plan_v8
 
 ## Objective
 
@@ -37,7 +37,8 @@ The group/topic email deadline was 2026-10-04. Submission status and instructor 
 ## Milestones
 
 - 2026-10-18 to 2026-10-25: setup, pipeline pilots, sine positive control, repeated-support diagnostic, expanded validation, sealed independent test, independent-support identification diagnosis, learned-context comparison, fixed-data source-diversity contrast, and boundary-preserving follow-up completed; preserve all prior negative findings.
-- 2026-10-26 to 2026-11-08: test collection robustness and support-conditioned adaptation failures under explicit data budgets, then assess a second domain using the same suitability gate.
+- 2026-10-24: three independent support/query collections completed with frozen 9/17/25-task models; local-versus-recursive discrepancy and support sensitivity measured without modifying methods.
+- 2026-10-26 to 2026-11-08: consider one bounded adaptation-strength control with validation-only selection, then assess a second domain using the same suitability gate. Do not extend source-task-count sweeps to pursue a favorable result.
 - 2026-11-09 to 2026-11-22: composition experiments, independent seeds, ablations, first report draft.
 - 2026-11-23 to 2026-12-05: finalize experiments, presentation, and report.
 - 2026-12-06: submit the final report.
@@ -53,4 +54,8 @@ The first milestone succeeds when the pipeline produces finite, reproducible mea
 The [identification diagnosis](cartpole_identification_results.md) finds usable parameter information under an exact known physical model, a persistent learned-model gap, large support-pool variation, and no general stability benefit from a ridge residual head. MAML's aggregate H100 advantage persists across the three new support pools, but this is development evidence and does not prove a mechanism.
 
 The [fixed-data source-diversity comparison](cartpole_diversity_results.md) is now complete. Nine and 25 tasks share 10,800 source transitions, paired actions/initial states, normalization, initialization, training budgets, and unchanged model/loss/adaptation settings. At out-of-range K=20, every seed has worse H100 mean and p95 under 25 tasks, despite a slightly lower maximum; MAML remains better than corresponding fine-tuning. The allocation changes per-task density and boundary mass, so task count alone is not identified as the cause. The [17-task boundary-preserving diagnostic](cartpole_boundary_results.md) is also complete. It partially recovers out-of-range K=20 mean/p95 relative to 25 tasks, but remains worse than nine in mean (+3.08%), p95 (+7.87%), and mean seed-wise maximum (+8.24%). Both tail measures worsen in all seeds versus nine; maxima worsen in all seeds versus 25. Restored boundary data are insufficient for general stability. Single-factor K=100/200 gains remain local benefits. Next freeze the existing settings and test collection robustness and support-conditioned adaptation failures, rather than treating task count as an established remedy. Preserve the nine-task arm and record any later experiment as a new diagnostic; another untouched final test is required after decisions based on these results. Retain MAML as the primary method and the same suitability gate before adding another robot or visual domain.
+
+That proposed collection check is now complete in the [frozen-model replication](cartpole_replication_results.md). Three fresh support/query batches retain all checkpoints, normalization, and .1/20 adaptation, with K=20 primary and K=100 secondary. The original roughly 20% out-of-range MAML advantage does not replicate at comparable magnitude: K=20 H100 relative to fine-tuning changes by -2.37%/+1.81%/+17.68% for 9/17/25 tasks. All allocations have worse MAML aggregate p95/max, and rankings change across collections. In-range H100 advantages persist in every seed at both budgets. Adaptation often improves true-state one-step error while worsening recursive prediction; crossed collections reveal support sensitivity without proving a unique failure mechanism.
+
+Current decision: keep nine tasks as the reference and close the task-count sequence. Propose only one bounded conservative-update diagnostic before moving to Reacher: retain checkpoints and compare a validation-selected fraction of the adapted parameter displacement against the existing full update and frozen controls, applying the same rule to both MAML and ordinary fine-tuning. Use independent validation trajectories and explicitly include recursive means and tails in selection; do not tune on the replication grid. Preserve earlier update-setting and multi-step-loss findings, and abandon this intervention if it does not improve the stated validation target. No intervention or Reacher run has been started. Final application claims require fresh physical tasks and episodes after the method/protocol are frozen; new trajectories on old tasks are not an untouched-task final test.
 
