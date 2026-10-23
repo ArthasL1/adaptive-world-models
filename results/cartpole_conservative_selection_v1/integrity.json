@@ -1,0 +1,9 @@
+{
+  "records": 3888,
+  "episode_step_predictions": 3110400,
+  "frozen_invariance_groups": 324,
+  "nonfinite_entries": 0,
+  "source_commit": "e1a6b574258841885c8c0fc013d73563ed9c193d",
+  "elapsed_seconds": 127.0,
+  "maximum_identity_relative_gap": 2.5422508542760625e-07
+}

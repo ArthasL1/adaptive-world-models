@@ -1,0 +1,21 @@
+{
+  "collection_summary.csv": "7a27a9e2ce43a352fdb93aad44a43b965131b21bf51236dac2549de8c70058a6",
+  "integrity.json": "8d30225a5bdc132d9f79cde8a189426023d1ef5ae94e4378475d25bbb389a3d0",
+  "original_file_hashes.json": "ca85c6703246b2529fbd161c9aec7569238cd57dcc4483ce46aedc8a7298bffd",
+  "protocol.json": "5cb77d894c48e56e4377c052179e63d339e0713947686fc234c3188abf0936b0",
+  "provenance.json": "028580fc1992ef6f7449a03c37ddb1fe9499a8181c02b6c09aeeb9e2a2ecb594",
+  "seed_0_curves.csv.gz": "f62194baaeaabc65f43cc3bc6881ad8c5b35615e2fbd2e94ef5dd6f5fb665cff",
+  "seed_0_metrics.csv.gz": "854ca908dbc4b06abd3ee840140fb4d83ab47ddad3b57698c5db2f0c0de0aa1c",
+  "seed_1_curves.csv.gz": "c9ed2ba813ca10be59619a05290ea7aaf4f85ff7d9c203b4870729af2ef423d8",
+  "seed_1_metrics.csv.gz": "653737ce3f18efb99fd082a497302bae2b50bcb0a31ac8fe17a60af84eedddc8",
+  "seed_2_curves.csv.gz": "8eeaebe4362448d30308d34deffd04c7e875d9d22697433fa9bfa189b5f05bf2",
+  "seed_2_metrics.csv.gz": "d8dd770ea03afa65a7b4433f604361cec7cc5ddbe8ba8267a0c1024e21d95d7c",
+  "seed_collection_summary.csv": "b8741b38eca31ab2beb82b1e72074a9405395e744ab925384feca0aecb55c825",
+  "seed_summary.csv": "c1eb86ca16de9f54baecfb5d0d63bd7d4599257b2ec329ea61e6e7b29371fff8",
+  "selection_scores.csv": "ad08ece3c0d499e1d6892e6ad414dcc56e1dca88b49453976a3abec2eeee88ef",
+  "selection_seal.json": "cf2c63c25673540d19fa7357955843bf7346cd2db71ec230a05d9d15b690a3b4",
+  "summary.csv": "3dc5ce20962e13555cbe82fdb0bd1d44329ced5a4ee1fbbd4df7978bb971b627",
+  "support_samples.csv": "a493da7bbdb7107795dccb555232577d9c3a3f411ef6268c623c374d9174c1b0",
+  "validation_selection.pdf": "af4b95f4b5ef02ea4a1e4ace2abfb4c8f2ac1c15c97b0bd7979c62114bfe6efb",
+  "validation_selection.png": "b05cc9d3f97940c5573cc04672978d757b36d698fa21ed258ba9205f8696b091"
+}

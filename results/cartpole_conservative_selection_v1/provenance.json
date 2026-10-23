@@ -1,0 +1,6095 @@
+{
+  "created_utc": "2026-10-23T18:49:14.341383+00:00",
+  "config": {
+    "experiment": "cartpole_conservative_v1",
+    "reference_commit": "4f6bba9bc354aef751cdd1aca655d4bed48c271b",
+    "boundary_protocol": "configs/cartpole_boundary.json",
+    "boundary_run": "outputs/cartpole_boundary_v1",
+    "reference_config": "configs/cartpole_multistep_single.json",
+    "source_run": "outputs/cartpole_diversity_v1/tasks9",
+    "selection_archive": "results/cartpole_conservative_selection_v1",
+    "selection_rule": "Equal-group mean of half H100-mean ratio plus half p95 ratio to full update; group maximum guard; ties favor smaller strength; one strength per method and K shared by all seeds.",
+    "strengths": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "training_seeds": [
+      0,
+      1,
+      2
+    ],
+    "budgets": [
+      20,
+      100
+    ],
+    "adaptation": {
+      "learning_rate": 0.1,
+      "steps": 20
+    },
+    "validation_collection_seeds": [
+      460100101,
+      470100101,
+      480100101
+    ],
+    "test_collection_seeds": [
+      510100101,
+      520100101,
+      530100101
+    ],
+    "smoke_collection_seed": 540100101,
+    "validation_support_seed": 760100101,
+    "test_support_seed": 770100101,
+    "timeout_seconds": 2400,
+    "decision_gate": {
+      "primary_group": "test_ood",
+      "primary_budget": 20,
+      "secondary_budget": 100,
+      "require_interior_strength": true,
+      "require_all_seed_mean_p95_improvements": true,
+      "require_all_collection_mean_p95_improvements": true,
+      "aggregate_maximum_must_not_increase": true,
+      "require_mean_p95_no_worse_than_frozen": true,
+      "secondary_and_inrange_max_relative_harm": 0.05,
+      "failure_action": "Close Cartpole method iteration and begin a bounded Reacher transfer pilot."
+    },
+    "validation_environments": {
+      "validation_single": [
+        {
+          "id": "cv_single_00",
+          "actuator_scale": 0.7231,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "cv_single_01",
+          "actuator_scale": 0.9431,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "cv_single_02",
+          "actuator_scale": 1.2631,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "cv_single_03",
+          "actuator_scale": 1,
+          "damping_addition": 0.0331
+        },
+        {
+          "id": "cv_single_04",
+          "actuator_scale": 1,
+          "damping_addition": 0.0931
+        },
+        {
+          "id": "cv_single_05",
+          "actuator_scale": 1,
+          "damping_addition": 0.1731
+        }
+      ],
+      "validation_composition": [
+        {
+          "id": "cv_composition_00",
+          "actuator_scale": 0.7131,
+          "damping_addition": 0.0131
+        },
+        {
+          "id": "cv_composition_01",
+          "actuator_scale": 0.8631,
+          "damping_addition": 0.0431
+        },
+        {
+          "id": "cv_composition_02",
+          "actuator_scale": 1.1331,
+          "damping_addition": 0.0231
+        },
+        {
+          "id": "cv_composition_03",
+          "actuator_scale": 1.3331,
+          "damping_addition": 0.1631
+        },
+        {
+          "id": "cv_composition_04",
+          "actuator_scale": 0.7331,
+          "damping_addition": 0.1331
+        },
+        {
+          "id": "cv_composition_05",
+          "actuator_scale": 1.2131,
+          "damping_addition": 0.1831
+        }
+      ],
+      "validation_ood": [
+        {
+          "id": "cv_ood_00",
+          "actuator_scale": 0.4331,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "cv_ood_01",
+          "actuator_scale": 1.5831,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "cv_ood_02",
+          "actuator_scale": 1.8831,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "cv_ood_03",
+          "actuator_scale": 1,
+          "damping_addition": 0.2831
+        },
+        {
+          "id": "cv_ood_04",
+          "actuator_scale": 1,
+          "damping_addition": 0.4331
+        },
+        {
+          "id": "cv_ood_05",
+          "actuator_scale": 1.7831,
+          "damping_addition": 0.3831
+        }
+      ]
+    },
+    "test_environments": {
+      "test_single": [
+        {
+          "id": "ct_single_00",
+          "actuator_scale": 0.6237,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "ct_single_01",
+          "actuator_scale": 0.8237,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "ct_single_02",
+          "actuator_scale": 1.1237,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "ct_single_03",
+          "actuator_scale": 1.3237,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "ct_single_04",
+          "actuator_scale": 1,
+          "damping_addition": 0.0137
+        },
+        {
+          "id": "ct_single_05",
+          "actuator_scale": 1,
+          "damping_addition": 0.0437
+        },
+        {
+          "id": "ct_single_06",
+          "actuator_scale": 1,
+          "damping_addition": 0.1437
+        },
+        {
+          "id": "ct_single_07",
+          "actuator_scale": 1,
+          "damping_addition": 0.1837
+        }
+      ],
+      "test_composition": [
+        {
+          "id": "ct_composition_00",
+          "actuator_scale": 0.6637,
+          "damping_addition": 0.0137
+        },
+        {
+          "id": "ct_composition_01",
+          "actuator_scale": 0.8137,
+          "damping_addition": 0.0337
+        },
+        {
+          "id": "ct_composition_02",
+          "actuator_scale": 0.9637,
+          "damping_addition": 0.0537
+        },
+        {
+          "id": "ct_composition_03",
+          "actuator_scale": 0.6637,
+          "damping_addition": 0.1037
+        },
+        {
+          "id": "ct_composition_04",
+          "actuator_scale": 0.8137,
+          "damping_addition": 0.1637
+        },
+        {
+          "id": "ct_composition_05",
+          "actuator_scale": 0.9637,
+          "damping_addition": 0.1937
+        },
+        {
+          "id": "ct_composition_06",
+          "actuator_scale": 1.0637,
+          "damping_addition": 0.0137
+        },
+        {
+          "id": "ct_composition_07",
+          "actuator_scale": 1.2137,
+          "damping_addition": 0.0337
+        },
+        {
+          "id": "ct_composition_08",
+          "actuator_scale": 1.3637,
+          "damping_addition": 0.0537
+        },
+        {
+          "id": "ct_composition_09",
+          "actuator_scale": 1.0637,
+          "damping_addition": 0.1037
+        },
+        {
+          "id": "ct_composition_10",
+          "actuator_scale": 1.2137,
+          "damping_addition": 0.1637
+        },
+        {
+          "id": "ct_composition_11",
+          "actuator_scale": 1.3637,
+          "damping_addition": 0.1937
+        }
+      ],
+      "test_ood": [
+        {
+          "id": "ct_ood_00",
+          "actuator_scale": 0.4437,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "ct_ood_01",
+          "actuator_scale": 1.5937,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "ct_ood_02",
+          "actuator_scale": 1.8937,
+          "damping_addition": 0.05
+        },
+        {
+          "id": "ct_ood_03",
+          "actuator_scale": 1,
+          "damping_addition": 0.2937
+        },
+        {
+          "id": "ct_ood_04",
+          "actuator_scale": 1,
+          "damping_addition": 0.4437
+        },
+        {
+          "id": "ct_ood_05",
+          "actuator_scale": 0.4437,
+          "damping_addition": 0.2937
+        },
+        {
+          "id": "ct_ood_06",
+          "actuator_scale": 1.5937,
+          "damping_addition": 0.2937
+        },
+        {
+          "id": "ct_ood_07",
+          "actuator_scale": 1.8937,
+          "damping_addition": 0.4437
+        }
+      ]
+    }
+  },
+  "config_hash": "b46ccce2d47168cf851397f81c338da116a3d09a6f5cbff95f27a558683d0384",
+  "data_manifest": {},
+  "git_commit": "e1a6b574258841885c8c0fc013d73563ed9c193d",
+  "git_dirty": false,
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "device": "cpu",
+  "cuda_available": true,
+  "dependencies": {
+    "torch": "2.7.1+cu126",
+    "numpy": "2.5.4",
+    "dm-control": "1.0.49",
+    "mujoco": "3.16.0",
+    "matplotlib": "3.11.2"
+  },
+  "interpretation": "Validation-sealed endpoint shrinkage on fresh target parameter pairs and trajectories.",
+  "stage": "validation",
+  "smoke": false,
+  "checkpoint_lock": {
+    "tasks9_tasks25": {
+      "tasks25/seed_0/maml.pt": "0629fd1ea9b9aa5d1fe914a8dc91454eba720b2f3ce8e2baa81569b8b61d3f1d",
+      "tasks25/seed_0/pretrained.pt": "d2fe671fc33eb93822a4de9f70fd129a80b6bb992cf83e16dc4639b0f08338a2",
+      "tasks25/seed_0/random_init.pt": "c54791fa9d4b18dae361b1a37bfc1162e3cbf22e0a51868679a595b7466b9ebd",
+      "tasks25/seed_1/maml.pt": "9a14c0d693fa3802e156554c2ebad8d9a16617e4d326bd161e5bc4d1e43793e3",
+      "tasks25/seed_1/pretrained.pt": "af04407fc77a084ed8a3cb12bebe76ac42c3b9cf8d5665d8f83201462959f438",
+      "tasks25/seed_1/random_init.pt": "7dee8e75747340b2b366fc179d9a9278b5edd13eed39423380b478f40d0a4884",
+      "tasks25/seed_2/maml.pt": "105780e6264bbed1422f894b58092524bc750cb2585caad041839b3cd1b780df",
+      "tasks25/seed_2/pretrained.pt": "054db04e9a95ffd9341e280270e9eb0092a7349e36a4b06bf98beafc6a686a9c",
+      "tasks25/seed_2/random_init.pt": "a2870c628a0902b8c0854c4b33199ba72fa1ac8e9dff5352a62e09b8b527ec95",
+      "tasks9/seed_0/maml.pt": "193f7d429670111fbb93a42ae99449ed51ea1b1f23fc4a76154d2a71a1eea94d",
+      "tasks9/seed_0/pretrained.pt": "380ac97776a8c2df1ffb2d1110761dee4a5a984deecaff3cde4dba1f0bc5cebf",
+      "tasks9/seed_0/random_init.pt": "c54791fa9d4b18dae361b1a37bfc1162e3cbf22e0a51868679a595b7466b9ebd",
+      "tasks9/seed_1/maml.pt": "3c1fc8bcfb379214b4dd9b8d42106fc3eac644958019af452dcdce8136d04780",
+      "tasks9/seed_1/pretrained.pt": "3fa6e139b21cac5248b51cb0ca5423a45a66dc56f03a6b5debb6b1dab9e1c232",
+      "tasks9/seed_1/random_init.pt": "7dee8e75747340b2b366fc179d9a9278b5edd13eed39423380b478f40d0a4884",
+      "tasks9/seed_2/maml.pt": "d9bd56e8e311882de773463d452373fa23e2d14da49dca69226f1888c2c26485",
+      "tasks9/seed_2/pretrained.pt": "b155aeb0070429658eda02ffd8051d8fd4c6437689a032d8b09cbc5ec1492906",
+      "tasks9/seed_2/random_init.pt": "a2870c628a0902b8c0854c4b33199ba72fa1ac8e9dff5352a62e09b8b527ec95"
+    },
+    "tasks17": {
+      "tasks17/seed_0/maml.pt": "c73f9f14acb2454a4ab065c92ca49da8adc7e8252cd843afb56c1a1388b623d1",
+      "tasks17/seed_0/pretrained.pt": "d3bdbb3501bbfa16c05a7e41bb5b9129f99ee08ef53ac8a684370f5c5ceacfeb",
+      "tasks17/seed_0/random_init.pt": "c54791fa9d4b18dae361b1a37bfc1162e3cbf22e0a51868679a595b7466b9ebd",
+      "tasks17/seed_1/maml.pt": "88cf72865b0a18aa86dd16538d5503d00996e22e6e97ef677b066ca4e230a6e3",
+      "tasks17/seed_1/pretrained.pt": "17dbf23d365898d896aa1ebe69d13548829baf5229e0def7c2bd53a3856bb96b",
+      "tasks17/seed_1/random_init.pt": "7dee8e75747340b2b366fc179d9a9278b5edd13eed39423380b478f40d0a4884",
+      "tasks17/seed_2/maml.pt": "a872fb85398e474d5cc6ad2bfbe7dc9508c4fbb3a30d02ef170735bce082b032",
+      "tasks17/seed_2/pretrained.pt": "7b582ac455e4108b25668e81cb573d9a27f87240ea43a60a62986ac6228c068f",
+      "tasks17/seed_2/random_init.pt": "a2870c628a0902b8c0854c4b33199ba72fa1ac8e9dff5352a62e09b8b527ec95"
+    },
+    "boundary_protocol_hash": "6a8eb2c55e83ac5efb8dbb62febaa55f8743f141bb6e4b31dcaadb6350b770d5",
+    "boundary_selection_sha256": "3a91e3a5d28599d3a2014781f9f75aa5fb393eb0bbc473a82adbf26d84a7df0a"
+  },
+  "code_hashes": {
+    "adaptation.py": "80c98d6f05dd40a19e624f4349513b65d478d4163c4cc9679a8c44b4f200da94",
+    "boundary.py": "1f3b57e37e71bdef9f72e8a52dc78765a2bb26386f511740b7f5c2fa43705b36",
+    "boundary_run.py": "14502c8d608e30024adfeb3ea79c805916143749506f71bf1fc888ed6bf01eae",
+    "budget_diagnostic.py": "e990b52933b8b41c1c813253d298896f831ac9e2ba6eeba9aeb29d2a6cf239d7",
+    "cli.py": "5ec0ec4526e70159369c05c3b0784d730d8699c447f10eb23e54f01b337b2a15",
+    "config.py": "cf5b81fae71a0ee39e13969c595bc05469f161a01fa3c06e089fcec695d4b42a",
+    "conservative.py": "da1d7f9606be51fa2d8825e98a661f428d240144b23d9af2076a845deae22a8b",
+    "context.py": "fbae4133bfb2f3893106332de6d4de68ffe202d095b7bf3de09337dbe66a883e",
+    "context_run.py": "e84e381d0a44e4b06650b3453df03ea0b7716fde02d6c1c82e73befc2db6776a",
+    "data.py": "0811a294bcece3e5f4e28232cdb066ba6251b86e48f65773dca8d7d257d88890",
+    "diversity.py": "b217ca65c4f8c633d4adcaa2eccbf4f7d0bb44f0a3e16f30b3ec9455328fa9b9",
+    "diversity_run.py": "a0ea9eb683d64a82dfbe97c6b56aca1b255f52a7b096f12986431caeff9948b5",
+    "environments.py": "6bbd68a96e3b7d7e622e3e97c4d5b5422f81c9fe1e87bf21d04bcb9440011368",
+    "evaluation.py": "c466221f7a73ee883a93fda4649a3d7fc4e1a8607ce0fca6bd738efa5972f875",
+    "identification.py": "5df8667443eafa286c876db5aa7349dc02a0e255b56a2f8ffb29853bd13a5e21",
+    "identification_run.py": "35a6a349a135ceed7778848a1b3f67af620cfdeb15fcb836dfb2ac402977666d",
+    "models.py": "0cd388f912921b73d80709ee7ed09d3ae776078aa1776ab3cdfc56745b0fbfbd",
+    "plotting.py": "edbde6d8409b218cd48f0abd51ed6529f3931ee2cf4c4f8f30bad35b1c88e980",
+    "replication.py": "c4b50ed6f91af3b50938be6cd5aa388b14f122fb1c62f5fcd961f86e575352aa",
+    "revalidation.py": "f73be8ae04853d265309f0f134cce230db0564651fc1f92ab2f02af532dccaf9",
+    "sinusoid.py": "2cfa806fa54e1fe7e3f391afebbc31fab8d03cf83e30dd07f72d41d6f650494a",
+    "stability.py": "46a908c912b180362190f1c1c71ff7e7a884668dbbd1c5c2d82a267d22c3c70f",
+    "training.py": "291e251e9372af785433df422b0dda3e065b7b0d975e4663c7c92dddac2c2c30",
+    "__init__.py": "f648ddd2bb1aded127082e5b3f85c62749b4fe03a8a397363dd996dca531ba87"
+  },
+  "historical_data": {
+    "data/cartpole_conservative_smoke_v1/validation/collection_0/manifest.json": "0b5184e0af9832b6e9ea27e8ba49dbf6250de13eb0511506fb1a187d1f4cb7ba",
+    "data/cartpole_conservative_smoke_v1/validation/collection_1/manifest.json": "896969098185494fef0bf1c428c7ec3439b7a9b57ee16c5f1de7b2b9e2ea68b8",
+    "data/cartpole_context_smoke_v1/validation/manifest.json": "b1d4dee0e23c21e765be73107887a900bb94cee2faa71f3c22a1a4c55efb5941",
+    "data/cartpole_context_v1/test/manifest.json": "afda1a74e4bc91be6a12fa42c5b343d73ec68064b47bb132ef883d97310c6099",
+    "data/cartpole_context_v1/validation/manifest.json": "1cbe8da7f77bad0998bc99c4d6387e1fb89680f852a168707893ca284931fdef",
+    "data/cartpole_coverage_v2/manifest.json": "560d88709b8795b75b0b0893303aca0e65c494d165a98b0fdf5c1047fad6f4c4",
+    "data/cartpole_diversity_smoke_v1/source/tasks25/manifest.json": "dffedbe9874630acbda04cb3ed989a75803c46f789a920610df3ddbaf80db7cf",
+    "data/cartpole_diversity_smoke_v1/source/tasks9/manifest.json": "43fb3d3e2abfa597e8b2260095470d01a6b0114b1837df0c98351c4437ae358e",
+    "data/cartpole_diversity_smoke_v1/validation/manifest.json": "c3a79f4b4517e78adb3e188c0956dc7ac539009454e7132d834a61ea2bda5527",
+    "data/cartpole_diversity_v1/source/tasks25/manifest.json": "5667adaff6f3f5d9eeec56ab1d5520b552ce405e4988f51c66f68558bfd3b58e",
+    "data/cartpole_diversity_v1/source/tasks9/manifest.json": "ee59932320d3378f02d2f8cda8ed9e606e675e51ffe0b38f9991102d11d18a73",
+    "data/cartpole_diversity_v1/test/manifest.json": "5d6ef379be31cc009e03b60128db34abc78eb48d6285f6776d89601719fb7031",
+    "data/cartpole_diversity_v1/validation/manifest.json": "68e717cf2fd087664e1b06780cd7e9c42d87dec97bbdca72c012a0e656d649ca",
+    "data/cartpole_identification_smoke_v1/manifest.json": "0f12fab7102932c0fc12f13c0fba58e029743667d7eac438c76795e7fd31e6f3",
+    "data/cartpole_identification_v1/manifest.json": "634df4c4f47269de704c4c31c9ea6fb776257eb08eb63d07e97916cd2bffc64c",
+    "data/cartpole_official_3seeds/manifest.json": "5528643c40269c0f73a03be566d7881ed6e7e369380b20ec98628a1de22312a8",
+    "data/cartpole_pilot_v1/manifest.json": "b3204d9a2012f91f2e68c9b4722fca88470561f66bbdc4f0ca05cbb9bdb4887c",
+    "data/cartpole_replication_smoke_v1/collection_0/manifest.json": "4cfa006e76fded38d07dc1662a0c51bca70bfc49bce397455ccf55513eed53d4",
+    "data/cartpole_replication_smoke_v2/collection_0/manifest.json": "d9b1518e057ec9252c8432fb9efe4dbef8aad562e75dfaa87e3bba4d2d49845e",
+    "data/cartpole_replication_smoke_v2/collection_1/manifest.json": "e191d8d999c319f7bf7a79bf4bc4be9d07abe3335d6f009c4d9ac7bbc25d37b9",
+    "data/cartpole_replication_v1/collection_0/manifest.json": "e87c0135deb7a78a4f50059a8072e03dc33b7ff07b6fb5c64e119fc6ce138811",
+    "data/cartpole_replication_v1/collection_1/manifest.json": "d7f9190b03c5086e4938addb0c20c637db4d05d22729c49cc7eca08bd91eec45",
+    "data/cartpole_replication_v1/collection_2/manifest.json": "d6bf64f440858bceb60a1f88a8484ad35b24c73637367789d27c030591de4552",
+    "data/cartpole_revalidation_smoke_v1/validation/manifest.json": "b78b900ebcc80ceee531363964da0bea15ab4fa3426c252711f6dfe458b17bc1",
+    "data/cartpole_revalidation_smoke_v2/validation/manifest.json": "ae3119928cb1db70781834fca8f0acdd429d65b747dc5520174c34eb6cdfe7c5",
+    "data/cartpole_revalidation_v1/test/manifest.json": "12a41ad7f228de19b4d2bfbb29ae121685a08addefc0a222a88929b2603b98e8",
+    "data/cartpole_revalidation_v1/validation/manifest.json": "9d8fa822a08d03cfd20ee9f3776428bae671cf7947f789f0e61ab4ca0bf110e4"
+  },
+  "selected": null,
+  "status": "completed",
+  "manifests": [
+    {
+      "schema_version": 2,
+      "config_hash": "af26cd945f7b27a0e230a5333f4ca00bb1146edc6a4803f836d02ae780089743",
+      "dataset_hash": "8ec628d6e55e98adf01e92bb5b15de25e28a3ac02169a9baa27e61cacde0ccb2",
+      "collection_seed": 460100101,
+      "state_representation": "Flattened official observations in insertion order",
+      "policy": "Uniform actions held for a fixed number of control steps",
+      "reset_mode": "stratified",
+      "support_episodes": 4,
+      "files": [
+        {
+          "id": "cv_single_00",
+          "actuator_scale": 0.7231,
+          "damping_addition": 0.05,
+          "split": "validation_single",
+          "path": "cv_single_00.npz",
+          "sha256": "571dec9f70517d10e5be422f2c6227b3c9081b7a1e61162b63a3b7acad8e4daf",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.0382442474365234,
+            -0.9999998211860657,
+            -0.9999914169311523,
+            -1.5479003190994263,
+            -4.789952754974365
+          ],
+          "state_max": [
+            1.1168136596679688,
+            0.9989328980445862,
+            0.9999778270721436,
+            1.5573400259017944,
+            5.738100051879883
+          ],
+          "mean_reward": 0.23701995183872937,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              114,
+              18,
+              17,
+              5,
+              24,
+              71,
+              0,
+              0,
+              0,
+              21,
+              37,
+              93
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.195,
+            "upper_half_fraction": 0.25,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.8744845390319824,
+              -0.9999992847442627,
+              -0.9732126593589783,
+              -1.5479003190994263,
+              -3.560519218444824
+            ],
+            "state_max": [
+              0.8378491401672363,
+              0.9956310391426086,
+              0.9844614863395691,
+              1.4693777561187744,
+              3.8830063343048096
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              151,
+              86,
+              38,
+              30,
+              8,
+              92,
+              30,
+              19,
+              29,
+              52,
+              81,
+              184
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.16875,
+            "upper_half_fraction": 0.26,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.0303776264190674,
+              -0.9999998211860657,
+              -0.9999914169311523,
+              -1.3857817649841309,
+              -4.789952754974365
+            ],
+            "state_max": [
+              1.1036829948425293,
+              0.9989328980445862,
+              0.9999778270721436,
+              1.5573400259017944,
+              5.738100051879883
+            ]
+          }
+        },
+        {
+          "id": "cv_single_01",
+          "actuator_scale": 0.9431,
+          "damping_addition": 0.05,
+          "split": "validation_single",
+          "path": "cv_single_01.npz",
+          "sha256": "78a1282d64db657b7250ca1bca564529a970f40f8f8a8881809bd1c99c965319",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.1640422344207764,
+            -1.0,
+            -0.9999951720237732,
+            -2.394585609436035,
+            -5.865898132324219
+          ],
+          "state_max": [
+            1.6692266464233398,
+            0.9993718862533569,
+            0.9999985694885254,
+            3.2874999046325684,
+            5.1453328132629395
+          ],
+          "mean_reward": 0.18969506103505743,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              136,
+              41,
+              39,
+              13,
+              16,
+              50,
+              0,
+              0,
+              10,
+              26,
+              15,
+              54
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.135,
+            "upper_half_fraction": 0.2225,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.1431976556777954,
+              -0.9999998807907104,
+              -0.9998628497123718,
+              -2.346151828765869,
+              -5.479923725128174
+            ],
+            "state_max": [
+              1.636744737625122,
+              0.9980945587158203,
+              0.9999967813491821,
+              3.209070920944214,
+              4.231156826019287
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              182,
+              89,
+              65,
+              16,
+              19,
+              32,
+              34,
+              20,
+              26,
+              57,
+              102,
+              158
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.0975,
+            "upper_half_fraction": 0.18375,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.8448793292045593,
+              -1.0,
+              -0.9999951720237732,
+              -2.394585609436035,
+              -5.865898132324219
+            ],
+            "state_max": [
+              1.0359179973602295,
+              0.9993718862533569,
+              0.9999985694885254,
+              1.8697261810302734,
+              5.1453328132629395
+            ]
+          }
+        },
+        {
+          "id": "cv_single_02",
+          "actuator_scale": 1.2631,
+          "damping_addition": 0.05,
+          "split": "validation_single",
+          "path": "cv_single_02.npz",
+          "sha256": "703b8d1aaadcd48bc08e275127a34952dc3b88e651384707f82ddf84202796e6",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.4687937498092651,
+            -0.9999996423721313,
+            -0.9999986886978149,
+            -3.1055495738983154,
+            -5.9508376121521
+          ],
+          "state_max": [
+            1.4578050374984741,
+            0.9999958276748657,
+            0.9999935030937195,
+            1.9229916334152222,
+            6.1048455238342285
+          ],
+          "mean_reward": 0.20589700082982773,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              53,
+              42,
+              32,
+              28,
+              26,
+              44,
+              0,
+              0,
+              15,
+              21,
+              14,
+              125
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.13,
+            "upper_half_fraction": 0.2825,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.9285010695457458,
+              -0.9999939799308777,
+              -0.9999986886978149,
+              -1.7076715230941772,
+              -5.44820499420166
+            ],
+            "state_max": [
+              1.4472153186798096,
+              0.9933039546012878,
+              0.9999935030937195,
+              1.8376988172531128,
+              4.445768356323242
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              177,
+              101,
+              55,
+              20,
+              20,
+              45,
+              39,
+              22,
+              13,
+              51,
+              92,
+              165
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.12125,
+            "upper_half_fraction": 0.19875,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.43791925907135,
+              -0.9999996423721313,
+              -0.9999700784683228,
+              -3.069347620010376,
+              -5.9508376121521
+            ],
+            "state_max": [
+              0.9240485429763794,
+              0.9999958276748657,
+              0.9998509883880615,
+              1.9229916334152222,
+              5.987738609313965
+            ]
+          }
+        },
+        {
+          "id": "cv_single_03",
+          "actuator_scale": 1,
+          "damping_addition": 0.0331,
+          "split": "validation_single",
+          "path": "cv_single_03.npz",
+          "sha256": "af4aa993fb7710c07df3e96c928c37a38e032e7415a2e90105f1c62132743a0c",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.4211097955703735,
+            -1.0,
+            -0.9999975562095642,
+            -2.180417537689209,
+            -5.327447414398193
+          ],
+          "state_max": [
+            0.8941556811332703,
+            0.9999971389770508,
+            0.9999825358390808,
+            1.596932053565979,
+            6.021823883056641
+          ],
+          "mean_reward": 0.2669711001317651,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              121,
+              46,
+              23,
+              2,
+              0,
+              0,
+              56,
+              17,
+              13,
+              62,
+              33,
+              27
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.1525,
+            "upper_half_fraction": 0.22,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.0645867586135864,
+              -0.9999999403953552,
+              -0.9999975562095642,
+              -1.5636290311813354,
+              -5.097661972045898
+            ],
+            "state_max": [
+              0.3814713954925537,
+              0.9982684254646301,
+              0.999890148639679,
+              0.9663850665092468,
+              5.912156105041504
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              161,
+              90,
+              44,
+              0,
+              0,
+              94,
+              106,
+              0,
+              14,
+              74,
+              68,
+              149
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.2675,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.4008737802505493,
+              -1.0,
+              -0.9956268668174744,
+              -2.180417537689209,
+              -5.327447414398193
+            ],
+            "state_max": [
+              0.8795907497406006,
+              0.9999971389770508,
+              0.9999825358390808,
+              1.596932053565979,
+              4.85465669631958
+            ]
+          }
+        },
+        {
+          "id": "cv_single_04",
+          "actuator_scale": 1,
+          "damping_addition": 0.0931,
+          "split": "validation_single",
+          "path": "cv_single_04.npz",
+          "sha256": "180ad51ea0a32374fa1375adaf06def5c7fedf11d331f670191f3a89e8cef8a4",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.3261215686798096,
+            -1.0,
+            -0.999945878982544,
+            -2.2826027870178223,
+            -3.9041903018951416
+          ],
+          "state_max": [
+            1.0160319805145264,
+            0.9999998807907104,
+            0.9999973773956299,
+            1.5609533786773682,
+            4.122130393981934
+          ],
+          "mean_reward": 0.2700765886985437,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              73,
+              17,
+              34,
+              0,
+              0,
+              30,
+              70,
+              0,
+              0,
+              30,
+              15,
+              131
+            ],
+            "occupied_angle_bins_of_12": 8,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.25,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.1571370363235474,
+              -0.9999996423721313,
+              -0.999945878982544,
+              -1.6575119495391846,
+              -3.4389636516571045
+            ],
+            "state_max": [
+              0.566158652305603,
+              0.9999998807907104,
+              0.9985466003417969,
+              1.2300443649291992,
+              3.7061314582824707
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              134,
+              38,
+              39,
+              23,
+              0,
+              0,
+              120,
+              48,
+              67,
+              50,
+              48,
+              233
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.17,
+            "upper_half_fraction": 0.3225,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.3071954250335693,
+              -1.0,
+              -0.9999440908432007,
+              -2.2826027870178223,
+              -3.9041903018951416
+            ],
+            "state_max": [
+              1.0007457733154297,
+              0.9962157011032104,
+              0.9999973773956299,
+              1.4962570667266846,
+              4.114869117736816
+            ]
+          }
+        },
+        {
+          "id": "cv_single_05",
+          "actuator_scale": 1,
+          "damping_addition": 0.1731,
+          "split": "validation_single",
+          "path": "cv_single_05.npz",
+          "sha256": "c1c284101372b440ef07f9f5c83ce72101c12c8171e0b96e17f89a0878f7eda0",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.6100051403045654,
+            -1.0,
+            -0.9999884963035583,
+            -1.191214919090271,
+            -2.852505922317505
+          ],
+          "state_max": [
+            1.4693130254745483,
+            0.9999992847442627,
+            0.9999991655349731,
+            2.3471262454986572,
+            2.7219579219818115
+          ],
+          "mean_reward": 0.2690972433040841,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              150,
+              22,
+              39,
+              41,
+              31,
+              30,
+              0,
+              0,
+              0,
+              28,
+              22,
+              37
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.09,
+            "upper_half_fraction": 0.255,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.6067516207695007,
+              -0.9999995231628418,
+              -0.9999768733978271,
+              -0.9411535859107971,
+              -2.706209182739258
+            ],
+            "state_max": [
+              1.461289405822754,
+              0.992756187915802,
+              0.9913376569747925,
+              2.3471262454986572,
+              2.7219579219818115
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              221,
+              44,
+              49,
+              41,
+              51,
+              57,
+              88,
+              0,
+              36,
+              51,
+              46,
+              116
+            ],
+            "occupied_angle_bins_of_12": 11,
+            "upright_fraction_cos_gt_0_8": 0.20125,
+            "upper_half_fraction": 0.34125,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.4398045241832733,
+              -1.0,
+              -0.9999884963035583,
+              -1.191214919090271,
+              -2.852505922317505
+            ],
+            "state_max": [
+              0.7882736325263977,
+              0.9999992847442627,
+              0.9999991655349731,
+              1.6346622705459595,
+              2.6978533267974854
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_00",
+          "actuator_scale": 0.7131,
+          "damping_addition": 0.0131,
+          "split": "validation_composition",
+          "path": "cv_composition_00.npz",
+          "sha256": "f80956e61833c018f8237d4eafc1af0053f7b216f2d5492c76035c478aaede75",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.8301462531089783,
+            -0.9999995231628418,
+            -0.9999611377716064,
+            -1.1240472793579102,
+            -8.031489372253418
+          ],
+          "state_max": [
+            1.851181149482727,
+            0.9999992251396179,
+            0.9999954700469971,
+            2.300750970840454,
+            6.196383953094482
+          ],
+          "mean_reward": 0.21407704204792907,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              61,
+              57,
+              23,
+              0,
+              0,
+              34,
+              66,
+              0,
+              0,
+              19,
+              46,
+              94
+            ],
+            "occupied_angle_bins_of_12": 8,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.25,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.8192330002784729,
+              -0.9999974966049194,
+              -0.9908329844474792,
+              -1.0586014986038208,
+              -3.6760380268096924
+            ],
+            "state_max": [
+              0.6950235366821289,
+              0.9999992251396179,
+              0.9770225882530212,
+              2.047278642654419,
+              4.501750946044922
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              149,
+              66,
+              104,
+              32,
+              37,
+              53,
+              6,
+              0,
+              20,
+              45,
+              113,
+              175
+            ],
+            "occupied_angle_bins_of_12": 11,
+            "upright_fraction_cos_gt_0_8": 0.0875,
+            "upper_half_fraction": 0.185,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.01,
+            "state_min": [
+              -0.44556447863578796,
+              -0.9999995231628418,
+              -0.9999611377716064,
+              -0.8314200043678284,
+              -8.031489372253418
+            ],
+            "state_max": [
+              1.842181921005249,
+              0.9999988675117493,
+              0.9999954700469971,
+              2.300750970840454,
+              6.196383953094482
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_01",
+          "actuator_scale": 0.8631,
+          "damping_addition": 0.0431,
+          "split": "validation_composition",
+          "path": "cv_composition_01.npz",
+          "sha256": "6d87e257f90b2e36e1b0579b7463a428bbc3efcd4fc720bd769602b554158a32",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.808795690536499,
+            -1.0,
+            -0.9999999403953552,
+            -2.394610643386841,
+            -4.9753923416137695
+          ],
+          "state_max": [
+            0.9529171586036682,
+            0.9997458457946777,
+            0.9999992847442627,
+            1.9657750129699707,
+            6.553502082824707
+          ],
+          "mean_reward": 0.23811961109786609,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              81,
+              44,
+              16,
+              16,
+              11,
+              89,
+              0,
+              0,
+              0,
+              24,
+              46,
+              73
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.2375,
+            "upper_half_fraction": 0.29,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.5769577622413635,
+              -1.0,
+              -0.9999304413795471,
+              -0.5133930444717407,
+              -4.682930946350098
+            ],
+            "state_max": [
+              0.9529171586036682,
+              0.9997458457946777,
+              0.9949981570243835,
+              1.9657750129699707,
+              4.150821685791016
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              189,
+              87,
+              47,
+              20,
+              0,
+              0,
+              100,
+              38,
+              39,
+              63,
+              98,
+              119
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.1375,
+            "upper_half_fraction": 0.24625,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.005,
+            "state_min": [
+              -1.7846012115478516,
+              -0.9999998211860657,
+              -0.9999999403953552,
+              -2.394610643386841,
+              -4.9753923416137695
+            ],
+            "state_max": [
+              0.5966517925262451,
+              0.9997455477714539,
+              0.9999992847442627,
+              1.1451932191848755,
+              6.4955949783325195
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_02",
+          "actuator_scale": 1.1331,
+          "damping_addition": 0.0231,
+          "split": "validation_composition",
+          "path": "cv_composition_02.npz",
+          "sha256": "462ee46d3b61157029db314b3e8a50243dcee1e7a1ad241d7a8ca068421b66a7",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.7047746181488037,
+            -0.9999997019767761,
+            -0.9999992847442627,
+            -2.6455864906311035,
+            -5.878875255584717
+          ],
+          "state_max": [
+            1.5652649402618408,
+            0.9975428581237793,
+            0.9999883770942688,
+            3.6549062728881836,
+            7.307024955749512
+          ],
+          "mean_reward": 0.20832796951885613,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              121,
+              30,
+              43,
+              0,
+              0,
+              0,
+              43,
+              18,
+              18,
+              47,
+              50,
+              30
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.12,
+            "upper_half_fraction": 0.1975,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.6833689212799072,
+              -0.9999884366989136,
+              -0.9691938757896423,
+              -2.6455864906311035,
+              -5.333998680114746
+            ],
+            "state_max": [
+              1.0734782218933105,
+              0.9964309334754944,
+              0.9999883770942688,
+              1.0846426486968994,
+              6.297753810882568
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              124,
+              74,
+              69,
+              48,
+              0,
+              0,
+              61,
+              39,
+              25,
+              65,
+              144,
+              151
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.09,
+            "upper_half_fraction": 0.21625,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.6261682510375977,
+              -0.9999997019767761,
+              -0.9999992847442627,
+              -2.539137840270996,
+              -5.878875255584717
+            ],
+            "state_max": [
+              1.5291606187820435,
+              0.9975428581237793,
+              0.9999329447746277,
+              3.5659353733062744,
+              7.307024955749512
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_03",
+          "actuator_scale": 1.3331,
+          "damping_addition": 0.1631,
+          "split": "validation_composition",
+          "path": "cv_composition_03.npz",
+          "sha256": "2ede2ecd0e2b6f3fcce0358a44280a41aaf6f7cb982652856fa6828ee04b11a5",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.0859942436218262,
+            -1.0,
+            -0.999992311000824,
+            -1.9802031517028809,
+            -3.086374044418335
+          ],
+          "state_max": [
+            1.883020043373108,
+            0.9999974370002747,
+            0.9999966621398926,
+            3.1779305934906006,
+            3.060143232345581
+          ],
+          "mean_reward": 0.2672551525732443,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              63,
+              22,
+              23,
+              17,
+              28,
+              72,
+              0,
+              0,
+              11,
+              28,
+              21,
+              115
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.2075,
+            "upper_half_fraction": 0.32,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.070681095123291,
+              -0.9999995231628418,
+              -0.999992311000824,
+              -1.9802031517028809,
+              -3.048016309738159
+            ],
+            "state_max": [
+              0.9955610036849976,
+              0.9854873418807983,
+              0.9999956488609314,
+              2.0126450061798096,
+              2.949721097946167
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              204,
+              48,
+              73,
+              32,
+              26,
+              43,
+              79,
+              21,
+              15,
+              59,
+              46,
+              154
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.1825,
+            "upper_half_fraction": 0.27,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.02,
+            "state_min": [
+              -0.8441763520240784,
+              -1.0,
+              -0.9999920725822449,
+              -1.557580828666687,
+              -3.077810764312744
+            ],
+            "state_max": [
+              1.883020043373108,
+              0.9999974370002747,
+              0.9999966621398926,
+              3.1779305934906006,
+              3.060143232345581
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_04",
+          "actuator_scale": 0.7331,
+          "damping_addition": 0.1331,
+          "split": "validation_composition",
+          "path": "cv_composition_04.npz",
+          "sha256": "7f5b2f6ffabb80de645e94799ae482ee843f17b903d92e284aee82326b592bf8",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.8156764507293701,
+            -0.9999998211860657,
+            -0.999991774559021,
+            -1.5617696046829224,
+            -2.9458322525024414
+          ],
+          "state_max": [
+            0.5489049553871155,
+            0.999998927116394,
+            0.9999547600746155,
+            1.3069182634353638,
+            3.020545721054077
+          ],
+          "mean_reward": 0.27588974051834986,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              93,
+              19,
+              24,
+              5,
+              35,
+              60,
+              0,
+              0,
+              0,
+              25,
+              24,
+              115
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.1725,
+            "upper_half_fraction": 0.25,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.6743752956390381,
+              -0.9999997019767761,
+              -0.989252507686615,
+              -1.5039066076278687,
+              -2.8369998931884766
+            ],
+            "state_max": [
+              0.536034345626831,
+              0.9771834015846252,
+              0.9961187839508057,
+              1.2671853303909302,
+              2.4160566329956055
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              193,
+              38,
+              54,
+              27,
+              0,
+              18,
+              152,
+              30,
+              16,
+              48,
+              39,
+              185
+            ],
+            "occupied_angle_bins_of_12": 11,
+            "upright_fraction_cos_gt_0_8": 0.2325,
+            "upper_half_fraction": 0.30375,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.8119597434997559,
+              -0.9999998211860657,
+              -0.999991774559021,
+              -1.4325298070907593,
+              -2.9458322525024414
+            ],
+            "state_max": [
+              0.37864455580711365,
+              0.999998927116394,
+              0.9999547600746155,
+              0.9007976651191711,
+              3.020545721054077
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_05",
+          "actuator_scale": 1.2131,
+          "damping_addition": 0.1831,
+          "split": "validation_composition",
+          "path": "cv_composition_05.npz",
+          "sha256": "018e160ded3c19a0813798634d648c86ccf93beaf81cb5763d53adb9a836497b",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.4374958276748657,
+            -0.9999997615814209,
+            -1.0,
+            -2.434485673904419,
+            -2.6822266578674316
+          ],
+          "state_max": [
+            1.0843396186828613,
+            0.9999984502792358,
+            0.9999940395355225,
+            1.5321284532546997,
+            2.4295010566711426
+          ],
+          "mean_reward": 0.2997812382166171,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              36,
+              24,
+              25,
+              25,
+              0,
+              100,
+              0,
+              0,
+              0,
+              31,
+              30,
+              129
+            ],
+            "occupied_angle_bins_of_12": 8,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.3125,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.4223220348358154,
+              -0.9999974370002747,
+              -1.0,
+              -2.2547218799591064,
+              -2.544811248779297
+            ],
+            "state_max": [
+              1.0843396186828613,
+              0.999971866607666,
+              0.9989526867866516,
+              1.5321284532546997,
+              2.0386979579925537
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              197,
+              48,
+              66,
+              0,
+              0,
+              104,
+              96,
+              0,
+              46,
+              51,
+              52,
+              140
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.3075,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.769528329372406,
+              -0.9999997615814209,
+              -0.9976332187652588,
+              -2.340743064880371,
+              -2.6822266578674316
+            ],
+            "state_max": [
+              0.5766592621803284,
+              0.9999984502792358,
+              0.9999940395355225,
+              1.0527530908584595,
+              2.4295010566711426
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_00",
+          "actuator_scale": 0.4331,
+          "damping_addition": 0.05,
+          "split": "validation_ood",
+          "path": "cv_ood_00.npz",
+          "sha256": "f3fc1cff199abd0541bb195125169362506f8659c401094203f514627500326c",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.862262487411499,
+            -1.0,
+            -0.9999988675117493,
+            -1.0928995609283447,
+            -5.605763912200928
+          ],
+          "state_max": [
+            1.2026660442352295,
+            0.9998180866241455,
+            0.9999958872795105,
+            1.394370675086975,
+            4.490599632263184
+          ],
+          "mean_reward": 0.23450938573516197,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              29,
+              35,
+              22,
+              9,
+              0,
+              0,
+              50,
+              30,
+              34,
+              24,
+              37,
+              130
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.15,
+            "upper_half_fraction": 0.3075,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.27209028601646423,
+              -0.9999982714653015,
+              -0.9999839663505554,
+              -0.677885890007019,
+              -4.009456634521484
+            ],
+            "state_max": [
+              1.1893844604492188,
+              0.9836363792419434,
+              0.99998939037323,
+              1.394370675086975,
+              4.467319011688232
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              133,
+              86,
+              53,
+              40,
+              46,
+              94,
+              0,
+              0,
+              27,
+              41,
+              78,
+              202
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.135,
+            "upper_half_fraction": 0.25875,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.8607640266418457,
+              -1.0,
+              -0.9999988675117493,
+              -1.0781469345092773,
+              -5.605763912200928
+            ],
+            "state_max": [
+              0.5923133492469788,
+              0.9998180866241455,
+              0.9999958872795105,
+              0.942623496055603,
+              4.490599632263184
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_01",
+          "actuator_scale": 1.5831,
+          "damping_addition": 0.05,
+          "split": "validation_ood",
+          "path": "cv_ood_01.npz",
+          "sha256": "6db73b9a2ee7ed5cb2c9296c088f87232f7028e97508244741ffefc332f1116c",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.2649201154708862,
+            -0.9999998807907104,
+            -0.9999719858169556,
+            -2.5851857662200928,
+            -5.063747882843018
+          ],
+          "state_max": [
+            1.2103255987167358,
+            0.9988185167312622,
+            1.0,
+            2.524268388748169,
+            5.582898139953613
+          ],
+          "mean_reward": 0.25529509003418194,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              89,
+              34,
+              25,
+              16,
+              0,
+              0,
+              63,
+              17,
+              12,
+              38,
+              40,
+              66
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.17,
+            "upper_half_fraction": 0.27,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.9991607666015625,
+              -0.9999998807907104,
+              -0.9999691843986511,
+              -2.5851857662200928,
+              -4.977175235748291
+            ],
+            "state_max": [
+              1.0156060457229614,
+              0.9988185167312622,
+              0.9997351169586182,
+              1.5076535940170288,
+              5.449759483337402
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              108,
+              63,
+              39,
+              39,
+              48,
+              127,
+              0,
+              0,
+              30,
+              42,
+              81,
+              223
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.1725,
+            "upper_half_fraction": 0.305,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.2526451349258423,
+              -0.9999977350234985,
+              -0.9999719858169556,
+              -2.1206605434417725,
+              -5.063747882843018
+            ],
+            "state_max": [
+              1.1934814453125,
+              0.9901651740074158,
+              1.0,
+              2.524268388748169,
+              5.311473846435547
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_02",
+          "actuator_scale": 1.8831,
+          "damping_addition": 0.05,
+          "split": "validation_ood",
+          "path": "cv_ood_02.npz",
+          "sha256": "3a65ec41ac05c6268fdc1e67a0bb69a8a915727537a1e97fc64e5941688d0649",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.9646848440170288,
+            -0.9999988675117493,
+            -0.9999939799308777,
+            -6.189041614532471,
+            -5.08070182800293
+          ],
+          "state_max": [
+            1.1605583429336548,
+            0.9999991655349731,
+            0.9999827742576599,
+            2.5014641284942627,
+            9.690774917602539
+          ],
+          "mean_reward": 0.2122774865819233,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              90,
+              28,
+              42,
+              16,
+              22,
+              31,
+              15,
+              0,
+              26,
+              36,
+              33,
+              61
+            ],
+            "occupied_angle_bins_of_12": 11,
+            "upright_fraction_cos_gt_0_8": 0.13,
+            "upper_half_fraction": 0.275,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.065,
+            "state_min": [
+              -1.9646848440170288,
+              -0.9999988675117493,
+              -0.9999906420707703,
+              -6.189041614532471,
+              -5.08070182800293
+            ],
+            "state_max": [
+              1.149708867073059,
+              0.9999991655349731,
+              0.9999374151229858,
+              2.3002729415893555,
+              9.453330039978027
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              156,
+              80,
+              72,
+              20,
+              3,
+              12,
+              86,
+              28,
+              17,
+              66,
+              100,
+              160
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.13375,
+            "upper_half_fraction": 0.2075,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.04,
+            "state_min": [
+              -1.9349018335342407,
+              -0.9999982714653015,
+              -0.9999939799308777,
+              -4.633368015289307,
+              -4.0764851570129395
+            ],
+            "state_max": [
+              1.1351861953735352,
+              0.9999864101409912,
+              0.9999827742576599,
+              2.4454104900360107,
+              9.690774917602539
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_03",
+          "actuator_scale": 1,
+          "damping_addition": 0.2831,
+          "split": "validation_ood",
+          "path": "cv_ood_03.npz",
+          "sha256": "4aa18ed718fdb66042fb1a99f6f6bdb7fa86438471040a44dbcd0f86c2ee348a",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.3756970167160034,
+            -0.9999961256980896,
+            -0.9882510304450989,
+            -2.2945737838745117,
+            -1.5940111875534058
+          ],
+          "state_max": [
+            1.0702537298202515,
+            0.9968200325965881,
+            0.9999968409538269,
+            2.3597347736358643,
+            1.9055261611938477
+          ],
+          "mean_reward": 0.3003296378528756,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              127,
+              43,
+              30,
+              0,
+              0,
+              0,
+              78,
+              22,
+              0,
+              32,
+              38,
+              30
+            ],
+            "occupied_angle_bins_of_12": 8,
+            "upright_fraction_cos_gt_0_8": 0.2175,
+            "upper_half_fraction": 0.25,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.4872782528400421,
+              -0.9999486207962036,
+              -0.9693610072135925,
+              -0.41907253861427307,
+              -1.5663490295410156
+            ],
+            "state_max": [
+              0.9259546995162964,
+              0.969727635383606,
+              0.9946509599685669,
+              2.315998077392578,
+              1.8032628297805786
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              77,
+              87,
+              75,
+              0,
+              38,
+              162,
+              0,
+              0,
+              29,
+              70,
+              70,
+              192
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.21625,
+            "upper_half_fraction": 0.28625,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.3552632331848145,
+              -0.9999961256980896,
+              -0.9882510304450989,
+              -2.2945737838745117,
+              -1.5940111875534058
+            ],
+            "state_max": [
+              1.059810996055603,
+              0.9968200325965881,
+              0.9999968409538269,
+              1.451412320137024,
+              1.9055261611938477
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_04",
+          "actuator_scale": 1,
+          "damping_addition": 0.4331,
+          "split": "validation_ood",
+          "path": "cv_ood_04.npz",
+          "sha256": "ff819607011adaf627def02892ba8aeb55d255be01402fe11ecab1475b64b33d",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.6147576570510864,
+            -0.9999998807907104,
+            -0.9999989867210388,
+            -1.6681290864944458,
+            -1.28823721408844
+          ],
+          "state_max": [
+            1.359858751296997,
+            0.9999976754188538,
+            0.9999994039535522,
+            2.0992512702941895,
+            1.3571052551269531
+          ],
+          "mean_reward": 0.3396071241457465,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              40,
+              47,
+              53,
+              0,
+              0,
+              24,
+              76,
+              0,
+              9,
+              49,
+              42,
+              60
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.2725,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.4097711741924286,
+              -0.9999998807907104,
+              -0.9978233575820923,
+              -1.1049269437789917,
+              -1.2059173583984375
+            ],
+            "state_max": [
+              0.805677056312561,
+              0.9999976754188538,
+              0.999995768070221,
+              1.5303142070770264,
+              1.2874736785888672
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              10,
+              94,
+              90,
+              16,
+              0,
+              100,
+              100,
+              0,
+              23,
+              87,
+              84,
+              196
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.29875,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.5981521606445312,
+              -0.9999993443489075,
+              -0.9999989867210388,
+              -1.6681290864944458,
+              -1.28823721408844
+            ],
+            "state_max": [
+              1.338953971862793,
+              0.9983611702919006,
+              0.9999994039535522,
+              2.081730604171753,
+              1.3571052551269531
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_05",
+          "actuator_scale": 1.7831,
+          "damping_addition": 0.3831,
+          "split": "validation_ood",
+          "path": "cv_ood_05.npz",
+          "sha256": "588195ace29c2ae36e1f4786656de8c02169b4c861a1af75f49774c5deb6fce5",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.914526104927063,
+            -1.0,
+            -0.9999925494194031,
+            -4.004087924957275,
+            -3.8428633213043213
+          ],
+          "state_max": [
+            1.923231840133667,
+            0.9999997615814209,
+            0.9999996423721313,
+            4.40062141418457,
+            2.211759090423584
+          ],
+          "mean_reward": 0.309348923400838,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              100,
+              41,
+              40,
+              19,
+              0,
+              0,
+              100,
+              0,
+              3,
+              43,
+              39,
+              15
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.305,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0375,
+            "state_min": [
+              -0.41589927673339844,
+              -0.9999113082885742,
+              -0.9999925494194031,
+              -2.104280948638916,
+              -3.8428633213043213
+            ],
+            "state_max": [
+              1.923231840133667,
+              0.9950026273727417,
+              0.9999929070472717,
+              4.40062141418457,
+              1.8150237798690796
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              100,
+              120,
+              63,
+              0,
+              0,
+              92,
+              100,
+              8,
+              30,
+              82,
+              88,
+              117
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.2875,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.1625,
+            "state_min": [
+              -1.914526104927063,
+              -1.0,
+              -0.9796441197395325,
+              -4.004087924957275,
+              -2.994757652282715
+            ],
+            "state_max": [
+              1.9074208736419678,
+              0.9999997615814209,
+              0.9999996423721313,
+              3.6656196117401123,
+              2.211759090423584
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "config_hash": "b5d1357700662b08ef3f86a388840dc4016e8d8d9c5288642f5bf28814b7cc8c",
+      "dataset_hash": "becb0c751cc9730f3019708c4bf4e8264e6b545428ae4c0742a07f1b5e2910f6",
+      "collection_seed": 470100101,
+      "state_representation": "Flattened official observations in insertion order",
+      "policy": "Uniform actions held for a fixed number of control steps",
+      "reset_mode": "stratified",
+      "support_episodes": 4,
+      "files": [
+        {
+          "id": "cv_single_00",
+          "actuator_scale": 0.7231,
+          "damping_addition": 0.05,
+          "split": "validation_single",
+          "path": "cv_single_00.npz",
+          "sha256": "6ed24e9cfb36f9440a3e4f1220d62d150a6020859f791eab676f4469e9669347",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.5032482147216797,
+            -0.9999982118606567,
+            -0.9999856352806091,
+            -2.300999164581299,
+            -4.522325038909912
+          ],
+          "state_max": [
+            0.8720536231994629,
+            0.9999994039535522,
+            0.9999322891235352,
+            1.5773181915283203,
+            5.643955707550049
+          ],
+          "mean_reward": 0.25284553458108516,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              114,
+              30,
+              26,
+              0,
+              0,
+              10,
+              49,
+              29,
+              12,
+              28,
+              38,
+              64
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.17,
+            "upper_half_fraction": 0.25,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.256250262260437,
+              -0.9999977350234985,
+              -0.9998257756233215,
+              -1.484582543373108,
+              -3.672877788543701
+            ],
+            "state_max": [
+              0.01446729525923729,
+              0.9999927282333374,
+              0.9968809485435486,
+              0.9545764327049255,
+              3.8125674724578857
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              88,
+              100,
+              48,
+              25,
+              0,
+              55,
+              87,
+              20,
+              14,
+              50,
+              87,
+              226
+            ],
+            "occupied_angle_bins_of_12": 11,
+            "upright_fraction_cos_gt_0_8": 0.185,
+            "upper_half_fraction": 0.25125,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.4832268953323364,
+              -0.9999982118606567,
+              -0.9999856352806091,
+              -2.300999164581299,
+              -4.522325038909912
+            ],
+            "state_max": [
+              0.8563401699066162,
+              0.9999994039535522,
+              0.9999322891235352,
+              1.5653620958328247,
+              5.582345008850098
+            ]
+          }
+        },
+        {
+          "id": "cv_single_01",
+          "actuator_scale": 0.9431,
+          "damping_addition": 0.05,
+          "split": "validation_single",
+          "path": "cv_single_01.npz",
+          "sha256": "b31070f561bea68359a45337397c54a8dc274546fa8540a655b82f24d0114228",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.1814647912979126,
+            -0.9999998211860657,
+            -0.9999995231628418,
+            -2.2374627590179443,
+            -4.34848165512085
+          ],
+          "state_max": [
+            1.4123274087905884,
+            0.9999998807907104,
+            0.9999999403953552,
+            2.5082948207855225,
+            5.983774185180664
+          ],
+          "mean_reward": 0.2349051786626822,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              30,
+              37,
+              32,
+              0,
+              0,
+              10,
+              60,
+              20,
+              10,
+              34,
+              38,
+              129
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.19,
+            "upper_half_fraction": 0.25,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.955053448677063,
+              -0.9998759627342224,
+              -0.9999995231628418,
+              -2.1019504070281982,
+              -4.2957072257995605
+            ],
+            "state_max": [
+              0.36150264739990234,
+              0.9999998807907104,
+              0.9989006519317627,
+              0.35351189970970154,
+              4.426479816436768
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              155,
+              69,
+              53,
+              10,
+              0,
+              0,
+              100,
+              41,
+              26,
+              84,
+              63,
+              199
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.14,
+            "upper_half_fraction": 0.22125,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.1653552055358887,
+              -0.9999998211860657,
+              -0.9999987483024597,
+              -2.2374627590179443,
+              -4.34848165512085
+            ],
+            "state_max": [
+              1.3926968574523926,
+              0.9983447790145874,
+              0.9999999403953552,
+              2.5082948207855225,
+              5.879681587219238
+            ]
+          }
+        },
+        {
+          "id": "cv_single_02",
+          "actuator_scale": 1.2631,
+          "damping_addition": 0.05,
+          "split": "validation_single",
+          "path": "cv_single_02.npz",
+          "sha256": "3db5c888b3af40a4229c699648182c0e346b1089e5579beca154a70b03e2ff0e",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.8600436449050903,
+            -1.0,
+            -0.999968409538269,
+            -2.4714810848236084,
+            -6.586348533630371
+          ],
+          "state_max": [
+            1.5937663316726685,
+            0.9999999403953552,
+            0.9999999403953552,
+            2.7715442180633545,
+            5.84674596786499
+          ],
+          "mean_reward": 0.21351622229743247,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              42,
+              32,
+              29,
+              0,
+              0,
+              0,
+              52,
+              16,
+              13,
+              39,
+              49,
+              128
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.14,
+            "upper_half_fraction": 0.2025,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.363534539937973,
+              -0.9999914169311523,
+              -0.9791259765625,
+              -1.9358099699020386,
+              -4.022367477416992
+            ],
+            "state_max": [
+              0.5698347091674805,
+              0.9969943761825562,
+              0.9999989867210388,
+              0.7738112211227417,
+              5.8173699378967285
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              167,
+              76,
+              53,
+              12,
+              18,
+              63,
+              68,
+              7,
+              24,
+              38,
+              82,
+              192
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.1775,
+            "upper_half_fraction": 0.24,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.00875,
+            "state_min": [
+              -1.8482036590576172,
+              -1.0,
+              -0.999968409538269,
+              -2.4714810848236084,
+              -6.586348533630371
+            ],
+            "state_max": [
+              1.5831373929977417,
+              0.9999999403953552,
+              0.9999999403953552,
+              2.7715442180633545,
+              4.305516719818115
+            ]
+          }
+        },
+        {
+          "id": "cv_single_03",
+          "actuator_scale": 1,
+          "damping_addition": 0.0331,
+          "split": "validation_single",
+          "path": "cv_single_03.npz",
+          "sha256": "62368c83507a12f95f1391753fd604924808be442773b0c0862e2dda152c66a2",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.8453023433685303,
+            -1.0,
+            -0.9999938607215881,
+            -1.8026585578918457,
+            -5.185011863708496
+          ],
+          "state_max": [
+            1.1294224262237549,
+            0.9999432563781738,
+            0.9999802112579346,
+            2.5663557052612305,
+            6.1523823738098145
+          ],
+          "mean_reward": 0.24361114356555164,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              97,
+              40,
+              17,
+              21,
+              0,
+              0,
+              49,
+              20,
+              14,
+              41,
+              20,
+              81
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.135,
+            "upper_half_fraction": 0.26,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.8226385116577148,
+              -0.9999998807907104,
+              -0.9999938607215881,
+              -1.4195363521575928,
+              -5.185011863708496
+            ],
+            "state_max": [
+              0.7575752139091492,
+              0.9991546273231506,
+              0.9999802112579346,
+              2.471632242202759,
+              6.083675384521484
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              138,
+              82,
+              63,
+              21,
+              20,
+              61,
+              69,
+              20,
+              11,
+              65,
+              81,
+              169
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.17625,
+            "upper_half_fraction": 0.2525,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.8363292217254639,
+              -1.0,
+              -0.9999819993972778,
+              -1.8026585578918457,
+              -5.011902332305908
+            ],
+            "state_max": [
+              1.1160638332366943,
+              0.9999432563781738,
+              0.9981774091720581,
+              1.7677370309829712,
+              4.606055736541748
+            ]
+          }
+        },
+        {
+          "id": "cv_single_04",
+          "actuator_scale": 1,
+          "damping_addition": 0.0931,
+          "split": "validation_single",
+          "path": "cv_single_04.npz",
+          "sha256": "ef5159da2ea8131375f9594b2589ecf5f550527bd20021c998987e5ac2a10b60",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.7017227411270142,
+            -1.0,
+            -0.9999995827674866,
+            -2.2247262001037598,
+            -3.7669858932495117
+          ],
+          "state_max": [
+            1.186314582824707,
+            0.9999982714653015,
+            0.999992311000824,
+            2.019365072250366,
+            4.03164005279541
+          ],
+          "mean_reward": 0.26207912695787466,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              121,
+              17,
+              36,
+              15,
+              31,
+              44,
+              8,
+              0,
+              17,
+              22,
+              18,
+              71
+            ],
+            "occupied_angle_bins_of_12": 11,
+            "upright_fraction_cos_gt_0_8": 0.155,
+            "upper_half_fraction": 0.2875,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.6478800773620605,
+              -0.9999906420707703,
+              -0.9999932646751404,
+              -1.5562747716903687,
+              -3.7669858932495117
+            ],
+            "state_max": [
+              1.0791670083999634,
+              0.9999982714653015,
+              0.9999747276306152,
+              1.655122995376587,
+              3.2831532955169678
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              137,
+              40,
+              53,
+              17,
+              0,
+              88,
+              76,
+              20,
+              45,
+              44,
+              30,
+              250
+            ],
+            "occupied_angle_bins_of_12": 11,
+            "upright_fraction_cos_gt_0_8": 0.21125,
+            "upper_half_fraction": 0.3075,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.679823637008667,
+              -1.0,
+              -0.9999995827674866,
+              -2.177018165588379,
+              -3.113096237182617
+            ],
+            "state_max": [
+              1.1667625904083252,
+              0.9999982714653015,
+              0.999992311000824,
+              2.019365072250366,
+              4.03164005279541
+            ]
+          }
+        },
+        {
+          "id": "cv_single_05",
+          "actuator_scale": 1,
+          "damping_addition": 0.1731,
+          "split": "validation_single",
+          "path": "cv_single_05.npz",
+          "sha256": "98f49f1774ba4fd9b43e78272d5eb66be91f97e613389491885325dfc15a3615",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.7952558994293213,
+            -1.0,
+            -0.9999876022338867,
+            -2.1809487342834473,
+            -2.51076078414917
+          ],
+          "state_max": [
+            0.7216804623603821,
+            0.999996542930603,
+            0.9993919730186462,
+            1.2818273305892944,
+            2.407994508743286
+          ],
+          "mean_reward": 0.29131057007321326,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              72,
+              21,
+              24,
+              28,
+              37,
+              63,
+              0,
+              0,
+              0,
+              28,
+              24,
+              103
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.21,
+            "upper_half_fraction": 0.32,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              0.11460469663143158,
+              -0.999997079372406,
+              -0.9999876022338867,
+              -0.7685341238975525,
+              -2.500218391418457
+            ],
+            "state_max": [
+              0.4487060308456421,
+              0.9988610744476318,
+              0.9902790188789368,
+              0.8604893684387207,
+              2.406829357147217
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              233,
+              47,
+              50,
+              49,
+              28,
+              63,
+              87,
+              13,
+              0,
+              63,
+              51,
+              116
+            ],
+            "occupied_angle_bins_of_12": 11,
+            "upright_fraction_cos_gt_0_8": 0.20625,
+            "upper_half_fraction": 0.3,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.7820384502410889,
+              -1.0,
+              -0.9999834299087524,
+              -2.1809487342834473,
+              -2.51076078414917
+            ],
+            "state_max": [
+              0.7091447710990906,
+              0.999996542930603,
+              0.9993919730186462,
+              1.2316220998764038,
+              2.407994508743286
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_00",
+          "actuator_scale": 0.7131,
+          "damping_addition": 0.0131,
+          "split": "validation_composition",
+          "path": "cv_composition_00.npz",
+          "sha256": "0612389243346b744fa2c738a77c09996976fa00c7710b0ad1f45ef8f90ba166",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.4335442781448364,
+            -0.9999992847442627,
+            -0.9999977946281433,
+            -0.8651813268661499,
+            -7.510387897491455
+          ],
+          "state_max": [
+            0.9938746094703674,
+            0.9997174143791199,
+            0.999992847442627,
+            1.4702599048614502,
+            6.919344425201416
+          ],
+          "mean_reward": 0.242918404939607,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              76,
+              40,
+              65,
+              12,
+              21,
+              43,
+              0,
+              0,
+              2,
+              34,
+              31,
+              76
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.1225,
+            "upper_half_fraction": 0.195,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.4314456284046173,
+              -0.9999989867210388,
+              -0.9997600317001343,
+              -0.7647079825401306,
+              -7.480981826782227
+            ],
+            "state_max": [
+              0.9799575209617615,
+              0.9843343496322632,
+              0.9999916553497314,
+              1.3641431331634521,
+              5.452486515045166
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              171,
+              82,
+              84,
+              10,
+              0,
+              0,
+              123,
+              27,
+              27,
+              74,
+              69,
+              133
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.1675,
+            "upper_half_fraction": 0.23375,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.42254745960235596,
+              -0.9999992847442627,
+              -0.9999977946281433,
+              -0.8651813268661499,
+              -5.085249900817871
+            ],
+            "state_max": [
+              0.8814737200737,
+              0.9997174143791199,
+              0.999992847442627,
+              1.4702599048614502,
+              6.919344425201416
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_01",
+          "actuator_scale": 0.8631,
+          "damping_addition": 0.0431,
+          "split": "validation_composition",
+          "path": "cv_composition_01.npz",
+          "sha256": "d243f792263f398d019064340f64781b4d8a4badb0f04fe58d999fdddaf468fc",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.8538110256195068,
+            -0.9999999403953552,
+            -0.9999887347221375,
+            -2.1250264644622803,
+            -7.605576038360596
+          ],
+          "state_max": [
+            1.8451164960861206,
+            0.9999961853027344,
+            0.999997615814209,
+            2.619290351867676,
+            4.648779392242432
+          ],
+          "mean_reward": 0.2238471823956662,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              49,
+              40,
+              27,
+              39,
+              19,
+              38,
+              0,
+              0,
+              26,
+              16,
+              27,
+              119
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.1075,
+            "upper_half_fraction": 0.305,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.40652942657470703,
+              -0.9999997615814209,
+              -0.9999860525131226,
+              -0.8556153774261475,
+              -6.319485187530518
+            ],
+            "state_max": [
+              0.8880673050880432,
+              0.9893561601638794,
+              0.999997615814209,
+              1.8674770593643188,
+              4.648779392242432
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              130,
+              72,
+              62,
+              36,
+              37,
+              61,
+              58,
+              0,
+              0,
+              52,
+              74,
+              218
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.1625,
+            "upper_half_fraction": 0.24,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.025,
+            "state_min": [
+              -1.8529469966888428,
+              -0.9999999403953552,
+              -0.9999887347221375,
+              -2.1250264644622803,
+              -7.276889801025391
+            ],
+            "state_max": [
+              1.8367630243301392,
+              0.9999961853027344,
+              0.996486246585846,
+              2.619290351867676,
+              4.099273204803467
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_02",
+          "actuator_scale": 1.1331,
+          "damping_addition": 0.0231,
+          "split": "validation_composition",
+          "path": "cv_composition_02.npz",
+          "sha256": "bce62d2a22bacec41f4d3e0542ded3badd6208370ba50ff96c8d97bb00f7fbd4",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.9862573146820068,
+            -0.999999463558197,
+            -0.9999930262565613,
+            -2.0499017238616943,
+            -6.780928134918213
+          ],
+          "state_max": [
+            1.039150595664978,
+            0.9994580745697021,
+            0.999980628490448,
+            1.9028350114822388,
+            7.842927932739258
+          ],
+          "mean_reward": 0.21341229892348734,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              31,
+              41,
+              37,
+              0,
+              0,
+              0,
+              33,
+              18,
+              11,
+              61,
+              39,
+              129
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.0975,
+            "upper_half_fraction": 0.155,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.6680089831352234,
+              -0.999870777130127,
+              -0.9927757382392883,
+              -1.5976048707962036,
+              -5.03646183013916
+            ],
+            "state_max": [
+              0.6495984196662903,
+              0.9670277237892151,
+              0.9999746680259705,
+              1.1268097162246704,
+              7.842927932739258
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              103,
+              74,
+              91,
+              21,
+              21,
+              49,
+              34,
+              23,
+              32,
+              65,
+              101,
+              186
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.12,
+            "upper_half_fraction": 0.225,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.9728103876113892,
+              -0.999999463558197,
+              -0.9999930262565613,
+              -2.0499017238616943,
+              -6.696727275848389
+            ],
+            "state_max": [
+              1.0349284410476685,
+              0.9994580745697021,
+              0.999980628490448,
+              1.9028350114822388,
+              6.725950241088867
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_03",
+          "actuator_scale": 1.3331,
+          "damping_addition": 0.1631,
+          "split": "validation_composition",
+          "path": "cv_composition_03.npz",
+          "sha256": "d3981380ce08a474b38dd954596d5a28e8acc11ba5870f1c11ac6b4721554215",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.8602710962295532,
+            -0.999998152256012,
+            -0.9999873638153076,
+            -3.9918758869171143,
+            -2.9037926197052
+          ],
+          "state_max": [
+            1.161507248878479,
+            0.9999998807907104,
+            0.9999909996986389,
+            3.0729563236236572,
+            3.308786153793335
+          ],
+          "mean_reward": 0.2522817945637724,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              89,
+              20,
+              25,
+              3,
+              30,
+              67,
+              0,
+              0,
+              0,
+              28,
+              42,
+              96
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.1875,
+            "upper_half_fraction": 0.25,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0325,
+            "state_min": [
+              -1.858605146408081,
+              -0.999998152256012,
+              -0.9780470728874207,
+              -3.9918758869171143,
+              -2.9037926197052
+            ],
+            "state_max": [
+              1.107785940170288,
+              0.9999619126319885,
+              0.9751973748207092,
+              2.6737189292907715,
+              2.5425257682800293
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              188,
+              52,
+              70,
+              34,
+              22,
+              112,
+              23,
+              0,
+              35,
+              49,
+              48,
+              167
+            ],
+            "occupied_angle_bins_of_12": 11,
+            "upright_fraction_cos_gt_0_8": 0.175,
+            "upper_half_fraction": 0.2825,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.6397489905357361,
+              -0.9999969601631165,
+              -0.9999873638153076,
+              -1.4057663679122925,
+              -2.89302396774292
+            ],
+            "state_max": [
+              1.1312305927276611,
+              0.9999998807907104,
+              0.9999909996986389,
+              2.9823243618011475,
+              3.308786153793335
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_04",
+          "actuator_scale": 0.7331,
+          "damping_addition": 0.1331,
+          "split": "validation_composition",
+          "path": "cv_composition_04.npz",
+          "sha256": "824301ae01034cd782c9fcf0ab210479bf89c5c38d999a6f4e0de3890ef63baa",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.0532045364379883,
+            -0.9999998807907104,
+            -0.9999998807907104,
+            -1.7037196159362793,
+            -3.2054898738861084
+          ],
+          "state_max": [
+            1.0526663064956665,
+            0.9963945746421814,
+            0.9999996423721313,
+            1.5469928979873657,
+            3.1123666763305664
+          ],
+          "mean_reward": 0.2670034147001612,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              66,
+              17,
+              22,
+              12,
+              0,
+              0,
+              82,
+              18,
+              0,
+              30,
+              21,
+              132
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.225,
+            "upper_half_fraction": 0.28,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.47226420044898987,
+              -0.9999976754188538,
+              -0.9999685287475586,
+              -0.7070221900939941,
+              -3.1223597526550293
+            ],
+            "state_max": [
+              1.051043152809143,
+              0.9865797162055969,
+              0.9992860555648804,
+              1.5469928979873657,
+              2.7661516666412354
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              129,
+              40,
+              56,
+              13,
+              0,
+              100,
+              40,
+              41,
+              31,
+              48,
+              38,
+              264
+            ],
+            "occupied_angle_bins_of_12": 11,
+            "upright_fraction_cos_gt_0_8": 0.18875,
+            "upper_half_fraction": 0.28125,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.0431121587753296,
+              -0.9999998807907104,
+              -0.9999998807907104,
+              -1.7037196159362793,
+              -3.2054898738861084
+            ],
+            "state_max": [
+              0.8402376174926758,
+              0.9963945746421814,
+              0.9999996423721313,
+              1.233365535736084,
+              3.1123666763305664
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_05",
+          "actuator_scale": 1.2131,
+          "damping_addition": 0.1831,
+          "split": "validation_composition",
+          "path": "cv_composition_05.npz",
+          "sha256": "0bd394cd7dc2996e9aee8a8b3a6c48b44ed6bf6f872e2d4f95aad8ef59a915f1",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.8560491800308228,
+            -0.9999999403953552,
+            -0.9999994039535522,
+            -2.648338794708252,
+            -2.7042291164398193
+          ],
+          "state_max": [
+            0.9285364747047424,
+            0.9999974966049194,
+            0.9999942779541016,
+            1.7977381944656372,
+            2.6237735748291016
+          ],
+          "mean_reward": 0.2723831332272136,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              71,
+              32,
+              28,
+              0,
+              0,
+              0,
+              73,
+              27,
+              0,
+              33,
+              27,
+              109
+            ],
+            "occupied_angle_bins_of_12": 8,
+            "upright_fraction_cos_gt_0_8": 0.2175,
+            "upper_half_fraction": 0.25,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.03,
+            "state_min": [
+              -1.8556513786315918,
+              -0.9999996423721313,
+              -0.9935023784637451,
+              -2.648338794708252,
+              -2.0190486907958984
+            ],
+            "state_max": [
+              0.9284122586250305,
+              0.9963404536247253,
+              0.9996092915534973,
+              1.5422394275665283,
+              2.618668794631958
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              120,
+              46,
+              49,
+              21,
+              42,
+              48,
+              89,
+              21,
+              7,
+              49,
+              53,
+              255
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.2025,
+            "upper_half_fraction": 0.285,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.6587985754013062,
+              -0.9999999403953552,
+              -0.9999994039535522,
+              -2.468615770339966,
+              -2.7042291164398193
+            ],
+            "state_max": [
+              0.8929842114448547,
+              0.9999974966049194,
+              0.9999942779541016,
+              1.7977381944656372,
+              2.4853217601776123
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_00",
+          "actuator_scale": 0.4331,
+          "damping_addition": 0.05,
+          "split": "validation_ood",
+          "path": "cv_ood_00.npz",
+          "sha256": "8a5dde236c61e9bc039b874b8cefda2c5f54fbdbb7ea23f390a7a540548cc044",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.6388107538223267,
+            -0.9999999403953552,
+            -0.999990701675415,
+            -0.955048680305481,
+            -4.600339412689209
+          ],
+          "state_max": [
+            0.838422417640686,
+            0.9920626878738403,
+            0.9999986290931702,
+            1.1354148387908936,
+            5.1417012214660645
+          ],
+          "mean_reward": 0.2470842394672231,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              33,
+              39,
+              18,
+              16,
+              0,
+              0,
+              30,
+              21,
+              15,
+              42,
+              51,
+              135
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.09,
+            "upper_half_fraction": 0.205,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.5004400014877319,
+              -0.9999999403953552,
+              -0.9999776482582092,
+              -0.955048680305481,
+              -4.600339412689209
+            ],
+            "state_max": [
+              0.6377542614936829,
+              0.9904289841651917,
+              0.9999666213989258,
+              0.7779706716537476,
+              5.1417012214660645
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              221,
+              79,
+              41,
+              19,
+              10,
+              90,
+              65,
+              23,
+              27,
+              39,
+              77,
+              109
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.21125,
+            "upper_half_fraction": 0.2925,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.6345837116241455,
+              -0.9999987483024597,
+              -0.999990701675415,
+              -0.7317838668823242,
+              -3.9009554386138916
+            ],
+            "state_max": [
+              0.8275861740112305,
+              0.9920626878738403,
+              0.9999986290931702,
+              1.1354148387908936,
+              4.620774745941162
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_01",
+          "actuator_scale": 1.5831,
+          "damping_addition": 0.05,
+          "split": "validation_ood",
+          "path": "cv_ood_01.npz",
+          "sha256": "dca9ea9ec652868e3aee44a4d92ef14d7a5df75b3b8e9c13b621272e9f6c69d9",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.596924066543579,
+            -0.999999463558197,
+            -1.0,
+            -2.824185609817505,
+            -5.6512579917907715
+          ],
+          "state_max": [
+            1.5059319734573364,
+            0.9974539875984192,
+            0.9999997615814209,
+            2.1880943775177,
+            5.718972682952881
+          ],
+          "mean_reward": 0.20392015427103097,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              59,
+              43,
+              44,
+              0,
+              0,
+              0,
+              48,
+              24,
+              14,
+              33,
+              32,
+              103
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.135,
+            "upper_half_fraction": 0.215,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.480706810951233,
+              -0.999999463558197,
+              -0.9990570545196533,
+              -2.5489449501037598,
+              -3.8363614082336426
+            ],
+            "state_max": [
+              0.8708310723304749,
+              0.9876145124435425,
+              0.9999997615814209,
+              2.0810775756835938,
+              5.718972682952881
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              197,
+              67,
+              77,
+              32,
+              18,
+              26,
+              31,
+              32,
+              29,
+              61,
+              91,
+              139
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.09125,
+            "upper_half_fraction": 0.21,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.5742974281311035,
+              -0.9999991655349731,
+              -1.0,
+              -2.824185609817505,
+              -5.6512579917907715
+            ],
+            "state_max": [
+              1.4891455173492432,
+              0.9974539875984192,
+              0.9999986886978149,
+              2.1880943775177,
+              5.53753662109375
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_02",
+          "actuator_scale": 1.8831,
+          "damping_addition": 0.05,
+          "split": "validation_ood",
+          "path": "cv_ood_02.npz",
+          "sha256": "5b99c44d81d658cb04c448a65ec41e0f2513ea97e7668f2b23f46c5cf904a1b7",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.862516164779663,
+            -0.9999983906745911,
+            -1.0,
+            -3.4678215980529785,
+            -7.123569965362549
+          ],
+          "state_max": [
+            1.8985177278518677,
+            0.9999976754188538,
+            0.9999997615814209,
+            3.445556640625,
+            7.635662078857422
+          ],
+          "mean_reward": 0.1973157076411845,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              27,
+              28,
+              53,
+              0,
+              0,
+              14,
+              27,
+              16,
+              13,
+              37,
+              42,
+              143
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.1125,
+            "upper_half_fraction": 0.175,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0175,
+            "state_min": [
+              -1.8458861112594604,
+              -0.9999721646308899,
+              -0.9999863505363464,
+              -3.4678215980529785,
+              -4.8596720695495605
+            ],
+            "state_max": [
+              0.4687504768371582,
+              0.9999933838844299,
+              0.9998906254768372,
+              1.4288407564163208,
+              7.015167713165283
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              191,
+              40,
+              62,
+              41,
+              41,
+              83,
+              13,
+              0,
+              12,
+              49,
+              52,
+              216
+            ],
+            "occupied_angle_bins_of_12": 11,
+            "upright_fraction_cos_gt_0_8": 0.135,
+            "upper_half_fraction": 0.2375,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.03375,
+            "state_min": [
+              -0.7360193729400635,
+              -0.9999983906745911,
+              -1.0,
+              -2.125753402709961,
+              -7.123569965362549
+            ],
+            "state_max": [
+              1.8985177278518677,
+              0.9999976754188538,
+              0.9999997615814209,
+              3.445556640625,
+              4.76214599609375
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_03",
+          "actuator_scale": 1,
+          "damping_addition": 0.2831,
+          "split": "validation_ood",
+          "path": "cv_ood_03.npz",
+          "sha256": "04c506a71cd54af82e054b0be5523e47edc6c18bb4a2a8d7567ee6eab83f8026",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.5265456438064575,
+            -1.0,
+            -1.0,
+            -1.9811102151870728,
+            -1.7890158891677856
+          ],
+          "state_max": [
+            0.638164222240448,
+            0.9972581267356873,
+            0.9999991655349731,
+            1.279028058052063,
+            1.7181023359298706
+          ],
+          "mean_reward": 0.3025923183323296,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              51,
+              36,
+              42,
+              0,
+              16,
+              84,
+              0,
+              0,
+              0,
+              36,
+              39,
+              96
+            ],
+            "occupied_angle_bins_of_12": 8,
+            "upright_fraction_cos_gt_0_8": 0.2425,
+            "upper_half_fraction": 0.25,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.5114874839782715,
+              -0.9999940991401672,
+              -0.9982324838638306,
+              -1.7741725444793701,
+              -1.665108323097229
+            ],
+            "state_max": [
+              -0.01900499127805233,
+              0.9972581267356873,
+              0.9991254806518555,
+              0.940563976764679,
+              1.673096776008606
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              136,
+              84,
+              66,
+              13,
+              9,
+              91,
+              41,
+              59,
+              5,
+              73,
+              86,
+              137
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.1975,
+            "upper_half_fraction": 0.2725,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.359541654586792,
+              -1.0,
+              -1.0,
+              -1.9811102151870728,
+              -1.7890158891677856
+            ],
+            "state_max": [
+              0.6342622637748718,
+              0.9969531893730164,
+              0.9999991655349731,
+              1.2277333736419678,
+              1.7181023359298706
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_04",
+          "actuator_scale": 1,
+          "damping_addition": 0.4331,
+          "split": "validation_ood",
+          "path": "cv_ood_04.npz",
+          "sha256": "66544d3808b908ddb9ad152ab48e6c55f2cc75cb833503044c51e874cfc229ab",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.461721658706665,
+            -1.0,
+            -0.9999942779541016,
+            -1.855773687362671,
+            -1.499414324760437
+          ],
+          "state_max": [
+            1.843272089958191,
+            0.9945529699325562,
+            0.999998927116394,
+            2.3586905002593994,
+            1.329776644706726
+          ],
+          "mean_reward": 0.337707391198771,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              100,
+              50,
+              50,
+              0,
+              0,
+              0,
+              100,
+              0,
+              25,
+              48,
+              27,
+              0
+            ],
+            "occupied_angle_bins_of_12": 7,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.3125,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.451073408126831,
+              -0.9916611313819885,
+              -0.9981215000152588,
+              -1.855773687362671,
+              -1.245638370513916
+            ],
+            "state_max": [
+              0.8148522973060608,
+              0.9945529699325562,
+              0.9999982714653015,
+              1.6852097511291504,
+              1.329776644706726
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              194,
+              87,
+              86,
+              27,
+              48,
+              52,
+              50,
+              50,
+              36,
+              99,
+              65,
+              6
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.1775,
+            "upper_half_fraction": 0.32875,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.025,
+            "state_min": [
+              -1.1106594800949097,
+              -1.0,
+              -0.9999942779541016,
+              -1.4532899856567383,
+              -1.499414324760437
+            ],
+            "state_max": [
+              1.843272089958191,
+              0.9817547798156738,
+              0.999998927116394,
+              2.3586905002593994,
+              1.225872278213501
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_05",
+          "actuator_scale": 1.7831,
+          "damping_addition": 0.3831,
+          "split": "validation_ood",
+          "path": "cv_ood_05.npz",
+          "sha256": "284dc4e9c7536bc4cbb117c204d618cb7a84959e2631cf5c5f45d3c8a6042bfe",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.4665154218673706,
+            -1.0,
+            -0.9999998211860657,
+            -3.9706177711486816,
+            -3.601665496826172
+          ],
+          "state_max": [
+            1.9262529611587524,
+            0.9999995827674866,
+            0.9999948740005493,
+            4.5375800132751465,
+            1.8021934032440186
+          ],
+          "mean_reward": 0.3410870062795313,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              49,
+              45,
+              44,
+              11,
+              0,
+              0,
+              52,
+              48,
+              26,
+              45,
+              29,
+              51
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.155,
+            "upper_half_fraction": 0.3425,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.34926700592041016,
+              -1.0,
+              -0.9999977946281433,
+              -2.3434717655181885,
+              -1.428222417831421
+            ],
+            "state_max": [
+              1.1701266765594482,
+              0.9907844662666321,
+              0.9999948740005493,
+              2.0149881839752197,
+              1.5857489109039307
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              166,
+              80,
+              86,
+              34,
+              15,
+              117,
+              60,
+              8,
+              35,
+              91,
+              74,
+              34
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.24,
+            "upper_half_fraction": 0.33625,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.03125,
+            "state_min": [
+              -1.4275314807891846,
+              -0.9999945759773254,
+              -0.9999998211860657,
+              -3.9579575061798096,
+              -3.601665496826172
+            ],
+            "state_max": [
+              1.9262529611587524,
+              0.9999995827674866,
+              0.9999899864196777,
+              4.5375800132751465,
+              1.7760298252105713
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schema_version": 2,
+      "config_hash": "218f5c2114475285db1d849d0e48aa7eaae88a699f75f485430eea5bf665928f",
+      "dataset_hash": "6e8be07f59a4218584a26ef33b3246415e8425c7462a45ff2db9c3ede10d3b53",
+      "collection_seed": 480100101,
+      "state_representation": "Flattened official observations in insertion order",
+      "policy": "Uniform actions held for a fixed number of control steps",
+      "reset_mode": "stratified",
+      "support_episodes": 4,
+      "files": [
+        {
+          "id": "cv_single_00",
+          "actuator_scale": 0.7231,
+          "damping_addition": 0.05,
+          "split": "validation_single",
+          "path": "cv_single_00.npz",
+          "sha256": "b8003a732e1364efea1ee6245b4a1d1274d75ff15a95eee81d003bab066a3329",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.8059372901916504,
+            -1.0,
+            -0.999998927116394,
+            -1.9779645204544067,
+            -4.6395649909973145
+          ],
+          "state_max": [
+            0.7235237956047058,
+            0.9999983310699463,
+            0.9999999403953552,
+            1.9067096710205078,
+            6.006096839904785
+          ],
+          "mean_reward": 0.2328090353883145,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              126,
+              42,
+              17,
+              13,
+              0,
+              0,
+              30,
+              22,
+              33,
+              27,
+              53,
+              37
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.09,
+            "upper_half_fraction": 0.245,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.5041247010231018,
+              -0.9999561905860901,
+              -0.999998927116394,
+              -0.7992017269134521,
+              -4.6395649909973145
+            ],
+            "state_max": [
+              0.38042113184928894,
+              0.99486243724823,
+              0.9999307990074158,
+              1.1309497356414795,
+              5.542824745178223
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              142,
+              92,
+              58,
+              0,
+              0,
+              15,
+              137,
+              18,
+              35,
+              48,
+              88,
+              167
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.19625,
+            "upper_half_fraction": 0.25625,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.01,
+            "state_min": [
+              -1.794468879699707,
+              -1.0,
+              -0.9981380105018616,
+              -1.9779645204544067,
+              -4.339128017425537
+            ],
+            "state_max": [
+              0.7047327756881714,
+              0.9999983310699463,
+              0.9999999403953552,
+              1.8514795303344727,
+              5.733308792114258
+            ]
+          }
+        },
+        {
+          "id": "cv_single_01",
+          "actuator_scale": 0.9431,
+          "damping_addition": 0.05,
+          "split": "validation_single",
+          "path": "cv_single_01.npz",
+          "sha256": "acd5d7a274bf6f2878c0ce9da9f8b66eac7fe8372844442a765a1a57588a9fed",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.5045380592346191,
+            -1.0,
+            -0.9999982118606567,
+            -2.4762701988220215,
+            -6.148836135864258
+          ],
+          "state_max": [
+            1.685414433479309,
+            0.9957782626152039,
+            0.999999463558197,
+            2.1502444744110107,
+            5.269659996032715
+          ],
+          "mean_reward": 0.20188643523462063,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              67,
+              43,
+              21,
+              0,
+              0,
+              0,
+              40,
+              18,
+              23,
+              30,
+              62,
+              96
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.1125,
+            "upper_half_fraction": 0.2025,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.486061692237854,
+              -0.9999982118606567,
+              -0.9921072125434875,
+              -2.107220411300659,
+              -4.379129886627197
+            ],
+            "state_max": [
+              0.4706273078918457,
+              0.985856831073761,
+              0.9999977946281433,
+              0.8334279656410217,
+              5.269659996032715
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              288,
+              70,
+              50,
+              14,
+              18,
+              38,
+              82,
+              18,
+              14,
+              45,
+              95,
+              68
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.16375,
+            "upper_half_fraction": 0.23,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.049602746963501,
+              -1.0,
+              -0.9999982118606567,
+              -2.4762701988220215,
+              -6.148836135864258
+            ],
+            "state_max": [
+              1.6700464487075806,
+              0.9957782626152039,
+              0.999999463558197,
+              2.1502444744110107,
+              4.573195934295654
+            ]
+          }
+        },
+        {
+          "id": "cv_single_02",
+          "actuator_scale": 1.2631,
+          "damping_addition": 0.05,
+          "split": "validation_single",
+          "path": "cv_single_02.npz",
+          "sha256": "1aac328ab2015f444a943c0f185aa3754454ba1d1854a6940e9c2fedd6bf3006",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.918208360671997,
+            -0.9999991655349731,
+            -0.9999605417251587,
+            -3.8853230476379395,
+            -4.559029579162598
+          ],
+          "state_max": [
+            0.4773015081882477,
+            0.9999999403953552,
+            0.9999707937240601,
+            1.9857908487319946,
+            7.226729869842529
+          ],
+          "mean_reward": 0.23814540090443206,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              62,
+              37,
+              23,
+              13,
+              28,
+              59,
+              0,
+              0,
+              17,
+              18,
+              36,
+              107
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.1625,
+            "upper_half_fraction": 0.2925,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.3483850955963135,
+              -0.9999988079071045,
+              -0.9974400401115417,
+              -2.3804550170898438,
+              -3.5107970237731934
+            ],
+            "state_max": [
+              0.4483908414840698,
+              0.9982462525367737,
+              0.9999464750289917,
+              1.9857908487319946,
+              4.087504863739014
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              234,
+              82,
+              49,
+              13,
+              27,
+              100,
+              28,
+              16,
+              29,
+              54,
+              85,
+              83
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.1775,
+            "upper_half_fraction": 0.26625,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0275,
+            "state_min": [
+              -1.918208360671997,
+              -0.9999991655349731,
+              -0.9999605417251587,
+              -3.8853230476379395,
+              -4.559029579162598
+            ],
+            "state_max": [
+              0.4753088653087616,
+              0.9999999403953552,
+              0.9999707937240601,
+              1.6792433261871338,
+              7.2070465087890625
+            ]
+          }
+        },
+        {
+          "id": "cv_single_03",
+          "actuator_scale": 1,
+          "damping_addition": 0.0331,
+          "split": "validation_single",
+          "path": "cv_single_03.npz",
+          "sha256": "b196dd9be21324b54f0b45b93cfc0e5512779bff656139cfd557b380c582dabc",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.432942509651184,
+            -1.0,
+            -0.983519434928894,
+            -1.913688063621521,
+            -4.10584831237793
+          ],
+          "state_max": [
+            1.6993892192840576,
+            0.9960380792617798,
+            0.999998927116394,
+            3.2104921340942383,
+            6.492249011993408
+          ],
+          "mean_reward": 0.23471058859100868,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              38,
+              31,
+              34,
+              0,
+              20,
+              80,
+              0,
+              0,
+              19,
+              16,
+              47,
+              115
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.215,
+            "upper_half_fraction": 0.2975,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.6065019369125366,
+              -0.9999979734420776,
+              -0.9778316617012024,
+              -1.0119754076004028,
+              -4.058632850646973
+            ],
+            "state_max": [
+              0.5256360173225403,
+              0.9887721538543701,
+              0.9999569654464722,
+              1.3485543727874756,
+              5.344917297363281
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              204,
+              81,
+              69,
+              0,
+              0,
+              0,
+              102,
+              32,
+              36,
+              60,
+              69,
+              147
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.1375,
+            "upper_half_fraction": 0.2125,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.4141396284103394,
+              -1.0,
+              -0.983519434928894,
+              -1.9042052030563354,
+              -4.10584831237793
+            ],
+            "state_max": [
+              1.66913640499115,
+              0.9960380792617798,
+              0.999998927116394,
+              3.2104921340942383,
+              6.492249011993408
+            ]
+          }
+        },
+        {
+          "id": "cv_single_04",
+          "actuator_scale": 1,
+          "damping_addition": 0.0931,
+          "split": "validation_single",
+          "path": "cv_single_04.npz",
+          "sha256": "302ecf65232cdf06c694b8afb574c1a3830d365992781c77da6701bee3868e8a",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.8957732319831848,
+            -0.9999988675117493,
+            -0.9999762773513794,
+            -1.6865499019622803,
+            -3.69502329826355
+          ],
+          "state_max": [
+            0.5481201410293579,
+            0.9992927312850952,
+            0.9999879598617554,
+            1.6572622060775757,
+            3.7038772106170654
+          ],
+          "mean_reward": 0.26913827356436737,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              131,
+              19,
+              25,
+              0,
+              0,
+              0,
+              100,
+              0,
+              18,
+              20,
+              15,
+              72
+            ],
+            "occupied_angle_bins_of_12": 8,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.295,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.6080705523490906,
+              -0.9999982118606567,
+              -0.973319947719574,
+              -1.0292903184890747,
+              -3.69502329826355
+            ],
+            "state_max": [
+              0.22780974209308624,
+              0.9956621527671814,
+              0.9999879598617554,
+              1.2618216276168823,
+              3.7038772106170654
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              113,
+              33,
+              41,
+              5,
+              0,
+              0,
+              171,
+              22,
+              7,
+              42,
+              39,
+              327
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.22125,
+            "upper_half_fraction": 0.25625,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.8902499079704285,
+              -0.9999988675117493,
+              -0.9999762773513794,
+              -1.6865499019622803,
+              -3.6200873851776123
+            ],
+            "state_max": [
+              0.5435830950737,
+              0.9992927312850952,
+              0.9961288571357727,
+              1.6572622060775757,
+              3.537092924118042
+            ]
+          }
+        },
+        {
+          "id": "cv_single_05",
+          "actuator_scale": 1,
+          "damping_addition": 0.1731,
+          "split": "validation_single",
+          "path": "cv_single_05.npz",
+          "sha256": "aa217a9f8727dfe8e78992aa722beeb88161d025869de7ec90d70ff6c3cd5fc4",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.8174994587898254,
+            -0.9999991655349731,
+            -0.9999933242797852,
+            -2.459780216217041,
+            -2.89034366607666
+          ],
+          "state_max": [
+            1.8481245040893555,
+            0.9878345727920532,
+            0.9999964833259583,
+            2.8012282848358154,
+            2.6190168857574463
+          ],
+          "mean_reward": 0.2635213167444976,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              150,
+              26,
+              29,
+              0,
+              0,
+              0,
+              46,
+              42,
+              12,
+              27,
+              22,
+              46
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.155,
+            "upper_half_fraction": 0.25,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0425,
+            "state_min": [
+              -0.46123483777046204,
+              -0.9999991655349731,
+              -0.9961850047111511,
+              -0.6754528880119324,
+              -2.2679591178894043
+            ],
+            "state_max": [
+              1.8481245040893555,
+              0.9714627861976624,
+              0.9984869360923767,
+              2.7458150386810303,
+              2.6190168857574463
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              176,
+              51,
+              56,
+              1,
+              0,
+              0,
+              144,
+              56,
+              14,
+              54,
+              49,
+              199
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.20375,
+            "upper_half_fraction": 0.26875,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.7959579229354858,
+              -0.9999986290931702,
+              -0.9999933242797852,
+              -2.459780216217041,
+              -2.89034366607666
+            ],
+            "state_max": [
+              0.9493926763534546,
+              0.9878345727920532,
+              0.9999964833259583,
+              2.777843713760376,
+              2.5659966468811035
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_00",
+          "actuator_scale": 0.7131,
+          "damping_addition": 0.0131,
+          "split": "validation_composition",
+          "path": "cv_composition_00.npz",
+          "sha256": "920a3159e84dd72a09ee0109718cfd7cfbd8c29c9d13855efcd43d45edb5ba99",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.093861699104309,
+            -0.9999999403953552,
+            -0.9999990463256836,
+            -1.2339760065078735,
+            -7.073736190795898
+          ],
+          "state_max": [
+            1.027686595916748,
+            0.9999973177909851,
+            0.9999963641166687,
+            1.6695590019226074,
+            5.713101863861084
+          ],
+          "mean_reward": 0.22995554659472683,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              66,
+              25,
+              53,
+              0,
+              0,
+              21,
+              41,
+              19,
+              13,
+              56,
+              27,
+              79
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.1675,
+            "upper_half_fraction": 0.235,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.40250396728515625,
+              -0.9999966025352478,
+              -0.9983406066894531,
+              -1.177553653717041,
+              -4.988317966461182
+            ],
+            "state_max": [
+              0.743774950504303,
+              0.9999973177909851,
+              0.9999963641166687,
+              1.6695590019226074,
+              5.621359348297119
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              210,
+              61,
+              84,
+              32,
+              16,
+              21,
+              67,
+              17,
+              12,
+              98,
+              84,
+              98
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.12125,
+            "upper_half_fraction": 0.20625,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.0849387645721436,
+              -0.9999999403953552,
+              -0.9999990463256836,
+              -1.2339760065078735,
+              -7.073736190795898
+            ],
+            "state_max": [
+              1.0198850631713867,
+              0.9915135502815247,
+              0.9999503493309021,
+              1.4820486307144165,
+              5.419075965881348
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_01",
+          "actuator_scale": 0.8631,
+          "damping_addition": 0.0431,
+          "split": "validation_composition",
+          "path": "cv_composition_01.npz",
+          "sha256": "a2e1242b03264d18e5677a7c216cfdb164e8644d07e6aa18bbafcedd78504d25",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.9922567009925842,
+            -0.9999996423721313,
+            -0.9999934434890747,
+            -1.904718279838562,
+            -5.210211753845215
+          ],
+          "state_max": [
+            1.1948195695877075,
+            0.9876077175140381,
+            0.9999992847442627,
+            1.6120332479476929,
+            5.8675618171691895
+          ],
+          "mean_reward": 0.19636820146902,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              134,
+              53,
+              36,
+              23,
+              26,
+              23,
+              0,
+              0,
+              0,
+              25,
+              39,
+              41
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.0725,
+            "upper_half_fraction": 0.18,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.43700093030929565,
+              -0.9999980330467224,
+              -0.9999934434890747,
+              -1.1642869710922241,
+              -5.021213531494141
+            ],
+            "state_max": [
+              0.8233662843704224,
+              0.972107470035553,
+              0.9989166259765625,
+              1.038859486579895,
+              3.919583559036255
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              162,
+              100,
+              67,
+              16,
+              28,
+              34,
+              37,
+              24,
+              41,
+              49,
+              100,
+              142
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.10625,
+            "upper_half_fraction": 0.225,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.9744495153427124,
+              -0.9999996423721313,
+              -0.9999128580093384,
+              -1.904718279838562,
+              -5.210211753845215
+            ],
+            "state_max": [
+              1.1793475151062012,
+              0.9876077175140381,
+              0.9999992847442627,
+              1.6120332479476929,
+              5.8675618171691895
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_02",
+          "actuator_scale": 1.1331,
+          "damping_addition": 0.0231,
+          "split": "validation_composition",
+          "path": "cv_composition_02.npz",
+          "sha256": "c1398234c39a273994d6558517f201d5fb761640d491ba00c0a0f7a55577f647",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.1034526824951172,
+            -0.9999999403953552,
+            -0.9999998807907104,
+            -2.102356433868408,
+            -7.590343952178955
+          ],
+          "state_max": [
+            0.7121797204017639,
+            0.9809204936027527,
+            0.9999651908874512,
+            1.9823743104934692,
+            6.362117767333984
+          ],
+          "mean_reward": 0.19688767618712152,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              84,
+              40,
+              52,
+              12,
+              17,
+              19,
+              0,
+              0,
+              9,
+              49,
+              40,
+              78
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.0575,
+            "upper_half_fraction": 0.1425,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.704387903213501,
+              -0.9999999403953552,
+              -0.9997482895851135,
+              -1.575649380683899,
+              -6.5914835929870605
+            ],
+            "state_max": [
+              0.7091404795646667,
+              0.9809204936027527,
+              0.9999651908874512,
+              1.163764238357544,
+              5.125953197479248
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              192,
+              73,
+              76,
+              23,
+              23,
+              35,
+              44,
+              24,
+              14,
+              59,
+              110,
+              127
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.11625,
+            "upper_half_fraction": 0.20375,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.088257908821106,
+              -0.9999995231628418,
+              -0.9999998807907104,
+              -2.0367720127105713,
+              -7.590343952178955
+            ],
+            "state_max": [
+              0.4938817322254181,
+              0.9763414263725281,
+              0.9999558925628662,
+              1.8901448249816895,
+              6.362117767333984
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_03",
+          "actuator_scale": 1.3331,
+          "damping_addition": 0.1631,
+          "split": "validation_composition",
+          "path": "cv_composition_03.npz",
+          "sha256": "b635dfe9a1ead37af96c9b962df82eac98c2d2af725822ebf1637b219fc881af",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.8861415386199951,
+            -0.9999988079071045,
+            -0.9999801516532898,
+            -3.0039658546447754,
+            -3.440124034881592
+          ],
+          "state_max": [
+            1.558849811553955,
+            0.9987724423408508,
+            0.9999993443489075,
+            3.0149927139282227,
+            3.543102979660034
+          ],
+          "mean_reward": 0.26611032225712367,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              119,
+              26,
+              28,
+              0,
+              0,
+              0,
+              69,
+              24,
+              7,
+              32,
+              27,
+              68
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.19,
+            "upper_half_fraction": 0.25,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.289150357246399,
+              -0.9999979734420776,
+              -0.9907779693603516,
+              -2.1330137252807617,
+              -2.2708747386932373
+            ],
+            "state_max": [
+              0.9840430617332458,
+              0.9863895177841187,
+              0.9721171259880066,
+              1.6951005458831787,
+              2.620295524597168
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              225,
+              53,
+              51,
+              20,
+              0,
+              100,
+              41,
+              34,
+              41,
+              64,
+              35,
+              136
+            ],
+            "occupied_angle_bins_of_12": 11,
+            "upright_fraction_cos_gt_0_8": 0.18625,
+            "upper_half_fraction": 0.295,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.015,
+            "state_min": [
+              -1.8861415386199951,
+              -0.9999988079071045,
+              -0.9999801516532898,
+              -3.0039658546447754,
+              -3.440124034881592
+            ],
+            "state_max": [
+              1.5417916774749756,
+              0.9987724423408508,
+              0.9999993443489075,
+              3.0149927139282227,
+              3.543102979660034
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_04",
+          "actuator_scale": 0.7331,
+          "damping_addition": 0.1331,
+          "split": "validation_composition",
+          "path": "cv_composition_04.npz",
+          "sha256": "59afd25a653e4fdb2e294fee3925ac9417882f216179c974dc0e5b1763ecc983",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.9020524621009827,
+            -0.9999999403953552,
+            -0.999988853931427,
+            -1.9524487257003784,
+            -3.144468069076538
+          ],
+          "state_max": [
+            1.2026957273483276,
+            0.9999991655349731,
+            1.0,
+            2.017573595046997,
+            3.334489583969116
+          ],
+          "mean_reward": 0.2552565674064083,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              92,
+              18,
+              20,
+              14,
+              0,
+              100,
+              0,
+              0,
+              14,
+              22,
+              20,
+              100
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.32,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.8946414589881897,
+              -0.9999999403953552,
+              -0.9999839663505554,
+              -1.9524487257003784,
+              -3.144468069076538
+            ],
+            "state_max": [
+              0.5950303673744202,
+              0.9984371662139893,
+              0.9999988675117493,
+              0.7454469799995422,
+              2.842214584350586
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              146,
+              39,
+              49,
+              22,
+              1,
+              76,
+              48,
+              24,
+              34,
+              68,
+              53,
+              240
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.165,
+            "upper_half_fraction": 0.25625,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.8538023233413696,
+              -0.9999999403953552,
+              -0.999988853931427,
+              -1.3780033588409424,
+              -2.8524599075317383
+            ],
+            "state_max": [
+              1.1899913549423218,
+              0.9999991655349731,
+              1.0,
+              2.017573595046997,
+              3.334489583969116
+            ]
+          }
+        },
+        {
+          "id": "cv_composition_05",
+          "actuator_scale": 1.2131,
+          "damping_addition": 0.1831,
+          "split": "validation_composition",
+          "path": "cv_composition_05.npz",
+          "sha256": "db42e2f077062037ec4623be7be6588abd7c34efd85f17831b1439eabcba841a",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.5082939863204956,
+            -1.0,
+            -0.9999939799308777,
+            -2.690775156021118,
+            -2.7828845977783203
+          ],
+          "state_max": [
+            1.644919991493225,
+            0.9999997615814209,
+            0.9999995827674866,
+            2.6038010120391846,
+            2.788287401199341
+          ],
+          "mean_reward": 0.28454756049019136,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              52,
+              23,
+              35,
+              0,
+              0,
+              20,
+              80,
+              0,
+              0,
+              24,
+              25,
+              141
+            ],
+            "occupied_angle_bins_of_12": 8,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.25,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.3207792043685913,
+              -0.9999978542327881,
+              -0.9993886947631836,
+              -2.613781213760376,
+              -2.426065444946289
+            ],
+            "state_max": [
+              0.962830662727356,
+              0.9999995827674866,
+              0.9805747270584106,
+              1.592880129814148,
+              2.526820421218872
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              190,
+              48,
+              62,
+              18,
+              0,
+              7,
+              158,
+              35,
+              0,
+              73,
+              47,
+              162
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.22125,
+            "upper_half_fraction": 0.2725,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.4913116693496704,
+              -1.0,
+              -0.9999939799308777,
+              -2.08447003364563,
+              -2.7828845977783203
+            ],
+            "state_max": [
+              1.624609112739563,
+              0.9999997615814209,
+              0.9999995827674866,
+              2.6038010120391846,
+              2.788287401199341
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_00",
+          "actuator_scale": 0.4331,
+          "damping_addition": 0.05,
+          "split": "validation_ood",
+          "path": "cv_ood_00.npz",
+          "sha256": "784927c0490a0113bff8c50835fde1d7227bda0ca921070c2e5298acee813a8c",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.7098258137702942,
+            -1.0,
+            -0.9999825358390808,
+            -1.0494507551193237,
+            -5.698119640350342
+          ],
+          "state_max": [
+            0.6699696183204651,
+            0.9898274540901184,
+            0.9999818205833435,
+            0.6512212753295898,
+            5.516472339630127
+          ],
+          "mean_reward": 0.2152272059405198,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              92,
+              47,
+              29,
+              0,
+              16,
+              84,
+              0,
+              0,
+              11,
+              18,
+              26,
+              77
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.23,
+            "upper_half_fraction": 0.2775,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.5523510575294495,
+              -0.9999998807907104,
+              -0.9782372117042542,
+              -0.586628258228302,
+              -3.6580867767333984
+            ],
+            "state_max": [
+              0.6682723164558411,
+              0.9898274540901184,
+              0.9999722838401794,
+              0.5888167023658752,
+              4.451515197753906
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              163,
+              87,
+              51,
+              31,
+              22,
+              27,
+              36,
+              22,
+              36,
+              46,
+              94,
+              185
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.095,
+            "upper_half_fraction": 0.2175,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.7016563415527344,
+              -1.0,
+              -0.9999825358390808,
+              -1.0494507551193237,
+              -5.698119640350342
+            ],
+            "state_max": [
+              0.5145111680030823,
+              0.9894252419471741,
+              0.9999818205833435,
+              0.6512212753295898,
+              5.515082359313965
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_01",
+          "actuator_scale": 1.5831,
+          "damping_addition": 0.05,
+          "split": "validation_ood",
+          "path": "cv_ood_01.npz",
+          "sha256": "c7d8c05f8d904d957f4a0198a17be12fb90c341c75d244fb4e20e8912347785a",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -0.9207432866096497,
+            -0.999999463558197,
+            -0.9999999403953552,
+            -3.3237619400024414,
+            -6.805930137634277
+          ],
+          "state_max": [
+            1.8961669206619263,
+            0.9999972581863403,
+            0.9999819993972778,
+            4.5081467628479,
+            5.1522345542907715
+          ],
+          "mean_reward": 0.23873440910413982,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              133,
+              13,
+              17,
+              28,
+              18,
+              71,
+              0,
+              0,
+              21,
+              16,
+              28,
+              55
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.19,
+            "upper_half_fraction": 0.345,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.9088204503059387,
+              -0.9999983906745911,
+              -0.9999810457229614,
+              -1.8823697566986084,
+              -4.8002028465271
+            ],
+            "state_max": [
+              0.27264872193336487,
+              0.9759786128997803,
+              0.9999702572822571,
+              0.6609786748886108,
+              4.91194486618042
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              181,
+              65,
+              74,
+              21,
+              12,
+              64,
+              66,
+              0,
+              11,
+              75,
+              72,
+              159
+            ],
+            "occupied_angle_bins_of_12": 11,
+            "upright_fraction_cos_gt_0_8": 0.16625,
+            "upper_half_fraction": 0.2175,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.03,
+            "state_min": [
+              -0.7064285278320312,
+              -0.999999463558197,
+              -0.9999999403953552,
+              -3.1930205821990967,
+              -6.805930137634277
+            ],
+            "state_max": [
+              1.8961669206619263,
+              0.9999972581863403,
+              0.9999819993972778,
+              4.374782562255859,
+              5.1522345542907715
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_02",
+          "actuator_scale": 1.8831,
+          "damping_addition": 0.05,
+          "split": "validation_ood",
+          "path": "cv_ood_02.npz",
+          "sha256": "08741df4105b1c63c96fbafd6559f0af91a5a30fdab6710dac53020e97f5777a",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.2594003677368164,
+            -0.9999992847442627,
+            -0.999912679195404,
+            -2.6709582805633545,
+            -5.677567958831787
+          ],
+          "state_max": [
+            1.8706775903701782,
+            0.999468207359314,
+            0.9999975562095642,
+            4.868987560272217,
+            5.592318534851074
+          ],
+          "mean_reward": 0.21431067723322117,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              70,
+              93,
+              62,
+              14,
+              32,
+              35,
+              0,
+              0,
+              14,
+              23,
+              35,
+              22
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.1225,
+            "upper_half_fraction": 0.2375,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0125,
+            "state_min": [
+              -1.2580692768096924,
+              -0.9999328851699829,
+              -0.9998303651809692,
+              -2.6709582805633545,
+              -5.555793285369873
+            ],
+            "state_max": [
+              1.8545036315917969,
+              0.9785100221633911,
+              0.9999975562095642,
+              3.7582716941833496,
+              5.592318534851074
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              232,
+              106,
+              62,
+              13,
+              14,
+              54,
+              44,
+              18,
+              14,
+              59,
+              63,
+              121
+            ],
+            "occupied_angle_bins_of_12": 12,
+            "upright_fraction_cos_gt_0_8": 0.13125,
+            "upper_half_fraction": 0.19625,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.0091973543167114,
+              -0.9999992847442627,
+              -0.999912679195404,
+              -2.0985562801361084,
+              -4.856288909912109
+            ],
+            "state_max": [
+              1.269421935081482,
+              0.999468207359314,
+              0.9999778866767883,
+              4.758018493652344,
+              5.0660505294799805
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_03",
+          "actuator_scale": 1,
+          "damping_addition": 0.2831,
+          "split": "validation_ood",
+          "path": "cv_ood_03.npz",
+          "sha256": "de4c9c364989e884931e16772137bfc106cfe3b8fea96cc2ca29df0ff6064f4f",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.1942917108535767,
+            -1.0,
+            -0.9999960064888,
+            -1.9456952810287476,
+            -1.8980522155761719
+          ],
+          "state_max": [
+            1.6186574697494507,
+            0.9999979734420776,
+            0.9999986290931702,
+            2.3981311321258545,
+            1.727340579032898
+          ],
+          "mean_reward": 0.30646432088268494,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              0,
+              49,
+              34,
+              17,
+              0,
+              0,
+              87,
+              13,
+              17,
+              32,
+              42,
+              109
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.2425,
+            "upper_half_fraction": 0.335,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.8406655192375183,
+              -0.999536395072937,
+              -0.9999873042106628,
+              -1.532130479812622,
+              -1.795273780822754
+            ],
+            "state_max": [
+              1.4841090440750122,
+              0.9900088906288147,
+              0.9999720454216003,
+              2.3981311321258545,
+              1.727340579032898
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              121,
+              70,
+              69,
+              10,
+              0,
+              99,
+              101,
+              0,
+              7,
+              63,
+              88,
+              172
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.27125,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.1851249933242798,
+              -1.0,
+              -0.9999960064888,
+              -1.9456952810287476,
+              -1.8980522155761719
+            ],
+            "state_max": [
+              1.5985935926437378,
+              0.9999979734420776,
+              0.9999986290931702,
+              2.338670253753662,
+              1.6419576406478882
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_04",
+          "actuator_scale": 1,
+          "damping_addition": 0.4331,
+          "split": "validation_ood",
+          "path": "cv_ood_04.npz",
+          "sha256": "8e159806a93b2dec67c76cf9b86fd7b661f6a20746e511df431dae65515d2b17",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.0996030569076538,
+            -0.9996958374977112,
+            -0.9999950528144836,
+            -1.9480167627334595,
+            -1.2699533700942993
+          ],
+          "state_max": [
+            0.6510409712791443,
+            0.9999984502792358,
+            0.9999997019767761,
+            2.1755478382110596,
+            1.3133995532989502
+          ],
+          "mean_reward": 0.34749870231271823,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              100,
+              57,
+              43,
+              0,
+              43,
+              57,
+              0,
+              0,
+              22,
+              50,
+              28,
+              0
+            ],
+            "occupied_angle_bins_of_12": 8,
+            "upright_fraction_cos_gt_0_8": 0.18,
+            "upper_half_fraction": 0.305,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.0904303789138794,
+              -0.9935085773468018,
+              -0.992861270904541,
+              -1.6372039318084717,
+              -1.1375714540481567
+            ],
+            "state_max": [
+              0.6396379470825195,
+              0.9796807765960693,
+              0.9999997019767761,
+              2.122746467590332,
+              1.265850305557251
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              100,
+              68,
+              96,
+              36,
+              0,
+              52,
+              148,
+              0,
+              0,
+              99,
+              101,
+              100
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.295,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -0.6110023856163025,
+              -0.9996958374977112,
+              -0.9999950528144836,
+              -1.9480167627334595,
+              -1.2699533700942993
+            ],
+            "state_max": [
+              0.6440016627311707,
+              0.9999984502792358,
+              0.9995195269584656,
+              1.3891299962997437,
+              1.3133995532989502
+            ]
+          }
+        },
+        {
+          "id": "cv_ood_05",
+          "actuator_scale": 1.7831,
+          "damping_addition": 0.3831,
+          "split": "validation_ood",
+          "path": "cv_ood_05.npz",
+          "sha256": "a5ea81e234e4a7e521aedfc0a9287f488882121847ad3d0e0cc510a9ec834bb0",
+          "state_shape": [
+            12,
+            101,
+            5
+          ],
+          "action_shape": [
+            12,
+            100,
+            1
+          ],
+          "state_min": [
+            -1.7012550830841064,
+            -0.9999999403953552,
+            -0.9999338388442993,
+            -2.8359293937683105,
+            -2.2069284915924072
+          ],
+          "state_max": [
+            1.8656320571899414,
+            0.9999990463256836,
+            0.9999994039535522,
+            2.9106545448303223,
+            1.8201770782470703
+          ],
+          "mean_reward": 0.3314631259883731,
+          "coverage_support": {
+            "transitions": 400,
+            "angle_bin_counts": [
+              44,
+              46,
+              54,
+              3,
+              48,
+              49,
+              0,
+              0,
+              27,
+              43,
+              30,
+              56
+            ],
+            "occupied_angle_bins_of_12": 10,
+            "upright_fraction_cos_gt_0_8": 0.145,
+            "upper_half_fraction": 0.3175,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0225,
+            "state_min": [
+              -0.8596813082695007,
+              -0.9999988675117493,
+              -0.9999338388442993,
+              -1.6858892440795898,
+              -2.1080689430236816
+            ],
+            "state_max": [
+              1.8612138032913208,
+              0.9700998067855835,
+              0.9999994039535522,
+              2.7781007289886475,
+              1.3806545734405518
+            ]
+          },
+          "coverage_query": {
+            "transitions": 800,
+            "angle_bin_counts": [
+              123,
+              104,
+              75,
+              0,
+              0,
+              17,
+              183,
+              0,
+              49,
+              88,
+              63,
+              98
+            ],
+            "occupied_angle_bins_of_12": 9,
+            "upright_fraction_cos_gt_0_8": 0.25,
+            "upper_half_fraction": 0.31125,
+            "cart_boundary_fraction_abs_x_gt_1_7": 0.0,
+            "state_min": [
+              -1.6899980306625366,
+              -0.9999999403953552,
+              -0.989116370677948,
+              -2.8359293937683105,
+              -1.9347573518753052
+            ],
+            "state_max": [
+              1.6607894897460938,
+              0.9999990463256836,
+              0.9999956488609314,
+              2.9106545448303223,
+              1.8201770782470703
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "data_hashes": {
+    "collection_0/cv_composition_00.npz": "f80956e61833c018f8237d4eafc1af0053f7b216f2d5492c76035c478aaede75",
+    "collection_0/cv_composition_01.npz": "6d87e257f90b2e36e1b0579b7463a428bbc3efcd4fc720bd769602b554158a32",
+    "collection_0/cv_composition_02.npz": "462ee46d3b61157029db314b3e8a50243dcee1e7a1ad241d7a8ca068421b66a7",
+    "collection_0/cv_composition_03.npz": "2ede2ecd0e2b6f3fcce0358a44280a41aaf6f7cb982652856fa6828ee04b11a5",
+    "collection_0/cv_composition_04.npz": "7f5b2f6ffabb80de645e94799ae482ee843f17b903d92e284aee82326b592bf8",
+    "collection_0/cv_composition_05.npz": "018e160ded3c19a0813798634d648c86ccf93beaf81cb5763d53adb9a836497b",
+    "collection_0/cv_ood_00.npz": "f3fc1cff199abd0541bb195125169362506f8659c401094203f514627500326c",
+    "collection_0/cv_ood_01.npz": "6db73b9a2ee7ed5cb2c9296c088f87232f7028e97508244741ffefc332f1116c",
+    "collection_0/cv_ood_02.npz": "3a65ec41ac05c6268fdc1e67a0bb69a8a915727537a1e97fc64e5941688d0649",
+    "collection_0/cv_ood_03.npz": "4aa18ed718fdb66042fb1a99f6f6bdb7fa86438471040a44dbcd0f86c2ee348a",
+    "collection_0/cv_ood_04.npz": "ff819607011adaf627def02892ba8aeb55d255be01402fe11ecab1475b64b33d",
+    "collection_0/cv_ood_05.npz": "588195ace29c2ae36e1f4786656de8c02169b4c861a1af75f49774c5deb6fce5",
+    "collection_0/cv_single_00.npz": "571dec9f70517d10e5be422f2c6227b3c9081b7a1e61162b63a3b7acad8e4daf",
+    "collection_0/cv_single_01.npz": "78a1282d64db657b7250ca1bca564529a970f40f8f8a8881809bd1c99c965319",
+    "collection_0/cv_single_02.npz": "703b8d1aaadcd48bc08e275127a34952dc3b88e651384707f82ddf84202796e6",
+    "collection_0/cv_single_03.npz": "af4aa993fb7710c07df3e96c928c37a38e032e7415a2e90105f1c62132743a0c",
+    "collection_0/cv_single_04.npz": "180ad51ea0a32374fa1375adaf06def5c7fedf11d331f670191f3a89e8cef8a4",
+    "collection_0/cv_single_05.npz": "c1c284101372b440ef07f9f5c83ce72101c12c8171e0b96e17f89a0878f7eda0",
+    "collection_0/manifest.json": "8080a193291b677c099d31213366e6baecdfb1dc9486eabe9d3710ae2fb7b610",
+    "collection_1/cv_composition_00.npz": "0612389243346b744fa2c738a77c09996976fa00c7710b0ad1f45ef8f90ba166",
+    "collection_1/cv_composition_01.npz": "d243f792263f398d019064340f64781b4d8a4badb0f04fe58d999fdddaf468fc",
+    "collection_1/cv_composition_02.npz": "bce62d2a22bacec41f4d3e0542ded3badd6208370ba50ff96c8d97bb00f7fbd4",
+    "collection_1/cv_composition_03.npz": "d3981380ce08a474b38dd954596d5a28e8acc11ba5870f1c11ac6b4721554215",
+    "collection_1/cv_composition_04.npz": "824301ae01034cd782c9fcf0ab210479bf89c5c38d999a6f4e0de3890ef63baa",
+    "collection_1/cv_composition_05.npz": "0bd394cd7dc2996e9aee8a8b3a6c48b44ed6bf6f872e2d4f95aad8ef59a915f1",
+    "collection_1/cv_ood_00.npz": "8a5dde236c61e9bc039b874b8cefda2c5f54fbdbb7ea23f390a7a540548cc044",
+    "collection_1/cv_ood_01.npz": "dca9ea9ec652868e3aee44a4d92ef14d7a5df75b3b8e9c13b621272e9f6c69d9",
+    "collection_1/cv_ood_02.npz": "5b99c44d81d658cb04c448a65ec41e0f2513ea97e7668f2b23f46c5cf904a1b7",
+    "collection_1/cv_ood_03.npz": "04c506a71cd54af82e054b0be5523e47edc6c18bb4a2a8d7567ee6eab83f8026",
+    "collection_1/cv_ood_04.npz": "66544d3808b908ddb9ad152ab48e6c55f2cc75cb833503044c51e874cfc229ab",
+    "collection_1/cv_ood_05.npz": "284dc4e9c7536bc4cbb117c204d618cb7a84959e2631cf5c5f45d3c8a6042bfe",
+    "collection_1/cv_single_00.npz": "6ed24e9cfb36f9440a3e4f1220d62d150a6020859f791eab676f4469e9669347",
+    "collection_1/cv_single_01.npz": "b31070f561bea68359a45337397c54a8dc274546fa8540a655b82f24d0114228",
+    "collection_1/cv_single_02.npz": "3db5c888b3af40a4229c699648182c0e346b1089e5579beca154a70b03e2ff0e",
+    "collection_1/cv_single_03.npz": "62368c83507a12f95f1391753fd604924808be442773b0c0862e2dda152c66a2",
+    "collection_1/cv_single_04.npz": "ef5159da2ea8131375f9594b2589ecf5f550527bd20021c998987e5ac2a10b60",
+    "collection_1/cv_single_05.npz": "98f49f1774ba4fd9b43e78272d5eb66be91f97e613389491885325dfc15a3615",
+    "collection_1/manifest.json": "77129fab4b04e29a7cdc19a7e0a15a4df5054ddf19a4774c31fea566b92f4a25",
+    "collection_2/cv_composition_00.npz": "920a3159e84dd72a09ee0109718cfd7cfbd8c29c9d13855efcd43d45edb5ba99",
+    "collection_2/cv_composition_01.npz": "a2e1242b03264d18e5677a7c216cfdb164e8644d07e6aa18bbafcedd78504d25",
+    "collection_2/cv_composition_02.npz": "c1398234c39a273994d6558517f201d5fb761640d491ba00c0a0f7a55577f647",
+    "collection_2/cv_composition_03.npz": "b635dfe9a1ead37af96c9b962df82eac98c2d2af725822ebf1637b219fc881af",
+    "collection_2/cv_composition_04.npz": "59afd25a653e4fdb2e294fee3925ac9417882f216179c974dc0e5b1763ecc983",
+    "collection_2/cv_composition_05.npz": "db42e2f077062037ec4623be7be6588abd7c34efd85f17831b1439eabcba841a",
+    "collection_2/cv_ood_00.npz": "784927c0490a0113bff8c50835fde1d7227bda0ca921070c2e5298acee813a8c",
+    "collection_2/cv_ood_01.npz": "c7d8c05f8d904d957f4a0198a17be12fb90c341c75d244fb4e20e8912347785a",
+    "collection_2/cv_ood_02.npz": "08741df4105b1c63c96fbafd6559f0af91a5a30fdab6710dac53020e97f5777a",
+    "collection_2/cv_ood_03.npz": "de4c9c364989e884931e16772137bfc106cfe3b8fea96cc2ca29df0ff6064f4f",
+    "collection_2/cv_ood_04.npz": "8e159806a93b2dec67c76cf9b86fd7b661f6a20746e511df431dae65515d2b17",
+    "collection_2/cv_ood_05.npz": "a5ea81e234e4a7e521aedfc0a9287f488882121847ad3d0e0cc510a9ec834bb0",
+    "collection_2/cv_single_00.npz": "b8003a732e1364efea1ee6245b4a1d1274d75ff15a95eee81d003bab066a3329",
+    "collection_2/cv_single_01.npz": "acd5d7a274bf6f2878c0ce9da9f8b66eac7fe8372844442a765a1a57588a9fed",
+    "collection_2/cv_single_02.npz": "1aac328ab2015f444a943c0f185aa3754454ba1d1854a6940e9c2fedd6bf3006",
+    "collection_2/cv_single_03.npz": "b196dd9be21324b54f0b45b93cfc0e5512779bff656139cfd557b380c582dabc",
+    "collection_2/cv_single_04.npz": "302ecf65232cdf06c694b8afb574c1a3830d365992781c77da6701bee3868e8a",
+    "collection_2/cv_single_05.npz": "aa217a9f8727dfe8e78992aa722beeb88161d025869de7ec90d70ff6c3cd5fc4",
+    "collection_2/manifest.json": "7ff4072754b3b7b4f45673d6ab58535745f0507d50126ab62d57ec11a3b93d8c"
+  },
+  "diagnostics": {
+    "records": 3888,
+    "curves": 64800,
+    "support_sets": 108,
+    "maximum_identity_relative_gap": 2.5422508542760625e-07,
+    "nonfinite_entries": 0
+  },
+  "collection_seconds": 35.32799999997951,
+  "elapsed_seconds": 127.0,
+  "output_hashes": {
+    "curves.csv": "a7df79e3246796df16effa6c26d8f7c31b5436ae233f47500a7356cca07aab5f",
+    "metrics.csv": "8741a5fd7fe9c782d83224174a481cf7dbd7ddc70525cf9946645f7ba2e3a14b",
+    "seed_0_metrics.csv": "8d7a8120b95661eb4be322b22928d2a7c5cab31e47848524369cc892fd9ecac4",
+    "seed_0_traces.npz": "ce4e8d28223dba86dd55d2818697642c17ff41e55063b5389b069527011d6047",
+    "seed_1_metrics.csv": "331784a93e34616299a2d54764a616161ec47adcbd4ac44cf7c7db670596799c",
+    "seed_1_traces.npz": "9ecf0d5069960823ba20c11ec4655fbe48ac5017b6365e2e932197edfd969b85",
+    "seed_2_metrics.csv": "f24b44f98d4a2ab709d3fa093eeee3c67c3ba9f9710d70a5abe671e46124d456",
+    "seed_2_traces.npz": "888fc1249efd47e91a7aa348c07f262670a1be996e3ace0530807fcc4eaaec8b",
+    "support_samples.csv": "ff2c8ea6f5026a54abc59a965109c29e4cfa120330dc9e22a39d3f3b090f093a"
+  }
+}
