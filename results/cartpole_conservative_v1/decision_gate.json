@@ -1,0 +1,325 @@
+{
+  "maml": {
+    "passed": false,
+    "checks": [
+      {
+        "criterion": "interior_strength",
+        "passed": true,
+        "selected": 0.5,
+        "reference": null
+      },
+      {
+        "criterion": "seed_0_h100_nmse_improves",
+        "passed": true,
+        "selected": 1.1970695046087105,
+        "reference": 1.2618726432944338
+      },
+      {
+        "criterion": "seed_0_h100_p95_improves",
+        "passed": true,
+        "selected": 4.377001615365342,
+        "reference": 4.989554754892983
+      },
+      {
+        "criterion": "seed_1_h100_nmse_improves",
+        "passed": false,
+        "selected": 1.372763988872369,
+        "reference": 1.3569370354525745
+      },
+      {
+        "criterion": "seed_1_h100_p95_improves",
+        "passed": true,
+        "selected": 4.164099017779031,
+        "reference": 5.939701000849403
+      },
+      {
+        "criterion": "seed_2_h100_nmse_improves",
+        "passed": true,
+        "selected": 0.9308537878096104,
+        "reference": 1.3100023636749636
+      },
+      {
+        "criterion": "seed_2_h100_p95_improves",
+        "passed": true,
+        "selected": 3.0340392053127263,
+        "reference": 5.6250404715537945
+      },
+      {
+        "criterion": "collection_0_h100_nmse_improves",
+        "passed": true,
+        "selected": 1.0525839229424794,
+        "reference": 1.1259478987194598
+      },
+      {
+        "criterion": "collection_0_h100_p95_improves",
+        "passed": true,
+        "selected": 4.011029231548309,
+        "reference": 5.1422729333241755
+      },
+      {
+        "criterion": "collection_1_h100_nmse_improves",
+        "passed": true,
+        "selected": 1.4895737245678902,
+        "reference": 1.8811517842113972
+      },
+      {
+        "criterion": "collection_1_h100_p95_improves",
+        "passed": true,
+        "selected": 4.1720817804336505,
+        "reference": 7.741925430297843
+      },
+      {
+        "criterion": "collection_2_h100_nmse_improves",
+        "passed": false,
+        "selected": 0.9585296337803205,
+        "reference": 0.9217123594911149
+      },
+      {
+        "criterion": "collection_2_h100_p95_improves",
+        "passed": true,
+        "selected": 3.3920288264751406,
+        "reference": 3.670097863674162
+      },
+      {
+        "criterion": "primary_maximum_does_not_increase",
+        "passed": true,
+        "selected": 13.57465018166436,
+        "reference": 19.115832752651638
+      },
+      {
+        "criterion": "primary_h100_nmse_no_worse_than_frozen",
+        "passed": true,
+        "selected": 1.1668957604302301,
+        "reference": 1.7611314099695947
+      },
+      {
+        "criterion": "primary_h100_p95_no_worse_than_frozen",
+        "passed": true,
+        "selected": 3.8583799461523665,
+        "reference": 5.81308129628499
+      },
+      {
+        "criterion": "test_ood_K100_h100_nmse_harm_guard",
+        "passed": true,
+        "selected": 1.0475570129541059,
+        "reference": 1.0475570129541059
+      },
+      {
+        "criterion": "test_ood_K100_h100_p95_harm_guard",
+        "passed": true,
+        "selected": 7.1119535565376175,
+        "reference": 7.1119535565376175
+      },
+      {
+        "criterion": "test_single_K20_h100_nmse_harm_guard",
+        "passed": false,
+        "selected": 0.6510074802984794,
+        "reference": 0.42308040941134095
+      },
+      {
+        "criterion": "test_single_K20_h100_p95_harm_guard",
+        "passed": false,
+        "selected": 2.376466971635816,
+        "reference": 1.7363293492131726
+      },
+      {
+        "criterion": "test_single_K100_h100_nmse_harm_guard",
+        "passed": true,
+        "selected": 0.3649647420970723,
+        "reference": 0.3649647420970723
+      },
+      {
+        "criterion": "test_single_K100_h100_p95_harm_guard",
+        "passed": true,
+        "selected": 2.0957007795572262,
+        "reference": 2.0957007795572262
+      },
+      {
+        "criterion": "test_composition_K20_h100_nmse_harm_guard",
+        "passed": false,
+        "selected": 0.6557107066252718,
+        "reference": 0.5609535855344601
+      },
+      {
+        "criterion": "test_composition_K20_h100_p95_harm_guard",
+        "passed": true,
+        "selected": 2.691656665669547,
+        "reference": 2.7743632247050605
+      },
+      {
+        "criterion": "test_composition_K100_h100_nmse_harm_guard",
+        "passed": true,
+        "selected": 0.2050481980614778,
+        "reference": 0.2050481980614778
+      },
+      {
+        "criterion": "test_composition_K100_h100_p95_harm_guard",
+        "passed": true,
+        "selected": 0.9440519478585985,
+        "reference": 0.9440519478585985
+      }
+    ]
+  },
+  "finetune": {
+    "passed": true,
+    "checks": [
+      {
+        "criterion": "interior_strength",
+        "passed": true,
+        "selected": 0.25,
+        "reference": null
+      },
+      {
+        "criterion": "seed_0_h100_nmse_improves",
+        "passed": true,
+        "selected": 1.1439515550931294,
+        "reference": 1.7406790101279814
+      },
+      {
+        "criterion": "seed_0_h100_p95_improves",
+        "passed": true,
+        "selected": 3.184734185536701,
+        "reference": 6.846512238184599
+      },
+      {
+        "criterion": "seed_1_h100_nmse_improves",
+        "passed": true,
+        "selected": 1.1498459205031395,
+        "reference": 1.5401389077305794
+      },
+      {
+        "criterion": "seed_1_h100_p95_improves",
+        "passed": true,
+        "selected": 3.2922520299752525,
+        "reference": 6.120434367656695
+      },
+      {
+        "criterion": "seed_2_h100_nmse_improves",
+        "passed": true,
+        "selected": 1.085766424735387,
+        "reference": 1.4074286265919607
+      },
+      {
+        "criterion": "seed_2_h100_p95_improves",
+        "passed": true,
+        "selected": 2.9271042724450425,
+        "reference": 6.0279620846112465
+      },
+      {
+        "criterion": "collection_0_h100_nmse_improves",
+        "passed": true,
+        "selected": 1.162135936319828,
+        "reference": 1.3715054815014203
+      },
+      {
+        "criterion": "collection_0_h100_p95_improves",
+        "passed": true,
+        "selected": 3.5857772469520555,
+        "reference": 6.609456698099759
+      },
+      {
+        "criterion": "collection_1_h100_nmse_improves",
+        "passed": true,
+        "selected": 1.3627655307451885,
+        "reference": 2.178343713283539
+      },
+      {
+        "criterion": "collection_1_h100_p95_improves",
+        "passed": true,
+        "selected": 3.45368081331253,
+        "reference": 7.2396255890528245
+      },
+      {
+        "criterion": "collection_2_h100_nmse_improves",
+        "passed": true,
+        "selected": 0.8546624332666397,
+        "reference": 1.1383973496655624
+      },
+      {
+        "criterion": "collection_2_h100_p95_improves",
+        "passed": true,
+        "selected": 2.36463242769241,
+        "reference": 5.1458264032999566
+      },
+      {
+        "criterion": "primary_maximum_does_not_increase",
+        "passed": true,
+        "selected": 9.211290889316135,
+        "reference": 19.983909606933594
+      },
+      {
+        "criterion": "primary_h100_nmse_no_worse_than_frozen",
+        "passed": true,
+        "selected": 1.126521300110552,
+        "reference": 1.2915784443418186
+      },
+      {
+        "criterion": "primary_h100_p95_no_worse_than_frozen",
+        "passed": true,
+        "selected": 3.1346968293189987,
+        "reference": 3.3641092499097174
+      },
+      {
+        "criterion": "test_ood_K100_h100_nmse_harm_guard",
+        "passed": true,
+        "selected": 1.043080044703351,
+        "reference": 1.3469876164777412
+      },
+      {
+        "criterion": "test_ood_K100_h100_p95_harm_guard",
+        "passed": true,
+        "selected": 3.448630074659982,
+        "reference": 8.473554837041423
+      },
+      {
+        "criterion": "test_single_K20_h100_nmse_harm_guard",
+        "passed": true,
+        "selected": 0.2888002953906026,
+        "reference": 0.5378078553411696
+      },
+      {
+        "criterion": "test_single_K20_h100_p95_harm_guard",
+        "passed": true,
+        "selected": 1.0053180684645955,
+        "reference": 2.1328925927480027
+      },
+      {
+        "criterion": "test_single_K100_h100_nmse_harm_guard",
+        "passed": true,
+        "selected": 0.26955888637652,
+        "reference": 0.4232117641820676
+      },
+      {
+        "criterion": "test_single_K100_h100_p95_harm_guard",
+        "passed": true,
+        "selected": 1.0335204614533304,
+        "reference": 1.8793401949935482
+      },
+      {
+        "criterion": "test_composition_K20_h100_nmse_harm_guard",
+        "passed": true,
+        "selected": 0.3511197542150815,
+        "reference": 0.694103795931571
+      },
+      {
+        "criterion": "test_composition_K20_h100_p95_harm_guard",
+        "passed": true,
+        "selected": 1.2249357104301453,
+        "reference": 3.368607997894287
+      },
+      {
+        "criterion": "test_composition_K100_h100_nmse_harm_guard",
+        "passed": true,
+        "selected": 0.270346117861293,
+        "reference": 0.3071862024048136
+      },
+      {
+        "criterion": "test_composition_K100_h100_p95_harm_guard",
+        "passed": true,
+        "selected": 0.8925551954242918,
+        "reference": 1.253094744351175
+      }
+    ]
+  },
+  "action": "Close Cartpole method iteration and begin a bounded Reacher transfer pilot."
+}
