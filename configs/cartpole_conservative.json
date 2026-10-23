@@ -1,0 +1,303 @@
+{
+  "experiment": "cartpole_conservative_v1",
+  "reference_commit": "4f6bba9bc354aef751cdd1aca655d4bed48c271b",
+  "boundary_protocol": "configs/cartpole_boundary.json",
+  "boundary_run": "outputs/cartpole_boundary_v1",
+  "reference_config": "configs/cartpole_multistep_single.json",
+  "source_run": "outputs/cartpole_diversity_v1/tasks9",
+  "selection_archive": "results/cartpole_conservative_selection_v1",
+  "selection_rule": "Equal-group mean of half H100-mean ratio plus half p95 ratio to full update; group maximum guard; ties favor smaller strength; one strength per method and K shared by all seeds.",
+  "strengths": [
+    0,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "budgets": [
+    20,
+    100
+  ],
+  "adaptation": {
+    "learning_rate": 0.1,
+    "steps": 20
+  },
+  "validation_collection_seeds": [
+    460100101,
+    470100101,
+    480100101
+  ],
+  "test_collection_seeds": [
+    510100101,
+    520100101,
+    530100101
+  ],
+  "smoke_collection_seed": 540100101,
+  "validation_support_seed": 760100101,
+  "test_support_seed": 770100101,
+  "timeout_seconds": 2400,
+  "decision_gate": {
+    "primary_group": "test_ood",
+    "primary_budget": 20,
+    "secondary_budget": 100,
+    "require_interior_strength": true,
+    "require_all_seed_mean_p95_improvements": true,
+    "require_all_collection_mean_p95_improvements": true,
+    "aggregate_maximum_must_not_increase": true,
+    "require_mean_p95_no_worse_than_frozen": true,
+    "secondary_and_inrange_max_relative_harm": 0.05,
+    "failure_action": "Close Cartpole method iteration and begin a bounded Reacher transfer pilot."
+  },
+  "validation_environments": {
+    "validation_single": [
+      {
+        "id": "cv_single_00",
+        "actuator_scale": 0.7231,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "cv_single_01",
+        "actuator_scale": 0.9431,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "cv_single_02",
+        "actuator_scale": 1.2631,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "cv_single_03",
+        "actuator_scale": 1,
+        "damping_addition": 0.0331
+      },
+      {
+        "id": "cv_single_04",
+        "actuator_scale": 1,
+        "damping_addition": 0.0931
+      },
+      {
+        "id": "cv_single_05",
+        "actuator_scale": 1,
+        "damping_addition": 0.1731
+      }
+    ],
+    "validation_composition": [
+      {
+        "id": "cv_composition_00",
+        "actuator_scale": 0.7131,
+        "damping_addition": 0.0131
+      },
+      {
+        "id": "cv_composition_01",
+        "actuator_scale": 0.8631,
+        "damping_addition": 0.0431
+      },
+      {
+        "id": "cv_composition_02",
+        "actuator_scale": 1.1331,
+        "damping_addition": 0.0231
+      },
+      {
+        "id": "cv_composition_03",
+        "actuator_scale": 1.3331,
+        "damping_addition": 0.1631
+      },
+      {
+        "id": "cv_composition_04",
+        "actuator_scale": 0.7331,
+        "damping_addition": 0.1331
+      },
+      {
+        "id": "cv_composition_05",
+        "actuator_scale": 1.2131,
+        "damping_addition": 0.1831
+      }
+    ],
+    "validation_ood": [
+      {
+        "id": "cv_ood_00",
+        "actuator_scale": 0.4331,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "cv_ood_01",
+        "actuator_scale": 1.5831,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "cv_ood_02",
+        "actuator_scale": 1.8831,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "cv_ood_03",
+        "actuator_scale": 1,
+        "damping_addition": 0.2831
+      },
+      {
+        "id": "cv_ood_04",
+        "actuator_scale": 1,
+        "damping_addition": 0.4331
+      },
+      {
+        "id": "cv_ood_05",
+        "actuator_scale": 1.7831,
+        "damping_addition": 0.3831
+      }
+    ]
+  },
+  "test_environments": {
+    "test_single": [
+      {
+        "id": "ct_single_00",
+        "actuator_scale": 0.6237,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "ct_single_01",
+        "actuator_scale": 0.8237,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "ct_single_02",
+        "actuator_scale": 1.1237,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "ct_single_03",
+        "actuator_scale": 1.3237,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "ct_single_04",
+        "actuator_scale": 1,
+        "damping_addition": 0.0137
+      },
+      {
+        "id": "ct_single_05",
+        "actuator_scale": 1,
+        "damping_addition": 0.0437
+      },
+      {
+        "id": "ct_single_06",
+        "actuator_scale": 1,
+        "damping_addition": 0.1437
+      },
+      {
+        "id": "ct_single_07",
+        "actuator_scale": 1,
+        "damping_addition": 0.1837
+      }
+    ],
+    "test_composition": [
+      {
+        "id": "ct_composition_00",
+        "actuator_scale": 0.6637,
+        "damping_addition": 0.0137
+      },
+      {
+        "id": "ct_composition_01",
+        "actuator_scale": 0.8137,
+        "damping_addition": 0.0337
+      },
+      {
+        "id": "ct_composition_02",
+        "actuator_scale": 0.9637,
+        "damping_addition": 0.0537
+      },
+      {
+        "id": "ct_composition_03",
+        "actuator_scale": 0.6637,
+        "damping_addition": 0.1037
+      },
+      {
+        "id": "ct_composition_04",
+        "actuator_scale": 0.8137,
+        "damping_addition": 0.1637
+      },
+      {
+        "id": "ct_composition_05",
+        "actuator_scale": 0.9637,
+        "damping_addition": 0.1937
+      },
+      {
+        "id": "ct_composition_06",
+        "actuator_scale": 1.0637,
+        "damping_addition": 0.0137
+      },
+      {
+        "id": "ct_composition_07",
+        "actuator_scale": 1.2137,
+        "damping_addition": 0.0337
+      },
+      {
+        "id": "ct_composition_08",
+        "actuator_scale": 1.3637,
+        "damping_addition": 0.0537
+      },
+      {
+        "id": "ct_composition_09",
+        "actuator_scale": 1.0637,
+        "damping_addition": 0.1037
+      },
+      {
+        "id": "ct_composition_10",
+        "actuator_scale": 1.2137,
+        "damping_addition": 0.1637
+      },
+      {
+        "id": "ct_composition_11",
+        "actuator_scale": 1.3637,
+        "damping_addition": 0.1937
+      }
+    ],
+    "test_ood": [
+      {
+        "id": "ct_ood_00",
+        "actuator_scale": 0.4437,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "ct_ood_01",
+        "actuator_scale": 1.5937,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "ct_ood_02",
+        "actuator_scale": 1.8937,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "ct_ood_03",
+        "actuator_scale": 1,
+        "damping_addition": 0.2937
+      },
+      {
+        "id": "ct_ood_04",
+        "actuator_scale": 1,
+        "damping_addition": 0.4437
+      },
+      {
+        "id": "ct_ood_05",
+        "actuator_scale": 0.4437,
+        "damping_addition": 0.2937
+      },
+      {
+        "id": "ct_ood_06",
+        "actuator_scale": 1.5937,
+        "damping_addition": 0.2937
+      },
+      {
+        "id": "ct_ood_07",
+        "actuator_scale": 1.8937,
+        "damping_addition": 0.4437
+      }
+    ]
+  }
+}
