@@ -1,0 +1,115 @@
+# CSCI5150 Course Project Completion Map
+
+## Material Passport
+
+- Origin Skill: academic-research-suite / experiment-agent
+- Origin Mode: evidence handoff and course scope control
+- Date: 2026-10-24
+- Version: course_completion_v1
+- Source of requirements: `D:/CUHK/Research/CSCI5150/csci5150_courseProj.pdf`,
+  text checked directly on this date.
+- Team: Zeqi Li, Shengnan Cai, Zhaotan Lin. Student IDs remain unprovided.
+- This is an evidence map and writing plan, not a submitted report.
+
+## Fixed course question
+
+**When Does Few-Shot Adaptation Improve Learned Dynamics Prediction? A Controlled
+Study of MAML and Fine-Tuning**
+
+Application: predict a robot's next states and longer action-conditioned
+trajectories after its physical dynamics change, using a small labeled target
+support set. MAML is the central learning method. Ordinary pretraining with
+fine-tuning and both unadapted initializations are essential comparisons.
+
+The project follows the ML application option. The course asks for an ML-based
+solution to an application and comparison with existing ML and/or non-ML
+solutions. It also assesses clear motivation, interesting and/or novel work,
+convincing experiments, comprehensive related work, and good presentation.
+It does not say that MAML must beat every baseline or that the project must
+invent a new general-purpose algorithm. A defensible application study can
+include negative results; grades and instructor acceptance are not guaranteed.
+
+Our contribution claim is the controlled application protocol and evidence about
+the conditions and limits of adaptation. Do not claim algorithmic novelty for
+MAML, a full reproduction of GrBAL, an official DMC few-shot leaderboard score,
+visual world modeling, or improved closed-loop robot control.
+
+## Evidence map
+
+| Report claim or question | Existing material | How to use it |
+| --- | --- | --- |
+| Does the shared MAML implementation actually support few-shot learning? | [Sine positive control](sinusoid_reproduction_results.md): three seeds, matched-label baseline, held-out functions | One compact table; qualify as a qualitative paper-informed reproduction |
+| Does the application have meaningful changing dynamics? | Cartpole and Reacher physical intervention and no-query-leakage tests | Explain hidden dynamics parameters and disjoint support/query episodes |
+| Does MAML help on unseen combinations? | [Cartpole independent test](cartpole_revalidation_results.md) and [collection replication](cartpole_replication_results.md) | Present conditional in-range gains together with failure to sustain extrapolation advantages |
+| Do better one-step predictions guarantee useful world-model rollouts? | Cartpole error decomposition; Reacher teacher-versus-open-loop curves | Show a concrete counterexample, without claiming the unique cause is identified |
+| Can less aggressive adaptation help? | [Conservative Cartpole control](cartpole_conservative_results.md) | Include the stronger ordinary fine-tuning result and the failed MAML consistency gate |
+| Does the conclusion transfer to a second robot? | [Reacher sealed validation/test protocol](reacher_revalidation_plan.md) and its independent test | Main second-domain table: both selected methods, both frozen controls, legacy updates, K=20/100, mean and tails |
+| Are comparisons reproducible and leakage-safe? | Committed protocols, selection seals, raw-array hashes, manifests, matched supports, three trained seeds | One clear split diagram and a concise implementation paragraph |
+
+Do not treat development and final-test studies as interchangeable. The long
+Cartpole sequence contains adaptive exploration; explain that history briefly
+and prioritize the later sealed controls. No single pooled score across all
+studies is meaningful. Source budgets, normalizations, and collection designs
+differ between domains; compare methods within each protocol only.
+
+## Nine-page report budget
+
+Use the required NeurIPS 2025 style, maximum nine pages **including references**,
+with **no appendix**. The following budget is a writing target, not a formatting
+guarantee; count pages after actual compilation.
+
+| Required section | Target pages | Content |
+| --- | ---: | --- |
+| Abstract | 0.25 | Application, controlled comparison, conditional outcome, practical implication |
+| Introduction | 0.85 | Why few-shot dynamics adaptation is useful; why long-horizon validation matters; explicit contribution limits |
+| Related Work | 1.00 | MAML, meta-learned dynamics adaptation, pooled fine-tuning and context/system-identification alternatives, DMC |
+| Proposed Methodology/Solution | 1.60 | State-based residual predictor, exact MAML objective, ordinary baseline, support/query task design, validation-only adaptation choice |
+| Experiment | 3.55 | Sine check, Cartpole core evidence, Reacher independent test, one compact stability diagnostic, costs and limitations |
+| Conclusion | 0.35 | Where the method helps, where it does not, which conclusions remain unresolved |
+| References | 1.40 | Verified primary sources only; no padding |
+| Total | 9.00 | Figures and tables must fit inside these allocations |
+
+Recommended main visuals: (1) task/split and adaptation diagram; (2) a compact
+positive-control table; (3) Cartpole conditional-gain table or plot; (4) Reacher
+K=20 mean/p95 comparison with K=100 in a compact companion table; (5) one
+long-horizon error curve that illustrates the local/recursive discrepancy.
+
+Do not recount every experimental iteration in the paper. Summarize the
+9/17/25-task and multi-step-loss failures in a compact diagnostic table, including
+unfavorable outcomes. The repository preserves full detail; there is no report
+appendix. Avoid selecting only favorable groups, seeds, or error metrics.
+
+## Presentation and submission
+
+The course requires an in-person presentation of approximately ten minutes
+including Q&A, scheduled in weeks 12 and 13. Aim for eight minutes of content and
+two minutes for questions: application (1 min), method/protocol (2 min), positive
+control and Cartpole (2 min), Reacher and failure boundary (2 min), conclusion
+(1 min). Use about eight slides rather than squeezing the experiment log into
+the talk. The actual assigned date is not yet verified.
+
+The final PDF is due **6 December 2026**, through the Blackboard link announced
+by the course. The group/topic email was due **4 October 2026**. Neither email
+submission, instructor approval, nor Blackboard submission status is verified
+by this repository. Do not claim they have been completed.
+
+## Remaining work and stopping rule
+
+1. Finish the current frozen-model Reacher validation and independent test; retain
+   every group, both K values, and zero-update controls regardless of ranking.
+2. Reconcile the evidence map with its results, then freeze the experimental
+   scope: sine, Cartpole, and Reacher. No automatic new method/environment sweep.
+3. Complete a focused primary-source literature review and correct the currently
+   incomplete literature matrix. Distinguish our small context diagnostic from
+   published context-aware dynamics systems.
+4. Write and compile the complete English report in the required template;
+   verify all citations, tables, page limit, and claim-to-evidence links.
+5. Build the presentation, rehearse its timing, add actual team IDs and the
+   course-assigned presentation date, and have the team review final claims.
+6. Submit through the course channel after the team approves the finished PDF.
+
+Existing code and results satisfy substantial experimental prerequisites. They
+do **not** by themselves complete the course: related work, the polished paper,
+presentation, team review, and submission still require completion. Additional
+experiments should be considered only if writing exposes a specific missing
+control that changes a central claim, not simply because MAML loses a comparison.

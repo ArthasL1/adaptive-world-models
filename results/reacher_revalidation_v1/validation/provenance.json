@@ -1,0 +1,2170 @@
+{
+  "created_utc": "2026-10-24T06:41:56.676092+00:00",
+  "config": {
+    "experiment": "reacher_revalidation_v1",
+    "reference_commit": "6a2a2cf5ba4b9efab1fc53be4681a660390bca34",
+    "checkpoints": "outputs/reacher_pilot_v1",
+    "validation_archive": "results/reacher_revalidation_v1/validation",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "budgets": [
+      20,
+      100
+    ],
+    "learning_rates": [
+      0.001,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "update_steps": [
+      1,
+      5,
+      10,
+      20
+    ],
+    "group_harm_guard": 1.1,
+    "timeout_seconds": 1800,
+    "data": {
+      "episodes_per_environment": 12,
+      "support_episodes": 4,
+      "steps": 100,
+      "action_hold": 5,
+      "reset_mode": "official"
+    },
+    "validation_collection_seeds": [
+      710100101,
+      720100101,
+      730100101
+    ],
+    "test_collection_seeds": [
+      740100101,
+      750100101,
+      760100101
+    ],
+    "validation_support_seed": 910100101,
+    "test_support_seed": 920100101,
+    "validation_tasks": [
+      {
+        "id": "rr_validation_single_0",
+        "group": "single",
+        "shoulder_scale": 0.65,
+        "wrist_scale": 1
+      },
+      {
+        "id": "rr_validation_single_1",
+        "group": "single",
+        "shoulder_scale": 1.35,
+        "wrist_scale": 1
+      },
+      {
+        "id": "rr_validation_single_2",
+        "group": "single",
+        "shoulder_scale": 1,
+        "wrist_scale": 0.85
+      },
+      {
+        "id": "rr_validation_single_3",
+        "group": "single",
+        "shoulder_scale": 1,
+        "wrist_scale": 1.15
+      },
+      {
+        "id": "rr_validation_composition_0",
+        "group": "composition",
+        "shoulder_scale": 0.7,
+        "wrist_scale": 0.8
+      },
+      {
+        "id": "rr_validation_composition_1",
+        "group": "composition",
+        "shoulder_scale": 0.9,
+        "wrist_scale": 1.3
+      },
+      {
+        "id": "rr_validation_composition_2",
+        "group": "composition",
+        "shoulder_scale": 1.1,
+        "wrist_scale": 0.7
+      },
+      {
+        "id": "rr_validation_composition_3",
+        "group": "composition",
+        "shoulder_scale": 1.3,
+        "wrist_scale": 1.2
+      },
+      {
+        "id": "rr_validation_ood_0",
+        "group": "ood",
+        "shoulder_scale": 0.4,
+        "wrist_scale": 0.9
+      },
+      {
+        "id": "rr_validation_ood_1",
+        "group": "ood",
+        "shoulder_scale": 0.5,
+        "wrist_scale": 1.5
+      },
+      {
+        "id": "rr_validation_ood_2",
+        "group": "ood",
+        "shoulder_scale": 1.5,
+        "wrist_scale": 0.5
+      },
+      {
+        "id": "rr_validation_ood_3",
+        "group": "ood",
+        "shoulder_scale": 1.6,
+        "wrist_scale": 1.1
+      }
+    ],
+    "test_tasks": [
+      {
+        "id": "rr_test_single_0",
+        "group": "single",
+        "shoulder_scale": 0.72,
+        "wrist_scale": 1
+      },
+      {
+        "id": "rr_test_single_1",
+        "group": "single",
+        "shoulder_scale": 0.92,
+        "wrist_scale": 1
+      },
+      {
+        "id": "rr_test_single_2",
+        "group": "single",
+        "shoulder_scale": 1.12,
+        "wrist_scale": 1
+      },
+      {
+        "id": "rr_test_single_3",
+        "group": "single",
+        "shoulder_scale": 1.32,
+        "wrist_scale": 1
+      },
+      {
+        "id": "rr_test_single_4",
+        "group": "single",
+        "shoulder_scale": 1,
+        "wrist_scale": 0.68
+      },
+      {
+        "id": "rr_test_single_5",
+        "group": "single",
+        "shoulder_scale": 1,
+        "wrist_scale": 0.88
+      },
+      {
+        "id": "rr_test_single_6",
+        "group": "single",
+        "shoulder_scale": 1,
+        "wrist_scale": 1.08
+      },
+      {
+        "id": "rr_test_single_7",
+        "group": "single",
+        "shoulder_scale": 1,
+        "wrist_scale": 1.28
+      },
+      {
+        "id": "rr_test_composition_0",
+        "group": "composition",
+        "shoulder_scale": 0.68,
+        "wrist_scale": 0.78
+      },
+      {
+        "id": "rr_test_composition_1",
+        "group": "composition",
+        "shoulder_scale": 0.78,
+        "wrist_scale": 1.18
+      },
+      {
+        "id": "rr_test_composition_2",
+        "group": "composition",
+        "shoulder_scale": 0.88,
+        "wrist_scale": 1.32
+      },
+      {
+        "id": "rr_test_composition_3",
+        "group": "composition",
+        "shoulder_scale": 0.98,
+        "wrist_scale": 0.68
+      },
+      {
+        "id": "rr_test_composition_4",
+        "group": "composition",
+        "shoulder_scale": 1.08,
+        "wrist_scale": 1.28
+      },
+      {
+        "id": "rr_test_composition_5",
+        "group": "composition",
+        "shoulder_scale": 1.18,
+        "wrist_scale": 0.88
+      },
+      {
+        "id": "rr_test_composition_6",
+        "group": "composition",
+        "shoulder_scale": 1.28,
+        "wrist_scale": 0.98
+      },
+      {
+        "id": "rr_test_composition_7",
+        "group": "composition",
+        "shoulder_scale": 1.32,
+        "wrist_scale": 1.12
+      },
+      {
+        "id": "rr_test_ood_0",
+        "group": "ood",
+        "shoulder_scale": 0.42,
+        "wrist_scale": 0.9
+      },
+      {
+        "id": "rr_test_ood_1",
+        "group": "ood",
+        "shoulder_scale": 0.52,
+        "wrist_scale": 1.48
+      },
+      {
+        "id": "rr_test_ood_2",
+        "group": "ood",
+        "shoulder_scale": 1.52,
+        "wrist_scale": 1.1
+      },
+      {
+        "id": "rr_test_ood_3",
+        "group": "ood",
+        "shoulder_scale": 1.62,
+        "wrist_scale": 0.8
+      },
+      {
+        "id": "rr_test_ood_4",
+        "group": "ood",
+        "shoulder_scale": 0.9,
+        "wrist_scale": 0.42
+      },
+      {
+        "id": "rr_test_ood_5",
+        "group": "ood",
+        "shoulder_scale": 1.48,
+        "wrist_scale": 0.52
+      },
+      {
+        "id": "rr_test_ood_6",
+        "group": "ood",
+        "shoulder_scale": 1.1,
+        "wrist_scale": 1.52
+      },
+      {
+        "id": "rr_test_ood_7",
+        "group": "ood",
+        "shoulder_scale": 0.8,
+        "wrist_scale": 1.62
+      }
+    ]
+  },
+  "config_hash": "80c3a0d7bf6d38ba108eac41908d16baa2b4246f469b505e54255d0e84d6ab49",
+  "data_manifest": {},
+  "git_commit": "1bca5aa806e78d8e8e3794e776c105572c1b69db",
+  "git_dirty": false,
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "device": "cpu",
+  "cuda_available": true,
+  "dependencies": {
+    "torch": "2.7.1+cu126",
+    "numpy": "2.5.4",
+    "dm-control": "1.0.49",
+    "mujoco": "3.16.0",
+    "matplotlib": "3.11.2"
+  },
+  "interpretation": "Adaptation selection only; validation evidence",
+  "role": "validation",
+  "smoke": false,
+  "checkpoint_lock": {
+    "reference_commit": "6a2a2cf5ba4b9efab1fc53be4681a660390bca34",
+    "output_hashes": {
+      "metrics.csv": "d27f1226092d712de60839c2f0655df0870a8a4f48f65767f78818cf60e945aa",
+      "seed_0/maml.pt": "1b7aae5cc4fa397e4c10b99833117d1492668421aaa7e22b5cd44d14a3247674",
+      "seed_0/maml_training.jsonl": "560ed858915eb1e078d1969a28518dbf4735144c3cf3b28bf114898e5f0f8e41",
+      "seed_0/pretrained.pt": "57881cb041da89d3a63fd23d7c3722df92c12ce464a22774102a62049653055b",
+      "seed_0/pretrained_training.jsonl": "416e738217b6ed7daab5c33a323fe8edb0e5428dd3a01773dc04f5148e97d02c",
+      "seed_0/random_init.pt": "7947b0447a5b4f682c203a144009557d11d1bd9cd5a5ad2e4e64dd98d663fb83",
+      "seed_0_curves.csv": "cda65958111643733c8682a02634a407460cd66cd3d257f08b9e9cf1180c11a9",
+      "seed_0_metrics.csv": "7279cb2d81121922035180f83a01f6203b4676e16d97335c99fbdc6d249cf22a",
+      "seed_0_supports.csv": "b92342e8bdc196bff257f1f9c547f9c821519ae4ce595e37e0cc521558989201",
+      "seed_0_traces.npz": "749be1c69805cb675f368d55217b433fd7ec1a9a7d920066298f5a616b0bfd88",
+      "seed_1/maml.pt": "b708f065fcbbff22e629fb7a53d660912f6f3b71935ae7644367fad0ff6f85e1",
+      "seed_1/maml_training.jsonl": "19fe067c85b0d840bdd952f61b4838596401258100eef542949780e96ffd2e91",
+      "seed_1/pretrained.pt": "a05c818c68abdf5a354b3920849969d31bec974f14055714af22fa4cba07fe9a",
+      "seed_1/pretrained_training.jsonl": "43f966aa5a2fc33f23ed38193b6bba19873ff0456fa3d9b645e3b6a8c02eedb6",
+      "seed_1/random_init.pt": "8cb058d27693ee77aa7f40f5b715b8a3ff83107454992bd97b65c3e237b7abbd",
+      "seed_1_curves.csv": "29d90a36cdb1e2d88dfbb9be518ef1604af5e12ea522c278bfb1f8138a26b1b5",
+      "seed_1_metrics.csv": "ac9e1b15694baa1bab576b469afd0f38057586f39d78a407bb6d109c134fdb34",
+      "seed_1_supports.csv": "c00a2228b3c1edaebb6e810ba62c6629b4c0bb86aaf867132a4bc691627f3b45",
+      "seed_1_traces.npz": "2dea029d299c08132c9e538aa9a03dfcfd9fae757f4868e0fa519b2712334900",
+      "seed_2/maml.pt": "5ee084fb6173a51ccefcf8964c7ed2abaef9a21d4ae3e8eeaa74882d6f789985",
+      "seed_2/maml_training.jsonl": "a641ff1c18166993e90a56f0e7a113e29b350f3858368a152e9d21a53c0f1a5f",
+      "seed_2/pretrained.pt": "6965dd4c504688251c3c6692cab45288803954821937009ea1ce1427a2f119e1",
+      "seed_2/pretrained_training.jsonl": "97f954165c9f8293761439f1f7cda86370be5478041a365f95aa9947b8071175",
+      "seed_2/random_init.pt": "6220167129cbb607540f6a6a6fe5bb5adc7d413ea335c2c5f96b96835d934ac6",
+      "seed_2_curves.csv": "bf1fe274897df1fd38aa2fd9781a49d773f8618e1160ba5fe50c037310530d57",
+      "seed_2_metrics.csv": "d5fb724ada622b6b6c4849f7ccc9bddc976112a29dcca5ae730c766ea2578410",
+      "seed_2_supports.csv": "c28127133c99b883c5fa934751066b7fe4801d3ea15ad082c221f38bae602d36",
+      "seed_2_traces.npz": "cb14753bb08da1d590d699996c6f6822f57b7b9bdb98fbf37fd1305f48a2309b"
+    },
+    "data_hashes": {
+      "source/manifest_reacher.json": "1f1f13c96f85d079236a4f387a85dbcac3aaa7c3034f25162ffb69f1a3df9f7d",
+      "source/rs_nominal.npz": "a572b8b1de06247894c8077467e86cb95a4cefcecac3ff691b5ba58baffa8eae",
+      "source/rs_shoulder_0.npz": "7a70ac3fcaa93f4fd36c016a84c9b826a283e74c819b809c797db86fa0c2847d",
+      "source/rs_shoulder_1.npz": "af9f55f5eac4f9227d2eef943d3f06249f4d70135a8607753aa5f234244c5f6d",
+      "source/rs_shoulder_2.npz": "d7adc41a289dcf815e3ef22397daf9b80c6909ce00663df4af34a0088bd25e41",
+      "source/rs_shoulder_3.npz": "e8811478b64af7149793da47f6de0363090df812248f23c2f6f17d3fabe60398",
+      "source/rs_wrist_0.npz": "cc5aa08c39457e726ced9af4198cc0409bdf188829aa4e4c548abf09ad1534b0",
+      "source/rs_wrist_1.npz": "d27a29301bb14847f029139ecb887f880439e67f4f67d786696d18f16e601d32",
+      "source/rs_wrist_2.npz": "72aa2398db452d4807fabe23e632606d44b0309478acec9b6ae16d060cddaa3f",
+      "source/rs_wrist_3.npz": "29350fe327295efb6c9dfef735d44d8c2a5ed2d46cd7f78ae8defa6436682359",
+      "validation_0/manifest_reacher.json": "061b78486667d72bec106fc8f531dc03db8be43b895ce4828a15c66ffffa11c7",
+      "validation_0/rv_composition_2.npz": "6c8ccba7e1a5e2b53d8d316eb11a23cd69435e0dd61117be494638ef39d929bf",
+      "validation_0/rv_composition_3.npz": "721087a245c1b873dbc089c986bcaf4743b4fa73493c5fda8f5e58ebf5d415bc",
+      "validation_0/rv_ood_4.npz": "b6f2b4d77458ca16a6e8a7bb6970e935dc64351f94e4d27d5773e4ab3a1c29ed",
+      "validation_0/rv_ood_5.npz": "e0d755997df95ea96507da1ee74112eb40905f1c9658b82027b1f56d1bf301da",
+      "validation_0/rv_single_0.npz": "575ae2c2f10ce677dc61bdd5aea9204100d81507972eabf048cff65b52bb8602",
+      "validation_0/rv_single_1.npz": "c52be11ef3feda68f271e14ab0926bf473be2fa6a78b5816e596a122318604e7",
+      "validation_1/manifest_reacher.json": "a5de55f005d292646a327ffa1ec3e2a3dabb8560b9f35adc745a8e8f218a7637",
+      "validation_1/rv_composition_2.npz": "14a4ccf98facbef9bbaba4c41cebb5897e560cd5b2df98c4a971bb8c07ff3963",
+      "validation_1/rv_composition_3.npz": "7975edbb02e2fc05c0953432dbab10836dc97721915ebe9dcd2a3de63380cbc5",
+      "validation_1/rv_ood_4.npz": "6e55e3b7fe1f80f52a8e76193d2745f47ddc7c7e1534875f5a8d2df0ed387728",
+      "validation_1/rv_ood_5.npz": "0d44e95cef36db4cca908cc3ac5fb6f1ca2fe6687bb0f8aea05e71453b76a2ca",
+      "validation_1/rv_single_0.npz": "a4977c8bf1026cd90eea19ac03033ee639c45926fbb4a97580af80c879710c5d",
+      "validation_1/rv_single_1.npz": "c36a48acb086dadc00c4b28cc99b83cd8a58b468264af8816f970b6776923e2e",
+      "validation_2/manifest_reacher.json": "b7bd0ad6503e2a69e73d20d7ecde9e27616c60c380dd338c4037fcc89feb9bd2",
+      "validation_2/rv_composition_2.npz": "89a5dbd74cebcab103f5aa817781546435f0fa04f3e890722659899dd789c627",
+      "validation_2/rv_composition_3.npz": "cb6a73834a9247560ae8772c280576a9f6f4cff3384439dcd96b9af1a87cf66e",
+      "validation_2/rv_ood_4.npz": "63e323baf9634cd8339a51d4c1b6b5046d2753c6fbf67d9349e4d970445826c9",
+      "validation_2/rv_ood_5.npz": "7996f3ec311e2e373200fce0693bb05dbef7796d395e573a9312ef684f86687d",
+      "validation_2/rv_single_0.npz": "621d7daf854b29d4beb114242a77239c6c4f08464196ca088da3b1169bc11d04",
+      "validation_2/rv_single_1.npz": "b4e44afb706f76943eaaf385c53f889e73c69ebc0b37dc220f92add8109aad95"
+    },
+    "source_normalization_verified": true
+  },
+  "code_hashes": {
+    "adaptation.py": "80c98d6f05dd40a19e624f4349513b65d478d4163c4cc9679a8c44b4f200da94",
+    "boundary.py": "1f3b57e37e71bdef9f72e8a52dc78765a2bb26386f511740b7f5c2fa43705b36",
+    "boundary_run.py": "14502c8d608e30024adfeb3ea79c805916143749506f71bf1fc888ed6bf01eae",
+    "budget_diagnostic.py": "e990b52933b8b41c1c813253d298896f831ac9e2ba6eeba9aeb29d2a6cf239d7",
+    "cli.py": "5ec0ec4526e70159369c05c3b0784d730d8699c447f10eb23e54f01b337b2a15",
+    "config.py": "cf5b81fae71a0ee39e13969c595bc05469f161a01fa3c06e089fcec695d4b42a",
+    "conservative.py": "da1d7f9606be51fa2d8825e98a661f428d240144b23d9af2076a845deae22a8b",
+    "context.py": "fbae4133bfb2f3893106332de6d4de68ffe202d095b7bf3de09337dbe66a883e",
+    "context_run.py": "e84e381d0a44e4b06650b3453df03ea0b7716fde02d6c1c82e73befc2db6776a",
+    "data.py": "0811a294bcece3e5f4e28232cdb066ba6251b86e48f65773dca8d7d257d88890",
+    "diversity.py": "b217ca65c4f8c633d4adcaa2eccbf4f7d0bb44f0a3e16f30b3ec9455328fa9b9",
+    "diversity_run.py": "a0ea9eb683d64a82dfbe97c6b56aca1b255f52a7b096f12986431caeff9948b5",
+    "environments.py": "6bbd68a96e3b7d7e622e3e97c4d5b5422f81c9fe1e87bf21d04bcb9440011368",
+    "evaluation.py": "c466221f7a73ee883a93fda4649a3d7fc4e1a8607ce0fca6bd738efa5972f875",
+    "identification.py": "5df8667443eafa286c876db5aa7349dc02a0e255b56a2f8ffb29853bd13a5e21",
+    "identification_run.py": "35a6a349a135ceed7778848a1b3f67af620cfdeb15fcb836dfb2ac402977666d",
+    "models.py": "0cd388f912921b73d80709ee7ed09d3ae776078aa1776ab3cdfc56745b0fbfbd",
+    "plotting.py": "edbde6d8409b218cd48f0abd51ed6529f3931ee2cf4c4f8f30bad35b1c88e980",
+    "reacher_pilot.py": "d2549f94586b24077e5291913459fda03b7a619248401ab7a2326ae8a05ec6ca",
+    "reacher_revalidation.py": "3b69c175f00dbf59f03b78a430b4c2bec25a2df74fa96b69747b28cc720b4386",
+    "replication.py": "c4b50ed6f91af3b50938be6cd5aa388b14f122fb1c62f5fcd961f86e575352aa",
+    "revalidation.py": "f73be8ae04853d265309f0f134cce230db0564651fc1f92ab2f02af532dccaf9",
+    "sinusoid.py": "2cfa806fa54e1fe7e3f391afebbc31fab8d03cf83e30dd07f72d41d6f650494a",
+    "stability.py": "46a908c912b180362190f1c1c71ff7e7a884668dbbd1c5c2d82a267d22c3c70f",
+    "training.py": "291e251e9372af785433df422b0dda3e065b7b0d975e4663c7c92dddac2c2c30",
+    "__init__.py": "f648ddd2bb1aded127082e5b3f85c62749b4fe03a8a397363dd996dca531ba87"
+  },
+  "selection_seal": null,
+  "status": "completed",
+  "manifests": [
+    {
+      "domain": "reacher",
+      "task": "easy",
+      "schema_version": 1,
+      "collection_seed": 710100101,
+      "state_names": [
+        "shoulder_cos",
+        "shoulder_sin",
+        "wrist_cos",
+        "wrist_sin",
+        "shoulder_velocity",
+        "wrist_velocity"
+      ],
+      "support_episodes": 4,
+      "reset": "official",
+      "target_geometry": "Official randomized goal, excluded from joint dynamics state",
+      "historical_data": {
+        "data/cartpole_conservative_smoke_v1/validation/collection_0/manifest.json": "0b5184e0af9832b6e9ea27e8ba49dbf6250de13eb0511506fb1a187d1f4cb7ba",
+        "data/cartpole_conservative_smoke_v1/validation/collection_1/manifest.json": "896969098185494fef0bf1c428c7ec3439b7a9b57ee16c5f1de7b2b9e2ea68b8",
+        "data/cartpole_conservative_v1/test/collection_0/manifest.json": "daa831c0bee7e2d1d712d7e88b9e90df5018b32e4025e8a9bd1b0488463cab13",
+        "data/cartpole_conservative_v1/test/collection_1/manifest.json": "c28f2f1b6c4f3baf994d9d9ce4b11cafa22a2fd0768899bacda51503127cc0bb",
+        "data/cartpole_conservative_v1/test/collection_2/manifest.json": "e744cf04f993e619c981e24378518780832ac08bf6daf06ae61d116a03a8fba5",
+        "data/cartpole_conservative_v1/validation/collection_0/manifest.json": "8080a193291b677c099d31213366e6baecdfb1dc9486eabe9d3710ae2fb7b610",
+        "data/cartpole_conservative_v1/validation/collection_1/manifest.json": "77129fab4b04e29a7cdc19a7e0a15a4df5054ddf19a4774c31fea566b92f4a25",
+        "data/cartpole_conservative_v1/validation/collection_2/manifest.json": "7ff4072754b3b7b4f45673d6ab58535745f0507d50126ab62d57ec11a3b93d8c",
+        "data/cartpole_context_smoke_v1/validation/manifest.json": "b1d4dee0e23c21e765be73107887a900bb94cee2faa71f3c22a1a4c55efb5941",
+        "data/cartpole_context_v1/test/manifest.json": "afda1a74e4bc91be6a12fa42c5b343d73ec68064b47bb132ef883d97310c6099",
+        "data/cartpole_context_v1/validation/manifest.json": "1cbe8da7f77bad0998bc99c4d6387e1fb89680f852a168707893ca284931fdef",
+        "data/cartpole_coverage_v2/manifest.json": "560d88709b8795b75b0b0893303aca0e65c494d165a98b0fdf5c1047fad6f4c4",
+        "data/cartpole_diversity_smoke_v1/source/tasks25/manifest.json": "dffedbe9874630acbda04cb3ed989a75803c46f789a920610df3ddbaf80db7cf",
+        "data/cartpole_diversity_smoke_v1/source/tasks9/manifest.json": "43fb3d3e2abfa597e8b2260095470d01a6b0114b1837df0c98351c4437ae358e",
+        "data/cartpole_diversity_smoke_v1/validation/manifest.json": "c3a79f4b4517e78adb3e188c0956dc7ac539009454e7132d834a61ea2bda5527",
+        "data/cartpole_diversity_v1/source/tasks25/manifest.json": "5667adaff6f3f5d9eeec56ab1d5520b552ce405e4988f51c66f68558bfd3b58e",
+        "data/cartpole_diversity_v1/source/tasks9/manifest.json": "ee59932320d3378f02d2f8cda8ed9e606e675e51ffe0b38f9991102d11d18a73",
+        "data/cartpole_diversity_v1/test/manifest.json": "5d6ef379be31cc009e03b60128db34abc78eb48d6285f6776d89601719fb7031",
+        "data/cartpole_diversity_v1/validation/manifest.json": "68e717cf2fd087664e1b06780cd7e9c42d87dec97bbdca72c012a0e656d649ca",
+        "data/cartpole_identification_smoke_v1/manifest.json": "0f12fab7102932c0fc12f13c0fba58e029743667d7eac438c76795e7fd31e6f3",
+        "data/cartpole_identification_v1/manifest.json": "634df4c4f47269de704c4c31c9ea6fb776257eb08eb63d07e97916cd2bffc64c",
+        "data/cartpole_official_3seeds/manifest.json": "5528643c40269c0f73a03be566d7881ed6e7e369380b20ec98628a1de22312a8",
+        "data/cartpole_pilot_v1/manifest.json": "b3204d9a2012f91f2e68c9b4722fca88470561f66bbdc4f0ca05cbb9bdb4887c",
+        "data/cartpole_replication_smoke_v1/collection_0/manifest.json": "4cfa006e76fded38d07dc1662a0c51bca70bfc49bce397455ccf55513eed53d4",
+        "data/cartpole_replication_smoke_v2/collection_0/manifest.json": "d9b1518e057ec9252c8432fb9efe4dbef8aad562e75dfaa87e3bba4d2d49845e",
+        "data/cartpole_replication_smoke_v2/collection_1/manifest.json": "e191d8d999c319f7bf7a79bf4bc4be9d07abe3335d6f009c4d9ac7bbc25d37b9",
+        "data/cartpole_replication_v1/collection_0/manifest.json": "e87c0135deb7a78a4f50059a8072e03dc33b7ff07b6fb5c64e119fc6ce138811",
+        "data/cartpole_replication_v1/collection_1/manifest.json": "d7f9190b03c5086e4938addb0c20c637db4d05d22729c49cc7eca08bd91eec45",
+        "data/cartpole_replication_v1/collection_2/manifest.json": "d6bf64f440858bceb60a1f88a8484ad35b24c73637367789d27c030591de4552",
+        "data/cartpole_revalidation_smoke_v1/validation/manifest.json": "b78b900ebcc80ceee531363964da0bea15ab4fa3426c252711f6dfe458b17bc1",
+        "data/cartpole_revalidation_smoke_v2/validation/manifest.json": "ae3119928cb1db70781834fca8f0acdd429d65b747dc5520174c34eb6cdfe7c5",
+        "data/cartpole_revalidation_v1/test/manifest.json": "12a41ad7f228de19b4d2bfbb29ae121685a08addefc0a222a88929b2603b98e8",
+        "data/cartpole_revalidation_v1/validation/manifest.json": "9d8fa822a08d03cfd20ee9f3776428bae671cf7947f789f0e61ab4ca0bf110e4",
+        "data/reacher_pilot_smoke_v1/source/manifest_reacher.json": "938697627ea482420b88f94a6ef037f16b7cc5d787f9565f79d668eacad5caa1",
+        "data/reacher_pilot_smoke_v1/validation_0/manifest_reacher.json": "bfe7ab9ba00cbcabce22c9eb240372d67a2120164afbdb42e590b51ca6dfcc5b",
+        "data/reacher_pilot_v1/source/manifest_reacher.json": "1f1f13c96f85d079236a4f387a85dbcac3aaa7c3034f25162ffb69f1a3df9f7d",
+        "data/reacher_pilot_v1/validation_0/manifest_reacher.json": "061b78486667d72bec106fc8f531dc03db8be43b895ce4828a15c66ffffa11c7",
+        "data/reacher_pilot_v1/validation_1/manifest_reacher.json": "a5de55f005d292646a327ffa1ec3e2a3dabb8560b9f35adc745a8e8f218a7637",
+        "data/reacher_pilot_v1/validation_2/manifest_reacher.json": "b7bd0ad6503e2a69e73d20d7ecde9e27616c60c380dd338c4037fcc89feb9bd2",
+        "data/reacher_revalidation_v1/smoke/collection_0/manifest_reacher.json": "62f312bfb5abfd42d22ed219efdeaf7df7326f52dee9b1495a22ffa9aff4518f"
+      },
+      "files": [
+        {
+          "id": "rr_validation_single_0",
+          "group": "single",
+          "shoulder_scale": 0.65,
+          "wrist_scale": 1,
+          "sha256": "40c947aacb14d559eb388dfa852dc5057d909d4fbd7d4251a822f41655544f44",
+          "path": "rr_validation_single_0.npz",
+          "episode_seeds": [
+            710100101,
+            710100102,
+            710100103,
+            710100104,
+            710100105,
+            710100106,
+            710100107,
+            710100108,
+            710100109,
+            710100110,
+            710100111,
+            710100112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -1.0,
+            -0.9999993443489075,
+            -0.9761651754379272,
+            -0.9997813105583191,
+            -2.9528348445892334,
+            -4.600171089172363
+          ],
+          "state_max": [
+            1.0,
+            0.9990702867507935,
+            0.9999996423721313,
+            0.9999999403953552,
+            2.697692394256592,
+            4.865860939025879
+          ]
+        },
+        {
+          "id": "rr_validation_single_1",
+          "group": "single",
+          "shoulder_scale": 1.35,
+          "wrist_scale": 1,
+          "sha256": "9ee0717eaca33c917fa5a896622f9537fe2b18369fddbac8fe3d7c49cf872053",
+          "path": "rr_validation_single_1.npz",
+          "episode_seeds": [
+            710110101,
+            710110102,
+            710110103,
+            710110104,
+            710110105,
+            710110106,
+            710110107,
+            710110108,
+            710110109,
+            710110110,
+            710110111,
+            710110112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999998211860657,
+            -0.9999980330467224,
+            -0.9699622988700867,
+            -0.9999999403953552,
+            -6.027029991149902,
+            -5.184122085571289
+          ],
+          "state_max": [
+            0.9999998211860657,
+            0.9999999403953552,
+            0.9999882578849792,
+            0.9996383190155029,
+            6.360475540161133,
+            5.715083599090576
+          ]
+        },
+        {
+          "id": "rr_validation_single_2",
+          "group": "single",
+          "shoulder_scale": 1,
+          "wrist_scale": 0.85,
+          "sha256": "fdf3e9524df23429d9115738a72c564eb3c212a00154fe6cae2fbc1f82e8acf8",
+          "path": "rr_validation_single_2.npz",
+          "episode_seeds": [
+            710120101,
+            710120102,
+            710120103,
+            710120104,
+            710120105,
+            710120106,
+            710120107,
+            710120108,
+            710120109,
+            710120110,
+            710120111,
+            710120112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999997615814209,
+            -0.9905096888542175,
+            -0.9730454087257385,
+            -0.9999915361404419,
+            -3.9758212566375732,
+            -4.096888065338135
+          ],
+          "state_max": [
+            0.9999999403953552,
+            1.0,
+            0.9999985694885254,
+            0.999999463558197,
+            4.118318557739258,
+            4.180863857269287
+          ]
+        },
+        {
+          "id": "rr_validation_single_3",
+          "group": "single",
+          "shoulder_scale": 1,
+          "wrist_scale": 1.15,
+          "sha256": "6ea500ff01144cc57813c641b9b0df6b8be4862a93336ab39fce7182e134a3a8",
+          "path": "rr_validation_single_3.npz",
+          "episode_seeds": [
+            710130101,
+            710130102,
+            710130103,
+            710130104,
+            710130105,
+            710130106,
+            710130107,
+            710130108,
+            710130109,
+            710130110,
+            710130111,
+            710130112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999993443489075,
+            -1.0,
+            -0.9700415134429932,
+            -0.9999960064888,
+            -4.3402323722839355,
+            -6.49767541885376
+          ],
+          "state_max": [
+            0.9999933242797852,
+            0.9999999403953552,
+            0.9999998211860657,
+            0.9999988675117493,
+            4.846048355102539,
+            5.892747402191162
+          ]
+        },
+        {
+          "id": "rr_validation_composition_0",
+          "group": "composition",
+          "shoulder_scale": 0.7,
+          "wrist_scale": 0.8,
+          "sha256": "bd48408d7c135978d285b198a6a463516042244ca1c45b94a5f90a8a67785a9f",
+          "path": "rr_validation_composition_0.npz",
+          "episode_seeds": [
+            710140101,
+            710140102,
+            710140103,
+            710140104,
+            710140105,
+            710140106,
+            710140107,
+            710140108,
+            710140109,
+            710140110,
+            710140111,
+            710140112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999942183494568,
+            -0.9753669500350952,
+            -0.9074311256408691,
+            -0.9999304413795471,
+            -2.780489444732666,
+            -4.286182880401611
+          ],
+          "state_max": [
+            0.9999979734420776,
+            0.9999956488609314,
+            1.0,
+            0.9999821782112122,
+            3.0854406356811523,
+            3.9831624031066895
+          ]
+        },
+        {
+          "id": "rr_validation_composition_1",
+          "group": "composition",
+          "shoulder_scale": 0.9,
+          "wrist_scale": 1.3,
+          "sha256": "63380201b03ecb627d20a222613df7c71655d9d8414342c05d45ddefd3879c57",
+          "path": "rr_validation_composition_1.npz",
+          "episode_seeds": [
+            710150101,
+            710150102,
+            710150103,
+            710150104,
+            710150105,
+            710150106,
+            710150107,
+            710150108,
+            710150109,
+            710150110,
+            710150111,
+            710150112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999954700469971,
+            -0.9999789595603943,
+            -0.9847369194030762,
+            -0.9999822974205017,
+            -4.223301887512207,
+            -6.795500755310059
+          ],
+          "state_max": [
+            0.9999998807907104,
+            0.9999992251396179,
+            0.9999986290931702,
+            0.9999998807907104,
+            4.245451927185059,
+            6.637078762054443
+          ]
+        },
+        {
+          "id": "rr_validation_composition_2",
+          "group": "composition",
+          "shoulder_scale": 1.1,
+          "wrist_scale": 0.7,
+          "sha256": "268bd8716817252b56d900d20a9a781c484589ffdef3c56f5e545f0c19bde055",
+          "path": "rr_validation_composition_2.npz",
+          "episode_seeds": [
+            710160101,
+            710160102,
+            710160103,
+            710160104,
+            710160105,
+            710160106,
+            710160107,
+            710160108,
+            710160109,
+            710160110,
+            710160111,
+            710160112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999999403953552,
+            -0.9999896287918091,
+            -0.9654778838157654,
+            -1.0,
+            -4.944903373718262,
+            -4.216519832611084
+          ],
+          "state_max": [
+            0.999991238117218,
+            0.9999997615814209,
+            0.9999986290931702,
+            0.9998379349708557,
+            4.743682384490967,
+            3.792060136795044
+          ]
+        },
+        {
+          "id": "rr_validation_composition_3",
+          "group": "composition",
+          "shoulder_scale": 1.3,
+          "wrist_scale": 1.2,
+          "sha256": "4968292c15e7e4182734ce94b76b3d17492131768ac11f16567d50f7d99845d6",
+          "path": "rr_validation_composition_3.npz",
+          "episode_seeds": [
+            710170101,
+            710170102,
+            710170103,
+            710170104,
+            710170105,
+            710170106,
+            710170107,
+            710170108,
+            710170109,
+            710170110,
+            710170111,
+            710170112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -1.0,
+            -0.9999991655349731,
+            -0.9806922674179077,
+            -0.999999463558197,
+            -6.168224811553955,
+            -6.555471420288086
+          ],
+          "state_max": [
+            0.9999876618385315,
+            1.0,
+            1.0,
+            0.9999935626983643,
+            5.45395565032959,
+            6.29888916015625
+          ]
+        },
+        {
+          "id": "rr_validation_ood_0",
+          "group": "ood",
+          "shoulder_scale": 0.4,
+          "wrist_scale": 0.9,
+          "sha256": "036978036a8623a421f54091ee0e1d6a39cc2cdbc2797253e32720fa25a785a2",
+          "path": "rr_validation_ood_0.npz",
+          "episode_seeds": [
+            710180101,
+            710180102,
+            710180103,
+            710180104,
+            710180105,
+            710180106,
+            710180107,
+            710180108,
+            710180109,
+            710180110,
+            710180111,
+            710180112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999935030937195,
+            -0.9999943971633911,
+            -0.9717210531234741,
+            -0.9999625086784363,
+            -2.166224718093872,
+            -4.365105152130127
+          ],
+          "state_max": [
+            0.9999963045120239,
+            0.9999977946281433,
+            0.9999997615814209,
+            0.9999959468841553,
+            1.9234305620193481,
+            4.257715225219727
+          ]
+        },
+        {
+          "id": "rr_validation_ood_1",
+          "group": "ood",
+          "shoulder_scale": 0.5,
+          "wrist_scale": 1.5,
+          "sha256": "9d12f9338562f61df6bb66fb8fd00a25ea8797c3441f1d71f00215ceaa836981",
+          "path": "rr_validation_ood_1.npz",
+          "episode_seeds": [
+            710190101,
+            710190102,
+            710190103,
+            710190104,
+            710190105,
+            710190106,
+            710190107,
+            710190108,
+            710190109,
+            710190110,
+            710190111,
+            710190112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999745488166809,
+            -0.9999877214431763,
+            -0.9714338183403015,
+            -0.9999998807907104,
+            -2.778146266937256,
+            -7.674769401550293
+          ],
+          "state_max": [
+            0.999995231628418,
+            0.9225258231163025,
+            0.9999852776527405,
+            0.9999999403953552,
+            2.68888521194458,
+            7.297685623168945
+          ]
+        },
+        {
+          "id": "rr_validation_ood_2",
+          "group": "ood",
+          "shoulder_scale": 1.5,
+          "wrist_scale": 0.5,
+          "sha256": "3063efa7a27b272dcbfa598a669a892776771e7107fe5c0f4166f1d758139ac8",
+          "path": "rr_validation_ood_2.npz",
+          "episode_seeds": [
+            710200101,
+            710200102,
+            710200103,
+            710200104,
+            710200105,
+            710200106,
+            710200107,
+            710200108,
+            710200109,
+            710200110,
+            710200111,
+            710200112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -1.0,
+            -0.9999999403953552,
+            -0.9573717713356018,
+            -0.9999986290931702,
+            -6.0266594886779785,
+            -3.214297294616699
+          ],
+          "state_max": [
+            0.999999463558197,
+            0.9999974370002747,
+            0.9994105100631714,
+            1.0,
+            6.674006938934326,
+            3.675915241241455
+          ]
+        },
+        {
+          "id": "rr_validation_ood_3",
+          "group": "ood",
+          "shoulder_scale": 1.6,
+          "wrist_scale": 1.1,
+          "sha256": "4d93ab663c6b96b0e206de21fa7a7d5be956a1689ed1bf8a9da7ab9df70d9dad",
+          "path": "rr_validation_ood_3.npz",
+          "episode_seeds": [
+            710210101,
+            710210102,
+            710210103,
+            710210104,
+            710210105,
+            710210106,
+            710210107,
+            710210108,
+            710210109,
+            710210110,
+            710210111,
+            710210112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999943971633911,
+            -0.9999954700469971,
+            -0.9805918335914612,
+            -0.9999993443489075,
+            -7.25047492980957,
+            -5.632658004760742
+          ],
+          "state_max": [
+            0.9999998807907104,
+            0.9999900460243225,
+            0.9999999403953552,
+            1.0,
+            6.876577854156494,
+            5.896387100219727
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "reacher",
+      "task": "easy",
+      "schema_version": 1,
+      "collection_seed": 720100101,
+      "state_names": [
+        "shoulder_cos",
+        "shoulder_sin",
+        "wrist_cos",
+        "wrist_sin",
+        "shoulder_velocity",
+        "wrist_velocity"
+      ],
+      "support_episodes": 4,
+      "reset": "official",
+      "target_geometry": "Official randomized goal, excluded from joint dynamics state",
+      "historical_data": {
+        "data/cartpole_conservative_smoke_v1/validation/collection_0/manifest.json": "0b5184e0af9832b6e9ea27e8ba49dbf6250de13eb0511506fb1a187d1f4cb7ba",
+        "data/cartpole_conservative_smoke_v1/validation/collection_1/manifest.json": "896969098185494fef0bf1c428c7ec3439b7a9b57ee16c5f1de7b2b9e2ea68b8",
+        "data/cartpole_conservative_v1/test/collection_0/manifest.json": "daa831c0bee7e2d1d712d7e88b9e90df5018b32e4025e8a9bd1b0488463cab13",
+        "data/cartpole_conservative_v1/test/collection_1/manifest.json": "c28f2f1b6c4f3baf994d9d9ce4b11cafa22a2fd0768899bacda51503127cc0bb",
+        "data/cartpole_conservative_v1/test/collection_2/manifest.json": "e744cf04f993e619c981e24378518780832ac08bf6daf06ae61d116a03a8fba5",
+        "data/cartpole_conservative_v1/validation/collection_0/manifest.json": "8080a193291b677c099d31213366e6baecdfb1dc9486eabe9d3710ae2fb7b610",
+        "data/cartpole_conservative_v1/validation/collection_1/manifest.json": "77129fab4b04e29a7cdc19a7e0a15a4df5054ddf19a4774c31fea566b92f4a25",
+        "data/cartpole_conservative_v1/validation/collection_2/manifest.json": "7ff4072754b3b7b4f45673d6ab58535745f0507d50126ab62d57ec11a3b93d8c",
+        "data/cartpole_context_smoke_v1/validation/manifest.json": "b1d4dee0e23c21e765be73107887a900bb94cee2faa71f3c22a1a4c55efb5941",
+        "data/cartpole_context_v1/test/manifest.json": "afda1a74e4bc91be6a12fa42c5b343d73ec68064b47bb132ef883d97310c6099",
+        "data/cartpole_context_v1/validation/manifest.json": "1cbe8da7f77bad0998bc99c4d6387e1fb89680f852a168707893ca284931fdef",
+        "data/cartpole_coverage_v2/manifest.json": "560d88709b8795b75b0b0893303aca0e65c494d165a98b0fdf5c1047fad6f4c4",
+        "data/cartpole_diversity_smoke_v1/source/tasks25/manifest.json": "dffedbe9874630acbda04cb3ed989a75803c46f789a920610df3ddbaf80db7cf",
+        "data/cartpole_diversity_smoke_v1/source/tasks9/manifest.json": "43fb3d3e2abfa597e8b2260095470d01a6b0114b1837df0c98351c4437ae358e",
+        "data/cartpole_diversity_smoke_v1/validation/manifest.json": "c3a79f4b4517e78adb3e188c0956dc7ac539009454e7132d834a61ea2bda5527",
+        "data/cartpole_diversity_v1/source/tasks25/manifest.json": "5667adaff6f3f5d9eeec56ab1d5520b552ce405e4988f51c66f68558bfd3b58e",
+        "data/cartpole_diversity_v1/source/tasks9/manifest.json": "ee59932320d3378f02d2f8cda8ed9e606e675e51ffe0b38f9991102d11d18a73",
+        "data/cartpole_diversity_v1/test/manifest.json": "5d6ef379be31cc009e03b60128db34abc78eb48d6285f6776d89601719fb7031",
+        "data/cartpole_diversity_v1/validation/manifest.json": "68e717cf2fd087664e1b06780cd7e9c42d87dec97bbdca72c012a0e656d649ca",
+        "data/cartpole_identification_smoke_v1/manifest.json": "0f12fab7102932c0fc12f13c0fba58e029743667d7eac438c76795e7fd31e6f3",
+        "data/cartpole_identification_v1/manifest.json": "634df4c4f47269de704c4c31c9ea6fb776257eb08eb63d07e97916cd2bffc64c",
+        "data/cartpole_official_3seeds/manifest.json": "5528643c40269c0f73a03be566d7881ed6e7e369380b20ec98628a1de22312a8",
+        "data/cartpole_pilot_v1/manifest.json": "b3204d9a2012f91f2e68c9b4722fca88470561f66bbdc4f0ca05cbb9bdb4887c",
+        "data/cartpole_replication_smoke_v1/collection_0/manifest.json": "4cfa006e76fded38d07dc1662a0c51bca70bfc49bce397455ccf55513eed53d4",
+        "data/cartpole_replication_smoke_v2/collection_0/manifest.json": "d9b1518e057ec9252c8432fb9efe4dbef8aad562e75dfaa87e3bba4d2d49845e",
+        "data/cartpole_replication_smoke_v2/collection_1/manifest.json": "e191d8d999c319f7bf7a79bf4bc4be9d07abe3335d6f009c4d9ac7bbc25d37b9",
+        "data/cartpole_replication_v1/collection_0/manifest.json": "e87c0135deb7a78a4f50059a8072e03dc33b7ff07b6fb5c64e119fc6ce138811",
+        "data/cartpole_replication_v1/collection_1/manifest.json": "d7f9190b03c5086e4938addb0c20c637db4d05d22729c49cc7eca08bd91eec45",
+        "data/cartpole_replication_v1/collection_2/manifest.json": "d6bf64f440858bceb60a1f88a8484ad35b24c73637367789d27c030591de4552",
+        "data/cartpole_revalidation_smoke_v1/validation/manifest.json": "b78b900ebcc80ceee531363964da0bea15ab4fa3426c252711f6dfe458b17bc1",
+        "data/cartpole_revalidation_smoke_v2/validation/manifest.json": "ae3119928cb1db70781834fca8f0acdd429d65b747dc5520174c34eb6cdfe7c5",
+        "data/cartpole_revalidation_v1/test/manifest.json": "12a41ad7f228de19b4d2bfbb29ae121685a08addefc0a222a88929b2603b98e8",
+        "data/cartpole_revalidation_v1/validation/manifest.json": "9d8fa822a08d03cfd20ee9f3776428bae671cf7947f789f0e61ab4ca0bf110e4",
+        "data/reacher_pilot_smoke_v1/source/manifest_reacher.json": "938697627ea482420b88f94a6ef037f16b7cc5d787f9565f79d668eacad5caa1",
+        "data/reacher_pilot_smoke_v1/validation_0/manifest_reacher.json": "bfe7ab9ba00cbcabce22c9eb240372d67a2120164afbdb42e590b51ca6dfcc5b",
+        "data/reacher_pilot_v1/source/manifest_reacher.json": "1f1f13c96f85d079236a4f387a85dbcac3aaa7c3034f25162ffb69f1a3df9f7d",
+        "data/reacher_pilot_v1/validation_0/manifest_reacher.json": "061b78486667d72bec106fc8f531dc03db8be43b895ce4828a15c66ffffa11c7",
+        "data/reacher_pilot_v1/validation_1/manifest_reacher.json": "a5de55f005d292646a327ffa1ec3e2a3dabb8560b9f35adc745a8e8f218a7637",
+        "data/reacher_pilot_v1/validation_2/manifest_reacher.json": "b7bd0ad6503e2a69e73d20d7ecde9e27616c60c380dd338c4037fcc89feb9bd2",
+        "data/reacher_revalidation_v1/smoke/collection_0/manifest_reacher.json": "62f312bfb5abfd42d22ed219efdeaf7df7326f52dee9b1495a22ffa9aff4518f",
+        "data/reacher_revalidation_v1/validation/collection_0/manifest_reacher.json": "c136dfda0984395e660781bc005c4a9dfd004b04e2ab037421382a3b317a1d92"
+      },
+      "files": [
+        {
+          "id": "rr_validation_single_0",
+          "group": "single",
+          "shoulder_scale": 0.65,
+          "wrist_scale": 1,
+          "sha256": "c9de04e6bbf4fdfb8b2007ed4984287694056c06dcad8e95fdf0ca16230c2b6b",
+          "path": "rr_validation_single_0.npz",
+          "episode_seeds": [
+            720100101,
+            720100102,
+            720100103,
+            720100104,
+            720100105,
+            720100106,
+            720100107,
+            720100108,
+            720100109,
+            720100110,
+            720100111,
+            720100112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9677672982215881,
+            -0.9999999403953552,
+            -0.973145604133606,
+            -0.999999463558197,
+            -2.8986949920654297,
+            -5.038418292999268
+          ],
+          "state_max": [
+            0.9999998211860657,
+            0.998885989189148,
+            0.9999966621398926,
+            0.9999969005584717,
+            3.015204429626465,
+            4.9995903968811035
+          ]
+        },
+        {
+          "id": "rr_validation_single_1",
+          "group": "single",
+          "shoulder_scale": 1.35,
+          "wrist_scale": 1,
+          "sha256": "85467453b56d66f4118b19cd2091ad5c4df51c36f4f1a355b56f3b046e321564",
+          "path": "rr_validation_single_1.npz",
+          "episode_seeds": [
+            720110101,
+            720110102,
+            720110103,
+            720110104,
+            720110105,
+            720110106,
+            720110107,
+            720110108,
+            720110109,
+            720110110,
+            720110111,
+            720110112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999586343765259,
+            -0.9999973773956299,
+            -0.9673691987991333,
+            -0.9999995231628418,
+            -6.258215427398682,
+            -5.210278511047363
+          ],
+          "state_max": [
+            0.9999924898147583,
+            0.9999156594276428,
+            0.9999991059303284,
+            0.9483062624931335,
+            5.8281683921813965,
+            5.326727867126465
+          ]
+        },
+        {
+          "id": "rr_validation_single_2",
+          "group": "single",
+          "shoulder_scale": 1,
+          "wrist_scale": 0.85,
+          "sha256": "10886c7145cb0493c3dc87362880f5e39d5b057522d567a651657b92ba57330c",
+          "path": "rr_validation_single_2.npz",
+          "episode_seeds": [
+            720120101,
+            720120102,
+            720120103,
+            720120104,
+            720120105,
+            720120106,
+            720120107,
+            720120108,
+            720120109,
+            720120110,
+            720120111,
+            720120112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999984502792358,
+            -1.0,
+            -0.967746376991272,
+            -1.0,
+            -4.284976482391357,
+            -4.1492438316345215
+          ],
+          "state_max": [
+            0.9999990463256836,
+            0.9999999403953552,
+            0.9999716877937317,
+            0.9999917149543762,
+            4.557643413543701,
+            4.775365352630615
+          ]
+        },
+        {
+          "id": "rr_validation_single_3",
+          "group": "single",
+          "shoulder_scale": 1,
+          "wrist_scale": 1.15,
+          "sha256": "3ee02024f4542b75c91cda4bf93dd1b7a5edd91e001d1df7d12293897154aac6",
+          "path": "rr_validation_single_3.npz",
+          "episode_seeds": [
+            720130101,
+            720130102,
+            720130103,
+            720130104,
+            720130105,
+            720130106,
+            720130107,
+            720130108,
+            720130109,
+            720130110,
+            720130111,
+            720130112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999947547912598,
+            -0.999998152256012,
+            -0.9842280149459839,
+            -0.9999987483024597,
+            -4.0803399085998535,
+            -5.841488838195801
+          ],
+          "state_max": [
+            0.9999952912330627,
+            0.9999999403953552,
+            0.9999999403953552,
+            0.9999973773956299,
+            4.823212623596191,
+            5.727663993835449
+          ]
+        },
+        {
+          "id": "rr_validation_composition_0",
+          "group": "composition",
+          "shoulder_scale": 0.7,
+          "wrist_scale": 0.8,
+          "sha256": "4e79013ce023977555182acec06ea2c5918e0a331968808fc064a0f7605cec60",
+          "path": "rr_validation_composition_0.npz",
+          "episode_seeds": [
+            720140101,
+            720140102,
+            720140103,
+            720140104,
+            720140105,
+            720140106,
+            720140107,
+            720140108,
+            720140109,
+            720140110,
+            720140111,
+            720140112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999990463256836,
+            -0.9999964237213135,
+            -0.9671429991722107,
+            -0.9999490976333618,
+            -3.1857833862304688,
+            -4.214738845825195
+          ],
+          "state_max": [
+            0.9999938607215881,
+            0.999997615814209,
+            0.9999994039535522,
+            0.9999998211860657,
+            3.0076639652252197,
+            4.242465496063232
+          ]
+        },
+        {
+          "id": "rr_validation_composition_1",
+          "group": "composition",
+          "shoulder_scale": 0.9,
+          "wrist_scale": 1.3,
+          "sha256": "694566932d37c78c0048558a36c65809fbfc56d091684d89d9da26c044c79296",
+          "path": "rr_validation_composition_1.npz",
+          "episode_seeds": [
+            720150101,
+            720150102,
+            720150103,
+            720150104,
+            720150105,
+            720150106,
+            720150107,
+            720150108,
+            720150109,
+            720150110,
+            720150111,
+            720150112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999952912330627,
+            -0.9999930262565613,
+            -0.9786034226417542,
+            -0.9999986290931702,
+            -3.9389572143554688,
+            -7.2795610427856445
+          ],
+          "state_max": [
+            0.9999995231628418,
+            0.9999914765357971,
+            0.9999970197677612,
+            0.9999919533729553,
+            4.180403232574463,
+            6.568876266479492
+          ]
+        },
+        {
+          "id": "rr_validation_composition_2",
+          "group": "composition",
+          "shoulder_scale": 1.1,
+          "wrist_scale": 0.7,
+          "sha256": "2abadfcce577e8c3dc54cc2856826d966aae07fe20ca911539ff805b00af3733",
+          "path": "rr_validation_composition_2.npz",
+          "episode_seeds": [
+            720160101,
+            720160102,
+            720160103,
+            720160104,
+            720160105,
+            720160106,
+            720160107,
+            720160108,
+            720160109,
+            720160110,
+            720160111,
+            720160112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999997019767761,
+            -0.9999752640724182,
+            -0.9602001905441284,
+            -0.9026177525520325,
+            -4.898952007293701,
+            -3.745237112045288
+          ],
+          "state_max": [
+            0.999984622001648,
+            0.9999999403953552,
+            0.9999674558639526,
+            1.0,
+            4.810507297515869,
+            3.8003735542297363
+          ]
+        },
+        {
+          "id": "rr_validation_composition_3",
+          "group": "composition",
+          "shoulder_scale": 1.3,
+          "wrist_scale": 1.2,
+          "sha256": "89bb27fb74ad075746a045ba68cb40e82832beb1a75880c71cc63017a74b13a2",
+          "path": "rr_validation_composition_3.npz",
+          "episode_seeds": [
+            720170101,
+            720170102,
+            720170103,
+            720170104,
+            720170105,
+            720170106,
+            720170107,
+            720170108,
+            720170109,
+            720170110,
+            720170111,
+            720170112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999967217445374,
+            -1.0,
+            -0.8054841160774231,
+            -0.9999983906745911,
+            -4.988697052001953,
+            -7.265579700469971
+          ],
+          "state_max": [
+            0.9999616742134094,
+            0.9999966025352478,
+            1.0,
+            0.9999990463256836,
+            5.529684543609619,
+            6.376657009124756
+          ]
+        },
+        {
+          "id": "rr_validation_ood_0",
+          "group": "ood",
+          "shoulder_scale": 0.4,
+          "wrist_scale": 0.9,
+          "sha256": "3f7b2790e6751741b56b771eaffcc076a4ff54ad8b4dbc1a078d999a24340ad3",
+          "path": "rr_validation_ood_0.npz",
+          "episode_seeds": [
+            720180101,
+            720180102,
+            720180103,
+            720180104,
+            720180105,
+            720180106,
+            720180107,
+            720180108,
+            720180109,
+            720180110,
+            720180111,
+            720180112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999910593032837,
+            -0.9841618537902832,
+            -0.9753305912017822,
+            -0.9999993443489075,
+            -1.8788068294525146,
+            -4.333138465881348
+          ],
+          "state_max": [
+            0.9999988079071045,
+            0.9999619126319885,
+            0.9999997615814209,
+            0.9999836087226868,
+            2.161267042160034,
+            4.507418155670166
+          ]
+        },
+        {
+          "id": "rr_validation_ood_1",
+          "group": "ood",
+          "shoulder_scale": 0.5,
+          "wrist_scale": 1.5,
+          "sha256": "619b79b36b34de0d221811ddf68a34e2dc0e238c71e93d007be8a3176fa88a05",
+          "path": "rr_validation_ood_1.npz",
+          "episode_seeds": [
+            720190101,
+            720190102,
+            720190103,
+            720190104,
+            720190105,
+            720190106,
+            720190107,
+            720190108,
+            720190109,
+            720190110,
+            720190111,
+            720190112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -1.0,
+            -0.9999940991401672,
+            -0.9886151552200317,
+            -0.9999991655349731,
+            -2.525946855545044,
+            -7.157863140106201
+          ],
+          "state_max": [
+            0.8517165780067444,
+            0.9999995231628418,
+            0.999999463558197,
+            0.9999988675117493,
+            2.7865896224975586,
+            7.031621932983398
+          ]
+        },
+        {
+          "id": "rr_validation_ood_2",
+          "group": "ood",
+          "shoulder_scale": 1.5,
+          "wrist_scale": 0.5,
+          "sha256": "39bc069890e687b9238c6a9110e9456e1218ec53500971cbe2f7a3408a691fc7",
+          "path": "rr_validation_ood_2.npz",
+          "episode_seeds": [
+            720200101,
+            720200102,
+            720200103,
+            720200104,
+            720200105,
+            720200106,
+            720200107,
+            720200108,
+            720200109,
+            720200110,
+            720200111,
+            720200112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999999403953552,
+            -0.999999463558197,
+            -0.9579563736915588,
+            -0.9999814033508301,
+            -5.990087032318115,
+            -3.101012706756592
+          ],
+          "state_max": [
+            0.9999720454216003,
+            0.9999999403953552,
+            0.9999999403953552,
+            0.9999948143959045,
+            5.9986090660095215,
+            4.264296531677246
+          ]
+        },
+        {
+          "id": "rr_validation_ood_3",
+          "group": "ood",
+          "shoulder_scale": 1.6,
+          "wrist_scale": 1.1,
+          "sha256": "c31d11b8225e09c8b2a76383349aaa3320fd58e47875158f56fbd04ceb4ad502",
+          "path": "rr_validation_ood_3.npz",
+          "episode_seeds": [
+            720210101,
+            720210102,
+            720210103,
+            720210104,
+            720210105,
+            720210106,
+            720210107,
+            720210108,
+            720210109,
+            720210110,
+            720210111,
+            720210112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999999403953552,
+            -0.9999952912330627,
+            -0.9582189917564392,
+            -1.0,
+            -5.766663551330566,
+            -6.339507579803467
+          ],
+          "state_max": [
+            0.999998152256012,
+            0.9999946355819702,
+            0.9999994039535522,
+            0.9999868869781494,
+            5.538204669952393,
+            5.661278247833252
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "reacher",
+      "task": "easy",
+      "schema_version": 1,
+      "collection_seed": 730100101,
+      "state_names": [
+        "shoulder_cos",
+        "shoulder_sin",
+        "wrist_cos",
+        "wrist_sin",
+        "shoulder_velocity",
+        "wrist_velocity"
+      ],
+      "support_episodes": 4,
+      "reset": "official",
+      "target_geometry": "Official randomized goal, excluded from joint dynamics state",
+      "historical_data": {
+        "data/cartpole_conservative_smoke_v1/validation/collection_0/manifest.json": "0b5184e0af9832b6e9ea27e8ba49dbf6250de13eb0511506fb1a187d1f4cb7ba",
+        "data/cartpole_conservative_smoke_v1/validation/collection_1/manifest.json": "896969098185494fef0bf1c428c7ec3439b7a9b57ee16c5f1de7b2b9e2ea68b8",
+        "data/cartpole_conservative_v1/test/collection_0/manifest.json": "daa831c0bee7e2d1d712d7e88b9e90df5018b32e4025e8a9bd1b0488463cab13",
+        "data/cartpole_conservative_v1/test/collection_1/manifest.json": "c28f2f1b6c4f3baf994d9d9ce4b11cafa22a2fd0768899bacda51503127cc0bb",
+        "data/cartpole_conservative_v1/test/collection_2/manifest.json": "e744cf04f993e619c981e24378518780832ac08bf6daf06ae61d116a03a8fba5",
+        "data/cartpole_conservative_v1/validation/collection_0/manifest.json": "8080a193291b677c099d31213366e6baecdfb1dc9486eabe9d3710ae2fb7b610",
+        "data/cartpole_conservative_v1/validation/collection_1/manifest.json": "77129fab4b04e29a7cdc19a7e0a15a4df5054ddf19a4774c31fea566b92f4a25",
+        "data/cartpole_conservative_v1/validation/collection_2/manifest.json": "7ff4072754b3b7b4f45673d6ab58535745f0507d50126ab62d57ec11a3b93d8c",
+        "data/cartpole_context_smoke_v1/validation/manifest.json": "b1d4dee0e23c21e765be73107887a900bb94cee2faa71f3c22a1a4c55efb5941",
+        "data/cartpole_context_v1/test/manifest.json": "afda1a74e4bc91be6a12fa42c5b343d73ec68064b47bb132ef883d97310c6099",
+        "data/cartpole_context_v1/validation/manifest.json": "1cbe8da7f77bad0998bc99c4d6387e1fb89680f852a168707893ca284931fdef",
+        "data/cartpole_coverage_v2/manifest.json": "560d88709b8795b75b0b0893303aca0e65c494d165a98b0fdf5c1047fad6f4c4",
+        "data/cartpole_diversity_smoke_v1/source/tasks25/manifest.json": "dffedbe9874630acbda04cb3ed989a75803c46f789a920610df3ddbaf80db7cf",
+        "data/cartpole_diversity_smoke_v1/source/tasks9/manifest.json": "43fb3d3e2abfa597e8b2260095470d01a6b0114b1837df0c98351c4437ae358e",
+        "data/cartpole_diversity_smoke_v1/validation/manifest.json": "c3a79f4b4517e78adb3e188c0956dc7ac539009454e7132d834a61ea2bda5527",
+        "data/cartpole_diversity_v1/source/tasks25/manifest.json": "5667adaff6f3f5d9eeec56ab1d5520b552ce405e4988f51c66f68558bfd3b58e",
+        "data/cartpole_diversity_v1/source/tasks9/manifest.json": "ee59932320d3378f02d2f8cda8ed9e606e675e51ffe0b38f9991102d11d18a73",
+        "data/cartpole_diversity_v1/test/manifest.json": "5d6ef379be31cc009e03b60128db34abc78eb48d6285f6776d89601719fb7031",
+        "data/cartpole_diversity_v1/validation/manifest.json": "68e717cf2fd087664e1b06780cd7e9c42d87dec97bbdca72c012a0e656d649ca",
+        "data/cartpole_identification_smoke_v1/manifest.json": "0f12fab7102932c0fc12f13c0fba58e029743667d7eac438c76795e7fd31e6f3",
+        "data/cartpole_identification_v1/manifest.json": "634df4c4f47269de704c4c31c9ea6fb776257eb08eb63d07e97916cd2bffc64c",
+        "data/cartpole_official_3seeds/manifest.json": "5528643c40269c0f73a03be566d7881ed6e7e369380b20ec98628a1de22312a8",
+        "data/cartpole_pilot_v1/manifest.json": "b3204d9a2012f91f2e68c9b4722fca88470561f66bbdc4f0ca05cbb9bdb4887c",
+        "data/cartpole_replication_smoke_v1/collection_0/manifest.json": "4cfa006e76fded38d07dc1662a0c51bca70bfc49bce397455ccf55513eed53d4",
+        "data/cartpole_replication_smoke_v2/collection_0/manifest.json": "d9b1518e057ec9252c8432fb9efe4dbef8aad562e75dfaa87e3bba4d2d49845e",
+        "data/cartpole_replication_smoke_v2/collection_1/manifest.json": "e191d8d999c319f7bf7a79bf4bc4be9d07abe3335d6f009c4d9ac7bbc25d37b9",
+        "data/cartpole_replication_v1/collection_0/manifest.json": "e87c0135deb7a78a4f50059a8072e03dc33b7ff07b6fb5c64e119fc6ce138811",
+        "data/cartpole_replication_v1/collection_1/manifest.json": "d7f9190b03c5086e4938addb0c20c637db4d05d22729c49cc7eca08bd91eec45",
+        "data/cartpole_replication_v1/collection_2/manifest.json": "d6bf64f440858bceb60a1f88a8484ad35b24c73637367789d27c030591de4552",
+        "data/cartpole_revalidation_smoke_v1/validation/manifest.json": "b78b900ebcc80ceee531363964da0bea15ab4fa3426c252711f6dfe458b17bc1",
+        "data/cartpole_revalidation_smoke_v2/validation/manifest.json": "ae3119928cb1db70781834fca8f0acdd429d65b747dc5520174c34eb6cdfe7c5",
+        "data/cartpole_revalidation_v1/test/manifest.json": "12a41ad7f228de19b4d2bfbb29ae121685a08addefc0a222a88929b2603b98e8",
+        "data/cartpole_revalidation_v1/validation/manifest.json": "9d8fa822a08d03cfd20ee9f3776428bae671cf7947f789f0e61ab4ca0bf110e4",
+        "data/reacher_pilot_smoke_v1/source/manifest_reacher.json": "938697627ea482420b88f94a6ef037f16b7cc5d787f9565f79d668eacad5caa1",
+        "data/reacher_pilot_smoke_v1/validation_0/manifest_reacher.json": "bfe7ab9ba00cbcabce22c9eb240372d67a2120164afbdb42e590b51ca6dfcc5b",
+        "data/reacher_pilot_v1/source/manifest_reacher.json": "1f1f13c96f85d079236a4f387a85dbcac3aaa7c3034f25162ffb69f1a3df9f7d",
+        "data/reacher_pilot_v1/validation_0/manifest_reacher.json": "061b78486667d72bec106fc8f531dc03db8be43b895ce4828a15c66ffffa11c7",
+        "data/reacher_pilot_v1/validation_1/manifest_reacher.json": "a5de55f005d292646a327ffa1ec3e2a3dabb8560b9f35adc745a8e8f218a7637",
+        "data/reacher_pilot_v1/validation_2/manifest_reacher.json": "b7bd0ad6503e2a69e73d20d7ecde9e27616c60c380dd338c4037fcc89feb9bd2",
+        "data/reacher_revalidation_v1/smoke/collection_0/manifest_reacher.json": "62f312bfb5abfd42d22ed219efdeaf7df7326f52dee9b1495a22ffa9aff4518f",
+        "data/reacher_revalidation_v1/validation/collection_0/manifest_reacher.json": "c136dfda0984395e660781bc005c4a9dfd004b04e2ab037421382a3b317a1d92",
+        "data/reacher_revalidation_v1/validation/collection_1/manifest_reacher.json": "4d41615249f0f7ffff735b8f345101296438cb49ac402eb25ceb4071c98ae686"
+      },
+      "files": [
+        {
+          "id": "rr_validation_single_0",
+          "group": "single",
+          "shoulder_scale": 0.65,
+          "wrist_scale": 1,
+          "sha256": "5c2675275a0c810ba0dba8d36971e559a1500128fa937d1581ca35efbbf4b94e",
+          "path": "rr_validation_single_0.npz",
+          "episode_seeds": [
+            730100101,
+            730100102,
+            730100103,
+            730100104,
+            730100105,
+            730100106,
+            730100107,
+            730100108,
+            730100109,
+            730100110,
+            730100111,
+            730100112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999985694885254,
+            -0.9995843172073364,
+            -0.9688924551010132,
+            -0.9999992847442627,
+            -3.099233388900757,
+            -5.366446495056152
+          ],
+          "state_max": [
+            0.9999948740005493,
+            0.9999921917915344,
+            0.9999696016311646,
+            1.0,
+            2.6146090030670166,
+            5.3019537925720215
+          ]
+        },
+        {
+          "id": "rr_validation_single_1",
+          "group": "single",
+          "shoulder_scale": 1.35,
+          "wrist_scale": 1,
+          "sha256": "2f5336495f1e27ae41036ada03b17154703c4ada765868721bfcf5c6034f4e28",
+          "path": "rr_validation_single_1.npz",
+          "episode_seeds": [
+            730110101,
+            730110102,
+            730110103,
+            730110104,
+            730110105,
+            730110106,
+            730110107,
+            730110108,
+            730110109,
+            730110110,
+            730110111,
+            730110112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999889731407166,
+            -0.9999459385871887,
+            -0.9777904152870178,
+            -0.9999936819076538,
+            -6.022471904754639,
+            -5.1818461418151855
+          ],
+          "state_max": [
+            0.9999823570251465,
+            0.9999991059303284,
+            0.9999998807907104,
+            0.9970610737800598,
+            5.887661457061768,
+            5.705234527587891
+          ]
+        },
+        {
+          "id": "rr_validation_single_2",
+          "group": "single",
+          "shoulder_scale": 1,
+          "wrist_scale": 0.85,
+          "sha256": "c5b7e408a226a81146b49f4aa27fc1be9a1f5895c52a72c5e86bb589c9c5a20a",
+          "path": "rr_validation_single_2.npz",
+          "episode_seeds": [
+            730120101,
+            730120102,
+            730120103,
+            730120104,
+            730120105,
+            730120106,
+            730120107,
+            730120108,
+            730120109,
+            730120110,
+            730120111,
+            730120112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9998375773429871,
+            -0.9999889135360718,
+            -0.9590467810630798,
+            -0.9999998211860657,
+            -4.095612525939941,
+            -4.264408588409424
+          ],
+          "state_max": [
+            0.9999999403953552,
+            0.9999999403953552,
+            0.9999880790710449,
+            0.9999995231628418,
+            4.506509780883789,
+            4.901524066925049
+          ]
+        },
+        {
+          "id": "rr_validation_single_3",
+          "group": "single",
+          "shoulder_scale": 1,
+          "wrist_scale": 1.15,
+          "sha256": "0f6d900a0d7f2a69c528ae76eb628da0cd642809c37f405f0754ca7a6349a9a8",
+          "path": "rr_validation_single_3.npz",
+          "episode_seeds": [
+            730130101,
+            730130102,
+            730130103,
+            730130104,
+            730130105,
+            730130106,
+            730130107,
+            730130108,
+            730130109,
+            730130110,
+            730130111,
+            730130112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999998211860657,
+            -0.9998427033424377,
+            -0.979398250579834,
+            -0.999992311000824,
+            -4.699170112609863,
+            -6.249151706695557
+          ],
+          "state_max": [
+            0.999998927116394,
+            0.9999997615814209,
+            0.9999998807907104,
+            0.9999996423721313,
+            4.658740520477295,
+            6.158414840698242
+          ]
+        },
+        {
+          "id": "rr_validation_composition_0",
+          "group": "composition",
+          "shoulder_scale": 0.7,
+          "wrist_scale": 0.8,
+          "sha256": "0f8ce55f0b7c6aa53b842e42d8559a099ee21725956671e0fd23cf0e1442d314",
+          "path": "rr_validation_composition_0.npz",
+          "episode_seeds": [
+            730140101,
+            730140102,
+            730140103,
+            730140104,
+            730140105,
+            730140106,
+            730140107,
+            730140108,
+            730140109,
+            730140110,
+            730140111,
+            730140112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.8926878571510315,
+            -0.9999932050704956,
+            -0.9633875489234924,
+            -0.9999995827674866,
+            -2.833136558532715,
+            -3.9326014518737793
+          ],
+          "state_max": [
+            0.9999885559082031,
+            0.9999956488609314,
+            0.9999999403953552,
+            0.9999999403953552,
+            3.3103251457214355,
+            4.09647798538208
+          ]
+        },
+        {
+          "id": "rr_validation_composition_1",
+          "group": "composition",
+          "shoulder_scale": 0.9,
+          "wrist_scale": 1.3,
+          "sha256": "55516d94b3573ea5a26f225e6c8e6494dd43306fa8f7b78cf3ac509a6f8daac3",
+          "path": "rr_validation_composition_1.npz",
+          "episode_seeds": [
+            730150101,
+            730150102,
+            730150103,
+            730150104,
+            730150105,
+            730150106,
+            730150107,
+            730150108,
+            730150109,
+            730150110,
+            730150111,
+            730150112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9696623682975769,
+            -1.0,
+            -0.9869765043258667,
+            -0.9999997615814209,
+            -4.3700175285339355,
+            -6.415776252746582
+          ],
+          "state_max": [
+            0.999994695186615,
+            0.9999996423721313,
+            0.9999995827674866,
+            0.999811053276062,
+            3.8811261653900146,
+            6.632003307342529
+          ]
+        },
+        {
+          "id": "rr_validation_composition_2",
+          "group": "composition",
+          "shoulder_scale": 1.1,
+          "wrist_scale": 0.7,
+          "sha256": "e7c8c5e5bf0c91f36cac54115b46bcf9cb52c666d0ddcef088d1bfdc8ca9807a",
+          "path": "rr_validation_composition_2.npz",
+          "episode_seeds": [
+            730160101,
+            730160102,
+            730160103,
+            730160104,
+            730160105,
+            730160106,
+            730160107,
+            730160108,
+            730160109,
+            730160110,
+            730160111,
+            730160112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999914169311523,
+            -0.9999611377716064,
+            -0.9682007431983948,
+            -0.9999964833259583,
+            -4.904415607452393,
+            -4.27543830871582
+          ],
+          "state_max": [
+            0.9999995827674866,
+            0.9999726414680481,
+            0.9999995827674866,
+            0.9999945163726807,
+            4.322761058807373,
+            3.876967191696167
+          ]
+        },
+        {
+          "id": "rr_validation_composition_3",
+          "group": "composition",
+          "shoulder_scale": 1.3,
+          "wrist_scale": 1.2,
+          "sha256": "623619a0ada76a2cee6f8170f407d2c3fa7c7b0b43687af7c919010ddc7ea1cf",
+          "path": "rr_validation_composition_3.npz",
+          "episode_seeds": [
+            730170101,
+            730170102,
+            730170103,
+            730170104,
+            730170105,
+            730170106,
+            730170107,
+            730170108,
+            730170109,
+            730170110,
+            730170111,
+            730170112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.990067720413208,
+            -0.9999985098838806,
+            -0.9831100106239319,
+            -0.9999945163726807,
+            -4.701789379119873,
+            -6.259208679199219
+          ],
+          "state_max": [
+            1.0,
+            0.999998152256012,
+            0.9999992251396179,
+            0.9999993443489075,
+            5.945931434631348,
+            6.810756206512451
+          ]
+        },
+        {
+          "id": "rr_validation_ood_0",
+          "group": "ood",
+          "shoulder_scale": 0.4,
+          "wrist_scale": 0.9,
+          "sha256": "a1e2ecbf30345247b362c41369e5a208fdaa3573a58f21f387805fd67634e9cc",
+          "path": "rr_validation_ood_0.npz",
+          "episode_seeds": [
+            730180101,
+            730180102,
+            730180103,
+            730180104,
+            730180105,
+            730180106,
+            730180107,
+            730180108,
+            730180109,
+            730180110,
+            730180111,
+            730180112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999998211860657,
+            -0.9999909400939941,
+            -0.9676272869110107,
+            -1.0,
+            -2.2484564781188965,
+            -4.4240875244140625
+          ],
+          "state_max": [
+            0.9999994039535522,
+            0.994697093963623,
+            0.9999998211860657,
+            0.9998994469642639,
+            1.8858060836791992,
+            4.4696221351623535
+          ]
+        },
+        {
+          "id": "rr_validation_ood_1",
+          "group": "ood",
+          "shoulder_scale": 0.5,
+          "wrist_scale": 1.5,
+          "sha256": "403c66f39cb01f16c91c98be4c645dca572b317300dd302a692178dee72978e7",
+          "path": "rr_validation_ood_1.npz",
+          "episode_seeds": [
+            730190101,
+            730190102,
+            730190103,
+            730190104,
+            730190105,
+            730190106,
+            730190107,
+            730190108,
+            730190109,
+            730190110,
+            730190111,
+            730190112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999982714653015,
+            -0.999979555606842,
+            -0.9827300906181335,
+            -0.9999765753746033,
+            -3.0346829891204834,
+            -7.460394382476807
+          ],
+          "state_max": [
+            0.9883853197097778,
+            0.9999939799308777,
+            0.9999978542327881,
+            1.0,
+            3.201756715774536,
+            7.214226245880127
+          ]
+        },
+        {
+          "id": "rr_validation_ood_2",
+          "group": "ood",
+          "shoulder_scale": 1.5,
+          "wrist_scale": 0.5,
+          "sha256": "d18a2c52e368f29aff472c511b515827e903129e43fc076ce5782cba0641194f",
+          "path": "rr_validation_ood_2.npz",
+          "episode_seeds": [
+            730200101,
+            730200102,
+            730200103,
+            730200104,
+            730200105,
+            730200106,
+            730200107,
+            730200108,
+            730200109,
+            730200110,
+            730200111,
+            730200112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.999999463558197,
+            -0.9999998807907104,
+            -0.6919770240783691,
+            -0.9999997615814209,
+            -6.0866193771362305,
+            -3.4979920387268066
+          ],
+          "state_max": [
+            0.9999995231628418,
+            0.9999358654022217,
+            0.9999964833259583,
+            0.9999983906745911,
+            5.586083889007568,
+            3.758971691131592
+          ]
+        },
+        {
+          "id": "rr_validation_ood_3",
+          "group": "ood",
+          "shoulder_scale": 1.6,
+          "wrist_scale": 1.1,
+          "sha256": "b195c6a2612a1d9b4411996974f3d950d70eed5d29f1ae3fce887ab2d24958c6",
+          "path": "rr_validation_ood_3.npz",
+          "episode_seeds": [
+            730210101,
+            730210102,
+            730210103,
+            730210104,
+            730210105,
+            730210106,
+            730210107,
+            730210108,
+            730210109,
+            730210110,
+            730210111,
+            730210112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999987483024597,
+            -0.9999994039535522,
+            -0.9732974171638489,
+            -0.9999985694885254,
+            -6.020249843597412,
+            -6.312529563903809
+          ],
+          "state_max": [
+            0.9999774694442749,
+            0.9999395608901978,
+            0.9999935626983643,
+            0.9999986290931702,
+            7.592230319976807,
+            6.233856201171875
+          ]
+        }
+      ]
+    }
+  ],
+  "data_hashes": {
+    "data/reacher_revalidation_v1/validation/collection_0/manifest_reacher.json": "c136dfda0984395e660781bc005c4a9dfd004b04e2ab037421382a3b317a1d92",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_composition_0.npz": "bd48408d7c135978d285b198a6a463516042244ca1c45b94a5f90a8a67785a9f",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_composition_1.npz": "63380201b03ecb627d20a222613df7c71655d9d8414342c05d45ddefd3879c57",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_composition_2.npz": "268bd8716817252b56d900d20a9a781c484589ffdef3c56f5e545f0c19bde055",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_composition_3.npz": "4968292c15e7e4182734ce94b76b3d17492131768ac11f16567d50f7d99845d6",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_ood_0.npz": "036978036a8623a421f54091ee0e1d6a39cc2cdbc2797253e32720fa25a785a2",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_ood_1.npz": "9d12f9338562f61df6bb66fb8fd00a25ea8797c3441f1d71f00215ceaa836981",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_ood_2.npz": "3063efa7a27b272dcbfa598a669a892776771e7107fe5c0f4166f1d758139ac8",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_ood_3.npz": "4d93ab663c6b96b0e206de21fa7a7d5be956a1689ed1bf8a9da7ab9df70d9dad",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_single_0.npz": "40c947aacb14d559eb388dfa852dc5057d909d4fbd7d4251a822f41655544f44",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_single_1.npz": "9ee0717eaca33c917fa5a896622f9537fe2b18369fddbac8fe3d7c49cf872053",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_single_2.npz": "fdf3e9524df23429d9115738a72c564eb3c212a00154fe6cae2fbc1f82e8acf8",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_single_3.npz": "6ea500ff01144cc57813c641b9b0df6b8be4862a93336ab39fce7182e134a3a8",
+    "data/reacher_revalidation_v1/validation/collection_1/manifest_reacher.json": "4d41615249f0f7ffff735b8f345101296438cb49ac402eb25ceb4071c98ae686",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_composition_0.npz": "4e79013ce023977555182acec06ea2c5918e0a331968808fc064a0f7605cec60",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_composition_1.npz": "694566932d37c78c0048558a36c65809fbfc56d091684d89d9da26c044c79296",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_composition_2.npz": "2abadfcce577e8c3dc54cc2856826d966aae07fe20ca911539ff805b00af3733",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_composition_3.npz": "89bb27fb74ad075746a045ba68cb40e82832beb1a75880c71cc63017a74b13a2",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_ood_0.npz": "3f7b2790e6751741b56b771eaffcc076a4ff54ad8b4dbc1a078d999a24340ad3",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_ood_1.npz": "619b79b36b34de0d221811ddf68a34e2dc0e238c71e93d007be8a3176fa88a05",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_ood_2.npz": "39bc069890e687b9238c6a9110e9456e1218ec53500971cbe2f7a3408a691fc7",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_ood_3.npz": "c31d11b8225e09c8b2a76383349aaa3320fd58e47875158f56fbd04ceb4ad502",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_single_0.npz": "c9de04e6bbf4fdfb8b2007ed4984287694056c06dcad8e95fdf0ca16230c2b6b",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_single_1.npz": "85467453b56d66f4118b19cd2091ad5c4df51c36f4f1a355b56f3b046e321564",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_single_2.npz": "10886c7145cb0493c3dc87362880f5e39d5b057522d567a651657b92ba57330c",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_single_3.npz": "3ee02024f4542b75c91cda4bf93dd1b7a5edd91e001d1df7d12293897154aac6",
+    "data/reacher_revalidation_v1/validation/collection_2/manifest_reacher.json": "c19737ed94949c5d640132ebd382913ac38915d38607d60e68b7002c2184462a",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_composition_0.npz": "0f8ce55f0b7c6aa53b842e42d8559a099ee21725956671e0fd23cf0e1442d314",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_composition_1.npz": "55516d94b3573ea5a26f225e6c8e6494dd43306fa8f7b78cf3ac509a6f8daac3",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_composition_2.npz": "e7c8c5e5bf0c91f36cac54115b46bcf9cb52c666d0ddcef088d1bfdc8ca9807a",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_composition_3.npz": "623619a0ada76a2cee6f8170f407d2c3fa7c7b0b43687af7c919010ddc7ea1cf",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_ood_0.npz": "a1e2ecbf30345247b362c41369e5a208fdaa3573a58f21f387805fd67634e9cc",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_ood_1.npz": "403c66f39cb01f16c91c98be4c645dca572b317300dd302a692178dee72978e7",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_ood_2.npz": "d18a2c52e368f29aff472c511b515827e903129e43fc076ce5782cba0641194f",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_ood_3.npz": "b195c6a2612a1d9b4411996974f3d950d70eed5d29f1ae3fce887ab2d24958c6",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_single_0.npz": "5c2675275a0c810ba0dba8d36971e559a1500128fa937d1581ca35efbbf4b94e",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_single_1.npz": "2f5336495f1e27ae41036ada03b17154703c4ada765868721bfcf5c6034f4e28",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_single_2.npz": "c5b7e408a226a81146b49f4aa27fc1be9a1f5895c52a72c5e86bb589c9c5a20a",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_single_3.npz": "0f6d900a0d7f2a69c528ae76eb628da0cd642809c37f405f0754ca7a6349a9a8"
+  },
+  "elapsed_seconds": 211.96900000004098,
+  "records": 7344,
+  "output_hashes": {
+    "seed_0_traces.npz": "4530e27ed44e4b45bc267cdf061f833858bf8376b042bf01243092a8b3d0c7a7",
+    "seed_1_traces.npz": "bca42b5c9754e0347b042fe6e01e834d64d478091c99204d2f1822b502adea11",
+    "seed_2_traces.npz": "8ccd110519481719e5859b6c0f3b6b0fcdd8fd0fd39bf7f4093bba27bc65c483"
+  }
+}

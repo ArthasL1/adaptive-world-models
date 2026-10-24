@@ -1,0 +1,20 @@
+{
+  "role": "validation",
+  "records_checked": 7344,
+  "episode_step_records_checked": 5875200,
+  "support_hashes_recomputed": 216,
+  "summary_rows_recomputed": 1632,
+  "source_lock_verified": true,
+  "archive_hashes": {
+    "candidate_scores.csv": "8f5b8e48200b7e3248c7c34add68310bd79477cbc1b0c4ec1c19889cf9345810",
+    "integrity.json": "efd47909b4fc4cbb8ed148738609ccb6a932a449bfb78d4d8bf81f5118fe6ca7",
+    "metrics.csv.gz": "3ca8e7185b1b55921758c592d7dc469f3f793c01bdd641abd4ccf1cfb8f0c0b5",
+    "protocol.json": "ab6e0178d37cf9b9dfdd44aa638b6b7c4ba40a5432ce4ee1a2ba4ae0ef24ff7c",
+    "provenance.json": "ef940ac4cb7c126a1af40e41586784f3379a899711e846144aec1eeaa8e2466c",
+    "seed_collection_summary.csv": "7368843221990dfb9fb236627a934616a853364053c1d04667df4d84aa472eec",
+    "seed_summary.csv": "42caf0b3bb733ca398653a2155057355c7518578a75991db157281ac52dc579a",
+    "selection_seal.json": "a478dea704bc385f4997dd506799fe3c6bc530a39447deb3fad18d6ab2405c75",
+    "summary.csv": "bbf02c7e8ce0cdc75f45dec0351b2ad5cd73b817a88625f5f6fbf184228884cf",
+    "support_samples.csv": "10cca293439415fb04eb0fa87d0a39c8a315a7e6c070fa53ec31ca746fdce685"
+  }
+}
