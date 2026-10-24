@@ -5,8 +5,8 @@
 - Origin Skill: academic-research-suite / experiment-agent
 - Origin Mode: evidence handoff and course scope control
 - Date: 2026-10-24
-- Status: prior bounded experiments complete; user-authorized Reacher training-budget control in progress
-- Version: research_plan_v11
+- Status: bounded experiments and Reacher training-budget control complete; course writing remains
+- Version: research_plan_v12
 
 ## Objective and current decision
 
@@ -16,9 +16,10 @@ and long-horizon error after hidden physical changes, with independent target
 data and strong frozen baselines. MAML remains the primary method.
 
 The experimental scope remains **sine regression, Cartpole, and Reacher**. The
-user authorized one [training-budget control](reacher_budget_plan.md) to resolve
-the 300-update Reacher limitation before deciding about state-structure constraints.
-No new environment or state-structure intervention is currently authorized. Use the [course completion map](course_project_completion.md)
+authorized [training-budget control](reacher_budget_results.md) is complete and
+shows that the 300-update Reacher budget materially limited MAML. Retain its
+conditional K=100 out-of-range gain alongside the primary K=20 gap. Defer
+state-structure experiments and prioritize writing. Use the [course completion map](course_project_completion.md)
 to prepare the required report and presentation. Completing the experiments does
 not mean the course submission is finished.
 
@@ -47,6 +48,16 @@ not mean the course submission is finished.
    in every group at both K=20/100 in all seeds. Frozen pooled prediction is nearly
    tied with selected fine-tuning at K=20. The retained 300-update training budget
    limits generalization of this negative comparison.
+6. [Reacher 300-versus-1,500 budget control](reacher_budget_results.md): source
+   data, architecture, loss, initialization, and initial training paths are fixed.
+   A fresh 24-task test with three collections shows MAML H100 mean reductions
+   of 47.41-66.20% across groups/K; mean, p95, and mean cell maximum improve in
+   every seed/collection cell versus its 300-budget arm. At out-of-range K=20,
+   ordinary fine-tuning still wins. At K=100, MAML wins H100 by 10.68% in all
+   seed and collection averages, but p95 and extreme-episode advantages are
+   inconsistent. Holding adaptation fixed preserves most of the primary gain.
+   The best selected MAML checkpoints occur at 500/650/750 updates, not 1,500;
+   no further budget increase or structure intervention follows automatically.
 
 The resulting hypotheses are conditional: meta-learning can support fast learning
 on suitable tasks; task distribution and adaptation settings matter; one-step

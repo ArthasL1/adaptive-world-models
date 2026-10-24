@@ -8,13 +8,19 @@ This repository starts with state-based dynamics prediction in the official Deep
 
 ## Current course milestone
 
-The [Reacher independent test](docs/reacher_revalidation_results.md) is complete:
-three fixed trained seeds, 12 new validation tasks, 24 new test tasks, and three
-independent trajectory collections. K=20 out-of-range selected MAML H100/p95 is
-0.903507/2.620318 versus 0.372385/1.012622 for selected fine-tuning. Selection helps
-MAML relative to its own frozen initialization, but ordinary fine-tuning wins
-H100 mean/p95 in every group and both budgets in all seeds. Frozen pooled
-prediction is almost identical to selected fine-tuning at K=20. The [course completion map](docs/course_project_completion.md)
+The [Reacher training-budget contrast](docs/reacher_budget_results.md) is complete:
+three seeds per method, identical source data/model/loss, exact replay of the
+300-update baseline, and training continued to 1,500 updates. Validation-only
+checkpoint/adaptation choices were sealed before 24 fresh tasks and three
+independent trajectory collections. MAML H100 means improve by 47.41-66.20%
+across groups and K=20/100; means, p95, and mean cell maxima improve in all nine
+seed/collection cells relative to its 300-budget arm. Ordinary fine-tuning
+still wins at K=20. At out-of-range K=100, MAML H100 is 0.268683 versus 0.300818
+for fine-tuning, a 10.68% reduction in all three seed averages; its small p95
+advantage is not consistent across seeds and collections. Most primary gains
+survive with adaptation settings fixed. This updates the earlier
+[300-budget comparison](docs/reacher_revalidation_results.md), without claiming
+universal MAML superiority. The [course completion map](docs/course_project_completion.md)
 connects the evidence to the required nine-page report and presentation.
 
 ## Scope and status
@@ -24,7 +30,7 @@ connects the evidence to the required nine-page report and presentation.
 - Source training includes single-factor changes around a nominal configuration.
 - Tests separate held-out single-factor configurations, combinations, and out-of-range factor levels. The latest independent grid also includes new intermediate factor values within the source ranges.
 - The few-shot protocol and physical interventions are our extensions, not an official DMC leaderboard protocol.
-- The initial pilot, coverage diagnostic, alignment ladder, multi-step outer-loss ablation, sine positive control, repeated-support diagnostic, sealed independent revalidation test, independent-support identification diagnosis, sealed learned-context comparison, fixed-data task-diversity contrasts, and frozen-model collection replication have completed. All 86 scientific correctness tests passed in the latest full suite, including shared-core sine meta-gradients, exact update paths, selection integrity, historical data separation, physical replay, support identification, and recursive error decomposition.
+- The initial pilot, coverage diagnostic, alignment ladder, multi-step outer-loss ablation, sine positive control, repeated-support diagnostic, sealed independent revalidation test, independent-support identification diagnosis, sealed learned-context comparison, fixed-data task-diversity contrasts, frozen-model collection replication, conservative adaptation, and Reacher training-budget contrast have completed. All 91 scientific correctness tests passed in the latest full suite, including shared-core sine meta-gradients, exact update paths, selection integrity, historical data separation, physical replay, support identification, recursive error decomposition, and exact 300-update prefix replay.
 - The sine positive control demonstrates few-shot MAML gains in all three seeds against validation-tuned pooled pretraining with the same source label count. At five updates, MAML MSE is 0.5443/0.2300/0.0910 for K=5/10/20, versus 2.1631/1.7413/1.3135 for pooled fine-tuning. Fixed-rate repeated updates can still become unstable.
 - Cartpole now shows a conditional MAML advantage on a fresh grid with unchanged checkpoints: in-range combination H100 error is 6.8%/15.5%/16.3% lower at K=20/100/200, with all three seeds agreeing. Out-of-range aggregate advantages disappear, and mean seed maxima can be worse even when mean error and p95 improve. Earlier development failures remain preserved.
 - Expanded validation includes 14 new tasks and ten support draws. All 54 selections still choose rate 0.1 and 20 updates, so retuning itself causes no improvement. The choices were committed before collecting 28 independent test tasks; ten draws from the same support pool are not ten independent collections.
@@ -36,8 +42,8 @@ connects the evidence to the required nine-page report and presentation.
 - The boundary-preserving 17-task follow-up retains 10,800 transitions and all training settings. At out-of-range K=20 it reduces mean/p95 relative to 25 tasks but remains worse than nine: +3.08% mean, +7.87% p95, and +8.24% mean seed-wise maximum. Both tail measures worsen in every seed versus nine, and maxima worsen in every seed versus 25. MAML still beats matching fine-tuning in mean in all seeds, with a 19.95% aggregate reduction. This reused grid is a development diagnostic; all 6,048 historical records reproduce exactly.
 - The frozen-model replication collects three fresh support/query batches (100,800 transitions) on the inspected 28-task grid, retaining all 9/17/25-task checkpoints, three trained seeds, and .1/20 adaptation. At out-of-range K=20, MAML H100 relative to fine-tuning changes by -2.37%/+1.81%/+17.68%; its p95 and maxima are worse in all allocations. The earlier roughly 20% advantage does not replicate at comparable magnitude. In-range H100 gains persist in every seed at K=20/100, while lower true-state one-step error can coexist with worse recursive prediction. Crossed support/query evaluation shows substantial support-conditioned sensitivity, without identifying a unique cause. No method change or Reacher experiment was started in that round.
 - The sealed conservative-update control is complete with six unchanged nine-task checkpoints, 18 new validation and 28 new test configurations, and three independent collections per split. Validation selects displacement fractions MAML .5/1 and fine-tuning .25/.5 for K=20/100. At out-of-range K=20, MAML lowers H100 mean/p95/max by 10.90%/30.08%/28.99%, but worsens one seed, one collection, and in-range means. It fails the predeclared gate; fine-tuning passes. Cartpole method iteration is now closed, preserving the stronger baseline and all negative evidence.
-- The Reacher transfer pilot is complete: three seeds, 300 training iterations, nine source tasks, six validation tasks, and three validation collections. Hidden shoulder/wrist gains change joint dynamics; state and action dimensions are 6/2. All 432 cases are finite, but frozen pooled pretraining has the lowest aggregate H100 in every validation group at K=20/100. No Reacher final test has been collected; domain-specific matched adaptation validation is still required.
-- See the latest [Reacher pilot results](docs/reacher_pilot_results.md), [conservative-update results and Cartpole closure](docs/cartpole_conservative_results.md), [collection replication and error decomposition](docs/cartpole_replication_results.md), [boundary-preserving results](docs/cartpole_boundary_results.md), [fixed-data diversity results](docs/cartpole_diversity_results.md), [learned-context results](docs/cartpole_context_results.md), [identification and independent-support results](docs/cartpole_identification_results.md), [expanded-validation results](docs/cartpole_revalidation_results.md), [sine reproduction](docs/sinusoid_reproduction_results.md), [Cartpole support-budget analysis](docs/cartpole_budget_diagnostic_results.md), and [task suitability memo](docs/task_suitability.md). Earlier [multi-step loss](docs/multistep_loss_results.md), [alignment](docs/alignment_results.md), [coverage](docs/coverage_diagnostic_results.md), and [initial pilot](docs/pilot_results.md) results remain preserved.
+- The Reacher transfer pilot used three seeds, 300 training iterations, nine source tasks, six validation tasks, and three validation collections. Hidden shoulder/wrist gains change joint dynamics; state and action dimensions are 6/2. Formal adaptation validation and independent testing subsequently completed, followed by the paired 300-versus-1,500 training-budget control above. No state-structure intervention has been run.
+- See the latest [Reacher budget results](docs/reacher_budget_results.md), [Reacher adaptation test](docs/reacher_revalidation_results.md), [Reacher pilot results](docs/reacher_pilot_results.md), [conservative-update results and Cartpole closure](docs/cartpole_conservative_results.md), [collection replication and error decomposition](docs/cartpole_replication_results.md), [boundary-preserving results](docs/cartpole_boundary_results.md), [fixed-data diversity results](docs/cartpole_diversity_results.md), [learned-context results](docs/cartpole_context_results.md), [identification and independent-support results](docs/cartpole_identification_results.md), [expanded-validation results](docs/cartpole_revalidation_results.md), [sine reproduction](docs/sinusoid_reproduction_results.md), [Cartpole support-budget analysis](docs/cartpole_budget_diagnostic_results.md), and [task suitability memo](docs/task_suitability.md). Earlier [multi-step loss](docs/multistep_loss_results.md), [alignment](docs/alignment_results.md), [coverage](docs/coverage_diagnostic_results.md), and [initial pilot](docs/pilot_results.md) results remain preserved.
 - Task and dataset choices remain open. Prioritize identifiable hidden task variation, representative support/query data, and competitive context/identification baselines before extending to a second robot or visual domain.
 
 ## Installation
@@ -219,7 +225,8 @@ data requires disjoint seeds and a newly recorded protocol.
 and [course completion map](docs/course_project_completion.md). Validation uses
 identical candidate grids and includes zero updates; its selection seal was
 published before collecting the new test tasks. All models and normalization
-remain fixed. No new training or benchmark search is planned.
+remain fixed within that experiment. The later training-budget control below
+tests the limitation of those 300-update models separately.
 
 ```powershell
 .\.venv\Scripts\python.exe -m adaptive_world_models.reacher_revalidation --role validation
@@ -233,3 +240,28 @@ The same protected-directory and historical-stream rules apply. The experimental
 stage is complete; related-work review, the nine-page English report, presentation,
 team review, and submission remain. A negative competitive result is retained as
 part of the application study, not a reason to restart method selection.
+
+## Completed Reacher training-budget control
+
+[Protocol](docs/reacher_budget_plan.md) and [results](docs/reacher_budget_results.md).
+Both methods train through 1,500 updates on the unchanged source arrays. All six
+300-update prefixes match exactly. Validation selects a checkpoint within each
+budget, then selects target adaptation on the same prior validation data.
+The complete selection seal precedes new test collection. Frozen, legacy,
+selected, and fixed-old-setting controls remain available in the compact archive.
+
+```powershell
+.\.venv\Scripts\python.exe -m adaptive_world_models.reacher_budget smoke
+.\.venv\Scripts\python.exe -m adaptive_world_models.reacher_budget train-validate
+.\.venv\Scripts\python.exe scripts/analyze_reacher_budget.py validation
+# Publish the complete validation archive and selection seal before fresh test collection.
+.\.venv\Scripts\python.exe -m adaptive_world_models.reacher_budget test
+.\.venv\Scripts\python.exe scripts/analyze_reacher_budget.py test
+```
+
+Full reproduction uses a separate checkout at the recorded revision and the
+retained historical data/checkpoints. Existing directories and stream seeds are
+protected. Compact evidence and figures are versioned; raw arrays, every
+50-update snapshot, and full optimizer state remain local. The present result
+supports a training-budget limitation and a conditional K=100 out-of-range mean
+advantage. No state-structure experiment has been run.

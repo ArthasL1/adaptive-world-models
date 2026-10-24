@@ -5,8 +5,8 @@
 - Origin Skill: academic-research-suite / experiment-agent
 - Origin Mode: evidence handoff and course scope control
 - Date: 2026-10-24
-- Version: course_completion_v1
-- Experimental status: the sealed fixed-model Reacher test is complete; an authorized 300-versus-1500 training-budget control is in progress.
+- Version: course_completion_v2
+- Experimental status: the sealed fixed-model Reacher test and authorized 300-versus-1500 training-budget control are complete.
 - Source of requirements: `D:/CUHK/Research/CSCI5150/csci5150_courseProj.pdf`,
   text checked directly on this date.
 - Team: Zeqi Li, Shengnan Cai, Zhaotan Lin. Student IDs remain unprovided.
@@ -45,6 +45,7 @@ visual world modeling, or improved closed-loop robot control.
 | Do better one-step predictions guarantee useful world-model rollouts? | Cartpole error decomposition; Reacher teacher-versus-open-loop curves | Show a concrete counterexample, without claiming the unique cause is identified |
 | Can less aggressive adaptation help? | [Conservative Cartpole control](cartpole_conservative_results.md) | Include the stronger ordinary fine-tuning result and the failed MAML consistency gate |
 | Does the conclusion transfer to a second robot? | [Reacher independent test](reacher_revalidation_results.md) | Main second-domain table: both selected methods, both frozen controls, legacy updates, K=20/100, mean and tails |
+| Did the short pilot budget limit MAML? | [Paired Reacher budget control](reacher_budget_results.md) | Main Reacher result: large consistent MAML gains from longer training, a conditional K=100 out-of-range advantage, and the retained K=20/tail limitations |
 | Are comparisons reproducible and leakage-safe? | Committed protocols, selection seals, raw-array hashes, manifests, matched supports, three trained seeds | One clear split diagram and a concise implementation paragraph |
 
 Do not treat development and final-test studies as interchangeable. The long
@@ -65,7 +66,7 @@ guarantee; count pages after actual compilation.
 | Introduction | 0.85 | Why few-shot dynamics adaptation is useful; why long-horizon validation matters; explicit contribution limits |
 | Related Work | 1.00 | MAML, meta-learned dynamics adaptation, pooled fine-tuning and context/system-identification alternatives, DMC |
 | Proposed Methodology/Solution | 1.60 | State-based residual predictor, exact MAML objective, ordinary baseline, support/query task design, validation-only adaptation choice |
-| Experiment | 3.55 | Sine check, Cartpole core evidence, Reacher independent test, one compact stability diagnostic, costs and limitations |
+| Experiment | 3.55 | Sine check, Cartpole core evidence, paired Reacher training-budget test, one compact stability diagnostic, costs and limitations |
 | Conclusion | 0.35 | Where the method helps, where it does not, which conclusions remain unresolved |
 | References | 1.40 | Verified primary sources only; no padding |
 | Total | 9.00 | Figures and tables must fit inside these allocations |
@@ -96,11 +97,14 @@ by this repository. Do not claim they have been completed.
 
 ## Remaining work and stopping rule
 
-The Reacher experiment is complete: selection improves MAML over its own frozen
-initialization, while the selected ordinary baseline wins H100 mean/p95 in all
-groups, budgets, and trained seeds. The scope remains sine, Cartpole, and Reacher. The user subsequently authorized
-a bounded [training-budget control](reacher_budget_plan.md) to address whether
-the pilot budget was sufficient. State-structure experiments remain deferred.
+The Reacher budget control changes the earlier 300-budget interpretation.
+Longer training improves MAML H100 by 47.41-66.20% across groups/K. At out-of-range
+K=100, MAML now beats equally trained ordinary fine-tuning by 10.68% in mean,
+with all seed and collection averages agreeing; tail advantages are inconsistent.
+Ordinary fine-tuning remains stronger at the primary K=20 endpoint. Report this
+conditional positive result together with the boundary, rather than presenting
+Reacher as uniformly negative or MAML as uniformly superior. The scope remains
+sine, Cartpole, and Reacher. State-structure experiments remain deferred.
 
 1. Complete a focused primary-source literature review and correct the currently
    incomplete literature matrix. Distinguish our small context diagnostic from

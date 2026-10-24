@@ -1,0 +1,4434 @@
+{
+  "created_utc": "2026-10-24T07:56:40.504231+00:00",
+  "config": {
+    "experiment": "reacher_budget_v1",
+    "reference_commit": "1b7a4f94e3bda5814529c969a55aa86df97123ff",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "budgets": [
+      20,
+      100
+    ],
+    "learning_rates": [
+      0.001,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "update_steps": [
+      1,
+      5,
+      10,
+      20
+    ],
+    "group_harm_guard": 1.1,
+    "timeout_seconds": 2400,
+    "data": {
+      "episodes_per_environment": 12,
+      "support_episodes": 4,
+      "steps": 100,
+      "action_hold": 5,
+      "reset_mode": "official"
+    },
+    "validation_collection_seeds": [
+      710100101,
+      720100101,
+      730100101
+    ],
+    "test_collection_seeds": [
+      810100101,
+      820100101,
+      830100101
+    ],
+    "validation_support_seed": 910100101,
+    "test_support_seed": 940100101,
+    "validation_tasks": [
+      {
+        "id": "rr_validation_single_0",
+        "group": "single",
+        "shoulder_scale": 0.65,
+        "wrist_scale": 1
+      },
+      {
+        "id": "rr_validation_single_1",
+        "group": "single",
+        "shoulder_scale": 1.35,
+        "wrist_scale": 1
+      },
+      {
+        "id": "rr_validation_single_2",
+        "group": "single",
+        "shoulder_scale": 1,
+        "wrist_scale": 0.85
+      },
+      {
+        "id": "rr_validation_single_3",
+        "group": "single",
+        "shoulder_scale": 1,
+        "wrist_scale": 1.15
+      },
+      {
+        "id": "rr_validation_composition_0",
+        "group": "composition",
+        "shoulder_scale": 0.7,
+        "wrist_scale": 0.8
+      },
+      {
+        "id": "rr_validation_composition_1",
+        "group": "composition",
+        "shoulder_scale": 0.9,
+        "wrist_scale": 1.3
+      },
+      {
+        "id": "rr_validation_composition_2",
+        "group": "composition",
+        "shoulder_scale": 1.1,
+        "wrist_scale": 0.7
+      },
+      {
+        "id": "rr_validation_composition_3",
+        "group": "composition",
+        "shoulder_scale": 1.3,
+        "wrist_scale": 1.2
+      },
+      {
+        "id": "rr_validation_ood_0",
+        "group": "ood",
+        "shoulder_scale": 0.4,
+        "wrist_scale": 0.9
+      },
+      {
+        "id": "rr_validation_ood_1",
+        "group": "ood",
+        "shoulder_scale": 0.5,
+        "wrist_scale": 1.5
+      },
+      {
+        "id": "rr_validation_ood_2",
+        "group": "ood",
+        "shoulder_scale": 1.5,
+        "wrist_scale": 0.5
+      },
+      {
+        "id": "rr_validation_ood_3",
+        "group": "ood",
+        "shoulder_scale": 1.6,
+        "wrist_scale": 1.1
+      }
+    ],
+    "test_tasks": [
+      {
+        "id": "rb_test_single_0",
+        "group": "single",
+        "shoulder_scale": 0.66,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rb_test_single_1",
+        "group": "single",
+        "shoulder_scale": 0.86,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rb_test_single_2",
+        "group": "single",
+        "shoulder_scale": 1.06,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rb_test_single_3",
+        "group": "single",
+        "shoulder_scale": 1.26,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rb_test_single_4",
+        "group": "single",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 0.74
+      },
+      {
+        "id": "rb_test_single_5",
+        "group": "single",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 0.94
+      },
+      {
+        "id": "rb_test_single_6",
+        "group": "single",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 1.14
+      },
+      {
+        "id": "rb_test_single_7",
+        "group": "single",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 1.34
+      },
+      {
+        "id": "rb_test_composition_0",
+        "group": "composition",
+        "shoulder_scale": 0.64,
+        "wrist_scale": 0.84
+      },
+      {
+        "id": "rb_test_composition_1",
+        "group": "composition",
+        "shoulder_scale": 0.74,
+        "wrist_scale": 1.24
+      },
+      {
+        "id": "rb_test_composition_2",
+        "group": "composition",
+        "shoulder_scale": 0.84,
+        "wrist_scale": 1.34
+      },
+      {
+        "id": "rb_test_composition_3",
+        "group": "composition",
+        "shoulder_scale": 0.94,
+        "wrist_scale": 0.74
+      },
+      {
+        "id": "rb_test_composition_4",
+        "group": "composition",
+        "shoulder_scale": 1.04,
+        "wrist_scale": 1.14
+      },
+      {
+        "id": "rb_test_composition_5",
+        "group": "composition",
+        "shoulder_scale": 1.14,
+        "wrist_scale": 0.94
+      },
+      {
+        "id": "rb_test_composition_6",
+        "group": "composition",
+        "shoulder_scale": 1.24,
+        "wrist_scale": 0.64
+      },
+      {
+        "id": "rb_test_composition_7",
+        "group": "composition",
+        "shoulder_scale": 1.34,
+        "wrist_scale": 1.04
+      },
+      {
+        "id": "rb_test_ood_0",
+        "group": "ood",
+        "shoulder_scale": 0.44,
+        "wrist_scale": 0.86
+      },
+      {
+        "id": "rb_test_ood_1",
+        "group": "ood",
+        "shoulder_scale": 0.56,
+        "wrist_scale": 1.46
+      },
+      {
+        "id": "rb_test_ood_2",
+        "group": "ood",
+        "shoulder_scale": 1.54,
+        "wrist_scale": 1.06
+      },
+      {
+        "id": "rb_test_ood_3",
+        "group": "ood",
+        "shoulder_scale": 1.64,
+        "wrist_scale": 0.76
+      },
+      {
+        "id": "rb_test_ood_4",
+        "group": "ood",
+        "shoulder_scale": 0.86,
+        "wrist_scale": 0.44
+      },
+      {
+        "id": "rb_test_ood_5",
+        "group": "ood",
+        "shoulder_scale": 1.46,
+        "wrist_scale": 0.56
+      },
+      {
+        "id": "rb_test_ood_6",
+        "group": "ood",
+        "shoulder_scale": 1.06,
+        "wrist_scale": 1.54
+      },
+      {
+        "id": "rb_test_ood_7",
+        "group": "ood",
+        "shoulder_scale": 0.76,
+        "wrist_scale": 1.64
+      }
+    ],
+    "training_budgets": [
+      300,
+      1500
+    ]
+  },
+  "config_hash": "158eaa02cbc58f25a6306f2db5dcaddf4538855c84cbdf1a44b2b25b4ccf6e9d",
+  "data_manifest": {},
+  "git_commit": "f915784dd38c7311f2a2944436d0255d539919db",
+  "git_dirty": false,
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "device": "cpu",
+  "cuda_available": true,
+  "dependencies": {
+    "torch": "2.7.1+cu126",
+    "numpy": "2.5.4",
+    "dm-control": "1.0.49",
+    "mujoco": "3.16.0",
+    "matplotlib": "3.11.2"
+  },
+  "interpretation": "Independent fresh-task test of training budget and validation-selected adaptation",
+  "code_hashes": {
+    "adaptation.py": "80c98d6f05dd40a19e624f4349513b65d478d4163c4cc9679a8c44b4f200da94",
+    "boundary.py": "1f3b57e37e71bdef9f72e8a52dc78765a2bb26386f511740b7f5c2fa43705b36",
+    "boundary_run.py": "14502c8d608e30024adfeb3ea79c805916143749506f71bf1fc888ed6bf01eae",
+    "budget_diagnostic.py": "e990b52933b8b41c1c813253d298896f831ac9e2ba6eeba9aeb29d2a6cf239d7",
+    "cli.py": "5ec0ec4526e70159369c05c3b0784d730d8699c447f10eb23e54f01b337b2a15",
+    "config.py": "cf5b81fae71a0ee39e13969c595bc05469f161a01fa3c06e089fcec695d4b42a",
+    "conservative.py": "da1d7f9606be51fa2d8825e98a661f428d240144b23d9af2076a845deae22a8b",
+    "context.py": "fbae4133bfb2f3893106332de6d4de68ffe202d095b7bf3de09337dbe66a883e",
+    "context_run.py": "e84e381d0a44e4b06650b3453df03ea0b7716fde02d6c1c82e73befc2db6776a",
+    "data.py": "0811a294bcece3e5f4e28232cdb066ba6251b86e48f65773dca8d7d257d88890",
+    "diversity.py": "b217ca65c4f8c633d4adcaa2eccbf4f7d0bb44f0a3e16f30b3ec9455328fa9b9",
+    "diversity_run.py": "a0ea9eb683d64a82dfbe97c6b56aca1b255f52a7b096f12986431caeff9948b5",
+    "environments.py": "6bbd68a96e3b7d7e622e3e97c4d5b5422f81c9fe1e87bf21d04bcb9440011368",
+    "evaluation.py": "c466221f7a73ee883a93fda4649a3d7fc4e1a8607ce0fca6bd738efa5972f875",
+    "identification.py": "5df8667443eafa286c876db5aa7349dc02a0e255b56a2f8ffb29853bd13a5e21",
+    "identification_run.py": "35a6a349a135ceed7778848a1b3f67af620cfdeb15fcb836dfb2ac402977666d",
+    "models.py": "0cd388f912921b73d80709ee7ed09d3ae776078aa1776ab3cdfc56745b0fbfbd",
+    "plotting.py": "edbde6d8409b218cd48f0abd51ed6529f3931ee2cf4c4f8f30bad35b1c88e980",
+    "reacher_budget.py": "0e1985541e9e630c80e0cdda1182bd62fc66c0a5e927c417551d32bb2ce97e7e",
+    "reacher_pilot.py": "d2549f94586b24077e5291913459fda03b7a619248401ab7a2326ae8a05ec6ca",
+    "reacher_revalidation.py": "3b69c175f00dbf59f03b78a430b4c2bec25a2df74fa96b69747b28cc720b4386",
+    "replication.py": "c4b50ed6f91af3b50938be6cd5aa388b14f122fb1c62f5fcd961f86e575352aa",
+    "revalidation.py": "f73be8ae04853d265309f0f134cce230db0564651fc1f92ab2f02af532dccaf9",
+    "sinusoid.py": "2cfa806fa54e1fe7e3f391afebbc31fab8d03cf83e30dd07f72d41d6f650494a",
+    "stability.py": "46a908c912b180362190f1c1c71ff7e7a884668dbbd1c5c2d82a267d22c3c70f",
+    "training.py": "291e251e9372af785433df422b0dda3e065b7b0d975e4663c7c92dddac2c2c30",
+    "__init__.py": "f648ddd2bb1aded127082e5b3f85c62749b4fe03a8a397363dd996dca531ba87"
+  },
+  "selection_seal": {
+    "protocol": {
+      "experiment": "reacher_budget_v1",
+      "reference_commit": "1b7a4f94e3bda5814529c969a55aa86df97123ff",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "budgets": [
+        20,
+        100
+      ],
+      "learning_rates": [
+        0.001,
+        0.01,
+        0.05,
+        0.1
+      ],
+      "update_steps": [
+        1,
+        5,
+        10,
+        20
+      ],
+      "group_harm_guard": 1.1,
+      "timeout_seconds": 2400,
+      "data": {
+        "episodes_per_environment": 12,
+        "support_episodes": 4,
+        "steps": 100,
+        "action_hold": 5,
+        "reset_mode": "official"
+      },
+      "validation_collection_seeds": [
+        710100101,
+        720100101,
+        730100101
+      ],
+      "test_collection_seeds": [
+        810100101,
+        820100101,
+        830100101
+      ],
+      "validation_support_seed": 910100101,
+      "test_support_seed": 940100101,
+      "validation_tasks": [
+        {
+          "id": "rr_validation_single_0",
+          "group": "single",
+          "shoulder_scale": 0.65,
+          "wrist_scale": 1
+        },
+        {
+          "id": "rr_validation_single_1",
+          "group": "single",
+          "shoulder_scale": 1.35,
+          "wrist_scale": 1
+        },
+        {
+          "id": "rr_validation_single_2",
+          "group": "single",
+          "shoulder_scale": 1,
+          "wrist_scale": 0.85
+        },
+        {
+          "id": "rr_validation_single_3",
+          "group": "single",
+          "shoulder_scale": 1,
+          "wrist_scale": 1.15
+        },
+        {
+          "id": "rr_validation_composition_0",
+          "group": "composition",
+          "shoulder_scale": 0.7,
+          "wrist_scale": 0.8
+        },
+        {
+          "id": "rr_validation_composition_1",
+          "group": "composition",
+          "shoulder_scale": 0.9,
+          "wrist_scale": 1.3
+        },
+        {
+          "id": "rr_validation_composition_2",
+          "group": "composition",
+          "shoulder_scale": 1.1,
+          "wrist_scale": 0.7
+        },
+        {
+          "id": "rr_validation_composition_3",
+          "group": "composition",
+          "shoulder_scale": 1.3,
+          "wrist_scale": 1.2
+        },
+        {
+          "id": "rr_validation_ood_0",
+          "group": "ood",
+          "shoulder_scale": 0.4,
+          "wrist_scale": 0.9
+        },
+        {
+          "id": "rr_validation_ood_1",
+          "group": "ood",
+          "shoulder_scale": 0.5,
+          "wrist_scale": 1.5
+        },
+        {
+          "id": "rr_validation_ood_2",
+          "group": "ood",
+          "shoulder_scale": 1.5,
+          "wrist_scale": 0.5
+        },
+        {
+          "id": "rr_validation_ood_3",
+          "group": "ood",
+          "shoulder_scale": 1.6,
+          "wrist_scale": 1.1
+        }
+      ],
+      "test_tasks": [
+        {
+          "id": "rb_test_single_0",
+          "group": "single",
+          "shoulder_scale": 0.66,
+          "wrist_scale": 1.0
+        },
+        {
+          "id": "rb_test_single_1",
+          "group": "single",
+          "shoulder_scale": 0.86,
+          "wrist_scale": 1.0
+        },
+        {
+          "id": "rb_test_single_2",
+          "group": "single",
+          "shoulder_scale": 1.06,
+          "wrist_scale": 1.0
+        },
+        {
+          "id": "rb_test_single_3",
+          "group": "single",
+          "shoulder_scale": 1.26,
+          "wrist_scale": 1.0
+        },
+        {
+          "id": "rb_test_single_4",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 0.74
+        },
+        {
+          "id": "rb_test_single_5",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 0.94
+        },
+        {
+          "id": "rb_test_single_6",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.14
+        },
+        {
+          "id": "rb_test_single_7",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.34
+        },
+        {
+          "id": "rb_test_composition_0",
+          "group": "composition",
+          "shoulder_scale": 0.64,
+          "wrist_scale": 0.84
+        },
+        {
+          "id": "rb_test_composition_1",
+          "group": "composition",
+          "shoulder_scale": 0.74,
+          "wrist_scale": 1.24
+        },
+        {
+          "id": "rb_test_composition_2",
+          "group": "composition",
+          "shoulder_scale": 0.84,
+          "wrist_scale": 1.34
+        },
+        {
+          "id": "rb_test_composition_3",
+          "group": "composition",
+          "shoulder_scale": 0.94,
+          "wrist_scale": 0.74
+        },
+        {
+          "id": "rb_test_composition_4",
+          "group": "composition",
+          "shoulder_scale": 1.04,
+          "wrist_scale": 1.14
+        },
+        {
+          "id": "rb_test_composition_5",
+          "group": "composition",
+          "shoulder_scale": 1.14,
+          "wrist_scale": 0.94
+        },
+        {
+          "id": "rb_test_composition_6",
+          "group": "composition",
+          "shoulder_scale": 1.24,
+          "wrist_scale": 0.64
+        },
+        {
+          "id": "rb_test_composition_7",
+          "group": "composition",
+          "shoulder_scale": 1.34,
+          "wrist_scale": 1.04
+        },
+        {
+          "id": "rb_test_ood_0",
+          "group": "ood",
+          "shoulder_scale": 0.44,
+          "wrist_scale": 0.86
+        },
+        {
+          "id": "rb_test_ood_1",
+          "group": "ood",
+          "shoulder_scale": 0.56,
+          "wrist_scale": 1.46
+        },
+        {
+          "id": "rb_test_ood_2",
+          "group": "ood",
+          "shoulder_scale": 1.54,
+          "wrist_scale": 1.06
+        },
+        {
+          "id": "rb_test_ood_3",
+          "group": "ood",
+          "shoulder_scale": 1.64,
+          "wrist_scale": 0.76
+        },
+        {
+          "id": "rb_test_ood_4",
+          "group": "ood",
+          "shoulder_scale": 0.86,
+          "wrist_scale": 0.44
+        },
+        {
+          "id": "rb_test_ood_5",
+          "group": "ood",
+          "shoulder_scale": 1.46,
+          "wrist_scale": 0.56
+        },
+        {
+          "id": "rb_test_ood_6",
+          "group": "ood",
+          "shoulder_scale": 1.06,
+          "wrist_scale": 1.54
+        },
+        {
+          "id": "rb_test_ood_7",
+          "group": "ood",
+          "shoulder_scale": 0.76,
+          "wrist_scale": 1.64
+        }
+      ],
+      "training_budgets": [
+        300,
+        1500
+      ]
+    },
+    "choices": {
+      "updates300": {
+        "maml_k20": {
+          "candidate": "lr0.01_s10",
+          "learning_rate": 0.01,
+          "steps": 10
+        },
+        "finetune_k20": {
+          "candidate": "lr0.001_s1",
+          "learning_rate": 0.001,
+          "steps": 1
+        },
+        "maml_k100": {
+          "candidate": "lr0.05_s20",
+          "learning_rate": 0.05,
+          "steps": 20
+        },
+        "finetune_k100": {
+          "candidate": "lr0.01_s5",
+          "learning_rate": 0.01,
+          "steps": 5
+        }
+      },
+      "updates1500": {
+        "maml_k20": {
+          "candidate": "lr0.01_s20",
+          "learning_rate": 0.01,
+          "steps": 20
+        },
+        "finetune_k20": {
+          "candidate": "lr0.001_s10",
+          "learning_rate": 0.001,
+          "steps": 10
+        },
+        "maml_k100": {
+          "candidate": "lr0.05_s20",
+          "learning_rate": 0.05,
+          "steps": 20
+        },
+        "finetune_k100": {
+          "candidate": "lr0.01_s5",
+          "learning_rate": 0.01,
+          "steps": 5
+        }
+      }
+    },
+    "historical_lock": {
+      "pilot": {
+        "reference_commit": "6a2a2cf5ba4b9efab1fc53be4681a660390bca34",
+        "output_hashes": {
+          "metrics.csv": "d27f1226092d712de60839c2f0655df0870a8a4f48f65767f78818cf60e945aa",
+          "seed_0/maml.pt": "1b7aae5cc4fa397e4c10b99833117d1492668421aaa7e22b5cd44d14a3247674",
+          "seed_0/maml_training.jsonl": "560ed858915eb1e078d1969a28518dbf4735144c3cf3b28bf114898e5f0f8e41",
+          "seed_0/pretrained.pt": "57881cb041da89d3a63fd23d7c3722df92c12ce464a22774102a62049653055b",
+          "seed_0/pretrained_training.jsonl": "416e738217b6ed7daab5c33a323fe8edb0e5428dd3a01773dc04f5148e97d02c",
+          "seed_0/random_init.pt": "7947b0447a5b4f682c203a144009557d11d1bd9cd5a5ad2e4e64dd98d663fb83",
+          "seed_0_curves.csv": "cda65958111643733c8682a02634a407460cd66cd3d257f08b9e9cf1180c11a9",
+          "seed_0_metrics.csv": "7279cb2d81121922035180f83a01f6203b4676e16d97335c99fbdc6d249cf22a",
+          "seed_0_supports.csv": "b92342e8bdc196bff257f1f9c547f9c821519ae4ce595e37e0cc521558989201",
+          "seed_0_traces.npz": "749be1c69805cb675f368d55217b433fd7ec1a9a7d920066298f5a616b0bfd88",
+          "seed_1/maml.pt": "b708f065fcbbff22e629fb7a53d660912f6f3b71935ae7644367fad0ff6f85e1",
+          "seed_1/maml_training.jsonl": "19fe067c85b0d840bdd952f61b4838596401258100eef542949780e96ffd2e91",
+          "seed_1/pretrained.pt": "a05c818c68abdf5a354b3920849969d31bec974f14055714af22fa4cba07fe9a",
+          "seed_1/pretrained_training.jsonl": "43f966aa5a2fc33f23ed38193b6bba19873ff0456fa3d9b645e3b6a8c02eedb6",
+          "seed_1/random_init.pt": "8cb058d27693ee77aa7f40f5b715b8a3ff83107454992bd97b65c3e237b7abbd",
+          "seed_1_curves.csv": "29d90a36cdb1e2d88dfbb9be518ef1604af5e12ea522c278bfb1f8138a26b1b5",
+          "seed_1_metrics.csv": "ac9e1b15694baa1bab576b469afd0f38057586f39d78a407bb6d109c134fdb34",
+          "seed_1_supports.csv": "c00a2228b3c1edaebb6e810ba62c6629b4c0bb86aaf867132a4bc691627f3b45",
+          "seed_1_traces.npz": "2dea029d299c08132c9e538aa9a03dfcfd9fae757f4868e0fa519b2712334900",
+          "seed_2/maml.pt": "5ee084fb6173a51ccefcf8964c7ed2abaef9a21d4ae3e8eeaa74882d6f789985",
+          "seed_2/maml_training.jsonl": "a641ff1c18166993e90a56f0e7a113e29b350f3858368a152e9d21a53c0f1a5f",
+          "seed_2/pretrained.pt": "6965dd4c504688251c3c6692cab45288803954821937009ea1ce1427a2f119e1",
+          "seed_2/pretrained_training.jsonl": "97f954165c9f8293761439f1f7cda86370be5478041a365f95aa9947b8071175",
+          "seed_2/random_init.pt": "6220167129cbb607540f6a6a6fe5bb5adc7d413ea335c2c5f96b96835d934ac6",
+          "seed_2_curves.csv": "bf1fe274897df1fd38aa2fd9781a49d773f8618e1160ba5fe50c037310530d57",
+          "seed_2_metrics.csv": "d5fb724ada622b6b6c4849f7ccc9bddc976112a29dcca5ae730c766ea2578410",
+          "seed_2_supports.csv": "c28127133c99b883c5fa934751066b7fe4801d3ea15ad082c221f38bae602d36",
+          "seed_2_traces.npz": "cb14753bb08da1d590d699996c6f6822f57b7b9bdb98fbf37fd1305f48a2309b"
+        },
+        "data_hashes": {
+          "source/manifest_reacher.json": "1f1f13c96f85d079236a4f387a85dbcac3aaa7c3034f25162ffb69f1a3df9f7d",
+          "source/rs_nominal.npz": "a572b8b1de06247894c8077467e86cb95a4cefcecac3ff691b5ba58baffa8eae",
+          "source/rs_shoulder_0.npz": "7a70ac3fcaa93f4fd36c016a84c9b826a283e74c819b809c797db86fa0c2847d",
+          "source/rs_shoulder_1.npz": "af9f55f5eac4f9227d2eef943d3f06249f4d70135a8607753aa5f234244c5f6d",
+          "source/rs_shoulder_2.npz": "d7adc41a289dcf815e3ef22397daf9b80c6909ce00663df4af34a0088bd25e41",
+          "source/rs_shoulder_3.npz": "e8811478b64af7149793da47f6de0363090df812248f23c2f6f17d3fabe60398",
+          "source/rs_wrist_0.npz": "cc5aa08c39457e726ced9af4198cc0409bdf188829aa4e4c548abf09ad1534b0",
+          "source/rs_wrist_1.npz": "d27a29301bb14847f029139ecb887f880439e67f4f67d786696d18f16e601d32",
+          "source/rs_wrist_2.npz": "72aa2398db452d4807fabe23e632606d44b0309478acec9b6ae16d060cddaa3f",
+          "source/rs_wrist_3.npz": "29350fe327295efb6c9dfef735d44d8c2a5ed2d46cd7f78ae8defa6436682359",
+          "validation_0/manifest_reacher.json": "061b78486667d72bec106fc8f531dc03db8be43b895ce4828a15c66ffffa11c7",
+          "validation_0/rv_composition_2.npz": "6c8ccba7e1a5e2b53d8d316eb11a23cd69435e0dd61117be494638ef39d929bf",
+          "validation_0/rv_composition_3.npz": "721087a245c1b873dbc089c986bcaf4743b4fa73493c5fda8f5e58ebf5d415bc",
+          "validation_0/rv_ood_4.npz": "b6f2b4d77458ca16a6e8a7bb6970e935dc64351f94e4d27d5773e4ab3a1c29ed",
+          "validation_0/rv_ood_5.npz": "e0d755997df95ea96507da1ee74112eb40905f1c9658b82027b1f56d1bf301da",
+          "validation_0/rv_single_0.npz": "575ae2c2f10ce677dc61bdd5aea9204100d81507972eabf048cff65b52bb8602",
+          "validation_0/rv_single_1.npz": "c52be11ef3feda68f271e14ab0926bf473be2fa6a78b5816e596a122318604e7",
+          "validation_1/manifest_reacher.json": "a5de55f005d292646a327ffa1ec3e2a3dabb8560b9f35adc745a8e8f218a7637",
+          "validation_1/rv_composition_2.npz": "14a4ccf98facbef9bbaba4c41cebb5897e560cd5b2df98c4a971bb8c07ff3963",
+          "validation_1/rv_composition_3.npz": "7975edbb02e2fc05c0953432dbab10836dc97721915ebe9dcd2a3de63380cbc5",
+          "validation_1/rv_ood_4.npz": "6e55e3b7fe1f80f52a8e76193d2745f47ddc7c7e1534875f5a8d2df0ed387728",
+          "validation_1/rv_ood_5.npz": "0d44e95cef36db4cca908cc3ac5fb6f1ca2fe6687bb0f8aea05e71453b76a2ca",
+          "validation_1/rv_single_0.npz": "a4977c8bf1026cd90eea19ac03033ee639c45926fbb4a97580af80c879710c5d",
+          "validation_1/rv_single_1.npz": "c36a48acb086dadc00c4b28cc99b83cd8a58b468264af8816f970b6776923e2e",
+          "validation_2/manifest_reacher.json": "b7bd0ad6503e2a69e73d20d7ecde9e27616c60c380dd338c4037fcc89feb9bd2",
+          "validation_2/rv_composition_2.npz": "89a5dbd74cebcab103f5aa817781546435f0fa04f3e890722659899dd789c627",
+          "validation_2/rv_composition_3.npz": "cb6a73834a9247560ae8772c280576a9f6f4cff3384439dcd96b9af1a87cf66e",
+          "validation_2/rv_ood_4.npz": "63e323baf9634cd8339a51d4c1b6b5046d2753c6fbf67d9349e4d970445826c9",
+          "validation_2/rv_ood_5.npz": "7996f3ec311e2e373200fce0693bb05dbef7796d395e573a9312ef684f86687d",
+          "validation_2/rv_single_0.npz": "621d7daf854b29d4beb114242a77239c6c4f08464196ca088da3b1169bc11d04",
+          "validation_2/rv_single_1.npz": "b4e44afb706f76943eaaf385c53f889e73c69ebc0b37dc220f92add8109aad95"
+        },
+        "source_normalization_verified": true
+      },
+      "prior_archive": {
+        "analysis/global_episode_maxima.csv": "f63641b96823ed2f1ce145f2a3c333ffd1740266453226b373f9cc394cbc7d3e",
+        "analysis/paired_comparisons.csv": "63e3f2b5eb2fb5068275538400b16cff60fefac8659b2349a3e5a8a61cfe8ecb",
+        "analysis/test_audit.json": "fb4809e10be9483ba883d5f49b1cff678f8f7497ed7dbb5d5c41148eb23e7868",
+        "analysis/test_curves.pdf": "5f800e42338cb8809d735fa8a71e90a6e746cc6a5e70f28a9342cf05914c8563",
+        "analysis/test_curves.png": "decbb33fa91af81a96858d68fedecfcd41f4b70181854f8229f32ab7ba859542",
+        "analysis/test_k100.pdf": "40ba9f2d9e71dead8aebee179ce011a901a449124e8d23f6c670817a1342f3c4",
+        "analysis/test_k100.png": "6f629ea3c97f0e506506f15fd715733901a3dd63f52abaed49b6d2de38298461",
+        "analysis/test_k20.pdf": "ec54ac11de38b6a7adc3721b76107c352b3e4b7680bfa736ba99120ce24754b1",
+        "analysis/test_k20.png": "16f3a44edd78a417d3522103d37f743e9b2cbdedf660cfc7a2f66a149e7b7844",
+        "analysis/validation_audit.json": "a9e93336e71722371b9f463260777f8912f2dae9fca215800d2ab723ac2b886c",
+        "test/group_curves.csv.gz": "ff17ed9211a64a9b17b85b327c41142e0fa07acd15dba6f7a8dae948fd42d105",
+        "test/integrity.json": "10026300bd092c1b3075cc02f30c0fe45a7511851d225d43edf5d2f6966feadc",
+        "test/metrics.csv.gz": "eb15666b7b27868b11195b7a0954d737d311d3a40813e828a9b4ff207a1b7964",
+        "test/protocol.json": "ab6e0178d37cf9b9dfdd44aa638b6b7c4ba40a5432ce4ee1a2ba4ae0ef24ff7c",
+        "test/provenance.json": "a627526767a2f2c45f5e44c4e0595733c2367cf1928a0c5b1ce0c6f6c36adea5",
+        "test/seed_collection_summary.csv": "e79ce51c816a1878d2f3b8d1d7f41532dedc5e48f56318f63d57e926cecc404c",
+        "test/seed_summary.csv": "d6e032f349833a62aca446f12394c2cf3f5cdc14e4f95ee85235ce52444f2e74",
+        "test/summary.csv": "e45e34804cc8ae77b6e379e4a7e4368523029474ce3ca54a65f75bb4948ff1bb",
+        "test/support_samples.csv": "9d142e60f0acb26f64d21d39d56af66c654a5677749411786274a534cf22dd65",
+        "validation/candidate_scores.csv": "8f5b8e48200b7e3248c7c34add68310bd79477cbc1b0c4ec1c19889cf9345810",
+        "validation/integrity.json": "efd47909b4fc4cbb8ed148738609ccb6a932a449bfb78d4d8bf81f5118fe6ca7",
+        "validation/metrics.csv.gz": "3ca8e7185b1b55921758c592d7dc469f3f793c01bdd641abd4ccf1cfb8f0c0b5",
+        "validation/protocol.json": "ab6e0178d37cf9b9dfdd44aa638b6b7c4ba40a5432ce4ee1a2ba4ae0ef24ff7c",
+        "validation/provenance.json": "ef940ac4cb7c126a1af40e41586784f3379a899711e846144aec1eeaa8e2466c",
+        "validation/seed_collection_summary.csv": "7368843221990dfb9fb236627a934616a853364053c1d04667df4d84aa472eec",
+        "validation/seed_summary.csv": "42caf0b3bb733ca398653a2155057355c7518578a75991db157281ac52dc579a",
+        "validation/selection_seal.json": "a478dea704bc385f4997dd506799fe3c6bc530a39447deb3fad18d6ab2405c75",
+        "validation/summary.csv": "bbf02c7e8ce0cdc75f45dec0351b2ad5cd73b817a88625f5f6fbf184228884cf",
+        "validation/support_samples.csv": "10cca293439415fb04eb0fa87d0a39c8a315a7e6c070fa53ec31ca746fdce685"
+      },
+      "validation_data": {
+        "data/reacher_revalidation_v1/validation/collection_0/manifest_reacher.json": "c136dfda0984395e660781bc005c4a9dfd004b04e2ab037421382a3b317a1d92",
+        "data/reacher_revalidation_v1/validation/collection_0/rr_validation_composition_0.npz": "bd48408d7c135978d285b198a6a463516042244ca1c45b94a5f90a8a67785a9f",
+        "data/reacher_revalidation_v1/validation/collection_0/rr_validation_composition_1.npz": "63380201b03ecb627d20a222613df7c71655d9d8414342c05d45ddefd3879c57",
+        "data/reacher_revalidation_v1/validation/collection_0/rr_validation_composition_2.npz": "268bd8716817252b56d900d20a9a781c484589ffdef3c56f5e545f0c19bde055",
+        "data/reacher_revalidation_v1/validation/collection_0/rr_validation_composition_3.npz": "4968292c15e7e4182734ce94b76b3d17492131768ac11f16567d50f7d99845d6",
+        "data/reacher_revalidation_v1/validation/collection_0/rr_validation_ood_0.npz": "036978036a8623a421f54091ee0e1d6a39cc2cdbc2797253e32720fa25a785a2",
+        "data/reacher_revalidation_v1/validation/collection_0/rr_validation_ood_1.npz": "9d12f9338562f61df6bb66fb8fd00a25ea8797c3441f1d71f00215ceaa836981",
+        "data/reacher_revalidation_v1/validation/collection_0/rr_validation_ood_2.npz": "3063efa7a27b272dcbfa598a669a892776771e7107fe5c0f4166f1d758139ac8",
+        "data/reacher_revalidation_v1/validation/collection_0/rr_validation_ood_3.npz": "4d93ab663c6b96b0e206de21fa7a7d5be956a1689ed1bf8a9da7ab9df70d9dad",
+        "data/reacher_revalidation_v1/validation/collection_0/rr_validation_single_0.npz": "40c947aacb14d559eb388dfa852dc5057d909d4fbd7d4251a822f41655544f44",
+        "data/reacher_revalidation_v1/validation/collection_0/rr_validation_single_1.npz": "9ee0717eaca33c917fa5a896622f9537fe2b18369fddbac8fe3d7c49cf872053",
+        "data/reacher_revalidation_v1/validation/collection_0/rr_validation_single_2.npz": "fdf3e9524df23429d9115738a72c564eb3c212a00154fe6cae2fbc1f82e8acf8",
+        "data/reacher_revalidation_v1/validation/collection_0/rr_validation_single_3.npz": "6ea500ff01144cc57813c641b9b0df6b8be4862a93336ab39fce7182e134a3a8",
+        "data/reacher_revalidation_v1/validation/collection_1/manifest_reacher.json": "4d41615249f0f7ffff735b8f345101296438cb49ac402eb25ceb4071c98ae686",
+        "data/reacher_revalidation_v1/validation/collection_1/rr_validation_composition_0.npz": "4e79013ce023977555182acec06ea2c5918e0a331968808fc064a0f7605cec60",
+        "data/reacher_revalidation_v1/validation/collection_1/rr_validation_composition_1.npz": "694566932d37c78c0048558a36c65809fbfc56d091684d89d9da26c044c79296",
+        "data/reacher_revalidation_v1/validation/collection_1/rr_validation_composition_2.npz": "2abadfcce577e8c3dc54cc2856826d966aae07fe20ca911539ff805b00af3733",
+        "data/reacher_revalidation_v1/validation/collection_1/rr_validation_composition_3.npz": "89bb27fb74ad075746a045ba68cb40e82832beb1a75880c71cc63017a74b13a2",
+        "data/reacher_revalidation_v1/validation/collection_1/rr_validation_ood_0.npz": "3f7b2790e6751741b56b771eaffcc076a4ff54ad8b4dbc1a078d999a24340ad3",
+        "data/reacher_revalidation_v1/validation/collection_1/rr_validation_ood_1.npz": "619b79b36b34de0d221811ddf68a34e2dc0e238c71e93d007be8a3176fa88a05",
+        "data/reacher_revalidation_v1/validation/collection_1/rr_validation_ood_2.npz": "39bc069890e687b9238c6a9110e9456e1218ec53500971cbe2f7a3408a691fc7",
+        "data/reacher_revalidation_v1/validation/collection_1/rr_validation_ood_3.npz": "c31d11b8225e09c8b2a76383349aaa3320fd58e47875158f56fbd04ceb4ad502",
+        "data/reacher_revalidation_v1/validation/collection_1/rr_validation_single_0.npz": "c9de04e6bbf4fdfb8b2007ed4984287694056c06dcad8e95fdf0ca16230c2b6b",
+        "data/reacher_revalidation_v1/validation/collection_1/rr_validation_single_1.npz": "85467453b56d66f4118b19cd2091ad5c4df51c36f4f1a355b56f3b046e321564",
+        "data/reacher_revalidation_v1/validation/collection_1/rr_validation_single_2.npz": "10886c7145cb0493c3dc87362880f5e39d5b057522d567a651657b92ba57330c",
+        "data/reacher_revalidation_v1/validation/collection_1/rr_validation_single_3.npz": "3ee02024f4542b75c91cda4bf93dd1b7a5edd91e001d1df7d12293897154aac6",
+        "data/reacher_revalidation_v1/validation/collection_2/manifest_reacher.json": "c19737ed94949c5d640132ebd382913ac38915d38607d60e68b7002c2184462a",
+        "data/reacher_revalidation_v1/validation/collection_2/rr_validation_composition_0.npz": "0f8ce55f0b7c6aa53b842e42d8559a099ee21725956671e0fd23cf0e1442d314",
+        "data/reacher_revalidation_v1/validation/collection_2/rr_validation_composition_1.npz": "55516d94b3573ea5a26f225e6c8e6494dd43306fa8f7b78cf3ac509a6f8daac3",
+        "data/reacher_revalidation_v1/validation/collection_2/rr_validation_composition_2.npz": "e7c8c5e5bf0c91f36cac54115b46bcf9cb52c666d0ddcef088d1bfdc8ca9807a",
+        "data/reacher_revalidation_v1/validation/collection_2/rr_validation_composition_3.npz": "623619a0ada76a2cee6f8170f407d2c3fa7c7b0b43687af7c919010ddc7ea1cf",
+        "data/reacher_revalidation_v1/validation/collection_2/rr_validation_ood_0.npz": "a1e2ecbf30345247b362c41369e5a208fdaa3573a58f21f387805fd67634e9cc",
+        "data/reacher_revalidation_v1/validation/collection_2/rr_validation_ood_1.npz": "403c66f39cb01f16c91c98be4c645dca572b317300dd302a692178dee72978e7",
+        "data/reacher_revalidation_v1/validation/collection_2/rr_validation_ood_2.npz": "d18a2c52e368f29aff472c511b515827e903129e43fc076ce5782cba0641194f",
+        "data/reacher_revalidation_v1/validation/collection_2/rr_validation_ood_3.npz": "b195c6a2612a1d9b4411996974f3d950d70eed5d29f1ae3fce887ab2d24958c6",
+        "data/reacher_revalidation_v1/validation/collection_2/rr_validation_single_0.npz": "5c2675275a0c810ba0dba8d36971e559a1500128fa937d1581ca35efbbf4b94e",
+        "data/reacher_revalidation_v1/validation/collection_2/rr_validation_single_1.npz": "2f5336495f1e27ae41036ada03b17154703c4ada765868721bfcf5c6034f4e28",
+        "data/reacher_revalidation_v1/validation/collection_2/rr_validation_single_2.npz": "c5b7e408a226a81146b49f4aa27fc1be9a1f5895c52a72c5e86bb589c9c5a20a",
+        "data/reacher_revalidation_v1/validation/collection_2/rr_validation_single_3.npz": "0f6d900a0d7f2a69c528ae76eb628da0cd642809c37f405f0754ca7a6349a9a8"
+      }
+    },
+    "code_hashes": {
+      "adaptation.py": "80c98d6f05dd40a19e624f4349513b65d478d4163c4cc9679a8c44b4f200da94",
+      "boundary.py": "1f3b57e37e71bdef9f72e8a52dc78765a2bb26386f511740b7f5c2fa43705b36",
+      "boundary_run.py": "14502c8d608e30024adfeb3ea79c805916143749506f71bf1fc888ed6bf01eae",
+      "budget_diagnostic.py": "e990b52933b8b41c1c813253d298896f831ac9e2ba6eeba9aeb29d2a6cf239d7",
+      "cli.py": "5ec0ec4526e70159369c05c3b0784d730d8699c447f10eb23e54f01b337b2a15",
+      "config.py": "cf5b81fae71a0ee39e13969c595bc05469f161a01fa3c06e089fcec695d4b42a",
+      "conservative.py": "da1d7f9606be51fa2d8825e98a661f428d240144b23d9af2076a845deae22a8b",
+      "context.py": "fbae4133bfb2f3893106332de6d4de68ffe202d095b7bf3de09337dbe66a883e",
+      "context_run.py": "e84e381d0a44e4b06650b3453df03ea0b7716fde02d6c1c82e73befc2db6776a",
+      "data.py": "0811a294bcece3e5f4e28232cdb066ba6251b86e48f65773dca8d7d257d88890",
+      "diversity.py": "b217ca65c4f8c633d4adcaa2eccbf4f7d0bb44f0a3e16f30b3ec9455328fa9b9",
+      "diversity_run.py": "a0ea9eb683d64a82dfbe97c6b56aca1b255f52a7b096f12986431caeff9948b5",
+      "environments.py": "6bbd68a96e3b7d7e622e3e97c4d5b5422f81c9fe1e87bf21d04bcb9440011368",
+      "evaluation.py": "c466221f7a73ee883a93fda4649a3d7fc4e1a8607ce0fca6bd738efa5972f875",
+      "identification.py": "5df8667443eafa286c876db5aa7349dc02a0e255b56a2f8ffb29853bd13a5e21",
+      "identification_run.py": "35a6a349a135ceed7778848a1b3f67af620cfdeb15fcb836dfb2ac402977666d",
+      "models.py": "0cd388f912921b73d80709ee7ed09d3ae776078aa1776ab3cdfc56745b0fbfbd",
+      "plotting.py": "edbde6d8409b218cd48f0abd51ed6529f3931ee2cf4c4f8f30bad35b1c88e980",
+      "reacher_budget.py": "0e1985541e9e630c80e0cdda1182bd62fc66c0a5e927c417551d32bb2ce97e7e",
+      "reacher_pilot.py": "d2549f94586b24077e5291913459fda03b7a619248401ab7a2326ae8a05ec6ca",
+      "reacher_revalidation.py": "3b69c175f00dbf59f03b78a430b4c2bec25a2df74fa96b69747b28cc720b4386",
+      "replication.py": "c4b50ed6f91af3b50938be6cd5aa388b14f122fb1c62f5fcd961f86e575352aa",
+      "revalidation.py": "f73be8ae04853d265309f0f134cce230db0564651fc1f92ab2f02af532dccaf9",
+      "sinusoid.py": "2cfa806fa54e1fe7e3f391afebbc31fab8d03cf83e30dd07f72d41d6f650494a",
+      "stability.py": "46a908c912b180362190f1c1c71ff7e7a884668dbbd1c5c2d82a267d22c3c70f",
+      "training.py": "291e251e9372af785433df422b0dda3e065b7b0d975e4663c7c92dddac2c2c30",
+      "__init__.py": "f648ddd2bb1aded127082e5b3f85c62749b4fe03a8a397363dd996dca531ba87"
+    },
+    "training_hashes": {
+      "seed_0/maml.pt": "8112ee91fa1182dfffd3357bf4c3db79cb0db69b828518003a51dc147a07d3fa",
+      "seed_0/maml_resume_300.pt": "3da236c22f21d36f3fa3f547f726d7f13f726651c661743700fad5d7b4d7c5e4",
+      "seed_0/maml_resume_final.pt": "44344ccec5775d232759f54ae3f50e39d5cc5c52aa7d050ef7f08a1020834bd2",
+      "seed_0/maml_training.jsonl": "d558ddabe43c54a25b6301a7f92ff6d098b373cecfdd57b7fa009ad2d3e9614f",
+      "seed_0/metadata.json": "5ad72243e7ad74d0f6dbcb1f2ee207e30dccd1f413ef514ce394cddfcf851a24",
+      "seed_0/prefix_audit.json": "466b471b9dab5b3745e69eb26ea516076045dd3ffa2e9376b7d2f16615225932",
+      "seed_0/pretrained.pt": "50a911ab0acaa7cead15884ce639fbcfc4fad1a38de006282567c11acac957be",
+      "seed_0/pretrained_resume_300.pt": "c3af30088d59325b29e7c3b4f4f5a5dea38c3795b06fe4ee5aaa02737b130ff1",
+      "seed_0/pretrained_resume_final.pt": "6101f5db3eee94a8d9711f8fc6e7cdbe68740c729844491daab7bf27ec2caff1",
+      "seed_0/pretrained_training.jsonl": "48fe8cdbd66670784da2cac2386c68cb4e7e1ddd3b59874c2862f5d149737fe7",
+      "seed_0/random_init.pt": "7947b0447a5b4f682c203a144009557d11d1bd9cd5a5ad2e4e64dd98d663fb83",
+      "seed_0/snapshots/maml_100.pt": "933a3bd1dffcb1230513117beed4295174b8e16799fadd22b125067c38b9dcb8",
+      "seed_0/snapshots/maml_1000.pt": "ffadc772a1e37115274642bc892b31f6a6e5a3ee1d5ed8d288a39d91b7140c0d",
+      "seed_0/snapshots/maml_1050.pt": "bf390cac0d2061968dbac739053a1f5b2c002416ee954829cc0056cfbc42b7fb",
+      "seed_0/snapshots/maml_1100.pt": "b9fdf65536dec7d2948a6aaedb241a0d17f1fecfbeab15124978f727d4331bd4",
+      "seed_0/snapshots/maml_1150.pt": "8f4630b2fd91ee0edd1af432260206c3df5415aaa6a7c6164fb9944a151aa02e",
+      "seed_0/snapshots/maml_1200.pt": "d83e3af8d39ff317c9d39a5873b6b1c3d280774d5a5e65001cb9b890c2ed0424",
+      "seed_0/snapshots/maml_1250.pt": "4f8a516d3515a185d3af072273c2fe478d9643b2fbdaf35f2289a6f6c1b53da0",
+      "seed_0/snapshots/maml_1300.pt": "3c5e4aa0f13b26d59b4a855989b65d073b1cc370219f8679747c0ccd9be9836c",
+      "seed_0/snapshots/maml_1350.pt": "5e02c51e9be0b84f8ec14624b4d8d721b6660ad631c96f6f9e6eb4759ab08203",
+      "seed_0/snapshots/maml_1400.pt": "c8d54f982f787f9ae139364f4e21493a53c3fa33451c31e37a4d612e05faf6c3",
+      "seed_0/snapshots/maml_1450.pt": "39cfbdffcb6e36dfc7ada15e79bf208e98e8a56509fe6fde1f261e87dc1f5d67",
+      "seed_0/snapshots/maml_150.pt": "4848462331342089389e55f7e924fecac8822a93e6f2186b7e06c28799539996",
+      "seed_0/snapshots/maml_1500.pt": "d0a9e609c600baa780c2a5e190629ce368a6d47bf1e14964e2aa24a014d69de4",
+      "seed_0/snapshots/maml_200.pt": "225603f6d84c2e111f0c3fc7da7667e4566c156d2f659f814a1e8866e04fb5e9",
+      "seed_0/snapshots/maml_250.pt": "35e40e3723bc04ae68f26bedf49ab3ea85866593adfc25f715582230f8f4e776",
+      "seed_0/snapshots/maml_300.pt": "2e556d08d173817f54b3ab7ec1106141739746870868725a81e84c431d25fa9a",
+      "seed_0/snapshots/maml_350.pt": "97de20e65ad9b803d7b5f13b7db3474b0c07fcf5ab5e8e74dd84277e4cb9bf98",
+      "seed_0/snapshots/maml_400.pt": "39e02795a2892835b34c5c1ca4d72c3917c0c34f8e693b956c1540b545683fee",
+      "seed_0/snapshots/maml_450.pt": "65cb4d62862282553c5ae38bdb7529760de6234490003e2eb64a29c95bc4bc02",
+      "seed_0/snapshots/maml_50.pt": "c5fbdd83fefac40fdbacf9302a73984899af46892a3a19bfde346fc5e71d2fc6",
+      "seed_0/snapshots/maml_500.pt": "5497ff0466364f55fe46733505d106d5e13854040a1f1ec5a9d48eb49ad626fe",
+      "seed_0/snapshots/maml_550.pt": "46221614608aff9868fc285f661c73b1568dbd4de9ce1cd4b618e62f05422f6a",
+      "seed_0/snapshots/maml_600.pt": "9fd07308abeef656430fc67b476721efecde90ff1447f7ff36090524576a5738",
+      "seed_0/snapshots/maml_650.pt": "4168ae161a7903acf8d71dece24e25dea8f8debe3286e705ff07f477bed9b1ef",
+      "seed_0/snapshots/maml_700.pt": "41dba05b45fc4aa15f92a42e4fd2c9b3e589c8e4c1579c1e3df2dcfd8a1885b8",
+      "seed_0/snapshots/maml_750.pt": "945b94594959c03ecdbfa2bc65296ab604a54fab32a1c63aee9aaeab4ea73372",
+      "seed_0/snapshots/maml_800.pt": "861da90c55b2acf8f0ca1496e795bda4ca8dbe267de9c897a6b084f6a236b713",
+      "seed_0/snapshots/maml_850.pt": "2cd505056d42019f6010cbf43563b26f4d8cc810ef13fe75992df84789af5ab6",
+      "seed_0/snapshots/maml_900.pt": "364e27afc0024509a27128df273ef84ec65a065fca63a083fdb9aba1ff7f54b5",
+      "seed_0/snapshots/maml_950.pt": "eee4348bd5a93a65be4cd43d021dffa41cb8574854532e1d07b518ee3adf0235",
+      "seed_0/snapshots/pretrained_100.pt": "19ea057a7af1b9815ea2c17a15114c494b3f02386e56c0183db7001508e95bce",
+      "seed_0/snapshots/pretrained_1000.pt": "d0b17f29061d5c6e0fbc78ebf35a996f5f66333eb0e45cbf3f720a214c5bd8fc",
+      "seed_0/snapshots/pretrained_1050.pt": "61eb0123252e335a6f4afbdfea85225ee79eb8cad36dd061b9ba5e8d67f7c323",
+      "seed_0/snapshots/pretrained_1100.pt": "bda67cd6737c855b96dcd67644a31f635cf0b327ca2200edae25f18d50811d48",
+      "seed_0/snapshots/pretrained_1150.pt": "1c70718ebe07c9a282300290e4ad36ba45a6ccc8de98994f30baeb9a682b8a39",
+      "seed_0/snapshots/pretrained_1200.pt": "c1f21e2a370d711d58789c494d7ce3f8d6e31c40eb7253e662159b4e12d9d415",
+      "seed_0/snapshots/pretrained_1250.pt": "2fe29bf88fe615f4d654098fd376258b2542ab345baf1d1d5a7a95de068713df",
+      "seed_0/snapshots/pretrained_1300.pt": "44d562dd980f3eb5f3999d10f8e9d6c19eca2d5ace0ee1cfda01fd7c6367607d",
+      "seed_0/snapshots/pretrained_1350.pt": "c5394abf152e6da5a5c4072b949f9034939b0de3465b795c39d8a409f574c86e",
+      "seed_0/snapshots/pretrained_1400.pt": "2bb55d5a572db7ec68bae8a62d1a477b74a43f34cbf0b3bbdb976ccbc00c5925",
+      "seed_0/snapshots/pretrained_1450.pt": "7a9d67e0ffb5c0077c2816702e6b44a5f11f538082be02e42001bab24120a6d3",
+      "seed_0/snapshots/pretrained_150.pt": "7ad51a3bc5d68fe9dba7838488e762ec2476d5ceb782070ec3d910f5c9a77630",
+      "seed_0/snapshots/pretrained_1500.pt": "2a5adbb66ae52ac4638b99f1b07d859f01565b9710488b260321a0ec366e95d4",
+      "seed_0/snapshots/pretrained_200.pt": "31eacd22114c8a627e5a864bd58ba6c8729bd4de8d69d8e3c9b204f5c9bbe06f",
+      "seed_0/snapshots/pretrained_250.pt": "95ce0b00bae295fbee7137ee606ed2582ed99c040844b25e710e188f7cb11a93",
+      "seed_0/snapshots/pretrained_300.pt": "1869bd5d803b0d5b1d061f745b66adba9309f88b4b7166e375f99e0d6b7c5b8b",
+      "seed_0/snapshots/pretrained_350.pt": "625abd32f531d763edeb64685f2d6f73784b9c16e0a60198ff34d6888ab2d438",
+      "seed_0/snapshots/pretrained_400.pt": "99c726ad8d20e2f6c20ef9af9e714a11f0048654ec6e50bb13d2304941714015",
+      "seed_0/snapshots/pretrained_450.pt": "54731be2cda86eb56fb2b351080ced012122ec53d7236e30336e8d4516d87afc",
+      "seed_0/snapshots/pretrained_50.pt": "57ff0a46e6df8cdd427c209ffe3abf0ecbd9d354fb3ae15d3466b572507deee2",
+      "seed_0/snapshots/pretrained_500.pt": "d875338e2234059132bb93531a7505a6f227e20e0c19afb2db9cc2d58d57fc9b",
+      "seed_0/snapshots/pretrained_550.pt": "de5b78446869b6d6d1707c6f40b3b099707e20c7d6f3d655090fb972af1c7625",
+      "seed_0/snapshots/pretrained_600.pt": "70e551f168c9f909381e206c0dd16121b5f4c421c5d3352f317152561d0a28c6",
+      "seed_0/snapshots/pretrained_650.pt": "5860c43d334154659f2374904152923603766e7d2e8ab2712c01b430a237647a",
+      "seed_0/snapshots/pretrained_700.pt": "f4946533fc9944ffe0d730a92c129ffebfff8437a07690e65e2e31013ef50ff9",
+      "seed_0/snapshots/pretrained_750.pt": "1642685b6b7d1ba5981d7a76970fd07eaf7f6f825f55072182a24a1d4f7eb099",
+      "seed_0/snapshots/pretrained_800.pt": "695eab476f77e8c9d3b2e6d8918425b482f195dd94ce629f5ce656a193434780",
+      "seed_0/snapshots/pretrained_850.pt": "c7fca71e0950210949979aa305fc708e6e3d09832657499ba131421fd1801a69",
+      "seed_0/snapshots/pretrained_900.pt": "39f64a56bb0b10b8c92d7fff64e2a529880ce72bf92f0c31e57a14c748c47d14",
+      "seed_0/snapshots/pretrained_950.pt": "b7f8148530dbcdcfd4ca842a0dab24062fb761c610100d20f325cb7f4b1dd99d",
+      "seed_1/maml.pt": "3f1928cd9a82de178344cb0479184220b327773c9ac9abbcbc70bf1333d190ac",
+      "seed_1/maml_resume_300.pt": "ce4c499accc419ae4623982b298ca9468505749fb1e32ee631629ff3e62f593a",
+      "seed_1/maml_resume_final.pt": "b79314157dbc82d5f658eaf30462f8209ef5c0d164696a0bc4a37be6040e2945",
+      "seed_1/maml_training.jsonl": "594c4546d9ba4a15ff720014a6d46471cd4ea8282ff01306205899e989695976",
+      "seed_1/metadata.json": "1b77632f8450e8131a93316371ac74632debb8806837896a180dac4b5a78aec4",
+      "seed_1/prefix_audit.json": "5cfa61ffd5c8a0ce0141890f51a9ef09c571b035358c3ebcd28d994b3780f053",
+      "seed_1/pretrained.pt": "bc3bdf91641240f67332490734f6ec6ca1ea6f843d949bd42d6f1131eafefd10",
+      "seed_1/pretrained_resume_300.pt": "9afab940fe7d3b336125879c1db295a18ffe88e0293c289d4a7979dc013083ae",
+      "seed_1/pretrained_resume_final.pt": "e83a4f8cc70dd3a7716b36b6f93d533b1063e4d76dad121d38450031a2e1aba1",
+      "seed_1/pretrained_training.jsonl": "bfeddbb465b904d3946c472d6841aafbe3a76ddf330bda44134a0bd70efa4fd3",
+      "seed_1/random_init.pt": "8cb058d27693ee77aa7f40f5b715b8a3ff83107454992bd97b65c3e237b7abbd",
+      "seed_1/snapshots/maml_100.pt": "07912111df9fc19112606ca028311b20197a6e72acd80818c36267c5a93b4324",
+      "seed_1/snapshots/maml_1000.pt": "21bf48a781fe8a9be8523600647316afd5866d2cca8c26f92cca427a01e74ff5",
+      "seed_1/snapshots/maml_1050.pt": "ee620ec47524a8c4d926f4156e2b995a944fc5f0be923582e5ce20d5f4d57926",
+      "seed_1/snapshots/maml_1100.pt": "377d8d52f49dd728666de0bd5ca01adb30e3c593839d4ce5f94b93da166630c8",
+      "seed_1/snapshots/maml_1150.pt": "06a06f2a9e5c0553a491b9162f5d4c70a48150a55fa037a5dd4352c176d8645b",
+      "seed_1/snapshots/maml_1200.pt": "e15631a792f7ff11416f15a06a2462d62833f1c950f8ff21237055a4629ee880",
+      "seed_1/snapshots/maml_1250.pt": "a3402092117dfe782adb29bed7cb4022ed556850d4a5185c0cc56b91fed7cfb3",
+      "seed_1/snapshots/maml_1300.pt": "79b52f10b487307299dac9aae6a974a42dcabfaff4f6d74a0a19ce8d4731beb2",
+      "seed_1/snapshots/maml_1350.pt": "09e6e67e7c321829a73ad57d7d22977bcfab5ea1e081129c1b5de958ebaa2c85",
+      "seed_1/snapshots/maml_1400.pt": "5e2bbea772699fb37926c32a0ac828a56161ed44405a13a3c1c45f6f2bc54161",
+      "seed_1/snapshots/maml_1450.pt": "fe16ce008ddd3627394deebcac1b391ed5e970a6128d46c5ff83364d7fa0adf7",
+      "seed_1/snapshots/maml_150.pt": "447693aa9a55da22d6e3e6fd8d938b9b26a5d0a0b1d220b758853c5f3a03741e",
+      "seed_1/snapshots/maml_1500.pt": "1fcc8f5e12ddbd2dd4dc1b4de91fb8698d24483e523d35c32a1b465b58885c2f",
+      "seed_1/snapshots/maml_200.pt": "5ea1df7a7972f44a8bbd510f58b5b1fc15942903e9d8805626177059ed86922c",
+      "seed_1/snapshots/maml_250.pt": "f4a6da2876f125f6ecd1cdfd3a0573c7bdbedf0d9ee1bf0b92ca0ac7204737fa",
+      "seed_1/snapshots/maml_300.pt": "c4609c83c8cd53407ba2559093868801e3c27701744eb7b229fc0d56ea246edb",
+      "seed_1/snapshots/maml_350.pt": "2cb60f1397092c94904336f51cb7eb8fecc52cbd4db1debdf8a28dc52dea8165",
+      "seed_1/snapshots/maml_400.pt": "2de9aa6add05b173e1f3399376e6cfa791ce90a974fe77286dfb8ab5b078df5f",
+      "seed_1/snapshots/maml_450.pt": "6c41ea6655f670f016f2c86612482b93e42244104d94d0223b655ce9a468feca",
+      "seed_1/snapshots/maml_50.pt": "df832a939b794643edd34a440d2d546b7b7a1ee9ad23e9f6aad6357978a6ee55",
+      "seed_1/snapshots/maml_500.pt": "ca6cb548be33f148328e72874052a18f994f0f7d79acf6328cf2ebbd519e49f1",
+      "seed_1/snapshots/maml_550.pt": "3769696f1ab3d326417634a3c7daafe2e31d380313317f4642db95faad14e4fb",
+      "seed_1/snapshots/maml_600.pt": "2af86f0cd6a0246f741072683d0da304e5394ed8abc9a30ddeb054d7e9d926ab",
+      "seed_1/snapshots/maml_650.pt": "7945327c5662089e8a220a6f35fea9c930510bd910d84e08f940ea7197ace0c5",
+      "seed_1/snapshots/maml_700.pt": "e643a956b12a90031e19d9e3b33ef1db0778483c573ead5169c68fec524ffee7",
+      "seed_1/snapshots/maml_750.pt": "da240364c2ef9abe15542c0423b2d30518ea74cc5474dec9d6c917ac6f450284",
+      "seed_1/snapshots/maml_800.pt": "bcc25ce56e604830c19edc3b2ea0717f5a23b4afd6160cf8ead18df55ecf3159",
+      "seed_1/snapshots/maml_850.pt": "86a12cfbc40363b3d9a906dc25b9cf4523b305c2f9903ec86a6039389105f105",
+      "seed_1/snapshots/maml_900.pt": "4455027c8ee3d233cf538a2e9625e90e482e9f303ed88920aa94ebbfb823f2cb",
+      "seed_1/snapshots/maml_950.pt": "c349ba6faa9703a46ae6c262e23256f1d42cbfe96dff28a9fe47ffe2427fdf29",
+      "seed_1/snapshots/pretrained_100.pt": "84b3fb98e83247beb70325e692a313585d9709d36fc8afabaa2a1aa7c4e5b1d3",
+      "seed_1/snapshots/pretrained_1000.pt": "d56f26fb5a93fb53cda50b075fc44f2b83c5f783f142902d0aad65967c0887b6",
+      "seed_1/snapshots/pretrained_1050.pt": "f470a9ffea673b523966f81a8b21101b33677bde63a1e1e3b17d7aa3674858a0",
+      "seed_1/snapshots/pretrained_1100.pt": "1e0406a9a1ab0e81ff7ea161e99698b18749d87f41808d8cb4313daa6924e902",
+      "seed_1/snapshots/pretrained_1150.pt": "73bfbd3b8176bdc26d21c73fe352b59028ca56e76b2de6167b7da57608746855",
+      "seed_1/snapshots/pretrained_1200.pt": "f7d56a4ee68b8d6ea6cc9f82813825aa91c5dda2724eb52b03401c5667ff846a",
+      "seed_1/snapshots/pretrained_1250.pt": "4dd1053127994c61b2e956f8a0dee6eb0bcda0cdb484cdb5dee465e8b4566e33",
+      "seed_1/snapshots/pretrained_1300.pt": "4eed3955619968db1560cb8ad1272a6803c96b3f081fb1abc0d85ea3823e3643",
+      "seed_1/snapshots/pretrained_1350.pt": "315e1d617b3b3c7497f4ba58c26146ed2c75b58e4ed2759d71ce697607e3049a",
+      "seed_1/snapshots/pretrained_1400.pt": "0e9f8d7774a319d283f62d70dbf5ad1df1b1f4249e2042c36d4abb54243c5bee",
+      "seed_1/snapshots/pretrained_1450.pt": "d01c1a0c5476700a84786fc164c4b2e8d7d85b5d3a50aa98b23c148a7ae07fd2",
+      "seed_1/snapshots/pretrained_150.pt": "23d3bbd855abd70bd5ebb1415a508d934ddd39b1139b5bc05f2904f698d43a85",
+      "seed_1/snapshots/pretrained_1500.pt": "90fc4194e09bca25a65985ae5d2c950766c9bb14cd1d6c54c4aa0fc62084a14e",
+      "seed_1/snapshots/pretrained_200.pt": "ac8dc1cd447d52b9500682f5892ed604dad6fd64bb04caae3c2af6767869a734",
+      "seed_1/snapshots/pretrained_250.pt": "f9bc268fca28cc2e7f6312f4023bfac3847cd6319fea6f49c68270af2d2c8ff8",
+      "seed_1/snapshots/pretrained_300.pt": "4bd38fc307e4b9bfc637992137f78856d803db71fdf2aab50681c36c0fe987ef",
+      "seed_1/snapshots/pretrained_350.pt": "62aac74ea9df88ca4e349509f96a7dab088c81f7c7bfda54b3775f380e771d11",
+      "seed_1/snapshots/pretrained_400.pt": "bf93d7a4e1a84b111d75ba3342a95a0d6c284132cb6adbe61644c28a3c912094",
+      "seed_1/snapshots/pretrained_450.pt": "c2466bb1d4d3f706db57db69b5f529529accc285f40d3298d0a6b0811d59543e",
+      "seed_1/snapshots/pretrained_50.pt": "bfab0602a5ab68652018ed9f712e95fdb04cb5cc4fc50997bb5685ed87044566",
+      "seed_1/snapshots/pretrained_500.pt": "47a5b03238004452f50d7965df8421372456055d8481087d23d8435f0af1765c",
+      "seed_1/snapshots/pretrained_550.pt": "5e23b8f923ebd7bd7f8cdcdd48df3b8b34720a1859189863e83670aedfebfe98",
+      "seed_1/snapshots/pretrained_600.pt": "42c7da2e8960223578c7444e4fa376026719501d42b9195f416033b7c7ff65ad",
+      "seed_1/snapshots/pretrained_650.pt": "a87c95e2c708f4c7116016432a0b5a2410f3d89069293fb8e1f6eb5dfa6aeda1",
+      "seed_1/snapshots/pretrained_700.pt": "fe0c2ba899b4f7cc4b17b28213dbd483f99b8d64c9e52b795da149087d9be4e3",
+      "seed_1/snapshots/pretrained_750.pt": "91fc378a00d4e73e9acea92fe98ade8f2e66330f98e4e447d2279a7b003d779f",
+      "seed_1/snapshots/pretrained_800.pt": "6ad77a90e1f649a576175efe1dc217d01d305b8e0da120121e5d6ae3edbc8242",
+      "seed_1/snapshots/pretrained_850.pt": "5ba289d2f9cd7ba86b1582a8fb1caefe76bd9fd531dacb6907ee1743b70c3abe",
+      "seed_1/snapshots/pretrained_900.pt": "d5b53c9538d27e32d0f05724928b75e61fe4f8844b53aa0c8a350709744f628b",
+      "seed_1/snapshots/pretrained_950.pt": "68acb8cdbbfd72e912af1f15c6b8f19902a0feecc497b36993d928c413d27b60",
+      "seed_2/maml.pt": "d7a1cad5dfdeed590d80f97362a9e66b0cd5ba8c60bdd00d74595ed6e1121394",
+      "seed_2/maml_resume_300.pt": "1a3f89dacd5ad422e278b6fd23ecee709686a760ec97228a662756d89eea26ae",
+      "seed_2/maml_resume_final.pt": "e5db01229bfbe8d96a5d5209f22ad8e64fcce0b5c4e4bed68adb3520ec0224cb",
+      "seed_2/maml_training.jsonl": "61a2ece54a9496a71fd1f824c249da36da2ff122f5b49ff013331d57a6c5ddbc",
+      "seed_2/metadata.json": "d882afe074570432e2e2c6595c3e35cd48bd3935399167487df9f06f40c97563",
+      "seed_2/prefix_audit.json": "494c6fa7baef147091d90cf141282d831d4c694519888119b9111012273ce059",
+      "seed_2/pretrained.pt": "0a5bdc6befb08a0ce51627d41f9c85b2cae6ce113dcbc76281f030aeef2b151a",
+      "seed_2/pretrained_resume_300.pt": "42f7635f0c0213c2eddf9ef80aa8838bdb65896cade7628f599e815a5c92c124",
+      "seed_2/pretrained_resume_final.pt": "de023a598f067dfb0e953c66bfe7de02a449a9cf50f601364adec4851eed66ab",
+      "seed_2/pretrained_training.jsonl": "adae1c0c77744044a5675a075bffc49cb133ee57f4d6f41d6c78c5988ceff0b7",
+      "seed_2/random_init.pt": "6220167129cbb607540f6a6a6fe5bb5adc7d413ea335c2c5f96b96835d934ac6",
+      "seed_2/snapshots/maml_100.pt": "02da5641c76b71383edaf724feb554f2061184acd60435dceac1802ac5231661",
+      "seed_2/snapshots/maml_1000.pt": "4ddef7edc17e65509434798b7d4eb4a4892eab3fc483b084aa3c2acd5d755e0c",
+      "seed_2/snapshots/maml_1050.pt": "d35e95602563ea21b66e55f155946d024cfb05454526605133aa79c27da5bd33",
+      "seed_2/snapshots/maml_1100.pt": "2a5d40dafde5dcafd9f886b59d0e6ddc04abfa14d33885696072368ca5274b9d",
+      "seed_2/snapshots/maml_1150.pt": "b4a7e45b6617bffc63d2f1472111be13492e2f9aa6c4ece41dd94135f39bc2e3",
+      "seed_2/snapshots/maml_1200.pt": "bd6e09b42234f8b4a8fd9c3a8ad441fe00cf7ae61a73bb60c45e6d7da505f189",
+      "seed_2/snapshots/maml_1250.pt": "a6f3ffca75620863f1baf8ca1f930ebd1aca75c81de00eafa9ccd6e2203b8d20",
+      "seed_2/snapshots/maml_1300.pt": "9a666653e46cee0bbe85ddd59ea9a4d7203ffb6ec6d40622b46c2e4e86a0ff81",
+      "seed_2/snapshots/maml_1350.pt": "cb496b2ad42fef89bafae087ce3a6fd551b2eefb0bf8a187db01a4273446ad7a",
+      "seed_2/snapshots/maml_1400.pt": "4b211ca294e5fb32f2d700a402cd126623ee79a463de6f692e70cb6f073b6c18",
+      "seed_2/snapshots/maml_1450.pt": "d0d1fe510204f6f5d18465455db0ece203b39e53a46c75be4de49966cc2168fc",
+      "seed_2/snapshots/maml_150.pt": "a23f166752b9bae927bf63d4450c9782f1d5409efe4b68d7cd9f289e530375ec",
+      "seed_2/snapshots/maml_1500.pt": "af7da858fc7c03162b3c4047b9428d7cddb89fc5c9bce1a5f46cbc1400413f5f",
+      "seed_2/snapshots/maml_200.pt": "3201098e498b5b1e5218f03673ff165206abcd8115869af0363e1e8f8f484cb9",
+      "seed_2/snapshots/maml_250.pt": "c85bd2f7c75db0cf0acf716ad9f7263a38820cae42ea9bb852c645d9863ae98f",
+      "seed_2/snapshots/maml_300.pt": "6bc4339eee5b2d82a59944d3f0e32da0e047faf02c54352fd82411f79f8a4966",
+      "seed_2/snapshots/maml_350.pt": "dc1232ccfaaaa3649b1eff6cfa867d53069728ba410fc3b64656c0b56e77b01c",
+      "seed_2/snapshots/maml_400.pt": "bcd280fb6c1cb39496a81fc92d4dfebf0b96746386570740ab7e4895c70d6cd0",
+      "seed_2/snapshots/maml_450.pt": "c2c374d90e37ddc2c5697a35f7601e5513eac81b21035299ae54b40eec58443b",
+      "seed_2/snapshots/maml_50.pt": "b85efcba2c3bb817c664a7492f0a27e91197da1c5a358e7e728568f1cd96c59e",
+      "seed_2/snapshots/maml_500.pt": "2f4f340c826638c98f97a207fe09f10eac41895e2527b8e89dd13b3e68ddda94",
+      "seed_2/snapshots/maml_550.pt": "08daea1c8b1366c552e79019be70651db1de795bb24272a3a84067c246e95c07",
+      "seed_2/snapshots/maml_600.pt": "1f8219ae573feb4ca00f947f173f1073e7a59a14b9b4e5a41dfcbcee122fe1ba",
+      "seed_2/snapshots/maml_650.pt": "24a98d290cddf1d1712727f0741a414b99488033fc945473c426a4f90a52db1f",
+      "seed_2/snapshots/maml_700.pt": "e59b01171b3ab325c41b04b45b46b86d5cf2712a12a256a1ff7252a24e4772df",
+      "seed_2/snapshots/maml_750.pt": "e88aa7a87360f4bc3e3f77c7aafad401719cad7d1b1c010f2ad4d62d320937cf",
+      "seed_2/snapshots/maml_800.pt": "27aeeb6159230c579f045bab7708d97cff2bfce94691276328552fe4e0c97a44",
+      "seed_2/snapshots/maml_850.pt": "df3c4260c9054b5394ab5e8c497d027b14fb3635f8cd65657aee9b264a72c4ab",
+      "seed_2/snapshots/maml_900.pt": "60ac66ee99cbd8cdf867e5462e3d1ef17cf5e9a34191ece93bd6619d005d8c8a",
+      "seed_2/snapshots/maml_950.pt": "8ecb42f3ef3d453e57248b3acbb7e60800789338de88a08284d9981614144ff9",
+      "seed_2/snapshots/pretrained_100.pt": "e03fdddb40c634d3ccd29addada559033a0b671d93973af691dd7e90c52c2e0e",
+      "seed_2/snapshots/pretrained_1000.pt": "aaf3c67339823f080d635b0d6b5356341a20d50026b59a97d7c62aef59b44a40",
+      "seed_2/snapshots/pretrained_1050.pt": "156725c5d3a6190ba79a009d04b9b0affdeb6ae1e21f5e678ead8a9d3562094c",
+      "seed_2/snapshots/pretrained_1100.pt": "dbb4391740ba8735bf9458046db26f5ad34b835d0f5a2046204515098c4c4d72",
+      "seed_2/snapshots/pretrained_1150.pt": "9fe6302d8ed1d3f1d091e3a6afcb812f5edf94533272489394d29f2e8a4f40fe",
+      "seed_2/snapshots/pretrained_1200.pt": "46e008fc2e68c2a90e1bd80ab7426a3f414d057e46ece920072823e06ef24f7a",
+      "seed_2/snapshots/pretrained_1250.pt": "15382a09aa8291e7d1aace0eef05d9dabff0822a7d9456097d0d0f12ee47739f",
+      "seed_2/snapshots/pretrained_1300.pt": "e06369355aa3cde08288e1f5e8d5de453c54eb1ac6b4ffebc3439dde028b932d",
+      "seed_2/snapshots/pretrained_1350.pt": "7a659736e70790ef8e5fd2ce56082be03b487119dfa739667e6debadce514deb",
+      "seed_2/snapshots/pretrained_1400.pt": "7bffb830541f2655682401bb71880cca9f235c555cf9591908f365b557be6b3c",
+      "seed_2/snapshots/pretrained_1450.pt": "3f96624862cd9e559216f2a4c47c26b0c071a89c32b0fc49d412b8a2be07fa0d",
+      "seed_2/snapshots/pretrained_150.pt": "e6a7fe30ef6234ecfc6d5178b2bdb2866a82c18a17be07084783db913f206689",
+      "seed_2/snapshots/pretrained_1500.pt": "2590707e07e291f2953e7ccd1be7c3aed560240af10e7130b68ab22bc0940db1",
+      "seed_2/snapshots/pretrained_200.pt": "e02fd090c4c134ce00f97ee03a94ff44074b3a7a7e1599d6e317e2943e2531df",
+      "seed_2/snapshots/pretrained_250.pt": "85ef3d61ccc910c02a49e89a6f8a82cc35c4deed4717ba5baa70dac6f58f2e08",
+      "seed_2/snapshots/pretrained_300.pt": "af5946b6e03d66f97d16c96d22ded379b6330bc6ea6c853251481aed7d3302bf",
+      "seed_2/snapshots/pretrained_350.pt": "ae96fbb8b98e895298cef21d289cf72f68e8e4b883e9613ddcf66c2a34c8c657",
+      "seed_2/snapshots/pretrained_400.pt": "dd2968f798ed62231de2235425a27f8978904be9bf41fe639fef4e6ca8e21be8",
+      "seed_2/snapshots/pretrained_450.pt": "12a283c2cf1f54c6a76fd8294eef2358c53a65c716aca604cb0e832d525190c1",
+      "seed_2/snapshots/pretrained_50.pt": "9f454ecabb65e93bd54c6ad0ea59ec6dc5e5e53394b9277e5cdf0602011bb66f",
+      "seed_2/snapshots/pretrained_500.pt": "60a9ff78f8033b44db71f7972e7bfcad3ddeb8c557dd05795625ad57be0feaec",
+      "seed_2/snapshots/pretrained_550.pt": "36a2d149443dd625ca78bc2a3414b1a34e6af999f4e51735ebcb20f696f0cd74",
+      "seed_2/snapshots/pretrained_600.pt": "0e4f56d7493e907c5169192d487cc55f5b2c95dc2ef9078adc5a3c61a586b94a",
+      "seed_2/snapshots/pretrained_650.pt": "89f112576152465ab3babb56a8281f3a823437dc8c203d88496a7a211376ef98",
+      "seed_2/snapshots/pretrained_700.pt": "810e8cb3b06f18caa4af60c5883099910e984bae68aeabef74119f8e8b83f79b",
+      "seed_2/snapshots/pretrained_750.pt": "6d37b3b4246d812bd0dbd680280a9099cf97232b992751f8fb0371d0071be2e0",
+      "seed_2/snapshots/pretrained_800.pt": "c1d4cd30b8c0e3b8106b2ed426201104d8c5e4681cb3f92bb75e92912672d8e7",
+      "seed_2/snapshots/pretrained_850.pt": "61d7ee7b8f6282ec8fc2721627b3da87de19467e74997cd66cdbec922d398368",
+      "seed_2/snapshots/pretrained_900.pt": "9ec4af27bcc9a884099045caa3446588a343ac3eea54ad16e65df63eaac5bebe",
+      "seed_2/snapshots/pretrained_950.pt": "3f6ca302da59bc1033283c617a0f42161ebc0234114593e4f7b0bf5bf65b3703"
+    },
+    "archive_hashes": {
+      "candidate_scores.csv": "5e2ba1b127dc498b53533346ea961e8d2e9d7747c9246840c18d288f7d8a4c4d",
+      "metrics.csv.gz": "28e441f125ab941c2dba17212acb6d8dff03bd23d013d4f19504fd9fa9d5ca1c",
+      "provenance.json": "6679dfc7d019b3cff567f5673aca541e656a044a34fb4fcbe3eec14f42e3976a",
+      "seed_0_maml_training.jsonl": "d558ddabe43c54a25b6301a7f92ff6d098b373cecfdd57b7fa009ad2d3e9614f",
+      "seed_0_pretrained_training.jsonl": "48fe8cdbd66670784da2cac2386c68cb4e7e1ddd3b59874c2862f5d149737fe7",
+      "seed_1_maml_training.jsonl": "594c4546d9ba4a15ff720014a6d46471cd4ea8282ff01306205899e989695976",
+      "seed_1_pretrained_training.jsonl": "bfeddbb465b904d3946c472d6841aafbe3a76ddf330bda44134a0bd70efa4fd3",
+      "seed_2_maml_training.jsonl": "61a2ece54a9496a71fd1f824c249da36da2ff122f5b49ff013331d57a6c5ddbc",
+      "seed_2_pretrained_training.jsonl": "adae1c0c77744044a5675a075bffc49cb133ee57f4d6f41d6c78c5988ceff0b7",
+      "seed_collection_summary.csv": "be087998b4691b50362c00020eb805db62b0dc3b60a3f48250865d060b32ecb4",
+      "seed_summary.csv": "ac636721dbf12bcc4f347118cdbf0e32a4c5907bafb1fd16529c7b0d9ded7998",
+      "summary.csv": "e86d2ed446e82a9991354a20b099340b73e7d16f2d72fab9c9aeccb3b20a8338",
+      "support_samples.csv": "5817f9fe5a9135fef8528276ca36aa53bbefc115cc0efc5ebb1b946d8be6d919",
+      "training_metadata.json": "41281bfe2b1ee440d9ba8ef93c9265f934b8ff1cf808a1b1f2a1ba62fdeb75aa"
+    },
+    "source_commit": "3e0cb3315d06c4a579504583fbee5ed81140017e"
+  },
+  "manifests": [
+    {
+      "domain": "reacher",
+      "task": "easy",
+      "schema_version": 1,
+      "collection_seed": 810100101,
+      "state_names": [
+        "shoulder_cos",
+        "shoulder_sin",
+        "wrist_cos",
+        "wrist_sin",
+        "shoulder_velocity",
+        "wrist_velocity"
+      ],
+      "support_episodes": 4,
+      "reset": "official",
+      "target_geometry": "Official randomized goal, excluded from joint dynamics state",
+      "historical_data": {
+        "data/cartpole_conservative_smoke_v1/validation/collection_0/manifest.json": "0b5184e0af9832b6e9ea27e8ba49dbf6250de13eb0511506fb1a187d1f4cb7ba",
+        "data/cartpole_conservative_smoke_v1/validation/collection_1/manifest.json": "896969098185494fef0bf1c428c7ec3439b7a9b57ee16c5f1de7b2b9e2ea68b8",
+        "data/cartpole_conservative_v1/test/collection_0/manifest.json": "daa831c0bee7e2d1d712d7e88b9e90df5018b32e4025e8a9bd1b0488463cab13",
+        "data/cartpole_conservative_v1/test/collection_1/manifest.json": "c28f2f1b6c4f3baf994d9d9ce4b11cafa22a2fd0768899bacda51503127cc0bb",
+        "data/cartpole_conservative_v1/test/collection_2/manifest.json": "e744cf04f993e619c981e24378518780832ac08bf6daf06ae61d116a03a8fba5",
+        "data/cartpole_conservative_v1/validation/collection_0/manifest.json": "8080a193291b677c099d31213366e6baecdfb1dc9486eabe9d3710ae2fb7b610",
+        "data/cartpole_conservative_v1/validation/collection_1/manifest.json": "77129fab4b04e29a7cdc19a7e0a15a4df5054ddf19a4774c31fea566b92f4a25",
+        "data/cartpole_conservative_v1/validation/collection_2/manifest.json": "7ff4072754b3b7b4f45673d6ab58535745f0507d50126ab62d57ec11a3b93d8c",
+        "data/cartpole_context_smoke_v1/validation/manifest.json": "b1d4dee0e23c21e765be73107887a900bb94cee2faa71f3c22a1a4c55efb5941",
+        "data/cartpole_context_v1/test/manifest.json": "afda1a74e4bc91be6a12fa42c5b343d73ec68064b47bb132ef883d97310c6099",
+        "data/cartpole_context_v1/validation/manifest.json": "1cbe8da7f77bad0998bc99c4d6387e1fb89680f852a168707893ca284931fdef",
+        "data/cartpole_coverage_v2/manifest.json": "560d88709b8795b75b0b0893303aca0e65c494d165a98b0fdf5c1047fad6f4c4",
+        "data/cartpole_diversity_smoke_v1/source/tasks25/manifest.json": "dffedbe9874630acbda04cb3ed989a75803c46f789a920610df3ddbaf80db7cf",
+        "data/cartpole_diversity_smoke_v1/source/tasks9/manifest.json": "43fb3d3e2abfa597e8b2260095470d01a6b0114b1837df0c98351c4437ae358e",
+        "data/cartpole_diversity_smoke_v1/validation/manifest.json": "c3a79f4b4517e78adb3e188c0956dc7ac539009454e7132d834a61ea2bda5527",
+        "data/cartpole_diversity_v1/source/tasks25/manifest.json": "5667adaff6f3f5d9eeec56ab1d5520b552ce405e4988f51c66f68558bfd3b58e",
+        "data/cartpole_diversity_v1/source/tasks9/manifest.json": "ee59932320d3378f02d2f8cda8ed9e606e675e51ffe0b38f9991102d11d18a73",
+        "data/cartpole_diversity_v1/test/manifest.json": "5d6ef379be31cc009e03b60128db34abc78eb48d6285f6776d89601719fb7031",
+        "data/cartpole_diversity_v1/validation/manifest.json": "68e717cf2fd087664e1b06780cd7e9c42d87dec97bbdca72c012a0e656d649ca",
+        "data/cartpole_identification_smoke_v1/manifest.json": "0f12fab7102932c0fc12f13c0fba58e029743667d7eac438c76795e7fd31e6f3",
+        "data/cartpole_identification_v1/manifest.json": "634df4c4f47269de704c4c31c9ea6fb776257eb08eb63d07e97916cd2bffc64c",
+        "data/cartpole_official_3seeds/manifest.json": "5528643c40269c0f73a03be566d7881ed6e7e369380b20ec98628a1de22312a8",
+        "data/cartpole_pilot_v1/manifest.json": "b3204d9a2012f91f2e68c9b4722fca88470561f66bbdc4f0ca05cbb9bdb4887c",
+        "data/cartpole_replication_smoke_v1/collection_0/manifest.json": "4cfa006e76fded38d07dc1662a0c51bca70bfc49bce397455ccf55513eed53d4",
+        "data/cartpole_replication_smoke_v2/collection_0/manifest.json": "d9b1518e057ec9252c8432fb9efe4dbef8aad562e75dfaa87e3bba4d2d49845e",
+        "data/cartpole_replication_smoke_v2/collection_1/manifest.json": "e191d8d999c319f7bf7a79bf4bc4be9d07abe3335d6f009c4d9ac7bbc25d37b9",
+        "data/cartpole_replication_v1/collection_0/manifest.json": "e87c0135deb7a78a4f50059a8072e03dc33b7ff07b6fb5c64e119fc6ce138811",
+        "data/cartpole_replication_v1/collection_1/manifest.json": "d7f9190b03c5086e4938addb0c20c637db4d05d22729c49cc7eca08bd91eec45",
+        "data/cartpole_replication_v1/collection_2/manifest.json": "d6bf64f440858bceb60a1f88a8484ad35b24c73637367789d27c030591de4552",
+        "data/cartpole_revalidation_smoke_v1/validation/manifest.json": "b78b900ebcc80ceee531363964da0bea15ab4fa3426c252711f6dfe458b17bc1",
+        "data/cartpole_revalidation_smoke_v2/validation/manifest.json": "ae3119928cb1db70781834fca8f0acdd429d65b747dc5520174c34eb6cdfe7c5",
+        "data/cartpole_revalidation_v1/test/manifest.json": "12a41ad7f228de19b4d2bfbb29ae121685a08addefc0a222a88929b2603b98e8",
+        "data/cartpole_revalidation_v1/validation/manifest.json": "9d8fa822a08d03cfd20ee9f3776428bae671cf7947f789f0e61ab4ca0bf110e4",
+        "data/reacher_pilot_smoke_v1/source/manifest_reacher.json": "938697627ea482420b88f94a6ef037f16b7cc5d787f9565f79d668eacad5caa1",
+        "data/reacher_pilot_smoke_v1/validation_0/manifest_reacher.json": "bfe7ab9ba00cbcabce22c9eb240372d67a2120164afbdb42e590b51ca6dfcc5b",
+        "data/reacher_pilot_v1/source/manifest_reacher.json": "1f1f13c96f85d079236a4f387a85dbcac3aaa7c3034f25162ffb69f1a3df9f7d",
+        "data/reacher_pilot_v1/validation_0/manifest_reacher.json": "061b78486667d72bec106fc8f531dc03db8be43b895ce4828a15c66ffffa11c7",
+        "data/reacher_pilot_v1/validation_1/manifest_reacher.json": "a5de55f005d292646a327ffa1ec3e2a3dabb8560b9f35adc745a8e8f218a7637",
+        "data/reacher_pilot_v1/validation_2/manifest_reacher.json": "b7bd0ad6503e2a69e73d20d7ecde9e27616c60c380dd338c4037fcc89feb9bd2",
+        "data/reacher_revalidation_v1/smoke/collection_0/manifest_reacher.json": "62f312bfb5abfd42d22ed219efdeaf7df7326f52dee9b1495a22ffa9aff4518f",
+        "data/reacher_revalidation_v1/test/collection_0/manifest_reacher.json": "0e4e88a036b8ec5c3346ea94d4fabe65db56609b927d1f2dd478f3858b40f2f2",
+        "data/reacher_revalidation_v1/test/collection_1/manifest_reacher.json": "2c40ea72d7b6e9d28a4055367e599e91d8db9a7245ab589dc8c9715fe8daf6d1",
+        "data/reacher_revalidation_v1/test/collection_2/manifest_reacher.json": "bfc09cab7bce6cf636c3cd9f167c4d3e2396a0687efccdfd0f21eef97b84a7c7",
+        "data/reacher_revalidation_v1/validation/collection_0/manifest_reacher.json": "c136dfda0984395e660781bc005c4a9dfd004b04e2ab037421382a3b317a1d92",
+        "data/reacher_revalidation_v1/validation/collection_1/manifest_reacher.json": "4d41615249f0f7ffff735b8f345101296438cb49ac402eb25ceb4071c98ae686",
+        "data/reacher_revalidation_v1/validation/collection_2/manifest_reacher.json": "c19737ed94949c5d640132ebd382913ac38915d38607d60e68b7002c2184462a"
+      },
+      "files": [
+        {
+          "id": "rb_test_single_0",
+          "group": "single",
+          "shoulder_scale": 0.66,
+          "wrist_scale": 1.0,
+          "sha256": "03d2ccb0d13f892176af905305ec55fc880928c9190344d2f13136b4f944e4bb",
+          "path": "rb_test_single_0.npz",
+          "episode_seeds": [
+            810100101,
+            810100102,
+            810100103,
+            810100104,
+            810100105,
+            810100106,
+            810100107,
+            810100108,
+            810100109,
+            810100110,
+            810100111,
+            810100112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -1.0,
+            -0.9999874830245972,
+            -0.9760549664497375,
+            -1.0,
+            -3.3550381660461426,
+            -4.761912822723389
+          ],
+          "state_max": [
+            0.9999995827674866,
+            0.9999999403953552,
+            0.9999948143959045,
+            0.9999877214431763,
+            2.9213812351226807,
+            5.470750331878662
+          ]
+        },
+        {
+          "id": "rb_test_single_1",
+          "group": "single",
+          "shoulder_scale": 0.86,
+          "wrist_scale": 1.0,
+          "sha256": "50373b2d58ca7eebf6966da0af19dc8b019fc177b6361f2dfb914aa42ad4e621",
+          "path": "rb_test_single_1.npz",
+          "episode_seeds": [
+            810110101,
+            810110102,
+            810110103,
+            810110104,
+            810110105,
+            810110106,
+            810110107,
+            810110108,
+            810110109,
+            810110110,
+            810110111,
+            810110112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -1.0,
+            -0.9999999403953552,
+            -0.9749295115470886,
+            -0.9999962449073792,
+            -3.711521863937378,
+            -5.245375633239746
+          ],
+          "state_max": [
+            1.0,
+            1.0,
+            1.0,
+            0.9999998807907104,
+            3.8586723804473877,
+            5.31341028213501
+          ]
+        },
+        {
+          "id": "rb_test_single_2",
+          "group": "single",
+          "shoulder_scale": 1.06,
+          "wrist_scale": 1.0,
+          "sha256": "af288d034ff7e89fbaa3df37c0ce174480da4b5798f921a189b03989fe746e55",
+          "path": "rb_test_single_2.npz",
+          "episode_seeds": [
+            810120101,
+            810120102,
+            810120103,
+            810120104,
+            810120105,
+            810120106,
+            810120107,
+            810120108,
+            810120109,
+            810120110,
+            810120111,
+            810120112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999647736549377,
+            -0.9999996423721313,
+            -0.9757938981056213,
+            -0.9999974966049194,
+            -3.8886592388153076,
+            -5.060041427612305
+          ],
+          "state_max": [
+            0.9999967217445374,
+            0.9999980330467224,
+            0.9999991059303284,
+            0.9999974966049194,
+            4.98123025894165,
+            5.361518859863281
+          ]
+        },
+        {
+          "id": "rb_test_single_3",
+          "group": "single",
+          "shoulder_scale": 1.26,
+          "wrist_scale": 1.0,
+          "sha256": "5b910b0f44e79909ed58f9c7666af8abdbe2acab8af022b361ff32d1ce4245c6",
+          "path": "rb_test_single_3.npz",
+          "episode_seeds": [
+            810130101,
+            810130102,
+            810130103,
+            810130104,
+            810130105,
+            810130106,
+            810130107,
+            810130108,
+            810130109,
+            810130110,
+            810130111,
+            810130112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999993443489075,
+            -0.9999958872795105,
+            -0.9758864045143127,
+            -0.9999982118606567,
+            -6.023721218109131,
+            -5.6100640296936035
+          ],
+          "state_max": [
+            0.9999525547027588,
+            0.9999407529830933,
+            0.9999993443489075,
+            1.0,
+            5.8558478355407715,
+            5.654577255249023
+          ]
+        },
+        {
+          "id": "rb_test_single_4",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 0.74,
+          "sha256": "18f46b88e95aab2079601f0a15b2f1798aa9566896931cd5f20f60c9d3ba0283",
+          "path": "rb_test_single_4.npz",
+          "episode_seeds": [
+            810140101,
+            810140102,
+            810140103,
+            810140104,
+            810140105,
+            810140106,
+            810140107,
+            810140108,
+            810140109,
+            810140110,
+            810140111,
+            810140112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999997019767761,
+            -0.9998763799667358,
+            -0.9661862850189209,
+            -0.9999982714653015,
+            -4.267028331756592,
+            -3.9875175952911377
+          ],
+          "state_max": [
+            1.0,
+            0.9999951720237732,
+            0.9999887347221375,
+            0.9999995231628418,
+            3.9620847702026367,
+            4.446263790130615
+          ]
+        },
+        {
+          "id": "rb_test_single_5",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 0.94,
+          "sha256": "809b99a3f0015c1692b063f2994494935e9dbaeae9a8d48ebccfbbea7e9b2dc9",
+          "path": "rb_test_single_5.npz",
+          "episode_seeds": [
+            810150101,
+            810150102,
+            810150103,
+            810150104,
+            810150105,
+            810150106,
+            810150107,
+            810150108,
+            810150109,
+            810150110,
+            810150111,
+            810150112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999991655349731,
+            -0.9999985098838806,
+            -0.973532497882843,
+            -0.9999961256980896,
+            -3.7896785736083984,
+            -4.637579441070557
+          ],
+          "state_max": [
+            0.9999921321868896,
+            0.9999724626541138,
+            0.9999994039535522,
+            1.0,
+            4.9092254638671875,
+            5.3762288093566895
+          ]
+        },
+        {
+          "id": "rb_test_single_6",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.14,
+          "sha256": "6f8ebb5d69eb7919ed417540dbe469dafc59587d2d3c6f32de4612f41116d85c",
+          "path": "rb_test_single_6.npz",
+          "episode_seeds": [
+            810160101,
+            810160102,
+            810160103,
+            810160104,
+            810160105,
+            810160106,
+            810160107,
+            810160108,
+            810160109,
+            810160110,
+            810160111,
+            810160112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999935030937195,
+            -0.9999982714653015,
+            -0.9802033305168152,
+            -0.9999613761901855,
+            -4.440876007080078,
+            -5.961645126342773
+          ],
+          "state_max": [
+            0.999984622001648,
+            0.9999940991401672,
+            0.9999998807907104,
+            0.999998152256012,
+            4.812894821166992,
+            5.562069892883301
+          ]
+        },
+        {
+          "id": "rb_test_single_7",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.34,
+          "sha256": "072fa25f1448f0ca85444a022eb24a0de9cc9e0130e7978bf6e9f709fc4fe0a6",
+          "path": "rb_test_single_7.npz",
+          "episode_seeds": [
+            810170101,
+            810170102,
+            810170103,
+            810170104,
+            810170105,
+            810170106,
+            810170107,
+            810170108,
+            810170109,
+            810170110,
+            810170111,
+            810170112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999990463256836,
+            -0.9999999403953552,
+            -0.9748878479003906,
+            -0.9999967217445374,
+            -4.201274871826172,
+            -7.078556537628174
+          ],
+          "state_max": [
+            0.9713764786720276,
+            0.9999924898147583,
+            0.9999991059303284,
+            0.9999992251396179,
+            4.468491077423096,
+            6.804080009460449
+          ]
+        },
+        {
+          "id": "rb_test_composition_0",
+          "group": "composition",
+          "shoulder_scale": 0.64,
+          "wrist_scale": 0.84,
+          "sha256": "2985c8d835389944015f4f988416597026d98c921b96fe9ff3a9cd61aff17375",
+          "path": "rb_test_composition_0.npz",
+          "episode_seeds": [
+            810180101,
+            810180102,
+            810180103,
+            810180104,
+            810180105,
+            810180106,
+            810180107,
+            810180108,
+            810180109,
+            810180110,
+            810180111,
+            810180112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999845027923584,
+            -0.9999925494194031,
+            -0.967980146408081,
+            -0.9999993443489075,
+            -2.700782299041748,
+            -4.343173980712891
+          ],
+          "state_max": [
+            0.9999346137046814,
+            0.9999994039535522,
+            0.9999998211860657,
+            0.9999995827674866,
+            3.0563933849334717,
+            4.381974220275879
+          ]
+        },
+        {
+          "id": "rb_test_composition_1",
+          "group": "composition",
+          "shoulder_scale": 0.74,
+          "wrist_scale": 1.24,
+          "sha256": "b815106277d30898abdeaaaec7a1f2b2600e672b4c8da3b3ae236faf4b15ecb8",
+          "path": "rb_test_composition_1.npz",
+          "episode_seeds": [
+            810190101,
+            810190102,
+            810190103,
+            810190104,
+            810190105,
+            810190106,
+            810190107,
+            810190108,
+            810190109,
+            810190110,
+            810190111,
+            810190112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999999403953552,
+            -0.9999988079071045,
+            -0.9782514572143555,
+            -0.9999996423721313,
+            -3.2094969749450684,
+            -6.061002254486084
+          ],
+          "state_max": [
+            1.0,
+            0.9999901056289673,
+            1.0,
+            0.9998493194580078,
+            2.8691327571868896,
+            6.105038642883301
+          ]
+        },
+        {
+          "id": "rb_test_composition_2",
+          "group": "composition",
+          "shoulder_scale": 0.84,
+          "wrist_scale": 1.34,
+          "sha256": "06fd0f7ed3aae4c367bf3439664a352fada85bea55e300cf340581de14dfc3a5",
+          "path": "rb_test_composition_2.npz",
+          "episode_seeds": [
+            810200101,
+            810200102,
+            810200103,
+            810200104,
+            810200105,
+            810200106,
+            810200107,
+            810200108,
+            810200109,
+            810200110,
+            810200111,
+            810200112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999554753303528,
+            -0.9999991655349731,
+            -0.9789396524429321,
+            -0.9999643564224243,
+            -4.525714874267578,
+            -6.8640265464782715
+          ],
+          "state_max": [
+            0.9999096393585205,
+            0.9999983906745911,
+            0.9999936819076538,
+            0.9999865293502808,
+            3.3007256984710693,
+            6.7142462730407715
+          ]
+        },
+        {
+          "id": "rb_test_composition_3",
+          "group": "composition",
+          "shoulder_scale": 0.94,
+          "wrist_scale": 0.74,
+          "sha256": "8fc99ca574fd54e84b9e74d0b37157c35cb66abb46a0166b19607d79ddd8746c",
+          "path": "rb_test_composition_3.npz",
+          "episode_seeds": [
+            810210101,
+            810210102,
+            810210103,
+            810210104,
+            810210105,
+            810210106,
+            810210107,
+            810210108,
+            810210109,
+            810210110,
+            810210111,
+            810210112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9305700063705444,
+            -0.9999972581863403,
+            -0.9683360457420349,
+            -0.9999995827674866,
+            -4.335086822509766,
+            -4.298875331878662
+          ],
+          "state_max": [
+            1.0,
+            0.999998927116394,
+            1.0,
+            0.9999998807907104,
+            4.347888946533203,
+            4.1456170082092285
+          ]
+        },
+        {
+          "id": "rb_test_composition_4",
+          "group": "composition",
+          "shoulder_scale": 1.04,
+          "wrist_scale": 1.14,
+          "sha256": "29e24a3c1d2bf47232f69f704371d46ba08f975bc0ea7c54fcda09ae0b66056d",
+          "path": "rb_test_composition_4.npz",
+          "episode_seeds": [
+            810220101,
+            810220102,
+            810220103,
+            810220104,
+            810220105,
+            810220106,
+            810220107,
+            810220108,
+            810220109,
+            810220110,
+            810220111,
+            810220112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999989867210388,
+            -0.9997161626815796,
+            -0.9790733456611633,
+            -0.9999997615814209,
+            -5.174699783325195,
+            -6.067131996154785
+          ],
+          "state_max": [
+            0.9999549388885498,
+            0.9999997615814209,
+            0.9999819397926331,
+            0.9999997615814209,
+            5.074426174163818,
+            5.736279010772705
+          ]
+        },
+        {
+          "id": "rb_test_composition_5",
+          "group": "composition",
+          "shoulder_scale": 1.14,
+          "wrist_scale": 0.94,
+          "sha256": "6e1e586b7a35548af1fe57823fccc2fde2375579da153827f750366ef2a09eaa",
+          "path": "rb_test_composition_5.npz",
+          "episode_seeds": [
+            810230101,
+            810230102,
+            810230103,
+            810230104,
+            810230105,
+            810230106,
+            810230107,
+            810230108,
+            810230109,
+            810230110,
+            810230111,
+            810230112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999879598617554,
+            -0.999983549118042,
+            -0.9660067558288574,
+            -0.9999973773956299,
+            -4.648399353027344,
+            -5.514512538909912
+          ],
+          "state_max": [
+            0.9999912977218628,
+            0.9999939203262329,
+            0.9999995827674866,
+            0.9979239106178284,
+            5.147464275360107,
+            5.0082807540893555
+          ]
+        },
+        {
+          "id": "rb_test_composition_6",
+          "group": "composition",
+          "shoulder_scale": 1.24,
+          "wrist_scale": 0.64,
+          "sha256": "c98307b32a83b403ba8283ee201a5b3cd4b88b0d3f76f6770a41570865c98a80",
+          "path": "rb_test_composition_6.npz",
+          "episode_seeds": [
+            810240101,
+            810240102,
+            810240103,
+            810240104,
+            810240105,
+            810240106,
+            810240107,
+            810240108,
+            810240109,
+            810240110,
+            810240111,
+            810240112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999999403953552,
+            -0.9997304677963257,
+            -0.957633912563324,
+            -1.0,
+            -5.247692584991455,
+            -4.03111457824707
+          ],
+          "state_max": [
+            0.9999908804893494,
+            1.0,
+            0.9999768137931824,
+            0.9999996423721313,
+            4.908057689666748,
+            3.9930121898651123
+          ]
+        },
+        {
+          "id": "rb_test_composition_7",
+          "group": "composition",
+          "shoulder_scale": 1.34,
+          "wrist_scale": 1.04,
+          "sha256": "08bdaffd02e1521bfc1a326cc75cb4940c0e7f3b3d3e630a82d4d19d92d229bd",
+          "path": "rb_test_composition_7.npz",
+          "episode_seeds": [
+            810250101,
+            810250102,
+            810250103,
+            810250104,
+            810250105,
+            810250106,
+            810250107,
+            810250108,
+            810250109,
+            810250110,
+            810250111,
+            810250112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.99998539686203,
+            -0.9999958276748657,
+            -0.9818137288093567,
+            -0.9999983310699463,
+            -5.49705171585083,
+            -5.401760101318359
+          ],
+          "state_max": [
+            0.9999997615814209,
+            0.9999995827674866,
+            0.9999940991401672,
+            0.9999793171882629,
+            6.076235771179199,
+            5.997904300689697
+          ]
+        },
+        {
+          "id": "rb_test_ood_0",
+          "group": "ood",
+          "shoulder_scale": 0.44,
+          "wrist_scale": 0.86,
+          "sha256": "403111647a8f473c5aead4770e39e8ac42e6ea2067a9daab8f372d10b0ad511e",
+          "path": "rb_test_ood_0.npz",
+          "episode_seeds": [
+            810260101,
+            810260102,
+            810260103,
+            810260104,
+            810260105,
+            810260106,
+            810260107,
+            810260108,
+            810260109,
+            810260110,
+            810260111,
+            810260112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9967759847640991,
+            -0.9999997615814209,
+            -0.9760574102401733,
+            -0.9999955296516418,
+            -1.822633147239685,
+            -4.354732036590576
+          ],
+          "state_max": [
+            0.8009597659111023,
+            0.999998152256012,
+            1.0,
+            0.9999764561653137,
+            1.9269523620605469,
+            4.090757369995117
+          ]
+        },
+        {
+          "id": "rb_test_ood_1",
+          "group": "ood",
+          "shoulder_scale": 0.56,
+          "wrist_scale": 1.46,
+          "sha256": "19813408d80c8dee6ad11fcdf295bb3300ca8ea73674fd7d568688c44200d4b3",
+          "path": "rb_test_ood_1.npz",
+          "episode_seeds": [
+            810270101,
+            810270102,
+            810270103,
+            810270104,
+            810270105,
+            810270106,
+            810270107,
+            810270108,
+            810270109,
+            810270110,
+            810270111,
+            810270112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999964237213135,
+            -0.9999178647994995,
+            -0.982595682144165,
+            -1.0,
+            -2.142329454421997,
+            -7.157170295715332
+          ],
+          "state_max": [
+            0.9999995231628418,
+            0.9999586939811707,
+            1.0,
+            0.9999914765357971,
+            3.910818338394165,
+            7.080047607421875
+          ]
+        },
+        {
+          "id": "rb_test_ood_2",
+          "group": "ood",
+          "shoulder_scale": 1.54,
+          "wrist_scale": 1.06,
+          "sha256": "1e7a8e7f91d1d600ee864973b57f88ca84544b830e154f5b82dbd2e66243a375",
+          "path": "rb_test_ood_2.npz",
+          "episode_seeds": [
+            810280101,
+            810280102,
+            810280103,
+            810280104,
+            810280105,
+            810280106,
+            810280107,
+            810280108,
+            810280109,
+            810280110,
+            810280111,
+            810280112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999997019767761,
+            -1.0,
+            -0.8205416202545166,
+            -0.9999991059303284,
+            -6.11298131942749,
+            -6.210137367248535
+          ],
+          "state_max": [
+            0.9999998807907104,
+            0.999974250793457,
+            0.9999999403953552,
+            0.9999887347221375,
+            5.516411781311035,
+            6.672457695007324
+          ]
+        },
+        {
+          "id": "rb_test_ood_3",
+          "group": "ood",
+          "shoulder_scale": 1.64,
+          "wrist_scale": 0.76,
+          "sha256": "140227741daf4570c3397a06768386f3383bb0ee59ac50ab9258e0e75a70bf88",
+          "path": "rb_test_ood_3.npz",
+          "episode_seeds": [
+            810290101,
+            810290102,
+            810290103,
+            810290104,
+            810290105,
+            810290106,
+            810290107,
+            810290108,
+            810290109,
+            810290110,
+            810290111,
+            810290112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999997019767761,
+            -0.9999995827674866,
+            -0.9714106321334839,
+            -0.9999997615814209,
+            -7.388943195343018,
+            -4.577733516693115
+          ],
+          "state_max": [
+            0.9999735355377197,
+            0.9999921917915344,
+            0.9999995231628418,
+            0.9999886155128479,
+            6.1056318283081055,
+            5.3314290046691895
+          ]
+        },
+        {
+          "id": "rb_test_ood_4",
+          "group": "ood",
+          "shoulder_scale": 0.86,
+          "wrist_scale": 0.44,
+          "sha256": "5866082004cc738c8ecb190743ce53cc07043c503dac589b6459b893515b555d",
+          "path": "rb_test_ood_4.npz",
+          "episode_seeds": [
+            810300101,
+            810300102,
+            810300103,
+            810300104,
+            810300105,
+            810300106,
+            810300107,
+            810300108,
+            810300109,
+            810300110,
+            810300111,
+            810300112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999989867210388,
+            -0.9999974966049194,
+            -0.9470713138580322,
+            -0.9999933242797852,
+            -3.724909782409668,
+            -2.6338417530059814
+          ],
+          "state_max": [
+            0.999991774559021,
+            0.9999985098838806,
+            0.9999964237213135,
+            0.9999998807907104,
+            3.40942120552063,
+            3.0332770347595215
+          ]
+        },
+        {
+          "id": "rb_test_ood_5",
+          "group": "ood",
+          "shoulder_scale": 1.46,
+          "wrist_scale": 0.56,
+          "sha256": "89c6c788e449fe5cfd7c54cf4efeadcf44b5c09e1052cdc32ab560cd05fceec4",
+          "path": "rb_test_ood_5.npz",
+          "episode_seeds": [
+            810310101,
+            810310102,
+            810310103,
+            810310104,
+            810310105,
+            810310106,
+            810310107,
+            810310108,
+            810310109,
+            810310110,
+            810310111,
+            810310112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999988079071045,
+            -0.9999995231628418,
+            -0.9561094045639038,
+            -0.9996168613433838,
+            -6.245039939880371,
+            -3.2898976802825928
+          ],
+          "state_max": [
+            0.9999988079071045,
+            0.9999973773956299,
+            0.999999463558197,
+            0.9730739593505859,
+            5.187871932983398,
+            4.157912731170654
+          ]
+        },
+        {
+          "id": "rb_test_ood_6",
+          "group": "ood",
+          "shoulder_scale": 1.06,
+          "wrist_scale": 1.54,
+          "sha256": "5e26520aec7ef4cf6ebead00b65dc86aedd996d159a5ad70244483060c9e7a9c",
+          "path": "rb_test_ood_6.npz",
+          "episode_seeds": [
+            810320101,
+            810320102,
+            810320103,
+            810320104,
+            810320105,
+            810320106,
+            810320107,
+            810320108,
+            810320109,
+            810320110,
+            810320111,
+            810320112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999672174453735,
+            -0.9999984502792358,
+            -0.9880639314651489,
+            -0.9999999403953552,
+            -4.555138111114502,
+            -7.541406154632568
+          ],
+          "state_max": [
+            0.9999999403953552,
+            0.9999999403953552,
+            0.9999982118606567,
+            0.9999871253967285,
+            4.87571907043457,
+            7.543625831604004
+          ]
+        },
+        {
+          "id": "rb_test_ood_7",
+          "group": "ood",
+          "shoulder_scale": 0.76,
+          "wrist_scale": 1.64,
+          "sha256": "2a5118318a966fa684bf962d3e38fbf356336e0023660e1f6914abbff52a70f5",
+          "path": "rb_test_ood_7.npz",
+          "episode_seeds": [
+            810330101,
+            810330102,
+            810330103,
+            810330104,
+            810330105,
+            810330106,
+            810330107,
+            810330108,
+            810330109,
+            810330110,
+            810330111,
+            810330112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999284148216248,
+            -0.9999949336051941,
+            -0.9933485388755798,
+            -0.9999918937683105,
+            -3.5148959159851074,
+            -7.932206630706787
+          ],
+          "state_max": [
+            0.9999926686286926,
+            1.0,
+            1.0,
+            0.999999463558197,
+            4.096799373626709,
+            7.871248722076416
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "reacher",
+      "task": "easy",
+      "schema_version": 1,
+      "collection_seed": 820100101,
+      "state_names": [
+        "shoulder_cos",
+        "shoulder_sin",
+        "wrist_cos",
+        "wrist_sin",
+        "shoulder_velocity",
+        "wrist_velocity"
+      ],
+      "support_episodes": 4,
+      "reset": "official",
+      "target_geometry": "Official randomized goal, excluded from joint dynamics state",
+      "historical_data": {
+        "data/cartpole_conservative_smoke_v1/validation/collection_0/manifest.json": "0b5184e0af9832b6e9ea27e8ba49dbf6250de13eb0511506fb1a187d1f4cb7ba",
+        "data/cartpole_conservative_smoke_v1/validation/collection_1/manifest.json": "896969098185494fef0bf1c428c7ec3439b7a9b57ee16c5f1de7b2b9e2ea68b8",
+        "data/cartpole_conservative_v1/test/collection_0/manifest.json": "daa831c0bee7e2d1d712d7e88b9e90df5018b32e4025e8a9bd1b0488463cab13",
+        "data/cartpole_conservative_v1/test/collection_1/manifest.json": "c28f2f1b6c4f3baf994d9d9ce4b11cafa22a2fd0768899bacda51503127cc0bb",
+        "data/cartpole_conservative_v1/test/collection_2/manifest.json": "e744cf04f993e619c981e24378518780832ac08bf6daf06ae61d116a03a8fba5",
+        "data/cartpole_conservative_v1/validation/collection_0/manifest.json": "8080a193291b677c099d31213366e6baecdfb1dc9486eabe9d3710ae2fb7b610",
+        "data/cartpole_conservative_v1/validation/collection_1/manifest.json": "77129fab4b04e29a7cdc19a7e0a15a4df5054ddf19a4774c31fea566b92f4a25",
+        "data/cartpole_conservative_v1/validation/collection_2/manifest.json": "7ff4072754b3b7b4f45673d6ab58535745f0507d50126ab62d57ec11a3b93d8c",
+        "data/cartpole_context_smoke_v1/validation/manifest.json": "b1d4dee0e23c21e765be73107887a900bb94cee2faa71f3c22a1a4c55efb5941",
+        "data/cartpole_context_v1/test/manifest.json": "afda1a74e4bc91be6a12fa42c5b343d73ec68064b47bb132ef883d97310c6099",
+        "data/cartpole_context_v1/validation/manifest.json": "1cbe8da7f77bad0998bc99c4d6387e1fb89680f852a168707893ca284931fdef",
+        "data/cartpole_coverage_v2/manifest.json": "560d88709b8795b75b0b0893303aca0e65c494d165a98b0fdf5c1047fad6f4c4",
+        "data/cartpole_diversity_smoke_v1/source/tasks25/manifest.json": "dffedbe9874630acbda04cb3ed989a75803c46f789a920610df3ddbaf80db7cf",
+        "data/cartpole_diversity_smoke_v1/source/tasks9/manifest.json": "43fb3d3e2abfa597e8b2260095470d01a6b0114b1837df0c98351c4437ae358e",
+        "data/cartpole_diversity_smoke_v1/validation/manifest.json": "c3a79f4b4517e78adb3e188c0956dc7ac539009454e7132d834a61ea2bda5527",
+        "data/cartpole_diversity_v1/source/tasks25/manifest.json": "5667adaff6f3f5d9eeec56ab1d5520b552ce405e4988f51c66f68558bfd3b58e",
+        "data/cartpole_diversity_v1/source/tasks9/manifest.json": "ee59932320d3378f02d2f8cda8ed9e606e675e51ffe0b38f9991102d11d18a73",
+        "data/cartpole_diversity_v1/test/manifest.json": "5d6ef379be31cc009e03b60128db34abc78eb48d6285f6776d89601719fb7031",
+        "data/cartpole_diversity_v1/validation/manifest.json": "68e717cf2fd087664e1b06780cd7e9c42d87dec97bbdca72c012a0e656d649ca",
+        "data/cartpole_identification_smoke_v1/manifest.json": "0f12fab7102932c0fc12f13c0fba58e029743667d7eac438c76795e7fd31e6f3",
+        "data/cartpole_identification_v1/manifest.json": "634df4c4f47269de704c4c31c9ea6fb776257eb08eb63d07e97916cd2bffc64c",
+        "data/cartpole_official_3seeds/manifest.json": "5528643c40269c0f73a03be566d7881ed6e7e369380b20ec98628a1de22312a8",
+        "data/cartpole_pilot_v1/manifest.json": "b3204d9a2012f91f2e68c9b4722fca88470561f66bbdc4f0ca05cbb9bdb4887c",
+        "data/cartpole_replication_smoke_v1/collection_0/manifest.json": "4cfa006e76fded38d07dc1662a0c51bca70bfc49bce397455ccf55513eed53d4",
+        "data/cartpole_replication_smoke_v2/collection_0/manifest.json": "d9b1518e057ec9252c8432fb9efe4dbef8aad562e75dfaa87e3bba4d2d49845e",
+        "data/cartpole_replication_smoke_v2/collection_1/manifest.json": "e191d8d999c319f7bf7a79bf4bc4be9d07abe3335d6f009c4d9ac7bbc25d37b9",
+        "data/cartpole_replication_v1/collection_0/manifest.json": "e87c0135deb7a78a4f50059a8072e03dc33b7ff07b6fb5c64e119fc6ce138811",
+        "data/cartpole_replication_v1/collection_1/manifest.json": "d7f9190b03c5086e4938addb0c20c637db4d05d22729c49cc7eca08bd91eec45",
+        "data/cartpole_replication_v1/collection_2/manifest.json": "d6bf64f440858bceb60a1f88a8484ad35b24c73637367789d27c030591de4552",
+        "data/cartpole_revalidation_smoke_v1/validation/manifest.json": "b78b900ebcc80ceee531363964da0bea15ab4fa3426c252711f6dfe458b17bc1",
+        "data/cartpole_revalidation_smoke_v2/validation/manifest.json": "ae3119928cb1db70781834fca8f0acdd429d65b747dc5520174c34eb6cdfe7c5",
+        "data/cartpole_revalidation_v1/test/manifest.json": "12a41ad7f228de19b4d2bfbb29ae121685a08addefc0a222a88929b2603b98e8",
+        "data/cartpole_revalidation_v1/validation/manifest.json": "9d8fa822a08d03cfd20ee9f3776428bae671cf7947f789f0e61ab4ca0bf110e4",
+        "data/reacher_budget_v1/test/collection_0/manifest_reacher.json": "2d3b4ca85ece7f609ae5eb654205592e08617d2b06a44b1a54b4a6a53654ffa2",
+        "data/reacher_pilot_smoke_v1/source/manifest_reacher.json": "938697627ea482420b88f94a6ef037f16b7cc5d787f9565f79d668eacad5caa1",
+        "data/reacher_pilot_smoke_v1/validation_0/manifest_reacher.json": "bfe7ab9ba00cbcabce22c9eb240372d67a2120164afbdb42e590b51ca6dfcc5b",
+        "data/reacher_pilot_v1/source/manifest_reacher.json": "1f1f13c96f85d079236a4f387a85dbcac3aaa7c3034f25162ffb69f1a3df9f7d",
+        "data/reacher_pilot_v1/validation_0/manifest_reacher.json": "061b78486667d72bec106fc8f531dc03db8be43b895ce4828a15c66ffffa11c7",
+        "data/reacher_pilot_v1/validation_1/manifest_reacher.json": "a5de55f005d292646a327ffa1ec3e2a3dabb8560b9f35adc745a8e8f218a7637",
+        "data/reacher_pilot_v1/validation_2/manifest_reacher.json": "b7bd0ad6503e2a69e73d20d7ecde9e27616c60c380dd338c4037fcc89feb9bd2",
+        "data/reacher_revalidation_v1/smoke/collection_0/manifest_reacher.json": "62f312bfb5abfd42d22ed219efdeaf7df7326f52dee9b1495a22ffa9aff4518f",
+        "data/reacher_revalidation_v1/test/collection_0/manifest_reacher.json": "0e4e88a036b8ec5c3346ea94d4fabe65db56609b927d1f2dd478f3858b40f2f2",
+        "data/reacher_revalidation_v1/test/collection_1/manifest_reacher.json": "2c40ea72d7b6e9d28a4055367e599e91d8db9a7245ab589dc8c9715fe8daf6d1",
+        "data/reacher_revalidation_v1/test/collection_2/manifest_reacher.json": "bfc09cab7bce6cf636c3cd9f167c4d3e2396a0687efccdfd0f21eef97b84a7c7",
+        "data/reacher_revalidation_v1/validation/collection_0/manifest_reacher.json": "c136dfda0984395e660781bc005c4a9dfd004b04e2ab037421382a3b317a1d92",
+        "data/reacher_revalidation_v1/validation/collection_1/manifest_reacher.json": "4d41615249f0f7ffff735b8f345101296438cb49ac402eb25ceb4071c98ae686",
+        "data/reacher_revalidation_v1/validation/collection_2/manifest_reacher.json": "c19737ed94949c5d640132ebd382913ac38915d38607d60e68b7002c2184462a"
+      },
+      "files": [
+        {
+          "id": "rb_test_single_0",
+          "group": "single",
+          "shoulder_scale": 0.66,
+          "wrist_scale": 1.0,
+          "sha256": "0652912d30d76d607a3fe8649a5bb0a43c3d85dbe0a4b8809d04ae423671ec68",
+          "path": "rb_test_single_0.npz",
+          "episode_seeds": [
+            820100101,
+            820100102,
+            820100103,
+            820100104,
+            820100105,
+            820100106,
+            820100107,
+            820100108,
+            820100109,
+            820100110,
+            820100111,
+            820100112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9998883605003357,
+            -0.9999957084655762,
+            -0.9734451770782471,
+            -0.9999915957450867,
+            -2.811847448348999,
+            -5.104671001434326
+          ],
+          "state_max": [
+            0.9999861121177673,
+            0.9999993443489075,
+            0.9999911785125732,
+            0.9999698400497437,
+            3.0352749824523926,
+            5.231421947479248
+          ]
+        },
+        {
+          "id": "rb_test_single_1",
+          "group": "single",
+          "shoulder_scale": 0.86,
+          "wrist_scale": 1.0,
+          "sha256": "19d5406f9bcabf474eaea3b027cd9fdb36d90836a9e27ca1fb514fa8b49b7a97",
+          "path": "rb_test_single_1.npz",
+          "episode_seeds": [
+            820110101,
+            820110102,
+            820110103,
+            820110104,
+            820110105,
+            820110106,
+            820110107,
+            820110108,
+            820110109,
+            820110110,
+            820110111,
+            820110112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999982118606567,
+            -0.9999999403953552,
+            -0.9773013591766357,
+            -0.9999420046806335,
+            -3.734774589538574,
+            -5.188328742980957
+          ],
+          "state_max": [
+            0.9999780058860779,
+            1.0,
+            0.9999849200248718,
+            0.9999899864196777,
+            4.070188522338867,
+            5.079604625701904
+          ]
+        },
+        {
+          "id": "rb_test_single_2",
+          "group": "single",
+          "shoulder_scale": 1.06,
+          "wrist_scale": 1.0,
+          "sha256": "ce3bd83fd442ee4b6ebd905613b313bad8371eb9ec23031490349c1b3b3e6d88",
+          "path": "rb_test_single_2.npz",
+          "episode_seeds": [
+            820120101,
+            820120102,
+            820120103,
+            820120104,
+            820120105,
+            820120106,
+            820120107,
+            820120108,
+            820120109,
+            820120110,
+            820120111,
+            820120112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.999970018863678,
+            -0.9999986886978149,
+            -0.9714524745941162,
+            -0.9999906420707703,
+            -4.611584663391113,
+            -5.783402919769287
+          ],
+          "state_max": [
+            0.9999920129776001,
+            0.9999598264694214,
+            0.9999985694885254,
+            0.9999967813491821,
+            5.023670673370361,
+            5.291276931762695
+          ]
+        },
+        {
+          "id": "rb_test_single_3",
+          "group": "single",
+          "shoulder_scale": 1.26,
+          "wrist_scale": 1.0,
+          "sha256": "21f42199fefbe0f872ca871b6d13f1eb4a013bd388a6102c45ae76efca81c85c",
+          "path": "rb_test_single_3.npz",
+          "episode_seeds": [
+            820130101,
+            820130102,
+            820130103,
+            820130104,
+            820130105,
+            820130106,
+            820130107,
+            820130108,
+            820130109,
+            820130110,
+            820130111,
+            820130112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999997615814209,
+            -0.9998586773872375,
+            -0.9788556098937988,
+            -0.9999998807907104,
+            -4.6756181716918945,
+            -6.247250556945801
+          ],
+          "state_max": [
+            0.9999762177467346,
+            0.9999991655349731,
+            0.9999971389770508,
+            0.9999895095825195,
+            5.7334675788879395,
+            5.974139213562012
+          ]
+        },
+        {
+          "id": "rb_test_single_4",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 0.74,
+          "sha256": "be9bd45cf09f0ef4de6f28ed6d2131a4425a4efe3a27673485746db9a6bcebd1",
+          "path": "rb_test_single_4.npz",
+          "episode_seeds": [
+            820140101,
+            820140102,
+            820140103,
+            820140104,
+            820140105,
+            820140106,
+            820140107,
+            820140108,
+            820140109,
+            820140110,
+            820140111,
+            820140112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.999994695186615,
+            -0.9999891519546509,
+            -0.9593546390533447,
+            -0.9999997019767761,
+            -4.349680423736572,
+            -4.145031452178955
+          ],
+          "state_max": [
+            1.0,
+            1.0,
+            1.0,
+            0.9999974966049194,
+            5.106645584106445,
+            4.563936233520508
+          ]
+        },
+        {
+          "id": "rb_test_single_5",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 0.94,
+          "sha256": "16ded37d22fe60b9e4198187967f516e16059c227607383d07d68eface695111",
+          "path": "rb_test_single_5.npz",
+          "episode_seeds": [
+            820150101,
+            820150102,
+            820150103,
+            820150104,
+            820150105,
+            820150106,
+            820150107,
+            820150108,
+            820150109,
+            820150110,
+            820150111,
+            820150112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9992073774337769,
+            -0.9999990463256836,
+            -0.9694190621376038,
+            -0.9999980926513672,
+            -4.102900981903076,
+            -5.276533603668213
+          ],
+          "state_max": [
+            0.9999997019767761,
+            0.9999991655349731,
+            0.9999892115592957,
+            0.9999736547470093,
+            4.325967311859131,
+            4.769516944885254
+          ]
+        },
+        {
+          "id": "rb_test_single_6",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.14,
+          "sha256": "d6ea7d885c497fcfdb45fa9c786d47b67583ac3d15001570987fac31f90ba1c3",
+          "path": "rb_test_single_6.npz",
+          "episode_seeds": [
+            820160101,
+            820160102,
+            820160103,
+            820160104,
+            820160105,
+            820160106,
+            820160107,
+            820160108,
+            820160109,
+            820160110,
+            820160111,
+            820160112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999968409538269,
+            -0.9999967217445374,
+            -0.9840264320373535,
+            -0.999999463558197,
+            -4.5732550621032715,
+            -5.96111536026001
+          ],
+          "state_max": [
+            0.9999933838844299,
+            0.9999990463256836,
+            0.9999995827674866,
+            0.9999989867210388,
+            4.2423319816589355,
+            6.125054359436035
+          ]
+        },
+        {
+          "id": "rb_test_single_7",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.34,
+          "sha256": "5e85237b439e69f798da6318080fb48b42976deb3f183f64e964966e7b144499",
+          "path": "rb_test_single_7.npz",
+          "episode_seeds": [
+            820170101,
+            820170102,
+            820170103,
+            820170104,
+            820170105,
+            820170106,
+            820170107,
+            820170108,
+            820170109,
+            820170110,
+            820170111,
+            820170112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -1.0,
+            -0.999987006187439,
+            -0.9798833131790161,
+            -0.9999986886978149,
+            -4.988535404205322,
+            -7.027616024017334
+          ],
+          "state_max": [
+            0.9999998807907104,
+            0.9999997615814209,
+            0.999999463558197,
+            0.9999992847442627,
+            4.747465133666992,
+            6.737301826477051
+          ]
+        },
+        {
+          "id": "rb_test_composition_0",
+          "group": "composition",
+          "shoulder_scale": 0.64,
+          "wrist_scale": 0.84,
+          "sha256": "787ad457ff89dfbf912f4aa5d5f024cf8a8f8b4871cc42ac0a93bf820c0f38f3",
+          "path": "rb_test_composition_0.npz",
+          "episode_seeds": [
+            820180101,
+            820180102,
+            820180103,
+            820180104,
+            820180105,
+            820180106,
+            820180107,
+            820180108,
+            820180109,
+            820180110,
+            820180111,
+            820180112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999987483024597,
+            -0.9999757409095764,
+            -0.9705835580825806,
+            -0.9999998807907104,
+            -3.1289119720458984,
+            -4.564818859100342
+          ],
+          "state_max": [
+            0.9999990463256836,
+            0.999988317489624,
+            0.9999996423721313,
+            0.9999979138374329,
+            2.5983004570007324,
+            4.3029937744140625
+          ]
+        },
+        {
+          "id": "rb_test_composition_1",
+          "group": "composition",
+          "shoulder_scale": 0.74,
+          "wrist_scale": 1.24,
+          "sha256": "c272fa4a14b0c0e52f0efa489d3f9a602cd3f5daf56d76cf879605c734696baf",
+          "path": "rb_test_composition_1.npz",
+          "episode_seeds": [
+            820190101,
+            820190102,
+            820190103,
+            820190104,
+            820190105,
+            820190106,
+            820190107,
+            820190108,
+            820190109,
+            820190110,
+            820190111,
+            820190112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999998211860657,
+            -0.9823518395423889,
+            -0.9788675904273987,
+            -0.9999997615814209,
+            -3.46311616897583,
+            -6.199842929840088
+          ],
+          "state_max": [
+            1.0,
+            0.999931275844574,
+            0.9999980330467224,
+            1.0,
+            3.512188673019409,
+            6.71336030960083
+          ]
+        },
+        {
+          "id": "rb_test_composition_2",
+          "group": "composition",
+          "shoulder_scale": 0.84,
+          "wrist_scale": 1.34,
+          "sha256": "4d6cf5ea14200ee34d3e21feb34f91411931bbd9d568344a000fa7f61b1eb08b",
+          "path": "rb_test_composition_2.npz",
+          "episode_seeds": [
+            820200101,
+            820200102,
+            820200103,
+            820200104,
+            820200105,
+            820200106,
+            820200107,
+            820200108,
+            820200109,
+            820200110,
+            820200111,
+            820200112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -1.0,
+            -0.9999901652336121,
+            -0.9833805561065674,
+            -0.9999964237213135,
+            -4.702489852905273,
+            -6.83765172958374
+          ],
+          "state_max": [
+            0.9999998211860657,
+            0.9998908638954163,
+            0.9999971389770508,
+            0.9999637007713318,
+            3.6154263019561768,
+            6.648016452789307
+          ]
+        },
+        {
+          "id": "rb_test_composition_3",
+          "group": "composition",
+          "shoulder_scale": 0.94,
+          "wrist_scale": 0.74,
+          "sha256": "d300a64e750d428aa1ec1d4ba8a9d5845bfbd3076e9706fbd18ca7cf40120975",
+          "path": "rb_test_composition_3.npz",
+          "episode_seeds": [
+            820210101,
+            820210102,
+            820210103,
+            820210104,
+            820210105,
+            820210106,
+            820210107,
+            820210108,
+            820210109,
+            820210110,
+            820210111,
+            820210112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999968409538269,
+            -0.9999822974205017,
+            -0.9621593356132507,
+            -0.9999975562095642,
+            -3.835218667984009,
+            -3.9410150051116943
+          ],
+          "state_max": [
+            0.9999945759773254,
+            0.9999593496322632,
+            0.9999998211860657,
+            0.9999967813491821,
+            3.812962293624878,
+            3.8376028537750244
+          ]
+        },
+        {
+          "id": "rb_test_composition_4",
+          "group": "composition",
+          "shoulder_scale": 1.04,
+          "wrist_scale": 1.14,
+          "sha256": "15c94bbf20763bd3bcee53f02d1efcc228b60b3f43ceeaab10f3871ba90ab5dd",
+          "path": "rb_test_composition_4.npz",
+          "episode_seeds": [
+            820220101,
+            820220102,
+            820220103,
+            820220104,
+            820220105,
+            820220106,
+            820220107,
+            820220108,
+            820220109,
+            820220110,
+            820220111,
+            820220112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999999403953552,
+            -0.9999999403953552,
+            -0.9753548502922058,
+            -0.9999942779541016,
+            -4.378174304962158,
+            -5.88308572769165
+          ],
+          "state_max": [
+            0.9999995827674866,
+            0.9999991655349731,
+            0.9999996423721313,
+            0.9999991655349731,
+            4.917435646057129,
+            6.371230125427246
+          ]
+        },
+        {
+          "id": "rb_test_composition_5",
+          "group": "composition",
+          "shoulder_scale": 1.14,
+          "wrist_scale": 0.94,
+          "sha256": "4c1ef816421e37222d4c2bad863f8d7a10826ab0c50985eca8eb160f4ca0f86a",
+          "path": "rb_test_composition_5.npz",
+          "episode_seeds": [
+            820230101,
+            820230102,
+            820230103,
+            820230104,
+            820230105,
+            820230106,
+            820230107,
+            820230108,
+            820230109,
+            820230110,
+            820230111,
+            820230112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999876022338867,
+            -0.9998711943626404,
+            -0.9764851331710815,
+            -0.9999998211860657,
+            -5.497352600097656,
+            -5.95347261428833
+          ],
+          "state_max": [
+            0.9999570846557617,
+            1.0,
+            0.9999673366546631,
+            0.999975860118866,
+            4.50737190246582,
+            5.998922824859619
+          ]
+        },
+        {
+          "id": "rb_test_composition_6",
+          "group": "composition",
+          "shoulder_scale": 1.24,
+          "wrist_scale": 0.64,
+          "sha256": "0fafd8eaaae691a71dc5a6b4461a52259c0d77dbfb9e2a9d1e12629956714e3a",
+          "path": "rb_test_composition_6.npz",
+          "episode_seeds": [
+            820240101,
+            820240102,
+            820240103,
+            820240104,
+            820240105,
+            820240106,
+            820240107,
+            820240108,
+            820240109,
+            820240110,
+            820240111,
+            820240112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999998807907104,
+            -0.9994850754737854,
+            -0.9640958905220032,
+            -0.9999980926513672,
+            -5.597850799560547,
+            -4.020299911499023
+          ],
+          "state_max": [
+            1.0,
+            0.9999998807907104,
+            0.9999880194664001,
+            0.9999998807907104,
+            5.226592540740967,
+            4.094768047332764
+          ]
+        },
+        {
+          "id": "rb_test_composition_7",
+          "group": "composition",
+          "shoulder_scale": 1.34,
+          "wrist_scale": 1.04,
+          "sha256": "64e5a46f3e7b7f112c4164e3fb8e8dc725fd398c3fe52bede975b8ff20127fe4",
+          "path": "rb_test_composition_7.npz",
+          "episode_seeds": [
+            820250101,
+            820250102,
+            820250103,
+            820250104,
+            820250105,
+            820250106,
+            820250107,
+            820250108,
+            820250109,
+            820250110,
+            820250111,
+            820250112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999997615814209,
+            -1.0,
+            -0.9750761389732361,
+            -0.9999999403953552,
+            -6.083951473236084,
+            -5.3986287117004395
+          ],
+          "state_max": [
+            0.9999708533287048,
+            0.999870240688324,
+            0.9999998211860657,
+            0.9999896883964539,
+            5.248574256896973,
+            6.038766384124756
+          ]
+        },
+        {
+          "id": "rb_test_ood_0",
+          "group": "ood",
+          "shoulder_scale": 0.44,
+          "wrist_scale": 0.86,
+          "sha256": "9335a95641e2df6bc023ad0ea3cf9074b8c657730a38c7f77215c81e6e6c9910",
+          "path": "rb_test_ood_0.npz",
+          "episode_seeds": [
+            820260101,
+            820260102,
+            820260103,
+            820260104,
+            820260105,
+            820260106,
+            820260107,
+            820260108,
+            820260109,
+            820260110,
+            820260111,
+            820260112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9830869436264038,
+            -0.9214307069778442,
+            -0.9642252326011658,
+            -0.9999994039535522,
+            -1.9831442832946777,
+            -4.006469249725342
+          ],
+          "state_max": [
+            0.9999977946281433,
+            0.9999954700469971,
+            0.9999905824661255,
+            0.9999999403953552,
+            2.0761682987213135,
+            4.217792510986328
+          ]
+        },
+        {
+          "id": "rb_test_ood_1",
+          "group": "ood",
+          "shoulder_scale": 0.56,
+          "wrist_scale": 1.46,
+          "sha256": "f60785492ca3c89887543f3c9d253ab42776a65304158152acc85ad7ac343118",
+          "path": "rb_test_ood_1.npz",
+          "episode_seeds": [
+            820270101,
+            820270102,
+            820270103,
+            820270104,
+            820270105,
+            820270106,
+            820270107,
+            820270108,
+            820270109,
+            820270110,
+            820270111,
+            820270112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9252938032150269,
+            -0.9999971389770508,
+            -0.9803386330604553,
+            -0.9999871253967285,
+            -3.5592827796936035,
+            -7.20871639251709
+          ],
+          "state_max": [
+            0.9999964237213135,
+            0.9999999403953552,
+            0.9999985694885254,
+            0.9999880194664001,
+            2.930971145629883,
+            7.28263521194458
+          ]
+        },
+        {
+          "id": "rb_test_ood_2",
+          "group": "ood",
+          "shoulder_scale": 1.54,
+          "wrist_scale": 1.06,
+          "sha256": "bd04bf3791e1a1ca61e70a1898fde837ca61a652b7e19d045e5947b812e7bd00",
+          "path": "rb_test_ood_2.npz",
+          "episode_seeds": [
+            820280101,
+            820280102,
+            820280103,
+            820280104,
+            820280105,
+            820280106,
+            820280107,
+            820280108,
+            820280109,
+            820280110,
+            820280111,
+            820280112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999879002571106,
+            -0.9999995827674866,
+            -0.9844011068344116,
+            -0.9999862909317017,
+            -6.374379634857178,
+            -5.916110992431641
+          ],
+          "state_max": [
+            1.0,
+            0.9999990463256836,
+            0.9999980330467224,
+            0.9999999403953552,
+            6.545734882354736,
+            6.492668628692627
+          ]
+        },
+        {
+          "id": "rb_test_ood_3",
+          "group": "ood",
+          "shoulder_scale": 1.64,
+          "wrist_scale": 0.76,
+          "sha256": "4464f91f8f73bdc0748267d5149674f46377e3c63bd0f891f93273c08a13bc05",
+          "path": "rb_test_ood_3.npz",
+          "episode_seeds": [
+            820290101,
+            820290102,
+            820290103,
+            820290104,
+            820290105,
+            820290106,
+            820290107,
+            820290108,
+            820290109,
+            820290110,
+            820290111,
+            820290112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999996423721313,
+            -0.9999989867210388,
+            -0.9597964286804199,
+            -0.9998478293418884,
+            -6.643798828125,
+            -5.1699676513671875
+          ],
+          "state_max": [
+            0.9999967217445374,
+            0.999995231628418,
+            0.9999998807907104,
+            0.9999992847442627,
+            6.388786792755127,
+            4.755915641784668
+          ]
+        },
+        {
+          "id": "rb_test_ood_4",
+          "group": "ood",
+          "shoulder_scale": 0.86,
+          "wrist_scale": 0.44,
+          "sha256": "885b1f6f0f905a2f2f86be05b368af465593ce068cc7f262d7441675d8b98954",
+          "path": "rb_test_ood_4.npz",
+          "episode_seeds": [
+            820300101,
+            820300102,
+            820300103,
+            820300104,
+            820300105,
+            820300106,
+            820300107,
+            820300108,
+            820300109,
+            820300110,
+            820300111,
+            820300112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999886155128479,
+            -0.9999992251396179,
+            -0.8585431575775146,
+            -0.9999995827674866,
+            -3.4139018058776855,
+            -2.3961002826690674
+          ],
+          "state_max": [
+            0.9999997615814209,
+            0.999983012676239,
+            0.9999995827674866,
+            0.9079785943031311,
+            3.6651759147644043,
+            2.3809735774993896
+          ]
+        },
+        {
+          "id": "rb_test_ood_5",
+          "group": "ood",
+          "shoulder_scale": 1.46,
+          "wrist_scale": 0.56,
+          "sha256": "5d31ece711eb903105801426219879342fe34c41bcde09f7f7f3affcdf0df5ba",
+          "path": "rb_test_ood_5.npz",
+          "episode_seeds": [
+            820310101,
+            820310102,
+            820310103,
+            820310104,
+            820310105,
+            820310106,
+            820310107,
+            820310108,
+            820310109,
+            820310110,
+            820310111,
+            820310112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999998211860657,
+            -0.9999946355819702,
+            -0.9580103158950806,
+            -0.9999997615814209,
+            -5.3050312995910645,
+            -3.6133391857147217
+          ],
+          "state_max": [
+            0.9682364463806152,
+            0.9999994039535522,
+            0.9999892711639404,
+            0.9999412894248962,
+            5.033278465270996,
+            3.847215175628662
+          ]
+        },
+        {
+          "id": "rb_test_ood_6",
+          "group": "ood",
+          "shoulder_scale": 1.06,
+          "wrist_scale": 1.54,
+          "sha256": "73f2a660cdb3ca50a2d135f164343f6d6f777ad6100375f9c49ae2cdbabfccb1",
+          "path": "rb_test_ood_6.npz",
+          "episode_seeds": [
+            820320101,
+            820320102,
+            820320103,
+            820320104,
+            820320105,
+            820320106,
+            820320107,
+            820320108,
+            820320109,
+            820320110,
+            820320111,
+            820320112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999859929084778,
+            -0.9999991059303284,
+            -0.9917647242546082,
+            -0.9999923706054688,
+            -4.68228816986084,
+            -7.786113739013672
+          ],
+          "state_max": [
+            0.9999994039535522,
+            0.9999947547912598,
+            0.9999971985816956,
+            0.9999988079071045,
+            5.077147960662842,
+            8.337346076965332
+          ]
+        },
+        {
+          "id": "rb_test_ood_7",
+          "group": "ood",
+          "shoulder_scale": 0.76,
+          "wrist_scale": 1.64,
+          "sha256": "882b2ea6f50cbd12f91a6ec5e4591e4e762812314789b23d2c8b122dee600083",
+          "path": "rb_test_ood_7.npz",
+          "episode_seeds": [
+            820330101,
+            820330102,
+            820330103,
+            820330104,
+            820330105,
+            820330106,
+            820330107,
+            820330108,
+            820330109,
+            820330110,
+            820330111,
+            820330112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9908555746078491,
+            -0.9999998807907104,
+            -0.989489734172821,
+            -0.9999998807907104,
+            -3.6679089069366455,
+            -7.946669101715088
+          ],
+          "state_max": [
+            0.9999948143959045,
+            0.9999940991401672,
+            0.9999953508377075,
+            0.999994695186615,
+            4.123049259185791,
+            7.94984245300293
+          ]
+        }
+      ]
+    },
+    {
+      "domain": "reacher",
+      "task": "easy",
+      "schema_version": 1,
+      "collection_seed": 830100101,
+      "state_names": [
+        "shoulder_cos",
+        "shoulder_sin",
+        "wrist_cos",
+        "wrist_sin",
+        "shoulder_velocity",
+        "wrist_velocity"
+      ],
+      "support_episodes": 4,
+      "reset": "official",
+      "target_geometry": "Official randomized goal, excluded from joint dynamics state",
+      "historical_data": {
+        "data/cartpole_conservative_smoke_v1/validation/collection_0/manifest.json": "0b5184e0af9832b6e9ea27e8ba49dbf6250de13eb0511506fb1a187d1f4cb7ba",
+        "data/cartpole_conservative_smoke_v1/validation/collection_1/manifest.json": "896969098185494fef0bf1c428c7ec3439b7a9b57ee16c5f1de7b2b9e2ea68b8",
+        "data/cartpole_conservative_v1/test/collection_0/manifest.json": "daa831c0bee7e2d1d712d7e88b9e90df5018b32e4025e8a9bd1b0488463cab13",
+        "data/cartpole_conservative_v1/test/collection_1/manifest.json": "c28f2f1b6c4f3baf994d9d9ce4b11cafa22a2fd0768899bacda51503127cc0bb",
+        "data/cartpole_conservative_v1/test/collection_2/manifest.json": "e744cf04f993e619c981e24378518780832ac08bf6daf06ae61d116a03a8fba5",
+        "data/cartpole_conservative_v1/validation/collection_0/manifest.json": "8080a193291b677c099d31213366e6baecdfb1dc9486eabe9d3710ae2fb7b610",
+        "data/cartpole_conservative_v1/validation/collection_1/manifest.json": "77129fab4b04e29a7cdc19a7e0a15a4df5054ddf19a4774c31fea566b92f4a25",
+        "data/cartpole_conservative_v1/validation/collection_2/manifest.json": "7ff4072754b3b7b4f45673d6ab58535745f0507d50126ab62d57ec11a3b93d8c",
+        "data/cartpole_context_smoke_v1/validation/manifest.json": "b1d4dee0e23c21e765be73107887a900bb94cee2faa71f3c22a1a4c55efb5941",
+        "data/cartpole_context_v1/test/manifest.json": "afda1a74e4bc91be6a12fa42c5b343d73ec68064b47bb132ef883d97310c6099",
+        "data/cartpole_context_v1/validation/manifest.json": "1cbe8da7f77bad0998bc99c4d6387e1fb89680f852a168707893ca284931fdef",
+        "data/cartpole_coverage_v2/manifest.json": "560d88709b8795b75b0b0893303aca0e65c494d165a98b0fdf5c1047fad6f4c4",
+        "data/cartpole_diversity_smoke_v1/source/tasks25/manifest.json": "dffedbe9874630acbda04cb3ed989a75803c46f789a920610df3ddbaf80db7cf",
+        "data/cartpole_diversity_smoke_v1/source/tasks9/manifest.json": "43fb3d3e2abfa597e8b2260095470d01a6b0114b1837df0c98351c4437ae358e",
+        "data/cartpole_diversity_smoke_v1/validation/manifest.json": "c3a79f4b4517e78adb3e188c0956dc7ac539009454e7132d834a61ea2bda5527",
+        "data/cartpole_diversity_v1/source/tasks25/manifest.json": "5667adaff6f3f5d9eeec56ab1d5520b552ce405e4988f51c66f68558bfd3b58e",
+        "data/cartpole_diversity_v1/source/tasks9/manifest.json": "ee59932320d3378f02d2f8cda8ed9e606e675e51ffe0b38f9991102d11d18a73",
+        "data/cartpole_diversity_v1/test/manifest.json": "5d6ef379be31cc009e03b60128db34abc78eb48d6285f6776d89601719fb7031",
+        "data/cartpole_diversity_v1/validation/manifest.json": "68e717cf2fd087664e1b06780cd7e9c42d87dec97bbdca72c012a0e656d649ca",
+        "data/cartpole_identification_smoke_v1/manifest.json": "0f12fab7102932c0fc12f13c0fba58e029743667d7eac438c76795e7fd31e6f3",
+        "data/cartpole_identification_v1/manifest.json": "634df4c4f47269de704c4c31c9ea6fb776257eb08eb63d07e97916cd2bffc64c",
+        "data/cartpole_official_3seeds/manifest.json": "5528643c40269c0f73a03be566d7881ed6e7e369380b20ec98628a1de22312a8",
+        "data/cartpole_pilot_v1/manifest.json": "b3204d9a2012f91f2e68c9b4722fca88470561f66bbdc4f0ca05cbb9bdb4887c",
+        "data/cartpole_replication_smoke_v1/collection_0/manifest.json": "4cfa006e76fded38d07dc1662a0c51bca70bfc49bce397455ccf55513eed53d4",
+        "data/cartpole_replication_smoke_v2/collection_0/manifest.json": "d9b1518e057ec9252c8432fb9efe4dbef8aad562e75dfaa87e3bba4d2d49845e",
+        "data/cartpole_replication_smoke_v2/collection_1/manifest.json": "e191d8d999c319f7bf7a79bf4bc4be9d07abe3335d6f009c4d9ac7bbc25d37b9",
+        "data/cartpole_replication_v1/collection_0/manifest.json": "e87c0135deb7a78a4f50059a8072e03dc33b7ff07b6fb5c64e119fc6ce138811",
+        "data/cartpole_replication_v1/collection_1/manifest.json": "d7f9190b03c5086e4938addb0c20c637db4d05d22729c49cc7eca08bd91eec45",
+        "data/cartpole_replication_v1/collection_2/manifest.json": "d6bf64f440858bceb60a1f88a8484ad35b24c73637367789d27c030591de4552",
+        "data/cartpole_revalidation_smoke_v1/validation/manifest.json": "b78b900ebcc80ceee531363964da0bea15ab4fa3426c252711f6dfe458b17bc1",
+        "data/cartpole_revalidation_smoke_v2/validation/manifest.json": "ae3119928cb1db70781834fca8f0acdd429d65b747dc5520174c34eb6cdfe7c5",
+        "data/cartpole_revalidation_v1/test/manifest.json": "12a41ad7f228de19b4d2bfbb29ae121685a08addefc0a222a88929b2603b98e8",
+        "data/cartpole_revalidation_v1/validation/manifest.json": "9d8fa822a08d03cfd20ee9f3776428bae671cf7947f789f0e61ab4ca0bf110e4",
+        "data/reacher_budget_v1/test/collection_0/manifest_reacher.json": "2d3b4ca85ece7f609ae5eb654205592e08617d2b06a44b1a54b4a6a53654ffa2",
+        "data/reacher_budget_v1/test/collection_1/manifest_reacher.json": "e4ee94b8ccf3c80452c55d9a10c9327c63f4592ed44f4447da3517680e9c8b2d",
+        "data/reacher_pilot_smoke_v1/source/manifest_reacher.json": "938697627ea482420b88f94a6ef037f16b7cc5d787f9565f79d668eacad5caa1",
+        "data/reacher_pilot_smoke_v1/validation_0/manifest_reacher.json": "bfe7ab9ba00cbcabce22c9eb240372d67a2120164afbdb42e590b51ca6dfcc5b",
+        "data/reacher_pilot_v1/source/manifest_reacher.json": "1f1f13c96f85d079236a4f387a85dbcac3aaa7c3034f25162ffb69f1a3df9f7d",
+        "data/reacher_pilot_v1/validation_0/manifest_reacher.json": "061b78486667d72bec106fc8f531dc03db8be43b895ce4828a15c66ffffa11c7",
+        "data/reacher_pilot_v1/validation_1/manifest_reacher.json": "a5de55f005d292646a327ffa1ec3e2a3dabb8560b9f35adc745a8e8f218a7637",
+        "data/reacher_pilot_v1/validation_2/manifest_reacher.json": "b7bd0ad6503e2a69e73d20d7ecde9e27616c60c380dd338c4037fcc89feb9bd2",
+        "data/reacher_revalidation_v1/smoke/collection_0/manifest_reacher.json": "62f312bfb5abfd42d22ed219efdeaf7df7326f52dee9b1495a22ffa9aff4518f",
+        "data/reacher_revalidation_v1/test/collection_0/manifest_reacher.json": "0e4e88a036b8ec5c3346ea94d4fabe65db56609b927d1f2dd478f3858b40f2f2",
+        "data/reacher_revalidation_v1/test/collection_1/manifest_reacher.json": "2c40ea72d7b6e9d28a4055367e599e91d8db9a7245ab589dc8c9715fe8daf6d1",
+        "data/reacher_revalidation_v1/test/collection_2/manifest_reacher.json": "bfc09cab7bce6cf636c3cd9f167c4d3e2396a0687efccdfd0f21eef97b84a7c7",
+        "data/reacher_revalidation_v1/validation/collection_0/manifest_reacher.json": "c136dfda0984395e660781bc005c4a9dfd004b04e2ab037421382a3b317a1d92",
+        "data/reacher_revalidation_v1/validation/collection_1/manifest_reacher.json": "4d41615249f0f7ffff735b8f345101296438cb49ac402eb25ceb4071c98ae686",
+        "data/reacher_revalidation_v1/validation/collection_2/manifest_reacher.json": "c19737ed94949c5d640132ebd382913ac38915d38607d60e68b7002c2184462a"
+      },
+      "files": [
+        {
+          "id": "rb_test_single_0",
+          "group": "single",
+          "shoulder_scale": 0.66,
+          "wrist_scale": 1.0,
+          "sha256": "e8322612a0ebe797b200786162fd3ae7600e86a6679241208ae05a827ecd72dc",
+          "path": "rb_test_single_0.npz",
+          "episode_seeds": [
+            830100101,
+            830100102,
+            830100103,
+            830100104,
+            830100105,
+            830100106,
+            830100107,
+            830100108,
+            830100109,
+            830100110,
+            830100111,
+            830100112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999945163726807,
+            -0.9999970197677612,
+            -0.9736171364784241,
+            -0.9999967217445374,
+            -3.311476469039917,
+            -5.366358280181885
+          ],
+          "state_max": [
+            0.9999999403953552,
+            0.9999997615814209,
+            0.9995787143707275,
+            0.9999935030937195,
+            3.213559865951538,
+            5.077602863311768
+          ]
+        },
+        {
+          "id": "rb_test_single_1",
+          "group": "single",
+          "shoulder_scale": 0.86,
+          "wrist_scale": 1.0,
+          "sha256": "13c85fb7854c9b9bb98fd01df53faff87a2ce059eeadc58a3f3bcee1913e2a83",
+          "path": "rb_test_single_1.npz",
+          "episode_seeds": [
+            830110101,
+            830110102,
+            830110103,
+            830110104,
+            830110105,
+            830110106,
+            830110107,
+            830110108,
+            830110109,
+            830110110,
+            830110111,
+            830110112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999963641166687,
+            -0.9999998211860657,
+            -0.914337158203125,
+            -0.9999993443489075,
+            -3.4996132850646973,
+            -5.201566696166992
+          ],
+          "state_max": [
+            0.999981701374054,
+            0.9999995827674866,
+            0.9999997615814209,
+            1.0,
+            3.6439249515533447,
+            5.022566318511963
+          ]
+        },
+        {
+          "id": "rb_test_single_2",
+          "group": "single",
+          "shoulder_scale": 1.06,
+          "wrist_scale": 1.0,
+          "sha256": "4689ceea9c5e2cb178e77a07b230bb6b41d7552252dadf11ddafa23918abcc79",
+          "path": "rb_test_single_2.npz",
+          "episode_seeds": [
+            830120101,
+            830120102,
+            830120103,
+            830120104,
+            830120105,
+            830120106,
+            830120107,
+            830120108,
+            830120109,
+            830120110,
+            830120111,
+            830120112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999825954437256,
+            -0.9999966025352478,
+            -0.8878603577613831,
+            -0.9999997019767761,
+            -4.876926898956299,
+            -5.096486568450928
+          ],
+          "state_max": [
+            1.0,
+            0.9934133291244507,
+            0.9999984502792358,
+            0.9999998211860657,
+            4.170102596282959,
+            5.267162322998047
+          ]
+        },
+        {
+          "id": "rb_test_single_3",
+          "group": "single",
+          "shoulder_scale": 1.26,
+          "wrist_scale": 1.0,
+          "sha256": "c0ed5e78027962b2ff43233b29bf951c32d76e2c40696455bb5e910208764fd3",
+          "path": "rb_test_single_3.npz",
+          "episode_seeds": [
+            830130101,
+            830130102,
+            830130103,
+            830130104,
+            830130105,
+            830130106,
+            830130107,
+            830130108,
+            830130109,
+            830130110,
+            830130111,
+            830130112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999998211860657,
+            -0.999998152256012,
+            -0.9708453416824341,
+            -0.999999463558197,
+            -5.511260509490967,
+            -5.360405445098877
+          ],
+          "state_max": [
+            0.9999989867210388,
+            0.999954104423523,
+            0.9999936819076538,
+            0.9999999403953552,
+            5.884466171264648,
+            5.650396347045898
+          ]
+        },
+        {
+          "id": "rb_test_single_4",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 0.74,
+          "sha256": "96432a767d18d2f5dd58ab6d74eb3a94d73b3c3ec14957010f209d1725590c7b",
+          "path": "rb_test_single_4.npz",
+          "episode_seeds": [
+            830140101,
+            830140102,
+            830140103,
+            830140104,
+            830140105,
+            830140106,
+            830140107,
+            830140108,
+            830140109,
+            830140110,
+            830140111,
+            830140112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999999403953552,
+            -0.9999943971633911,
+            -0.9335601329803467,
+            -0.9999926686286926,
+            -4.725356101989746,
+            -4.325780868530273
+          ],
+          "state_max": [
+            0.9999990463256836,
+            0.9999996423721313,
+            0.9999926090240479,
+            0.9999955892562866,
+            4.341337203979492,
+            4.253005504608154
+          ]
+        },
+        {
+          "id": "rb_test_single_5",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 0.94,
+          "sha256": "20fd1ee8ba5f5d35cb524216c75dfb5e848b2510b603300ee3eb486e721268b0",
+          "path": "rb_test_single_5.npz",
+          "episode_seeds": [
+            830150101,
+            830150102,
+            830150103,
+            830150104,
+            830150105,
+            830150106,
+            830150107,
+            830150108,
+            830150109,
+            830150110,
+            830150111,
+            830150112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999886155128479,
+            -0.9999986290931702,
+            -0.9629315733909607,
+            -0.9999989867210388,
+            -3.740208625793457,
+            -5.048788547515869
+          ],
+          "state_max": [
+            1.0,
+            0.9999399781227112,
+            0.9999942779541016,
+            0.9999523758888245,
+            4.506667137145996,
+            5.130805969238281
+          ]
+        },
+        {
+          "id": "rb_test_single_6",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.14,
+          "sha256": "c38d97fec99282e4ac4e139e63c12c4e04d2408442573744bee477fed0070abb",
+          "path": "rb_test_single_6.npz",
+          "episode_seeds": [
+            830160101,
+            830160102,
+            830160103,
+            830160104,
+            830160105,
+            830160106,
+            830160107,
+            830160108,
+            830160109,
+            830160110,
+            830160111,
+            830160112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999997019767761,
+            -0.9999995231628418,
+            -0.9814316034317017,
+            -0.9999940991401672,
+            -4.449514389038086,
+            -6.335299015045166
+          ],
+          "state_max": [
+            0.9999735355377197,
+            1.0,
+            0.9999556541442871,
+            0.9999999403953552,
+            4.528934955596924,
+            5.6790385246276855
+          ]
+        },
+        {
+          "id": "rb_test_single_7",
+          "group": "single",
+          "shoulder_scale": 1.0,
+          "wrist_scale": 1.34,
+          "sha256": "ed6765f0f0221b008945f2d214aa90fd238a34b9699acc1221d1ed40ea4e1880",
+          "path": "rb_test_single_7.npz",
+          "episode_seeds": [
+            830170101,
+            830170102,
+            830170103,
+            830170104,
+            830170105,
+            830170106,
+            830170107,
+            830170108,
+            830170109,
+            830170110,
+            830170111,
+            830170112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.999984860420227,
+            -0.999998927116394,
+            -0.9850577712059021,
+            -0.9999994039535522,
+            -5.060647487640381,
+            -6.843573093414307
+          ],
+          "state_max": [
+            0.999052107334137,
+            0.9999995231628418,
+            0.9999703168869019,
+            0.9999918937683105,
+            4.677981376647949,
+            6.609462738037109
+          ]
+        },
+        {
+          "id": "rb_test_composition_0",
+          "group": "composition",
+          "shoulder_scale": 0.64,
+          "wrist_scale": 0.84,
+          "sha256": "13e3b9538a5bed417f5edea8fdb126d623d9535ec630059f643b824248e26918",
+          "path": "rb_test_composition_0.npz",
+          "episode_seeds": [
+            830180101,
+            830180102,
+            830180103,
+            830180104,
+            830180105,
+            830180106,
+            830180107,
+            830180108,
+            830180109,
+            830180110,
+            830180111,
+            830180112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999999403953552,
+            -0.9999995827674866,
+            -0.9715787768363953,
+            -0.999998927116394,
+            -2.813777208328247,
+            -4.059284687042236
+          ],
+          "state_max": [
+            1.0,
+            0.9635292887687683,
+            0.9999997019767761,
+            0.9891963601112366,
+            3.115893840789795,
+            4.255332946777344
+          ]
+        },
+        {
+          "id": "rb_test_composition_1",
+          "group": "composition",
+          "shoulder_scale": 0.74,
+          "wrist_scale": 1.24,
+          "sha256": "44bab2002f1ddb50a6bab86f2e3a36a730062fd82f813bb98ac02ce2a3859adb",
+          "path": "rb_test_composition_1.npz",
+          "episode_seeds": [
+            830190101,
+            830190102,
+            830190103,
+            830190104,
+            830190105,
+            830190106,
+            830190107,
+            830190108,
+            830190109,
+            830190110,
+            830190111,
+            830190112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9997158050537109,
+            -0.9999986886978149,
+            -0.8590278029441833,
+            -0.9999068975448608,
+            -3.245842218399048,
+            -6.488809108734131
+          ],
+          "state_max": [
+            0.9999910593032837,
+            0.9999703168869019,
+            0.9999958276748657,
+            0.9999982714653015,
+            3.399022102355957,
+            5.774952411651611
+          ]
+        },
+        {
+          "id": "rb_test_composition_2",
+          "group": "composition",
+          "shoulder_scale": 0.84,
+          "wrist_scale": 1.34,
+          "sha256": "6bc0b5121499fb20c72f7d421f41b7b67b56d2c36a7d13c08875f94b371ee12f",
+          "path": "rb_test_composition_2.npz",
+          "episode_seeds": [
+            830200101,
+            830200102,
+            830200103,
+            830200104,
+            830200105,
+            830200106,
+            830200107,
+            830200108,
+            830200109,
+            830200110,
+            830200111,
+            830200112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999923706054688,
+            -0.9999998211860657,
+            -0.9794229865074158,
+            -0.9999999403953552,
+            -4.397863864898682,
+            -6.442687034606934
+          ],
+          "state_max": [
+            0.9999996423721313,
+            0.9999327659606934,
+            0.9999936819076538,
+            1.0,
+            3.633976697921753,
+            6.473825931549072
+          ]
+        },
+        {
+          "id": "rb_test_composition_3",
+          "group": "composition",
+          "shoulder_scale": 0.94,
+          "wrist_scale": 0.74,
+          "sha256": "e21d2885b0245069c8997244222c30503cc1d65b06d80c0bddbe622987bf2f64",
+          "path": "rb_test_composition_3.npz",
+          "episode_seeds": [
+            830210101,
+            830210102,
+            830210103,
+            830210104,
+            830210105,
+            830210106,
+            830210107,
+            830210108,
+            830210109,
+            830210110,
+            830210111,
+            830210112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999988079071045,
+            -0.999935507774353,
+            -0.9659018516540527,
+            -0.9999996423721313,
+            -4.128190517425537,
+            -3.9674935340881348
+          ],
+          "state_max": [
+            1.0,
+            1.0,
+            0.9999960660934448,
+            0.9999901056289673,
+            4.000148773193359,
+            3.6818387508392334
+          ]
+        },
+        {
+          "id": "rb_test_composition_4",
+          "group": "composition",
+          "shoulder_scale": 1.04,
+          "wrist_scale": 1.14,
+          "sha256": "0b1e1235282223aaaec92ac8de5e2e97ae392c55908108cde9d075ad08c741e6",
+          "path": "rb_test_composition_4.npz",
+          "episode_seeds": [
+            830220101,
+            830220102,
+            830220103,
+            830220104,
+            830220105,
+            830220106,
+            830220107,
+            830220108,
+            830220109,
+            830220110,
+            830220111,
+            830220112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999945759773254,
+            -0.9999632835388184,
+            -0.8253335952758789,
+            -0.9999963641166687,
+            -4.471564769744873,
+            -5.570847034454346
+          ],
+          "state_max": [
+            0.9999948143959045,
+            0.9999905228614807,
+            0.9999988079071045,
+            0.9999834895133972,
+            4.783545970916748,
+            5.9790239334106445
+          ]
+        },
+        {
+          "id": "rb_test_composition_5",
+          "group": "composition",
+          "shoulder_scale": 1.14,
+          "wrist_scale": 0.94,
+          "sha256": "d16aa8b3a03b3190fc1f3dd0c84d068b7a3283457a512ce64aa6fe16b002536a",
+          "path": "rb_test_composition_5.npz",
+          "episode_seeds": [
+            830230101,
+            830230102,
+            830230103,
+            830230104,
+            830230105,
+            830230106,
+            830230107,
+            830230108,
+            830230109,
+            830230110,
+            830230111,
+            830230112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999994039535522,
+            -0.9999852180480957,
+            -0.9686949849128723,
+            -0.9999982118606567,
+            -5.146281719207764,
+            -5.197702884674072
+          ],
+          "state_max": [
+            0.9999935030937195,
+            0.9999993443489075,
+            0.9999993443489075,
+            0.9999362230300903,
+            4.892509460449219,
+            4.892852783203125
+          ]
+        },
+        {
+          "id": "rb_test_composition_6",
+          "group": "composition",
+          "shoulder_scale": 1.24,
+          "wrist_scale": 0.64,
+          "sha256": "2b47057d26d8de5fb93ad66f790655b92834abbf4bd9e975011ac5da6c49ffa2",
+          "path": "rb_test_composition_6.npz",
+          "episode_seeds": [
+            830240101,
+            830240102,
+            830240103,
+            830240104,
+            830240105,
+            830240106,
+            830240107,
+            830240108,
+            830240109,
+            830240110,
+            830240111,
+            830240112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -1.0,
+            -0.9999969005584717,
+            -0.9575388431549072,
+            -0.9999997019767761,
+            -5.664731025695801,
+            -4.051454544067383
+          ],
+          "state_max": [
+            0.9999996423721313,
+            0.9999873638153076,
+            1.0,
+            1.0,
+            5.373528957366943,
+            3.738039493560791
+          ]
+        },
+        {
+          "id": "rb_test_composition_7",
+          "group": "composition",
+          "shoulder_scale": 1.34,
+          "wrist_scale": 1.04,
+          "sha256": "1f0b29c78dbd40429a2c30ad0447462f698d37c7064e5a8bb154a3666e56e3b9",
+          "path": "rb_test_composition_7.npz",
+          "episode_seeds": [
+            830250101,
+            830250102,
+            830250103,
+            830250104,
+            830250105,
+            830250106,
+            830250107,
+            830250108,
+            830250109,
+            830250110,
+            830250111,
+            830250112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999921917915344,
+            -0.9999294877052307,
+            -0.9775878190994263,
+            -1.0,
+            -5.5771050453186035,
+            -5.50475549697876
+          ],
+          "state_max": [
+            0.9999995231628418,
+            0.9999998211860657,
+            0.9999573230743408,
+            0.9999966025352478,
+            5.4382548332214355,
+            5.599942684173584
+          ]
+        },
+        {
+          "id": "rb_test_ood_0",
+          "group": "ood",
+          "shoulder_scale": 0.44,
+          "wrist_scale": 0.86,
+          "sha256": "b2c9784179e07cfb66b2cffdc7315eadbb03d6cf1db116fd3f9a476c5125e5ac",
+          "path": "rb_test_ood_0.npz",
+          "episode_seeds": [
+            830260101,
+            830260102,
+            830260103,
+            830260104,
+            830260105,
+            830260106,
+            830260107,
+            830260108,
+            830260109,
+            830260110,
+            830260111,
+            830260112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -1.0,
+            -0.9999992847442627,
+            -0.9620456099510193,
+            -0.9999999403953552,
+            -2.0332987308502197,
+            -4.310598850250244
+          ],
+          "state_max": [
+            0.9265214800834656,
+            0.9880902171134949,
+            0.9999995231628418,
+            0.9999999403953552,
+            2.053539276123047,
+            4.42689847946167
+          ]
+        },
+        {
+          "id": "rb_test_ood_1",
+          "group": "ood",
+          "shoulder_scale": 0.56,
+          "wrist_scale": 1.46,
+          "sha256": "cd9aca9c08ace4755ef6e2715b7f292a4ebe4111ccfd45c605291039595ea2a3",
+          "path": "rb_test_ood_1.npz",
+          "episode_seeds": [
+            830270101,
+            830270102,
+            830270103,
+            830270104,
+            830270105,
+            830270106,
+            830270107,
+            830270108,
+            830270109,
+            830270110,
+            830270111,
+            830270112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999983906745911,
+            -0.9999947547912598,
+            -0.9854267239570618,
+            -0.9999991655349731,
+            -3.3563358783721924,
+            -7.382046222686768
+          ],
+          "state_max": [
+            0.9882254600524902,
+            0.999971330165863,
+            0.9999894499778748,
+            0.9999990463256836,
+            3.074495315551758,
+            7.17861270904541
+          ]
+        },
+        {
+          "id": "rb_test_ood_2",
+          "group": "ood",
+          "shoulder_scale": 1.54,
+          "wrist_scale": 1.06,
+          "sha256": "c4aa924a79a42c27b51aa29d422a646b1ce930fc515f612eea9be82489150fa3",
+          "path": "rb_test_ood_2.npz",
+          "episode_seeds": [
+            830280101,
+            830280102,
+            830280103,
+            830280104,
+            830280105,
+            830280106,
+            830280107,
+            830280108,
+            830280109,
+            830280110,
+            830280111,
+            830280112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999400973320007,
+            -0.9999999403953552,
+            -0.9715267419815063,
+            -0.9999622106552124,
+            -6.82645845413208,
+            -5.799672603607178
+          ],
+          "state_max": [
+            0.9999998807907104,
+            0.999989926815033,
+            0.9999971985816956,
+            0.9999048113822937,
+            6.950357913970947,
+            5.926743507385254
+          ]
+        },
+        {
+          "id": "rb_test_ood_3",
+          "group": "ood",
+          "shoulder_scale": 1.64,
+          "wrist_scale": 0.76,
+          "sha256": "c4b0eecc5b9242dc9158dbec9bbe0acb15f3185b704f2a6edf656e588faf5a1e",
+          "path": "rb_test_ood_3.npz",
+          "episode_seeds": [
+            830290101,
+            830290102,
+            830290103,
+            830290104,
+            830290105,
+            830290106,
+            830290107,
+            830290108,
+            830290109,
+            830290110,
+            830290111,
+            830290112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999995231628418,
+            -0.9999995827674866,
+            -0.969214141368866,
+            -0.9999880194664001,
+            -7.671474456787109,
+            -5.969970703125
+          ],
+          "state_max": [
+            0.9999992847442627,
+            0.9999935030937195,
+            1.0,
+            0.9999999403953552,
+            6.94413948059082,
+            5.070614337921143
+          ]
+        },
+        {
+          "id": "rb_test_ood_4",
+          "group": "ood",
+          "shoulder_scale": 0.86,
+          "wrist_scale": 0.44,
+          "sha256": "46b4aa3167509bfe8aa35a7e109817e27f8bd0d135551cab6ab733d7021ee48b",
+          "path": "rb_test_ood_4.npz",
+          "episode_seeds": [
+            830300101,
+            830300102,
+            830300103,
+            830300104,
+            830300105,
+            830300106,
+            830300107,
+            830300108,
+            830300109,
+            830300110,
+            830300111,
+            830300112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999977946281433,
+            -0.9997883439064026,
+            -0.9519846439361572,
+            -0.9999995231628418,
+            -3.9272258281707764,
+            -2.678988218307495
+          ],
+          "state_max": [
+            0.9999991655349731,
+            0.9999999403953552,
+            0.9999943971633911,
+            0.9721559882164001,
+            3.8556976318359375,
+            3.067352533340454
+          ]
+        },
+        {
+          "id": "rb_test_ood_5",
+          "group": "ood",
+          "shoulder_scale": 1.46,
+          "wrist_scale": 0.56,
+          "sha256": "91615ffa5f030e9af05a96b3e4defc52dda16133e5befd79987f1de2c8154e6e",
+          "path": "rb_test_ood_5.npz",
+          "episode_seeds": [
+            830310101,
+            830310102,
+            830310103,
+            830310104,
+            830310105,
+            830310106,
+            830310107,
+            830310108,
+            830310109,
+            830310110,
+            830310111,
+            830310112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999989867210388,
+            -0.9999585747718811,
+            -0.9637727737426758,
+            -0.9999983310699463,
+            -5.836521148681641,
+            -3.86387300491333
+          ],
+          "state_max": [
+            0.9999958276748657,
+            0.999997079372406,
+            0.9999983310699463,
+            0.9999999403953552,
+            6.7834553718566895,
+            4.6486287117004395
+          ]
+        },
+        {
+          "id": "rb_test_ood_6",
+          "group": "ood",
+          "shoulder_scale": 1.06,
+          "wrist_scale": 1.54,
+          "sha256": "0b0188d07d28b9e856e8f68777b56ccbc9ac81713e1428f16287cc5b724fa592",
+          "path": "rb_test_ood_6.npz",
+          "episode_seeds": [
+            830320101,
+            830320102,
+            830320103,
+            830320104,
+            830320105,
+            830320106,
+            830320107,
+            830320108,
+            830320109,
+            830320110,
+            830320111,
+            830320112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999942779541016,
+            -0.9999769926071167,
+            -0.9871618747711182,
+            -0.9999894499778748,
+            -5.1536478996276855,
+            -7.904386520385742
+          ],
+          "state_max": [
+            0.9999725818634033,
+            0.9999999403953552,
+            1.0,
+            0.9999912977218628,
+            5.020059585571289,
+            7.913410663604736
+          ]
+        },
+        {
+          "id": "rb_test_ood_7",
+          "group": "ood",
+          "shoulder_scale": 0.76,
+          "wrist_scale": 1.64,
+          "sha256": "ff1b7c338923ea3dff86de55f8f653f997053aa1d07a393e72dddf4e52bc5eeb",
+          "path": "rb_test_ood_7.npz",
+          "episode_seeds": [
+            830330101,
+            830330102,
+            830330103,
+            830330104,
+            830330105,
+            830330106,
+            830330107,
+            830330108,
+            830330109,
+            830330110,
+            830330111,
+            830330112
+          ],
+          "state_shape": [
+            12,
+            101,
+            6
+          ],
+          "state_min": [
+            -0.9999830722808838,
+            -0.9999986290931702,
+            -0.9930207133293152,
+            -1.0,
+            -3.8099026679992676,
+            -7.959422588348389
+          ],
+          "state_max": [
+            0.9999992251396179,
+            0.9999995231628418,
+            0.9999939799308777,
+            0.9999893307685852,
+            3.8977160453796387,
+            7.8681111335754395
+          ]
+        }
+      ]
+    }
+  ],
+  "data_hashes": {
+    "collection_0/manifest_reacher.json": "2d3b4ca85ece7f609ae5eb654205592e08617d2b06a44b1a54b4a6a53654ffa2",
+    "collection_0/rb_test_composition_0.npz": "2985c8d835389944015f4f988416597026d98c921b96fe9ff3a9cd61aff17375",
+    "collection_0/rb_test_composition_1.npz": "b815106277d30898abdeaaaec7a1f2b2600e672b4c8da3b3ae236faf4b15ecb8",
+    "collection_0/rb_test_composition_2.npz": "06fd0f7ed3aae4c367bf3439664a352fada85bea55e300cf340581de14dfc3a5",
+    "collection_0/rb_test_composition_3.npz": "8fc99ca574fd54e84b9e74d0b37157c35cb66abb46a0166b19607d79ddd8746c",
+    "collection_0/rb_test_composition_4.npz": "29e24a3c1d2bf47232f69f704371d46ba08f975bc0ea7c54fcda09ae0b66056d",
+    "collection_0/rb_test_composition_5.npz": "6e1e586b7a35548af1fe57823fccc2fde2375579da153827f750366ef2a09eaa",
+    "collection_0/rb_test_composition_6.npz": "c98307b32a83b403ba8283ee201a5b3cd4b88b0d3f76f6770a41570865c98a80",
+    "collection_0/rb_test_composition_7.npz": "08bdaffd02e1521bfc1a326cc75cb4940c0e7f3b3d3e630a82d4d19d92d229bd",
+    "collection_0/rb_test_ood_0.npz": "403111647a8f473c5aead4770e39e8ac42e6ea2067a9daab8f372d10b0ad511e",
+    "collection_0/rb_test_ood_1.npz": "19813408d80c8dee6ad11fcdf295bb3300ca8ea73674fd7d568688c44200d4b3",
+    "collection_0/rb_test_ood_2.npz": "1e7a8e7f91d1d600ee864973b57f88ca84544b830e154f5b82dbd2e66243a375",
+    "collection_0/rb_test_ood_3.npz": "140227741daf4570c3397a06768386f3383bb0ee59ac50ab9258e0e75a70bf88",
+    "collection_0/rb_test_ood_4.npz": "5866082004cc738c8ecb190743ce53cc07043c503dac589b6459b893515b555d",
+    "collection_0/rb_test_ood_5.npz": "89c6c788e449fe5cfd7c54cf4efeadcf44b5c09e1052cdc32ab560cd05fceec4",
+    "collection_0/rb_test_ood_6.npz": "5e26520aec7ef4cf6ebead00b65dc86aedd996d159a5ad70244483060c9e7a9c",
+    "collection_0/rb_test_ood_7.npz": "2a5118318a966fa684bf962d3e38fbf356336e0023660e1f6914abbff52a70f5",
+    "collection_0/rb_test_single_0.npz": "03d2ccb0d13f892176af905305ec55fc880928c9190344d2f13136b4f944e4bb",
+    "collection_0/rb_test_single_1.npz": "50373b2d58ca7eebf6966da0af19dc8b019fc177b6361f2dfb914aa42ad4e621",
+    "collection_0/rb_test_single_2.npz": "af288d034ff7e89fbaa3df37c0ce174480da4b5798f921a189b03989fe746e55",
+    "collection_0/rb_test_single_3.npz": "5b910b0f44e79909ed58f9c7666af8abdbe2acab8af022b361ff32d1ce4245c6",
+    "collection_0/rb_test_single_4.npz": "18f46b88e95aab2079601f0a15b2f1798aa9566896931cd5f20f60c9d3ba0283",
+    "collection_0/rb_test_single_5.npz": "809b99a3f0015c1692b063f2994494935e9dbaeae9a8d48ebccfbbea7e9b2dc9",
+    "collection_0/rb_test_single_6.npz": "6f8ebb5d69eb7919ed417540dbe469dafc59587d2d3c6f32de4612f41116d85c",
+    "collection_0/rb_test_single_7.npz": "072fa25f1448f0ca85444a022eb24a0de9cc9e0130e7978bf6e9f709fc4fe0a6",
+    "collection_1/manifest_reacher.json": "e4ee94b8ccf3c80452c55d9a10c9327c63f4592ed44f4447da3517680e9c8b2d",
+    "collection_1/rb_test_composition_0.npz": "787ad457ff89dfbf912f4aa5d5f024cf8a8f8b4871cc42ac0a93bf820c0f38f3",
+    "collection_1/rb_test_composition_1.npz": "c272fa4a14b0c0e52f0efa489d3f9a602cd3f5daf56d76cf879605c734696baf",
+    "collection_1/rb_test_composition_2.npz": "4d6cf5ea14200ee34d3e21feb34f91411931bbd9d568344a000fa7f61b1eb08b",
+    "collection_1/rb_test_composition_3.npz": "d300a64e750d428aa1ec1d4ba8a9d5845bfbd3076e9706fbd18ca7cf40120975",
+    "collection_1/rb_test_composition_4.npz": "15c94bbf20763bd3bcee53f02d1efcc228b60b3f43ceeaab10f3871ba90ab5dd",
+    "collection_1/rb_test_composition_5.npz": "4c1ef816421e37222d4c2bad863f8d7a10826ab0c50985eca8eb160f4ca0f86a",
+    "collection_1/rb_test_composition_6.npz": "0fafd8eaaae691a71dc5a6b4461a52259c0d77dbfb9e2a9d1e12629956714e3a",
+    "collection_1/rb_test_composition_7.npz": "64e5a46f3e7b7f112c4164e3fb8e8dc725fd398c3fe52bede975b8ff20127fe4",
+    "collection_1/rb_test_ood_0.npz": "9335a95641e2df6bc023ad0ea3cf9074b8c657730a38c7f77215c81e6e6c9910",
+    "collection_1/rb_test_ood_1.npz": "f60785492ca3c89887543f3c9d253ab42776a65304158152acc85ad7ac343118",
+    "collection_1/rb_test_ood_2.npz": "bd04bf3791e1a1ca61e70a1898fde837ca61a652b7e19d045e5947b812e7bd00",
+    "collection_1/rb_test_ood_3.npz": "4464f91f8f73bdc0748267d5149674f46377e3c63bd0f891f93273c08a13bc05",
+    "collection_1/rb_test_ood_4.npz": "885b1f6f0f905a2f2f86be05b368af465593ce068cc7f262d7441675d8b98954",
+    "collection_1/rb_test_ood_5.npz": "5d31ece711eb903105801426219879342fe34c41bcde09f7f7f3affcdf0df5ba",
+    "collection_1/rb_test_ood_6.npz": "73f2a660cdb3ca50a2d135f164343f6d6f777ad6100375f9c49ae2cdbabfccb1",
+    "collection_1/rb_test_ood_7.npz": "882b2ea6f50cbd12f91a6ec5e4591e4e762812314789b23d2c8b122dee600083",
+    "collection_1/rb_test_single_0.npz": "0652912d30d76d607a3fe8649a5bb0a43c3d85dbe0a4b8809d04ae423671ec68",
+    "collection_1/rb_test_single_1.npz": "19d5406f9bcabf474eaea3b027cd9fdb36d90836a9e27ca1fb514fa8b49b7a97",
+    "collection_1/rb_test_single_2.npz": "ce3bd83fd442ee4b6ebd905613b313bad8371eb9ec23031490349c1b3b3e6d88",
+    "collection_1/rb_test_single_3.npz": "21f42199fefbe0f872ca871b6d13f1eb4a013bd388a6102c45ae76efca81c85c",
+    "collection_1/rb_test_single_4.npz": "be9bd45cf09f0ef4de6f28ed6d2131a4425a4efe3a27673485746db9a6bcebd1",
+    "collection_1/rb_test_single_5.npz": "16ded37d22fe60b9e4198187967f516e16059c227607383d07d68eface695111",
+    "collection_1/rb_test_single_6.npz": "d6ea7d885c497fcfdb45fa9c786d47b67583ac3d15001570987fac31f90ba1c3",
+    "collection_1/rb_test_single_7.npz": "5e85237b439e69f798da6318080fb48b42976deb3f183f64e964966e7b144499",
+    "collection_2/manifest_reacher.json": "11f03ab152b55d9d6c157f0f1001e3022a7a5961fab9630924dbad0ab51ddf88",
+    "collection_2/rb_test_composition_0.npz": "13e3b9538a5bed417f5edea8fdb126d623d9535ec630059f643b824248e26918",
+    "collection_2/rb_test_composition_1.npz": "44bab2002f1ddb50a6bab86f2e3a36a730062fd82f813bb98ac02ce2a3859adb",
+    "collection_2/rb_test_composition_2.npz": "6bc0b5121499fb20c72f7d421f41b7b67b56d2c36a7d13c08875f94b371ee12f",
+    "collection_2/rb_test_composition_3.npz": "e21d2885b0245069c8997244222c30503cc1d65b06d80c0bddbe622987bf2f64",
+    "collection_2/rb_test_composition_4.npz": "0b1e1235282223aaaec92ac8de5e2e97ae392c55908108cde9d075ad08c741e6",
+    "collection_2/rb_test_composition_5.npz": "d16aa8b3a03b3190fc1f3dd0c84d068b7a3283457a512ce64aa6fe16b002536a",
+    "collection_2/rb_test_composition_6.npz": "2b47057d26d8de5fb93ad66f790655b92834abbf4bd9e975011ac5da6c49ffa2",
+    "collection_2/rb_test_composition_7.npz": "1f0b29c78dbd40429a2c30ad0447462f698d37c7064e5a8bb154a3666e56e3b9",
+    "collection_2/rb_test_ood_0.npz": "b2c9784179e07cfb66b2cffdc7315eadbb03d6cf1db116fd3f9a476c5125e5ac",
+    "collection_2/rb_test_ood_1.npz": "cd9aca9c08ace4755ef6e2715b7f292a4ebe4111ccfd45c605291039595ea2a3",
+    "collection_2/rb_test_ood_2.npz": "c4aa924a79a42c27b51aa29d422a646b1ce930fc515f612eea9be82489150fa3",
+    "collection_2/rb_test_ood_3.npz": "c4b0eecc5b9242dc9158dbec9bbe0acb15f3185b704f2a6edf656e588faf5a1e",
+    "collection_2/rb_test_ood_4.npz": "46b4aa3167509bfe8aa35a7e109817e27f8bd0d135551cab6ab733d7021ee48b",
+    "collection_2/rb_test_ood_5.npz": "91615ffa5f030e9af05a96b3e4defc52dda16133e5befd79987f1de2c8154e6e",
+    "collection_2/rb_test_ood_6.npz": "0b0188d07d28b9e856e8f68777b56ccbc9ac81713e1428f16287cc5b724fa592",
+    "collection_2/rb_test_ood_7.npz": "ff1b7c338923ea3dff86de55f8f653f997053aa1d07a393e72dddf4e52bc5eeb",
+    "collection_2/rb_test_single_0.npz": "e8322612a0ebe797b200786162fd3ae7600e86a6679241208ae05a827ecd72dc",
+    "collection_2/rb_test_single_1.npz": "13c85fb7854c9b9bb98fd01df53faff87a2ce059eeadc58a3f3bcee1913e2a83",
+    "collection_2/rb_test_single_2.npz": "4689ceea9c5e2cb178e77a07b230bb6b41d7552252dadf11ddafa23918abcc79",
+    "collection_2/rb_test_single_3.npz": "c0ed5e78027962b2ff43233b29bf951c32d76e2c40696455bb5e910208764fd3",
+    "collection_2/rb_test_single_4.npz": "96432a767d18d2f5dd58ab6d74eb3a94d73b3c3ec14957010f209d1725590c7b",
+    "collection_2/rb_test_single_5.npz": "20fd1ee8ba5f5d35cb524216c75dfb5e848b2510b603300ee3eb486e721268b0",
+    "collection_2/rb_test_single_6.npz": "c38d97fec99282e4ac4e139e63c12c4e04d2408442573744bee477fed0070abb",
+    "collection_2/rb_test_single_7.npz": "ed6765f0f0221b008945f2d214aa90fd238a34b9699acc1221d1ed40ea4e1880"
+  },
+  "elapsed_seconds": 128.5470000000205,
+  "records": 6912,
+  "status": "completed",
+  "output_hashes": {
+    "updates1500_seed_0_metrics.csv.gz": "30f6b42f785cd19a977873c05899bf1e1005614b68785eca6ef92d50457fcb08",
+    "updates1500_seed_0_traces.npz": "b4768c63a7dc3de6521463010dc7319a8bbccd16d9a2dc84445d4f3dd3c4f07c",
+    "updates1500_seed_1_metrics.csv.gz": "03b861bff6d1da00b68683024637b9fc97c9d92d118774d023745c49f8534dad",
+    "updates1500_seed_1_traces.npz": "1e9360148b06dc3d623c9272981a9a6200824b19dd701a9948d03fc542ae390e",
+    "updates1500_seed_2_metrics.csv.gz": "6fb1f973b935b64f32a920ad2989ddb21893c68ab065fb818c59c6dd04d203d3",
+    "updates1500_seed_2_traces.npz": "f94a54a4752272f0fc455a7fb032a96d8c91b71d3f8024d51d0dc3f61ca21c16",
+    "updates300_seed_0_metrics.csv.gz": "613b6e22754f0e652684723c10b67c48b17e2a7e010ab01fcdf15cb7a2e70515",
+    "updates300_seed_0_traces.npz": "2ed7bac310d3eedac18d611580761b0e7664b650d59504bee264be86b7674d30",
+    "updates300_seed_1_metrics.csv.gz": "220242dafbc3228561de4f3f88afd64e2b70e60631f174849fda61684b67cde1",
+    "updates300_seed_1_traces.npz": "d21be96877f5b512100b7eeb7c2513d954cc9a294ad74b71f25de16ca6abcbea",
+    "updates300_seed_2_metrics.csv.gz": "537f6bf0035e081d5eef8f779821a7c4562c49266f74238684de105fa3417358",
+    "updates300_seed_2_traces.npz": "1ded2d1901502dc9bb5208fc8824a14dab5ed814bad5b380fc2286cbe1a422fe"
+  }
+}

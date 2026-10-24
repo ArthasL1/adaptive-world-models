@@ -80,3 +80,28 @@ suitability under the retained 300-update models; it does not rule out other
 training regimes. No benchmark substitution or additional method sweep follows.
 The course evidence is now sine plus two state-based dynamics domains. Proceed
 with the [report and presentation completion map](course_project_completion.md).
+
+## 2026-10-24: Reacher training-budget evidence update
+
+The authorized [300-versus-1,500 update contrast](reacher_budget_results.md)
+supersedes a blanket negative Reacher conclusion. With identical source data,
+model, and loss, and an exact replay of all six initial training paths, longer
+training plus the retained validation checkpoint selector improves MAML H100
+mean, p95, and mean cell maximum in every paired seed/collection cell across
+groups and K=20/100. Holding target adaptation fixed preserves most of the
+primary improvement. The short pilot budget was a material limitation.
+
+The suitability boundary is now more specific. At out-of-range K=100, selected
+MAML H100 is 10.68% lower than equally trained ordinary fine-tuning in every
+seed and collection average; at K=20 it remains 49.40% higher. Its lower
+one-step error at both support budgets does not guarantee long-horizon
+superiority. K=100 p95 improves only 2.49% overall, with mixed seed/collection
+directions, and the globally worst MAML episode is still worse. These support
+conditional adaptation value, not universal stability.
+
+Retain the expanded-budget models and defer state-structure interventions.
+The remaining rollout gap does not establish a geometry failure. A future
+structure study would need validation-only evidence of constraint violations
+and a separately declared fair intervention. The current course deliverable
+already has a useful training-budget control, positive adaptation evidence,
+and explicit failure boundaries.
