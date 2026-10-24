@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-25",
+  "status": "Draft evidence extraction; no new experiments",
+  "source_hashes": {
+    "results/sinusoid_reproduction_v1/summary.csv": "13988aaa11325bca07cdf2a118367baaaa613e59cc4220fd26b5ffe1ae5be6cc",
+    "results/cartpole_replication_v1/summary.csv": "0cb17fb3956a660074647b234c3538cd0f62a888d77b37fc59c2f4c4922b1876",
+    "results/cartpole_conservative_v1/summary.csv": "56f7402457ebdae1dcd458ff3b060b0647a8e434dab1ed852ed15da62bc911af",
+    "results/reacher_budget_v1/test/summary.csv": "39d02c5ce85d517437af2263669510e18a765df84c964bc2d01efbfe6a0b976d",
+    "results/reacher_budget_v1/analysis/paired_comparisons.csv": "c688dcb3635bcb375e7dcd5460b3c7ed56052c235b42bdb9b72805f8dc3b5d85",
+    "results/reacher_budget_v1/analysis/test_group_curves.csv.gz": "c79490b321fb7c3e1906713cd39fe6e25093468133e71de0f3c2ff670a1c07d0",
+    "configs/cartpole_diversity.json": "a211c434ac1ecebe34e06693ab99102f74ab85cc9de0b771c129e8ca5123eb82",
+    "configs/reacher_pilot.json": "474eeef4c080498c3449ad5070c329be5548359a3c7274a05f0b05d06019cd07",
+    "results/reacher_budget_v1/validation/seed_0_maml_training.jsonl": "d558ddabe43c54a25b6301a7f92ff6d098b373cecfdd57b7fa009ad2d3e9614f",
+    "results/reacher_budget_v1/validation/seed_1_maml_training.jsonl": "594c4546d9ba4a15ff720014a6d46471cd4ea8282ff01306205899e989695976",
+    "results/reacher_budget_v1/validation/seed_2_maml_training.jsonl": "61a2ece54a9496a71fd1f824c249da36da2ff122f5b49ff013331d57a6c5ddbc",
+    "results/reacher_budget_v1/validation/seed_0_pretrained_training.jsonl": "48fe8cdbd66670784da2cac2386c68cb4e7e1ddd3b59874c2862f5d149737fe7",
+    "results/reacher_budget_v1/validation/seed_1_pretrained_training.jsonl": "bfeddbb465b904d3946c472d6841aafbe3a76ddf330bda44134a0bd70efa4fd3",
+    "results/reacher_budget_v1/validation/seed_2_pretrained_training.jsonl": "adae1c0c77744044a5675a075bffc49cb133ee57f4d6f41d6c78c5988ceff0b7"
+  },
+  "cartpole_training_exposure": [
+    {
+      "domain": "Cartpole",
+      "method": "maml",
+      "seed": 0,
+      "source_transition_draws": 984000,
+      "outer_target_terms": 384000,
+      "checkpoint_sha256": "193f7d429670111fbb93a42ae99449ed51ea1b1f23fc4a76154d2a71a1eea94d"
+    },
+    {
+      "domain": "Cartpole",
+      "method": "pretrained",
+      "seed": 0,
+      "source_transition_draws": 576000,
+      "outer_target_terms": 576000,
+      "checkpoint_sha256": "380ac97776a8c2df1ffb2d1110761dee4a5a984deecaff3cde4dba1f0bc5cebf"
+    },
+    {
+      "domain": "Cartpole",
+      "method": "maml",
+      "seed": 1,
+      "source_transition_draws": 984000,
+      "outer_target_terms": 384000,
+      "checkpoint_sha256": "3c1fc8bcfb379214b4dd9b8d42106fc3eac644958019af452dcdce8136d04780"
+    },
+    {
+      "domain": "Cartpole",
+      "method": "pretrained",
+      "seed": 1,
+      "source_transition_draws": 576000,
+      "outer_target_terms": 576000,
+      "checkpoint_sha256": "3fa6e139b21cac5248b51cb0ca5423a45a66dc56f03a6b5debb6b1dab9e1c232"
+    },
+    {
+      "domain": "Cartpole",
+      "method": "maml",
+      "seed": 2,
+      "source_transition_draws": 984000,
+      "outer_target_terms": 384000,
+      "checkpoint_sha256": "d9bd56e8e311882de773463d452373fa23e2d14da49dca69226f1888c2c26485"
+    },
+    {
+      "domain": "Cartpole",
+      "method": "pretrained",
+      "seed": 2,
+      "source_transition_draws": 576000,
+      "outer_target_terms": 576000,
+      "checkpoint_sha256": "b155aeb0070429658eda02ffd8051d8fd4c6437689a032d8b09cbc5ec1492906"
+    }
+  ],
+  "caution": "Equal unique data and optimizer updates do not imply equal source draws or computation."
+}

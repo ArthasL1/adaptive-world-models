@@ -237,8 +237,8 @@ tests the limitation of those 300-update models separately.
 ```
 
 The same protected-directory and historical-stream rules apply. The experimental
-stage is complete; related-work review, the nine-page English report, presentation,
-team review, and submission remain. A negative competitive result is retained as
+stage described here is complete. The later budget control and course-report
+status below supersede this stage's interpretation. Unfavorable results remain
 part of the application study, not a reason to restart method selection.
 
 ## Completed Reacher training-budget control
@@ -265,3 +265,26 @@ protected. Compact evidence and figures are versioned; raw arrays, every
 50-update snapshot, and full optimizer state remain local. The present result
 supports a training-budget limitation and a conditional K=100 out-of-range mean
 advantage. No state-structure experiment has been run.
+
+## English course report draft
+
+The [manuscript](paper/main.tex), [PDF](paper/report_draft.pdf), and
+[draft status and evidence map](paper/README.md) connect the sine positive
+control, Cartpole diagnostics, and paired Reacher budget experiment. The
+[literature matrix](docs/literature_matrix.md) now covers ten primary works.
+
+Writing exposed a source-exposure limitation: the nine-task Cartpole MAML and
+pooled references use 984,000 and 576,000 source draws per seed, respectively,
+despite equal unique data and optimizer-update counts. Their competitive results
+are explicitly qualified. Sine and the final Reacher study match source draws
+between methods. Any stronger Cartpole claim should first add the narrowly
+scoped exposure control described in the report; no new method search was run.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/build_course_report_assets.py
+# Compile paper/main.tex with a LaTeX engine and BibTeX, or Tectonic.
+# Source data/checkpoints are required only to regenerate the manuscript assets.
+```
+
+The draft is not a course submission. Team review, a final disclosure check,
+presentation preparation, and submission remain.

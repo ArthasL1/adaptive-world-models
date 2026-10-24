@@ -1,0 +1,209 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2025}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tabularx}
+\usepackage[colorlinks=true,citecolor=blue,urlcolor=blue,linkcolor=blue]{hyperref}
+\usepackage{url}
+\title{When Does Few-Shot Adaptation Help Dynamics Prediction?\\A Controlled Study of MAML}
+\author{Zeqi Li \qquad Shengnan Cai \qquad Zhaotan Lin\\
+The Chinese University of Hong Kong\\
+CSCI5150: Machine Learning Algorithms and Applications\\
+\textit{Course project draft -- 25 October 2026}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Adapting a learned dynamics model from a small target dataset can be useful when a robot's physical parameters change, but improved one-step prediction need not produce accurate long rollouts. We study model-agnostic meta-learning (MAML) against pooled pretraining followed by fine-tuning, retaining both unadapted models as controls. A sine-regression positive control confirms few-shot gains under matched source-label counts. Cartpole experiments show conditional in-range benefits and substantial sensitivity to support trajectories; their unequal source draw counts limit competitive claims. A more tightly controlled Reacher study holds source data, model, and loss fixed while increasing both methods' training budgets from 300 to 1,500 updates. On fresh tasks and three independent trajectory collections, MAML's 100-step mean error decreases by 47.4--66.2\% across groups and support budgets. With 100 support transitions, it outperforms equally trained fine-tuning by 10.7\% in out-of-range mean error, with all three training seeds agreeing. Fine-tuning remains stronger with 20 transitions, and tail advantages are inconsistent. These results identify useful conditions and limits of adaptation within the tested protocols, rather than a universal advantage of meta-learning.
+\end{abstract}
+
+\section{Introduction}
+
+A dynamics predictor trained for one physical configuration may become inaccurate when actuator strength or friction changes. A small collection of labeled transitions from the new configuration can help recalibrate it. The practical question is whether training specifically for adaptation offers enough benefit over an ordinary pretrained model to justify its additional source computation. This question matters for action-conditioned prediction even before a model is used for planning or control.
+
+Model-agnostic meta-learning (MAML) optimizes an initialization for performance after a small number of gradient updates \citep{finn2017maml}. Its few-shot objective makes dynamics adaptation a natural application. However, success on scalar regression does not establish accurate recursive prediction. A model may fit independent target transitions better while producing states that lead to larger errors when fed back into itself. Furthermore, an apparent disadvantage may reflect an inadequate training budget or an unsuitable adaptation setting rather than a fundamental limitation of the method.
+
+We investigate three questions. First, does our shared MAML implementation demonstrate the expected few-shot behavior on sine regression? Second, when do such benefits transfer to changing physical dynamics in Cartpole and Reacher? Third, how do source optimization, target support size, and the evaluation horizon change the comparison with fine-tuning? We separate single-factor interpolation, in-range combinations, and parameter extrapolation. Before-and-after adaptation comparisons establish whether the target labels help; competitive comparisons establish whether MAML is the better choice.
+
+Our contribution is an empirical application study with explicit controls. We implement exact second-order MAML for state-based residual dynamics prediction, preserve ordinary and frozen baselines, and evaluate independent support and query episodes. We also conduct a paired Reacher training-budget contrast in which the first 300 updates reproduce the original models exactly. The resulting evidence supports a conditional conclusion: MAML can yield useful adaptation, but the benefit depends on the tested task family, support budget, and source optimization. We do not propose a new meta-learning algorithm, reproduce a full published control system, or claim an official benchmark score. The report focuses on prediction; it does not establish improved closed-loop control.
+
+\section{Related Work}
+
+\paragraph{Gradient-based meta-learning.}
+MAML trains parameters through task-specific gradient updates so that a small support set can yield useful generalization \citep{finn2017maml}. Its sine-regression experiment supplies our implementation positive control. Training details matter: \citet{antoniou2019maml} introduce MAML++ to address optimization instability and other practical limitations. We retain the original exact-gradient formulation and study budgets and adaptation settings, rather than attributing those improvements to a new optimizer. \citet{raghu2020reuse} distinguish rapid representation change from feature reuse and introduce an adaptation restricted to the final layer. Their findings motivate careful interpretation of adaptation gains; our before-and-after predictions do not identify a representation-level mechanism.
+
+\paragraph{Adapting dynamics models.}
+The closest prior work is \citet{nagabandi2019adapt}, who meta-learn online dynamics adaptation from recent trajectory segments and use adapted models for control, including real-robot experiments. Their gradient-based adaptive learner directly connects MAML to changing dynamics. We instead isolate supervised prediction using a support set from separate episodes and stationary physical parameters during each query. We do not implement their online data-collection and planning loop. \citet{lee2020context} propose a context-aware dynamics model that conditions predictions on an inferred context, with forward, backward, and temporal-consistency objectives. Our small Cartpole context diagnostic lacks that full system; its mixed results cannot be interpreted as a failure of their method.
+
+\paragraph{World models and model error.}
+World-model systems can learn compressed representations and use predicted trajectories to train behavior \citep{ha2018world,hafner2025dreamer}. We study their dynamics-prediction component in a fully observed, low-dimensional setting, without image reconstruction or policy learning. Probabilistic ensembles with trajectory sampling explicitly propagate uncertainty during planning \citep{chua2018pets}, while model-based policy optimization uses short model rollouts branched from real data \citep{janner2019mbpo}. These approaches address issues beyond our deterministic predictor and are not implemented competitors here. They provide context for measuring recursive error separately from one-step accuracy and for avoiding claims that prediction improvements necessarily improve control.
+
+\paragraph{Benchmark foundation and study scope.}
+The DeepMind Control Suite provides standardized continuous-control environments \citep{tassa2018control}. We use its Cartpole and Reacher simulators, but hidden-parameter interventions, few-shot splits, behavior policies, and prediction metrics are our experimental extensions. Our comparisons therefore concern a custom application protocol on an established simulator. The related-work selection covers the method, its training sensitivities, adaptive dynamics, context alternatives, and world-model evaluation; it is a focused review rather than a systematic survey or evidence of algorithmic novelty.
+
+\section{Proposed Methodology and Solution}
+
+\subsection{Task definition and data separation}
+
+A task $\tau$ is a fixed physical configuration with transition law $s_{t+1}=F_\tau(s_t,a_t)$. The learner receives state-action-next-state triples but not the physical parameters. Source tasks train a shared predictor; validation tasks select checkpoints and adaptation settings; target test tasks evaluate the frozen selection. Single-factor targets change one parameter within its source range. Combination targets change both parameters within their ranges, including intermediate values. Out-of-range targets place at least one parameter beyond its source range. This classification concerns physical parameters, not a guarantee that target state occupancy matches source occupancy.
+
+For each target task and trajectory collection, four 100-step episodes form a candidate support pool and eight different episodes form the queries. We sample nested support sets with $K=20$ and $K=100$ transitions, identically across methods and model seeds. Adaptation consumes only these $K$ labels. Collecting the pool costs 400 transitions, so $K$ is not the total environment-interaction cost. Supports are sampled transitions, not $K$ independent episodes. Actions are sampled uniformly within the environment bounds and held for five control steps. The query action sequence is known to the predictor; intermediate query states are never used in adaptation or recursive prediction.
+
+Cartpole changes an actuator gain multiplier and additive joint damping. Its state contains cart position, pole cosine/sine, and two velocities. Source gain and damping ranges are $[0.6,1.4]$ and $[0,0.2]$, with a nominal pair $(1,0.05)$. Reacher changes shoulder and wrist actuator gains separately, with both source ranges $[0.6,1.4]$ and nominal pair $(1,1)$. Its state contains two joint cosine/sine pairs and two velocities; target-location geometry is excluded from joint dynamics prediction. We preserve Reacher's official resets and use stratified pole-angle resets in Cartpole. Physical parameters stay fixed throughout support and query collection; abrupt within-episode change is outside the experiment.
+
+\subsection{Predictor, learning objectives, and adaptation}
+
+The dynamics model is a two-hidden-layer, width-64 multilayer perceptron with hyperbolic-tangent activations. It predicts a normalized residual:
+\begin{equation}
+ g_\theta(s,a)=s+\mu_\Delta+\sigma_\Delta\odot
+ f_\theta\!\left(\left[(s-\mu_s)\oslash\sigma_s,\ a\right]\right).
+\end{equation}
+All means and scales are fitted using source data only and remain fixed during adaptation. For a transition set $D$, training minimizes delta-normalized squared error,
+\begin{equation}
+ \mathcal L_D(\theta)=\frac{1}{|D|d}\sum_{(s,a,s')\in D}
+ \left\|(g_\theta(s,a)-s')\oslash\sigma_\Delta\right\|_2^2,
+\end{equation}
+where $d$ is the state dimension. Starting from $\theta_\tau^{(0)}=\theta$, adaptation applies
+\begin{equation}
+ \theta_\tau^{(j+1)}=\theta_\tau^{(j)}-\alpha\nabla_{\theta_\tau^{(j)}}
+ \mathcal L_{S_\tau}(\theta_\tau^{(j)}),\qquad
+ \min_\theta\;\mathbb E_\tau\mathcal L_{Q_\tau}(\theta_\tau^{(J)}).
+\end{equation}
+We differentiate through every inner update during meta-training, including second-order terms. At evaluation, the support updates change a temporary parameter copy; they do not modify the saved model. Pooled pretraining uses the same architecture and one-step objective without the task-adaptation outer objective. Fine-tuning applies the same support-update implementation to the pooled initialization. Both methods also retain a zero-update control.
+
+For the reported dynamics models, source training uses Adam at learning rate $0.001$, batches of four source tasks, and gradient clipping at norm 5. MAML uses 100 support and 64 query transitions per task, with 20 inner updates at rate $0.1$. The principal models use a one-step outer loss. A separate Cartpole ten-step-loss ablation is summarized as a development diagnostic, not mixed into the main comparisons.
+
+\subsection{Budget controls and validation policies}
+
+Table~\ref{tab:protocol} distinguishes unique data, repeated source draws, and optimizer updates. These are different resource measures. MAML also reuses its support batch across inner steps, so even equal source draw counts do not match computation. Initial weights are paired within each training seed.
+
+\begin{table}[t]
+\caption{Source budgets per trained seed. Draw counts include MAML support and query sampling, but not repeated reuse during inner updates. All dynamics arms use 10,800 unique transitions.}
+\label{tab:protocol}
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Study & Outer updates & MAML draws & Pooled draws\\
+\midrule
+Sine positive control & 70,000 & 35,000,000 & 35,000,000\\
+Cartpole reference & 1,500 & 984,000 & 576,000\\
+Reacher short budget & 300 & 196,800 & 196,800\\
+Reacher extended budget & 1,500 & 984,000 & 984,000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Cartpole limitation.} Its MAML and pooled models share unique source data and 1,500 optimizer updates, but pooled batches contain 96 transitions per task, versus MAML's 100 support plus 64 query transitions. Thus source draws are unequal. MAML has fewer direct outer-loss target terms (384,000 versus 576,000), but additional support-gradient work. Neither count alone measures equivalent learning effort. We retain the observations as conditional comparisons and do not infer an intrinsic MAML advantage at matched training exposure. This limitation was identified during manuscript preparation and motivates a focused fairness control before a stronger final claim.
+
+The Reacher budget study matches source draws between methods and extends training without changing source arrays, model, loss, or optimizer settings. Because old checkpoints omitted Adam state, we replay training from the paired initializations. All six 300-update prefixes exactly match their original weights, sample streams, and logged losses. Adam then continues uninterrupted to 1,500 updates. Every 50 updates, the original validation rule scores $K=20$ H100 after rate-$0.1$, 20-step adaptation. Each arm uses the best checkpoint within its budget. Consequently, the contrast tests an available budget under a fixed selection policy, not terminal-iteration weights or convergence.
+
+For Reacher target adaptation, the same 12 validation tasks and three collections evaluate 17 candidates: zero updates and rates $\{0.001,0.01,0.05,0.1\}$ crossed with $\{1,5,10,20\}$ updates. The selection score averages H100 mean and p95 ratios to the same model's frozen control, with equal group, seed, and collection weights. A group-harm guard rejects a candidate if either metric's ratio, averaged over seeds and collections within any group, exceeds 1.10; ties prefer fewer updates and then a smaller rate. One setting per method and $K$ is shared across seeds. Validation includes out-of-range configurations, so final testing evaluates new configurations within a known shift family. The settings and artifact hashes were committed before collecting the new test data.
+
+\subsection{Prediction metrics and uncertainty reporting}
+
+For an open-loop query, $\hat s_0=s_0$ and $\hat s_{t+1}=g_{\theta'}(\hat s_t,a_t)$. The horizon-$h$ normalized mean squared error (NMSE) is
+\begin{equation}
+ E_h=\frac{1}{d}\left\|(\hat s_h-s_h)\oslash\sigma_s\right\|_2^2.
+\end{equation}
+H100 denotes $E_{100}$, not cumulative error. We separately measure true-state one-step error using $g_{\theta'}(s_t,a_t)$, averaged across query times, and retain complete recursive error curves. Training uses delta scales; evaluation uses state scales. Absolute NMSE values across domains or differently normalized historical studies are not directly comparable.
+
+Within each task group, trained seed, and collection, we average episode H100 values and calculate their 95th percentile (p95) and maximum. We then average collections within each seed and report means and sample standard deviations (SDs) over three trained seeds. The reported mean cell maximum differs from the globally worst episode. Three collection batches and three seeds create nine paired cells, not nine independently trained models. We report agreement counts descriptively and make no statistical-significance claim.
+
+\section{Experiment}
+
+\subsection{Evidence sequence and reproducibility}
+
+The experiments progressed from an implementation positive control to physical-task diagnostics and a budget-controlled second domain. Cartpole development included coverage, loss alignment, support resampling, context inference, source-task diversity, and conservative adaptation. We preserve unfavorable results and distinguish those inspected development grids from fresh final tasks. The nine-task Cartpole replication below uses new trajectory batches on previously inspected physical configurations. Its conservative-update follow-up uses fresh validation and test pairs. The final Reacher study uses 24 new pairs, eight per group, with three new support/query batches; this costs 86,400 newly collected transitions.
+
+All results use training seeds 0, 1, and 2. Protocols record dependency versions, source revisions, data and checkpoint hashes, and validation selections. The latest code suite passed 91 correctness tests, including exact meta-gradients, normalization, data separation, physical replay, and training-prefix checks. Independent analysis reconstructed all 6,912 Reacher test records from raw arrays and checked summaries and support identities. Compact results and reproducible figure-generation code accompany this report; large raw arrays and checkpoints are retained locally. Integrity checks establish consistency of the implementation and archived numbers, not external scientific validation.
+
+\subsection{Sine regression: verifying useful few-shot adaptation}
+
+We use $y=A\sin(x-\phi)$ with $A\sim U[0.1,5]$, $\phi\sim U[0,\pi]$, and $x\sim U[-5,5]$, following the regression setting of \citet{finn2017maml}. A 1--40--40--1 rectified-linear network shares our dynamics code's differentiable adaptation routine. Each source update samples 25 fresh functions. MAML uses ten support and ten query points, with one rate-$0.01$ inner update; the main pooled comparator receives all twenty points. Both train for 70,000 Adam updates. Final checkpoints are fixed in advance. Separate sets of 200 validation and 600 test functions support validation-only selection of a learning rate per method, seed, and $K$, evaluated after five updates.
+
+\begin{table}[t]
+\caption{Sine test mean squared error after five validation-tuned updates, mean $\pm$ SD over three seeds. Both methods use the same source-label count.}
+\label{tab:sine}
+\centering\small
+\input{tables/sine.tex}
+\end{table}
+
+Table~\ref{tab:sine} shows improvements in every seed at all three support sizes. Before adaptation, MAML and pooled mean errors are 2.9421 and 2.9342, respectively; the benefit emerges from the updates. At the shared paper rate $0.01$, a single update also favors MAML, but repeated updates can be unstable: five updates at $K=5$ yield mean error 373.0, and one seed/function becomes nonfinite at updates 7--10. Those failures remain archived. This is a qualitative, paper-informed reproduction, with different framework and query-set details, not an exact reproduction of published plots. The task is noiseless and admits a simple sine/cosine linear basis; it validates adaptation behavior rather than superiority over a task-specific solver.
+
+\subsection{Cartpole: in-range gains and collection sensitivity}
+
+The nine-task reference contains a nominal configuration and four levels along each physical axis. Its fixed dataset contains 24 episodes of 50 steps per task; twelve episodes supply source support batches and twelve supply source queries. The replication freezes all models and rate-$0.1$, 20-step adaptation, then collects three fresh batches on 28 inspected target configurations. Source exposure is unequal as disclosed in Table~\ref{tab:protocol}.
+
+\begin{table}[t]
+\caption{Cartpole nine-task trajectory replication: H100 means with frozen controls. Adapted columns report mean $\pm$ SD; frozen columns report means. Physical target pairs were previously inspected. Training exposure is unequal.}
+\label{tab:cartpole}
+\centering\small
+\input{tables/cartpole.tex}
+\end{table}
+
+In Table~\ref{tab:cartpole}, MAML has lower adapted H100 than fine-tuning in both in-range groups at both support budgets, with all three seed averages agreeing. For combinations, its reductions are 11.5\% at $K=20$ and 37.3\% at $K=100$. Adaptation also markedly improves its own frozen predictor. However, frozen pooled prediction is slightly stronger than adapted MAML for single-factor $K=20$. Out of range, the MAML advantage over fine-tuning is only 2.37\% at $K=20$, with two of three seeds and two of three collection averages favoring it. Its p95 is worse: 5.1601 versus 4.4464; its mean cell maximum is 13.0443 versus 9.8096. Frozen pooled H100 is lower than both adapted models at this budget.
+
+This replication narrows an earlier roughly 20\% extrapolation gain on different trajectories. It does not invalidate that earlier dataset, but shows that a large competitive gain is not stable across support/query collection. Ten resampled subsets from one pool, used in an earlier study, cannot replace independent episode collection. The cross-collection analysis also finds better local predictions together with worse recursive outcomes in some cases; it does not uniquely identify coverage, parameter displacement, or state geometry as the cause.
+
+\paragraph{Attempts to improve stability.}
+The fixed-data 9/17/25-task studies do not produce a general benefit from denser parameter discretization; changing task counts also changes per-task density and boundary mass. The tested ten-step outer loss fails to improve overall H100 and tails. A small learned-context model has mixed effects, and shuffling input/delta pairing barely changes some outcomes, leaving its physical-identification mechanism unproven. These are development diagnostics with changing protocols, not a single pooled comparison or refutation of their broader method families.
+
+The final conservative-update test keeps a fraction of the full parameter displacement, selected on separate validation data. On fresh out-of-range tasks at $K=20$, half-displacement MAML lowers H100 from 1.3096 to 1.1669 and p95 from 5.5181 to 3.8584. Yet one seed and one collection worsen in mean, and single-factor mean increases by 53.9\%; it fails five of 26 predeclared practical checks. Ordinary fine-tuning, selected at one-quarter displacement, reaches H100 1.1265 and p95 3.1347 and passes the same gate. At $K=100$, MAML retains full adaptation and its p95 increases relative to $K=20$. This closes the Cartpole method search without discarding partial benefits or the stronger ordinary baseline.
+
+\subsection{Reacher: separating training budget from adaptation choice}
+
+The 300-update Reacher pilot and subsequent validation-tuned test favored ordinary fine-tuning for H100 in every group and both support budgets. That evidence left source undertraining unresolved. We therefore extend both methods to 1,500 updates with all other training settings fixed, retaining the 300-budget models and matching source draws. The unchanged checkpoint rule selects MAML updates 500/650/750 and pooled updates 450/450/500 across seeds. Every terminal-1,500 selector score is worse than its selected minimum (Figure~\ref{fig:training}). This trajectory need not imply a unique overfitting mechanism, since the selector itself uses fixed adaptation settings.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/training_budget.pdf}
+\caption{Reacher validation curves under the inherited checkpoint rule: $K=20$, rate $0.1$, 20 adaptation steps. Dots mark the selected minima; the dotted line marks the old 300-update budget. All runs continue to 1,500. These curves precede adaptation retuning and are not test outcomes.}
+\label{fig:training}
+\end{figure}
+
+The extended models select rate/steps $0.01/20$ and $0.05/20$ for MAML at $K=20/100$, versus $0.001/10$ and $0.01/5$ for fine-tuning. The old $K=20$ choices were $0.01/10$ and $0.001/1$; both $K=100$ choices are unchanged. Fresh testing evaluates frozen, legacy, validation-selected, and old-selected-setting controls, using identical supports and queries for both training budgets.
+
+\begin{table}[t]
+\caption{Reacher fresh-test results after validation-selected adaptation. Means and p95 are averaged within seeds over three independent collections; entries show mean $\pm$ SD over three seeds. FT denotes ordinary fine-tuning. Both methods have matched source draws at each budget.}
+\label{tab:reacher}
+\centering\small
+\input{tables/reacher.tex}
+\end{table}
+
+Across all six group/support comparisons, MAML H100 means improve by 47.41--66.20\% relative to its 300-budget arm. Mean, p95, and mean cell maximum improve in all three seed averages, all three collection averages, and all nine paired cells. Ordinary fine-tuning also improves mean error, by 9.73--24.67\%, though some tails worsen. Thus additional source optimization materially changes the assessment of MAML without requiring a new architecture or loss.
+
+At the primary out-of-range $K=20$ endpoint, MAML H100 falls from 0.902704 to 0.474718, and p95 from 2.646165 to 1.295645. Nevertheless, equally trained fine-tuning remains better at 0.317743 and 0.946061. It also wins both in-range groups at both support budgets. At the secondary out-of-range $K=100$ endpoint, the ranking changes: MAML H100 is 0.268683 versus 0.300818, a 10.68\% reduction. All three seed averages and collection averages agree, and eight of nine cells favor MAML. This is a conditional mean advantage on the tested family, not a broad extrapolation guarantee.
+
+\paragraph{What accounts for the gain?}
+Holding the old adaptation setting fixed on the new MAML weights already reduces out-of-range $K=20$ H100 by 47.20\%, to 0.476628. Retuning adds only a 0.40\% mean reduction and raises p95 by 6.83\%, with every seed average showing that tail deterioration. We retain the sealed selection rather than replacing it after inspecting test scores. At $K=100$, adaptation settings do not change, so the budget contrast holds target adaptation fixed. Most of the primary improvement therefore survives without adaptation retuning, while source training and the resulting checkpoint selection remain coupled.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/reacher_rollouts.pdf}
+\caption{Reacher out-of-range open-loop error curves for the extended-budget models. Curves average the same nine seed/collection cells. MAML benefits from adaptation at both budgets, while its competitive H100 advantage emerges only at $K=100$. Full group results remain in Table~\ref{tab:reacher}.}
+\label{fig:rollouts}
+\end{figure}
+
+\paragraph{Adaptation benefit versus tail robustness.}
+At out-of-range $K=100$, adapting MAML lowers H100 by 61.29\% and p95 by 47.91\% against its own frozen predictor, with all nine cells agreeing (Figure~\ref{fig:rollouts}). Fine-tuning lowers its frozen mean by 6.06\%. However, MAML's competitive p95 advantage is only 2.49\%, supported by two of three seeds and one of three collection averages. Its mean cell maximum is 11.91\% lower, but its globally worst episode is worse, 2.715450 versus 2.322429. These observations distinguish a useful mean improvement from uniformly safer prediction.
+
+Selected MAML also has lower true-state one-step error than selected fine-tuning in every group, support budget, and seed average. Out of range, it is 22.13\% lower at $K=20$ while H100 is 49.40\% higher; at $K=100$, it is 60.00\% lower while H100 is 10.68\% lower. Better local accuracy is therefore insufficient to determine long-horizon rankings. We have not established state-manifold drift as the cause, and no structure-constrained model was evaluated.
+
+\subsection{Interpretation, costs, and limitations}
+
+The three studies answer different parts of the application question. Sine regression establishes that the implementation can learn an initialization useful for few-shot adaptation. Cartpole provides exploratory evidence of in-range benefits and exposes collection sensitivity, frozen-baseline strength, and source-exposure confounding. Reacher supplies the strongest budget-controlled application comparison: source optimization improves MAML substantially, but the remaining competitive advantage depends on support size and physical shift group. These conditions describe our observed regimes, not necessary or sufficient conditions for all meta-learning tasks.
+
+The main costs are offline. Mean sine training-loop time per seed is 166.2 seconds for MAML and 64.6 seconds for the matched-label pooled model. Reacher source training and checkpoint selection take about 70.7 seconds per MAML seed and 4.8 seconds per pooled seed on the recorded CPU setup. Its full extended training/adaptation-validation stage takes 345.7 seconds; fresh test collection/evaluation takes 128.5 seconds. These measurements exclude separate auditing and earlier experiments. Matching labels or updates cannot erase the computational cost of differentiating through twenty inner steps.
+
+Several limits constrain the conclusions. Only three trained seeds, two low-dimensional simulators, one behavior-policy family, and noiseless fully observed states are evaluated. The target sets are fixed grids; collections provide new trajectories rather than a random sample of all possible physical changes. The long Cartpole development history includes adaptive exploration, and its older baselines use fewer source draws. Reacher adaptation validation sees extrapolative examples and retains a checkpoint rule that is not jointly retuned with the later adaptation setting. The evaluated $K$ values are transition budgets and should not be equated with independent sine observations. We do not evaluate planning, control return, visual representation learning, uncertainty calibration, real hardware, or abrupt online changes.
+
+The most useful remaining control for a stronger Cartpole competitive claim is to match pooled source draw counts while preserving the source arrays, model, optimizer-update budget, and validation-only selection. This is a specific fairness question. Broadly searching new tasks or constraints until MAML wins would change the question and consume the untouched-test budget. For the present course draft, we state the limitation explicitly and base the stronger matched-budget conclusion on Reacher.
+
+\section{Conclusion}
+
+MAML provides useful few-shot adaptation in the sine positive control and in specific dynamics-prediction regimes. Its practical value is conditional. Cartpole reveals that in-range gains can coexist with weak extrapolation, support sensitivity, and poor tails. Reacher shows that a short source-training budget can conceal much of MAML's potential: extending the available budget produces consistent improvements, and the 100-transition out-of-range mean surpasses an equally trained fine-tuning baseline. The 20-transition regime and tail comparisons retain important failure boundaries. A credible application assessment should report source exposure, frozen controls, independent support collections, and recursive errors together. This study supports that evaluation practice without claiming a new algorithm or improved robot control.
+
+\paragraph{Draft preparation.}
+AI assistance was used for code development, experiment execution and checking, literature retrieval, and manuscript drafting. This working draft requires author review of claims, references, contribution statements, and the course's applicable disclosure requirements before submission.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

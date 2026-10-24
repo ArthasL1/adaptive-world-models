@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-25",
+  "status": "Complete working draft; author review and final submission pending",
+  "canonical_source": "main.tex",
+  "output": "report_draft.pdf",
+  "pdf_sha256": "e0d908de016de9c74916d24a4a8dd23300e9f67d3a0b729e891ab37218e1533b",
+  "format": {
+    "style": "Official unmodified NeurIPS 2025, preprint option",
+    "pages_including_references": 9,
+    "appendix": false,
+    "body_font_or_margin_overrides": false,
+    "required_sections_present": true
+  },
+  "compilation": {
+    "export_engine": "Tectonic 0.17.0",
+    "export_success": true,
+    "desktop_editor_compile_success": true,
+    "undefined_citations_or_references": 0,
+    "overfull_boxes": 0,
+    "remaining_warnings": "Underfull boxes and UTF-8 inputenc ignored by XeTeX; rendered pages inspected."
+  },
+  "visual_review": {
+    "renderer": "Poppler pdftoppm",
+    "dpi": 110,
+    "pages_inspected": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "individual_figures_inspected": 2,
+    "result": "No clipped text, overlapping content, broken tables, or missing glyphs observed."
+  },
+  "evidence": {
+    "existing_experiment_revision": "df870884d4544f26f348a9ab093e9a321c9fb3b8",
+    "new_experiments": false,
+    "source_file_hashes_verified": 14,
+    "cartpole_checkpoint_counters_verified": 6,
+    "generated_numeric_tables": 3,
+    "generated_scientific_figures": 2,
+    "cartpole_source_draw_mismatch_disclosed": true,
+    "global_worst_episode_distinguished_from_mean_cell_maximum": true,
+    "three_seeds_not_treated_as_nine_independent_models": true
+  },
+  "references": {
+    "primary_works": 10,
+    "missing_citation_keys": 0,
+    "uncited_bibliography_entries": 0,
+    "checked_scope": "Claim-specific primary metadata and sections listed in ../docs/literature_matrix.md",
+    "human_full_paper_reading_attestation": "Unknown",
+    "systematic_review_claim": false
+  },
+  "acronym_advisory": {
+    "checker": "ars-acronym-check/1.0",
+    "scopes": ["body", "abstract_en"],
+    "common_terms_allowed_by_assistant": ["CPU", "AI"],
+    "findings_after_allowlist": 0,
+    "coverage": "Partial: checker cannot recognize the hyphenated MAML expansion; independently inspected its definitions in abstract and body. Table labels and captions checked visually."
+  },
+  "code_checks": {
+    "new_asset_script_ruff_check": "Passed",
+    "new_asset_script_ruff_format": "Passed",
+    "experiment_code_changed": false,
+    "historical_test_suite": "91 passing tests recorded with the Reacher budget experiment; not rerun for this manuscript-only change."
+  },
+  "review_limits": [
+    "No external or blind peer review was performed.",
+    "This is not certification of a complete academic-research-suite pipeline.",
+    "Author review, actual contribution statements, course disclosure check, presentation, and submission remain.",
+    "A Cartpole exposure-matched control is proposed, not completed."
+  ]
+}

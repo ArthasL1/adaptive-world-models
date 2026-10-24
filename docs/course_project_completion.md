@@ -4,13 +4,13 @@
 
 - Origin Skill: academic-research-suite / experiment-agent
 - Origin Mode: evidence handoff and course scope control
-- Date: 2026-10-24
-- Version: course_completion_v2
+- Date: 2026-10-25
+- Version: course_completion_v3
 - Experimental status: the sealed fixed-model Reacher test and authorized 300-versus-1500 training-budget control are complete.
 - Source of requirements: `D:/CUHK/Research/CSCI5150/csci5150_courseProj.pdf`,
   text checked directly on this date.
 - Team: Zeqi Li, Shengnan Cai, Zhaotan Lin. Student IDs remain unprovided.
-- This is an evidence map and writing plan, not a submitted report.
+- A complete English draft is now in `../paper/main.tex`; this map is not a submission record.
 
 ## Fixed course question
 
@@ -53,6 +53,13 @@ Cartpole sequence contains adaptive exploration; explain that history briefly
 and prioritize the later sealed controls. No single pooled score across all
 studies is meaningful. Source budgets, normalizations, and collection designs
 differ between domains; compare methods within each protocol only.
+
+The manuscript audit also identified unequal source draws in the nine-task
+Cartpole reference: MAML 984,000 versus pooled 576,000 per seed. Equal unique data
+and optimizer updates did not match training exposure. Preserve the recorded
+observations, but qualify competitive claims. Sine and the latest Reacher
+comparison do match source draws. All six Cartpole checkpoint counters were
+checked and recorded in `../paper/evidence_manifest.json`.
 
 ## Nine-page report budget
 
@@ -106,17 +113,19 @@ conditional positive result together with the boundary, rather than presenting
 Reacher as uniformly negative or MAML as uniformly superior. The scope remains
 sine, Cartpole, and Reacher. State-structure experiments remain deferred.
 
-1. Complete a focused primary-source literature review and correct the currently
-   incomplete literature matrix. Distinguish our small context diagnostic from
-   published context-aware dynamics systems.
-2. Write and compile the complete English report in the required template;
-   verify all citations, tables, page limit, and claim-to-evidence links.
+1. Review the completed English draft and its ten-source focused related-work
+   section. The manuscript distinguishes the small context diagnostic from the
+   published system and clearly separates adaptation gains from competitive gains.
+2. Before strengthening Cartpole competitive claims, consider one source-draw
+   fairness control with fixed data, model, loss, update count, and validation-only
+   selection. Keep the current caveat if it is not run. Broad new-method exploration
+   is not necessary for the current evidence-led application report.
 3. Build the presentation, rehearse its timing, add actual team IDs and the
    course-assigned presentation date, and have the team review final claims.
 4. Submit through the course channel after the team approves the finished PDF.
 
 Existing code and results satisfy substantial experimental prerequisites. They
-do **not** by themselves complete the course: related work, the polished paper,
-presentation, team review, and submission still require completion. Additional
+do **not** by themselves complete the course: the polished paper, presentation,
+team review, and submission still require completion. Additional
 experiments should be considered only if writing exposes a specific missing
 control that changes a central claim, not simply because MAML loses a comparison.
