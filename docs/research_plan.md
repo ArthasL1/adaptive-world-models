@@ -5,8 +5,8 @@
 - Origin Skill: academic-research-suite / experiment-agent
 - Origin Mode: evidence handoff and course scope control
 - Date: 2026-10-24
-- Status: bounded experimental stage complete; report and presentation remain
-- Version: research_plan_v10
+- Status: prior bounded experiments complete; user-authorized Reacher training-budget control in progress
+- Version: research_plan_v11
 
 ## Objective and current decision
 
@@ -15,8 +15,10 @@ relative to ordinary pretraining and fine-tuning. Evaluate both one-step accurac
 and long-horizon error after hidden physical changes, with independent target
 data and strong frozen baselines. MAML remains the primary method.
 
-The experimental scope is now **sine regression, Cartpole, and Reacher**. Close
-automatic method and environment searches. Use the [course completion map](course_project_completion.md)
+The experimental scope remains **sine regression, Cartpole, and Reacher**. The
+user authorized one [training-budget control](reacher_budget_plan.md) to resolve
+the 300-update Reacher limitation before deciding about state-structure constraints.
+No new environment or state-structure intervention is currently authorized. Use the [course completion map](course_project_completion.md)
 to prepare the required report and presentation. Completing the experiments does
 not mean the course submission is finished.
 

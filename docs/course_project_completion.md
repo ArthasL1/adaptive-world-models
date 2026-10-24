@@ -6,7 +6,7 @@
 - Origin Mode: evidence handoff and course scope control
 - Date: 2026-10-24
 - Version: course_completion_v1
-- Experimental status: the sealed Reacher independent test and numerical audit are complete.
+- Experimental status: the sealed fixed-model Reacher test is complete; an authorized 300-versus-1500 training-budget control is in progress.
 - Source of requirements: `D:/CUHK/Research/CSCI5150/csci5150_courseProj.pdf`,
   text checked directly on this date.
 - Team: Zeqi Li, Shengnan Cai, Zhaotan Lin. Student IDs remain unprovided.
@@ -98,8 +98,9 @@ by this repository. Do not claim they have been completed.
 
 The Reacher experiment is complete: selection improves MAML over its own frozen
 initialization, while the selected ordinary baseline wins H100 mean/p95 in all
-groups, budgets, and trained seeds. The experimental scope is now frozen to
-sine, Cartpole, and Reacher. No new method/environment sweep is initiated.
+groups, budgets, and trained seeds. The scope remains sine, Cartpole, and Reacher. The user subsequently authorized
+a bounded [training-budget control](reacher_budget_plan.md) to address whether
+the pilot budget was sufficient. State-structure experiments remain deferred.
 
 1. Complete a focused primary-source literature review and correct the currently
    incomplete literature matrix. Distinguish our small context diagnostic from
