@@ -1,0 +1,19 @@
+{
+  "role": "test",
+  "records_checked": 2592,
+  "episode_step_records_checked": 2073600,
+  "support_hashes_recomputed": 432,
+  "summary_rows_recomputed": 288,
+  "source_lock_verified": true,
+  "archive_hashes": {
+    "group_curves.csv.gz": "ff17ed9211a64a9b17b85b327c41142e0fa07acd15dba6f7a8dae948fd42d105",
+    "integrity.json": "10026300bd092c1b3075cc02f30c0fe45a7511851d225d43edf5d2f6966feadc",
+    "metrics.csv.gz": "eb15666b7b27868b11195b7a0954d737d311d3a40813e828a9b4ff207a1b7964",
+    "protocol.json": "ab6e0178d37cf9b9dfdd44aa638b6b7c4ba40a5432ce4ee1a2ba4ae0ef24ff7c",
+    "provenance.json": "a627526767a2f2c45f5e44c4e0595733c2367cf1928a0c5b1ce0c6f6c36adea5",
+    "seed_collection_summary.csv": "e79ce51c816a1878d2f3b8d1d7f41532dedc5e48f56318f63d57e926cecc404c",
+    "seed_summary.csv": "d6e032f349833a62aca446f12394c2cf3f5cdc14e4f95ee85235ce52444f2e74",
+    "summary.csv": "e45e34804cc8ae77b6e379e4a7e4368523029474ce3ca54a65f75bb4948ff1bb",
+    "support_samples.csv": "9d142e60f0acb26f64d21d39d56af66c654a5677749411786274a534cf22dd65"
+  }
+}

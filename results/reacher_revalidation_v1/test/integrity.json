@@ -1,0 +1,12 @@
+{
+  "records": 2592,
+  "nonfinite_entries": 0,
+  "source_checkpoints_unchanged": true,
+  "source_only_normalization_verified": true,
+  "nested_support_verified": true,
+  "same_support_across_methods_and_seeds": true,
+  "frozen_invariance_across_budgets": true,
+  "episode_streams_disjoint": true,
+  "validation_test_physical_tasks_disjoint": true,
+  "full_episode_traces_verified": true
+}

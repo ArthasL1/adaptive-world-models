@@ -1,0 +1,268 @@
+{
+  "experiment": "reacher_revalidation_v1",
+  "reference_commit": "6a2a2cf5ba4b9efab1fc53be4681a660390bca34",
+  "checkpoints": "outputs/reacher_pilot_v1",
+  "validation_archive": "results/reacher_revalidation_v1/validation",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "budgets": [
+    20,
+    100
+  ],
+  "learning_rates": [
+    0.001,
+    0.01,
+    0.05,
+    0.1
+  ],
+  "update_steps": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "group_harm_guard": 1.1,
+  "timeout_seconds": 1800,
+  "data": {
+    "episodes_per_environment": 12,
+    "support_episodes": 4,
+    "steps": 100,
+    "action_hold": 5,
+    "reset_mode": "official"
+  },
+  "validation_collection_seeds": [
+    710100101,
+    720100101,
+    730100101
+  ],
+  "test_collection_seeds": [
+    740100101,
+    750100101,
+    760100101
+  ],
+  "validation_support_seed": 910100101,
+  "test_support_seed": 920100101,
+  "validation_tasks": [
+    {
+      "id": "rr_validation_single_0",
+      "group": "single",
+      "shoulder_scale": 0.65,
+      "wrist_scale": 1
+    },
+    {
+      "id": "rr_validation_single_1",
+      "group": "single",
+      "shoulder_scale": 1.35,
+      "wrist_scale": 1
+    },
+    {
+      "id": "rr_validation_single_2",
+      "group": "single",
+      "shoulder_scale": 1,
+      "wrist_scale": 0.85
+    },
+    {
+      "id": "rr_validation_single_3",
+      "group": "single",
+      "shoulder_scale": 1,
+      "wrist_scale": 1.15
+    },
+    {
+      "id": "rr_validation_composition_0",
+      "group": "composition",
+      "shoulder_scale": 0.7,
+      "wrist_scale": 0.8
+    },
+    {
+      "id": "rr_validation_composition_1",
+      "group": "composition",
+      "shoulder_scale": 0.9,
+      "wrist_scale": 1.3
+    },
+    {
+      "id": "rr_validation_composition_2",
+      "group": "composition",
+      "shoulder_scale": 1.1,
+      "wrist_scale": 0.7
+    },
+    {
+      "id": "rr_validation_composition_3",
+      "group": "composition",
+      "shoulder_scale": 1.3,
+      "wrist_scale": 1.2
+    },
+    {
+      "id": "rr_validation_ood_0",
+      "group": "ood",
+      "shoulder_scale": 0.4,
+      "wrist_scale": 0.9
+    },
+    {
+      "id": "rr_validation_ood_1",
+      "group": "ood",
+      "shoulder_scale": 0.5,
+      "wrist_scale": 1.5
+    },
+    {
+      "id": "rr_validation_ood_2",
+      "group": "ood",
+      "shoulder_scale": 1.5,
+      "wrist_scale": 0.5
+    },
+    {
+      "id": "rr_validation_ood_3",
+      "group": "ood",
+      "shoulder_scale": 1.6,
+      "wrist_scale": 1.1
+    }
+  ],
+  "test_tasks": [
+    {
+      "id": "rr_test_single_0",
+      "group": "single",
+      "shoulder_scale": 0.72,
+      "wrist_scale": 1
+    },
+    {
+      "id": "rr_test_single_1",
+      "group": "single",
+      "shoulder_scale": 0.92,
+      "wrist_scale": 1
+    },
+    {
+      "id": "rr_test_single_2",
+      "group": "single",
+      "shoulder_scale": 1.12,
+      "wrist_scale": 1
+    },
+    {
+      "id": "rr_test_single_3",
+      "group": "single",
+      "shoulder_scale": 1.32,
+      "wrist_scale": 1
+    },
+    {
+      "id": "rr_test_single_4",
+      "group": "single",
+      "shoulder_scale": 1,
+      "wrist_scale": 0.68
+    },
+    {
+      "id": "rr_test_single_5",
+      "group": "single",
+      "shoulder_scale": 1,
+      "wrist_scale": 0.88
+    },
+    {
+      "id": "rr_test_single_6",
+      "group": "single",
+      "shoulder_scale": 1,
+      "wrist_scale": 1.08
+    },
+    {
+      "id": "rr_test_single_7",
+      "group": "single",
+      "shoulder_scale": 1,
+      "wrist_scale": 1.28
+    },
+    {
+      "id": "rr_test_composition_0",
+      "group": "composition",
+      "shoulder_scale": 0.68,
+      "wrist_scale": 0.78
+    },
+    {
+      "id": "rr_test_composition_1",
+      "group": "composition",
+      "shoulder_scale": 0.78,
+      "wrist_scale": 1.18
+    },
+    {
+      "id": "rr_test_composition_2",
+      "group": "composition",
+      "shoulder_scale": 0.88,
+      "wrist_scale": 1.32
+    },
+    {
+      "id": "rr_test_composition_3",
+      "group": "composition",
+      "shoulder_scale": 0.98,
+      "wrist_scale": 0.68
+    },
+    {
+      "id": "rr_test_composition_4",
+      "group": "composition",
+      "shoulder_scale": 1.08,
+      "wrist_scale": 1.28
+    },
+    {
+      "id": "rr_test_composition_5",
+      "group": "composition",
+      "shoulder_scale": 1.18,
+      "wrist_scale": 0.88
+    },
+    {
+      "id": "rr_test_composition_6",
+      "group": "composition",
+      "shoulder_scale": 1.28,
+      "wrist_scale": 0.98
+    },
+    {
+      "id": "rr_test_composition_7",
+      "group": "composition",
+      "shoulder_scale": 1.32,
+      "wrist_scale": 1.12
+    },
+    {
+      "id": "rr_test_ood_0",
+      "group": "ood",
+      "shoulder_scale": 0.42,
+      "wrist_scale": 0.9
+    },
+    {
+      "id": "rr_test_ood_1",
+      "group": "ood",
+      "shoulder_scale": 0.52,
+      "wrist_scale": 1.48
+    },
+    {
+      "id": "rr_test_ood_2",
+      "group": "ood",
+      "shoulder_scale": 1.52,
+      "wrist_scale": 1.1
+    },
+    {
+      "id": "rr_test_ood_3",
+      "group": "ood",
+      "shoulder_scale": 1.62,
+      "wrist_scale": 0.8
+    },
+    {
+      "id": "rr_test_ood_4",
+      "group": "ood",
+      "shoulder_scale": 0.9,
+      "wrist_scale": 0.42
+    },
+    {
+      "id": "rr_test_ood_5",
+      "group": "ood",
+      "shoulder_scale": 1.48,
+      "wrist_scale": 0.52
+    },
+    {
+      "id": "rr_test_ood_6",
+      "group": "ood",
+      "shoulder_scale": 1.1,
+      "wrist_scale": 1.52
+    },
+    {
+      "id": "rr_test_ood_7",
+      "group": "ood",
+      "shoulder_scale": 0.8,
+      "wrist_scale": 1.62
+    }
+  ]
+}

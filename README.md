@@ -4,7 +4,18 @@
 
 CSCI5150 course project by Zeqi Li, Shengnan Cai, and Zhaotan Lin.
 
-This repository starts with state-based dynamics prediction in the official DeepMind Control Suite. It implements full second-order MAML, pooled pretraining, fine-tuning, frozen-model evaluation, random initialization with adaptation, and a persistence baseline. Visual world models are an optional later extension.
+This repository starts with state-based dynamics prediction in the official DeepMind Control Suite. It implements full second-order MAML, pooled pretraining, fine-tuning, frozen-model evaluation, random initialization with adaptation, and a persistence baseline. The course scope is now fixed to state-based sine, Cartpole, and Reacher evidence; visual modeling is outside the current deliverable.
+
+## Current course milestone
+
+The [Reacher independent test](docs/reacher_revalidation_results.md) is complete:
+three fixed trained seeds, 12 new validation tasks, 24 new test tasks, and three
+independent trajectory collections. K=20 out-of-range selected MAML H100/p95 is
+0.903507/2.620318 versus 0.372385/1.012622 for selected fine-tuning. Selection helps
+MAML relative to its own frozen initialization, but ordinary fine-tuning wins
+H100 mean/p95 in every group and both budgets in all seeds. Frozen pooled
+prediction is almost identical to selected fine-tuning at K=20. The [course completion map](docs/course_project_completion.md)
+connects the evidence to the required nine-page report and presentation.
 
 ## Scope and status
 
@@ -13,7 +24,7 @@ This repository starts with state-based dynamics prediction in the official Deep
 - Source training includes single-factor changes around a nominal configuration.
 - Tests separate held-out single-factor configurations, combinations, and out-of-range factor levels. The latest independent grid also includes new intermediate factor values within the source ranges.
 - The few-shot protocol and physical interventions are our extensions, not an official DMC leaderboard protocol.
-- The initial pilot, coverage diagnostic, alignment ladder, multi-step outer-loss ablation, sine positive control, repeated-support diagnostic, sealed independent revalidation test, independent-support identification diagnosis, sealed learned-context comparison, fixed-data task-diversity contrasts, and frozen-model collection replication have completed. All 81 scientific correctness tests passed in the latest full suite, including shared-core sine meta-gradients, exact update paths, selection integrity, historical data separation, physical replay, support identification, and recursive error decomposition.
+- The initial pilot, coverage diagnostic, alignment ladder, multi-step outer-loss ablation, sine positive control, repeated-support diagnostic, sealed independent revalidation test, independent-support identification diagnosis, sealed learned-context comparison, fixed-data task-diversity contrasts, and frozen-model collection replication have completed. All 86 scientific correctness tests passed in the latest full suite, including shared-core sine meta-gradients, exact update paths, selection integrity, historical data separation, physical replay, support identification, and recursive error decomposition.
 - The sine positive control demonstrates few-shot MAML gains in all three seeds against validation-tuned pooled pretraining with the same source label count. At five updates, MAML MSE is 0.5443/0.2300/0.0910 for K=5/10/20, versus 2.1631/1.7413/1.3135 for pooled fine-tuning. Fixed-rate repeated updates can still become unstable.
 - Cartpole now shows a conditional MAML advantage on a fresh grid with unchanged checkpoints: in-range combination H100 error is 6.8%/15.5%/16.3% lower at K=20/100/200, with all three seeds agreeing. Out-of-range aggregate advantages disappear, and mean seed maxima can be worse even when mean error and p95 improve. Earlier development failures remain preserved.
 - Expanded validation includes 14 new tasks and ten support draws. All 54 selections still choose rate 0.1 and 20 updates, so retuning itself causes no improvement. The choices were committed before collecting 28 independent test tasks; ten draws from the same support pool are not ten independent collections.
@@ -201,3 +212,24 @@ Existing datasets/output directories are protected. Reanalysis uses a new result
 path. A deterministic full rerun requires the recorded source revision and a
 separate checkout with the needed historical artifacts; collecting genuinely new
 data requires disjoint seeds and a newly recorded protocol.
+
+## Completed Reacher adaptation validation and test
+
+[Protocol](docs/reacher_revalidation_plan.md), [results](docs/reacher_revalidation_results.md),
+and [course completion map](docs/course_project_completion.md). Validation uses
+identical candidate grids and includes zero updates; its selection seal was
+published before collecting the new test tasks. All models and normalization
+remain fixed. No new training or benchmark search is planned.
+
+```powershell
+.\.venv\Scripts\python.exe -m adaptive_world_models.reacher_revalidation --role validation
+.\.venv\Scripts\python.exe scripts/analyze_reacher_revalidation.py --role validation
+# Publish the validation archive and selection seal before test collection.
+.\.venv\Scripts\python.exe -m adaptive_world_models.reacher_revalidation --role test
+.\.venv\Scripts\python.exe scripts/analyze_reacher_revalidation.py --role test
+```
+
+The same protected-directory and historical-stream rules apply. The experimental
+stage is complete; related-work review, the nine-page English report, presentation,
+team review, and submission remain. A negative competitive result is retained as
+part of the application study, not a reason to restart method selection.

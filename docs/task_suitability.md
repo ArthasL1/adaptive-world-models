@@ -67,3 +67,16 @@ These priorities reflect identifiability, experimental control, and cost, not pr
 If MAML remains weaker under these controls, report that boundary and prioritize the stronger method for the application. The course project can still contribute a defensible comparison and explanation; a research contribution requires evidence beyond transferring an existing algorithm to an arbitrary partition of a known dataset.
 
 The [completed Reacher pilot](reacher_pilot_results.md) confirms a finite, reproducible pipeline under three trained seeds and three validation collections. Frozen pooled prediction is the strongest aggregate H100 comparator at both budgets; the inherited full update is not yet a useful deployment choice. The next step is bounded matched validation of adaptation settings, explicitly retaining zero updates, before any formal independent test. No Reacher superiority or final-test claim follows from this pilot.
+
+## 2026-10-24: Final Reacher scope decision
+
+The [fixed-model independent test](reacher_revalidation_results.md) supersedes the
+next-step proposals above. Three trained seeds, new validation/test parameter
+pairs, and three independent trajectory collections are complete. Validation
+selection improves MAML versus its frozen initialization, but selected ordinary
+fine-tuning wins H100 mean and p95 in every group and both budgets in all seeds.
+Frozen pooled prediction is essentially as strong at K=20. This tests adaptation
+suitability under the retained 300-update models; it does not rule out other
+training regimes. No benchmark substitution or additional method sweep follows.
+The course evidence is now sine plus two state-based dynamics domains. Proceed
+with the [report and presentation completion map](course_project_completion.md).

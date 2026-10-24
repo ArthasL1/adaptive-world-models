@@ -6,6 +6,7 @@
 - Origin Mode: evidence handoff and course scope control
 - Date: 2026-10-24
 - Version: course_completion_v1
+- Experimental status: the sealed Reacher independent test and numerical audit are complete.
 - Source of requirements: `D:/CUHK/Research/CSCI5150/csci5150_courseProj.pdf`,
   text checked directly on this date.
 - Team: Zeqi Li, Shengnan Cai, Zhaotan Lin. Student IDs remain unprovided.
@@ -43,7 +44,7 @@ visual world modeling, or improved closed-loop robot control.
 | Does MAML help on unseen combinations? | [Cartpole independent test](cartpole_revalidation_results.md) and [collection replication](cartpole_replication_results.md) | Present conditional in-range gains together with failure to sustain extrapolation advantages |
 | Do better one-step predictions guarantee useful world-model rollouts? | Cartpole error decomposition; Reacher teacher-versus-open-loop curves | Show a concrete counterexample, without claiming the unique cause is identified |
 | Can less aggressive adaptation help? | [Conservative Cartpole control](cartpole_conservative_results.md) | Include the stronger ordinary fine-tuning result and the failed MAML consistency gate |
-| Does the conclusion transfer to a second robot? | [Reacher sealed validation/test protocol](reacher_revalidation_plan.md) and its independent test | Main second-domain table: both selected methods, both frozen controls, legacy updates, K=20/100, mean and tails |
+| Does the conclusion transfer to a second robot? | [Reacher independent test](reacher_revalidation_results.md) | Main second-domain table: both selected methods, both frozen controls, legacy updates, K=20/100, mean and tails |
 | Are comparisons reproducible and leakage-safe? | Committed protocols, selection seals, raw-array hashes, manifests, matched supports, three trained seeds | One clear split diagram and a concise implementation paragraph |
 
 Do not treat development and final-test studies as interchangeable. The long
@@ -95,18 +96,19 @@ by this repository. Do not claim they have been completed.
 
 ## Remaining work and stopping rule
 
-1. Finish the current frozen-model Reacher validation and independent test; retain
-   every group, both K values, and zero-update controls regardless of ranking.
-2. Reconcile the evidence map with its results, then freeze the experimental
-   scope: sine, Cartpole, and Reacher. No automatic new method/environment sweep.
-3. Complete a focused primary-source literature review and correct the currently
+The Reacher experiment is complete: selection improves MAML over its own frozen
+initialization, while the selected ordinary baseline wins H100 mean/p95 in all
+groups, budgets, and trained seeds. The experimental scope is now frozen to
+sine, Cartpole, and Reacher. No new method/environment sweep is initiated.
+
+1. Complete a focused primary-source literature review and correct the currently
    incomplete literature matrix. Distinguish our small context diagnostic from
    published context-aware dynamics systems.
-4. Write and compile the complete English report in the required template;
+2. Write and compile the complete English report in the required template;
    verify all citations, tables, page limit, and claim-to-evidence links.
-5. Build the presentation, rehearse its timing, add actual team IDs and the
+3. Build the presentation, rehearse its timing, add actual team IDs and the
    course-assigned presentation date, and have the team review final claims.
-6. Submit through the course channel after the team approves the finished PDF.
+4. Submit through the course channel after the team approves the finished PDF.
 
 Existing code and results satisfy substantial experimental prerequisites. They
 do **not** by themselves complete the course: related work, the polished paper,
