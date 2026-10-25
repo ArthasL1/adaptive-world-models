@@ -1,9 +1,9 @@
 {
   "date": "2026-10-25",
-  "status": "Complete working draft; author review and final submission pending",
+  "status": "Updated after the final Cartpole source-exposure control; author review and course deliverables pending",
   "canonical_source": "main.tex",
   "output": "report_draft.pdf",
-  "pdf_sha256": "e0d908de016de9c74916d24a4a8dd23300e9f67d3a0b729e891ab37218e1533b",
+  "pdf_sha256": "e8d9b2fc8679e5144f718515bca2239499ef78e8f8c6dd5eadf3296906a2c14b",
   "format": {
     "style": "Official unmodified NeurIPS 2025, preprint option",
     "pages_including_references": 9,
@@ -23,17 +23,27 @@
     "renderer": "Poppler pdftoppm",
     "dpi": 110,
     "pages_inspected": [1, 2, 3, 4, 5, 6, 7, 8, 9],
-    "individual_figures_inspected": 2,
+    "individual_figures_inspected": 1,
+    "figure_review_scope": "New Cartpole comparison figure inspected separately; both unchanged Reacher figures inspected in the final rendered report pages.",
     "result": "No clipped text, overlapping content, broken tables, or missing glyphs observed."
   },
   "evidence": {
     "existing_experiment_revision": "df870884d4544f26f348a9ab093e9a321c9fb3b8",
-    "new_experiments": false,
-    "source_file_hashes_verified": 14,
-    "cartpole_checkpoint_counters_verified": 6,
-    "generated_numeric_tables": 3,
+    "cartpole_protocol_revision": "8d3c54a8e6497ab058fdc4638a699080062289eb",
+    "cartpole_selection_revision_before_test": "0c40200267bd05cfb26abc08adc99b6eec28b00c",
+    "new_experiments": "Only the authorized Cartpole source-exposure control; no new method",
+    "source_file_hashes_verified": 19,
+    "cartpole_checkpoint_counters_verified": 9,
+    "cartpole_validation_records_reconstructed": 16524,
+    "cartpole_test_records_reconstructed": 6048,
+    "cartpole_exact_historical_pooled_replays": 3,
+    "generated_numeric_tables": 4,
+    "generated_numeric_tables_in_report": 3,
     "generated_scientific_figures": 2,
-    "cartpole_source_draw_mismatch_disclosed": true,
+    "historical_cartpole_source_draw_mismatch_disclosed": true,
+    "cartpole_full_source_draw_budget_now_matched": true,
+    "selected_iteration_and_compute_limits_disclosed": true,
+    "preserved_h10_checkpoint_rule_disclosed": true,
     "global_worst_episode_distinguished_from_mean_cell_maximum": true,
     "three_seeds_not_treated_as_nine_independent_models": true
   },
@@ -53,15 +63,15 @@
     "coverage": "Partial: checker cannot recognize the hyphenated MAML expansion; independently inspected its definitions in abstract and body. Table labels and captions checked visually."
   },
   "code_checks": {
-    "new_asset_script_ruff_check": "Passed",
-    "new_asset_script_ruff_format": "Passed",
-    "experiment_code_changed": false,
-    "historical_test_suite": "91 passing tests recorded with the Reacher budget experiment; not rerun for this manuscript-only change."
+    "new_runner_test_analyzer_asset_script_ruff_check": "Passed",
+    "new_runner_test_analyzer_asset_script_ruff_format": "Passed",
+    "experiment_code_changed": "New standalone fairness runner; historical experimental modules unchanged",
+    "test_suite": "95 passing correctness tests before full experiment; no sealed experimental code changes after validation selection."
   },
   "review_limits": [
     "No external or blind peer review was performed.",
     "This is not certification of a complete academic-research-suite pipeline.",
     "Author review, actual contribution statements, course disclosure check, presentation, and submission remain.",
-    "A Cartpole exposure-matched control is proposed, not completed."
+    "The completed Cartpole control matches full available source-draw budgets, not selected-iteration exposure or computation."
   ]
 }

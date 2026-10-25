@@ -5,8 +5,8 @@
 - Origin Skill: academic-research-suite / experiment-agent
 - Origin Mode: evidence handoff and course scope control
 - Date: 2026-10-25
-- Version: course_completion_v3
-- Experimental status: the sealed fixed-model Reacher test and authorized 300-versus-1500 training-budget control are complete.
+- Version: course_completion_v4
+- Experimental status: the sealed Reacher studies and the final authorized Cartpole source-exposure control are complete; method exploration is closed.
 - Source of requirements: `D:/CUHK/Research/CSCI5150/csci5150_courseProj.pdf`,
   text checked directly on this date.
 - Team: Zeqi Li, Shengnan Cai, Zhaotan Lin. Student IDs remain unprovided.
@@ -46,6 +46,7 @@ visual world modeling, or improved closed-loop robot control.
 | Can less aggressive adaptation help? | [Conservative Cartpole control](cartpole_conservative_results.md) | Include the stronger ordinary fine-tuning result and the failed MAML consistency gate |
 | Does the conclusion transfer to a second robot? | [Reacher independent test](reacher_revalidation_results.md) | Main second-domain table: both selected methods, both frozen controls, legacy updates, K=20/100, mean and tails |
 | Did the short pilot budget limit MAML? | [Paired Reacher budget control](reacher_budget_results.md) | Main Reacher result: large consistent MAML gains from longer training, a conditional K=100 out-of-range advantage, and the retained K=20/tail limitations |
+| Does Cartpole's comparison survive matched source-draw budgets? | [Completed exposure control](cartpole_fairness_results.md) | Main Cartpole table: retain the K=100 combination benefit and the K=20, collection, and extreme-tail boundaries |
 | Are comparisons reproducible and leakage-safe? | Committed protocols, selection seals, raw-array hashes, manifests, matched supports, three trained seeds | One clear split diagram and a concise implementation paragraph |
 
 Do not treat development and final-test studies as interchangeable. The long
@@ -54,12 +55,13 @@ and prioritize the later sealed controls. No single pooled score across all
 studies is meaningful. Source budgets, normalizations, and collection designs
 differ between domains; compare methods within each protocol only.
 
-The manuscript audit also identified unequal source draws in the nine-task
-Cartpole reference: MAML 984,000 versus pooled 576,000 per seed. Equal unique data
-and optimizer updates did not match training exposure. Preserve the recorded
-observations, but qualify competitive claims. Sine and the latest Reacher
-comparison do match source draws. All six Cartpole checkpoint counters were
-checked and recorded in `../paper/evidence_manifest.json`.
+The manuscript audit identified unequal source draws in the historical Cartpole
+reference. The completed control adds pooled-164 (984,000 draws) while retaining
+pooled-96 (576,000) and fixed MAML (984,000), with all source data/model/loss and
+1,500 updates unchanged. All nine checkpoint counters are checked. The matching
+concerns full available budgets; selected iterations and computation can differ.
+The inherited H10 checkpoint rule for H100 testing remains disclosed. Sine and
+the latest Reacher comparison also match full source-draw budgets.
 
 ## Nine-page report budget
 
@@ -111,15 +113,20 @@ with all seed and collection averages agreeing; tail advantages are inconsistent
 Ordinary fine-tuning remains stronger at the primary K=20 endpoint. Report this
 conditional positive result together with the boundary, rather than presenting
 Reacher as uniformly negative or MAML as uniformly superior. The scope remains
-sine, Cartpole, and Reacher. State-structure experiments remain deferred.
+sine, Cartpole, and Reacher. State-structure experiments were not performed.
+
+The final Cartpole exposure control retains a K=100 combination benefit: MAML
+mean/p95 are 24.85%/8.79% lower than matched fine-tuning in all seed averages,
+but collection agreement is mixed and maxima worsen. K=20 still favors ordinary
+fine-tuning. Additional pooled exposure does not consistently improve H100 or
+tails. This control is complete and closes the last authorized experiment.
 
 1. Review the completed English draft and its ten-source focused related-work
    section. The manuscript distinguishes the small context diagnostic from the
    published system and clearly separates adaptation gains from competitive gains.
-2. Before strengthening Cartpole competitive claims, consider one source-draw
-   fairness control with fixed data, model, loss, update count, and validation-only
-   selection. Keep the current caveat if it is not run. Broad new-method exploration
-   is not necessary for the current evidence-led application report.
+2. Check the final Cartpole table and its limitations against the sealed archive.
+   Retain all groups, both support budgets, frozen controls, and tail evidence.
+   No further method or environment experiment is planned.
 3. Build the presentation, rehearse its timing, add actual team IDs and the
    course-assigned presentation date, and have the team review final claims.
 4. Submit through the course channel after the team approves the finished PDF.
@@ -127,5 +134,5 @@ sine, Cartpole, and Reacher. State-structure experiments remain deferred.
 Existing code and results satisfy substantial experimental prerequisites. They
 do **not** by themselves complete the course: the polished paper, presentation,
 team review, and submission still require completion. Additional
-experiments should be considered only if writing exposes a specific missing
-control that changes a central claim, not simply because MAML loses a comparison.
+method exploration is closed. The remaining deliverables should explain the
+evidence clearly, not expand the study until every comparison favors MAML.

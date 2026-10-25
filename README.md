@@ -8,6 +8,17 @@ This repository starts with state-based dynamics prediction in the official Deep
 
 ## Current course milestone
 
+The [Cartpole source-exposure control](docs/cartpole_fairness_results.md) is complete.
+Ordinary pretraining now draws 984,000 source transitions per seed, matching
+MAML's full training budget, with fixed data/model/loss and 1,500 updates. Three
+exact historical replays, validation-only selection, 28 fresh test pairs, and
+three independent collections preserve the controls. Increased pooled exposure
+does not consistently improve H100: out-of-range K=20 mean falls only 0.79%
+while p95 rises 2.98%. At K=100, MAML beats matched fine-tuning on combination
+mean/p95 by 24.85%/8.79% in all seed averages, but its maximum error is worse.
+Ordinary fine-tuning wins every group's mean and p95 at K=20. The original H10
+checkpoint policy remains a limitation. No further method search is planned.
+
 The [Reacher training-budget contrast](docs/reacher_budget_results.md) is complete:
 three seeds per method, identical source data/model/loss, exact replay of the
 300-update baseline, and training continued to 1,500 updates. Validation-only
@@ -30,7 +41,7 @@ connects the evidence to the required nine-page report and presentation.
 - Source training includes single-factor changes around a nominal configuration.
 - Tests separate held-out single-factor configurations, combinations, and out-of-range factor levels. The latest independent grid also includes new intermediate factor values within the source ranges.
 - The few-shot protocol and physical interventions are our extensions, not an official DMC leaderboard protocol.
-- The initial pilot, coverage diagnostic, alignment ladder, multi-step outer-loss ablation, sine positive control, repeated-support diagnostic, sealed independent revalidation test, independent-support identification diagnosis, sealed learned-context comparison, fixed-data task-diversity contrasts, frozen-model collection replication, conservative adaptation, and Reacher training-budget contrast have completed. All 91 scientific correctness tests passed in the latest full suite, including shared-core sine meta-gradients, exact update paths, selection integrity, historical data separation, physical replay, support identification, recursive error decomposition, and exact 300-update prefix replay.
+- The initial pilot, coverage diagnostic, alignment ladder, multi-step outer-loss ablation, sine positive control, repeated-support diagnostic, sealed independent revalidation test, independent-support identification diagnosis, sealed learned-context comparison, fixed-data task-diversity contrasts, frozen-model collection replication, conservative adaptation, Reacher training-budget contrast, and Cartpole source-exposure control have completed. All 95 scientific correctness tests passed in the latest full suite, including shared-core sine meta-gradients, exact update paths, selection integrity, historical data separation, physical replay, support identification, recursive error decomposition, and exact training replay.
 - The sine positive control demonstrates few-shot MAML gains in all three seeds against validation-tuned pooled pretraining with the same source label count. At five updates, MAML MSE is 0.5443/0.2300/0.0910 for K=5/10/20, versus 2.1631/1.7413/1.3135 for pooled fine-tuning. Fixed-rate repeated updates can still become unstable.
 - Cartpole now shows a conditional MAML advantage on a fresh grid with unchanged checkpoints: in-range combination H100 error is 6.8%/15.5%/16.3% lower at K=20/100/200, with all three seeds agreeing. Out-of-range aggregate advantages disappear, and mean seed maxima can be worse even when mean error and p95 improve. Earlier development failures remain preserved.
 - Expanded validation includes 14 new tasks and ten support draws. All 54 selections still choose rate 0.1 and 20 updates, so retuning itself causes no improvement. The choices were committed before collecting 28 independent test tasks; ten draws from the same support pool are not ten independent collections.
@@ -44,7 +55,7 @@ connects the evidence to the required nine-page report and presentation.
 - The sealed conservative-update control is complete with six unchanged nine-task checkpoints, 18 new validation and 28 new test configurations, and three independent collections per split. Validation selects displacement fractions MAML .5/1 and fine-tuning .25/.5 for K=20/100. At out-of-range K=20, MAML lowers H100 mean/p95/max by 10.90%/30.08%/28.99%, but worsens one seed, one collection, and in-range means. It fails the predeclared gate; fine-tuning passes. Cartpole method iteration is now closed, preserving the stronger baseline and all negative evidence.
 - The Reacher transfer pilot used three seeds, 300 training iterations, nine source tasks, six validation tasks, and three validation collections. Hidden shoulder/wrist gains change joint dynamics; state and action dimensions are 6/2. Formal adaptation validation and independent testing subsequently completed, followed by the paired 300-versus-1,500 training-budget control above. No state-structure intervention has been run.
 - See the latest [Reacher budget results](docs/reacher_budget_results.md), [Reacher adaptation test](docs/reacher_revalidation_results.md), [Reacher pilot results](docs/reacher_pilot_results.md), [conservative-update results and Cartpole closure](docs/cartpole_conservative_results.md), [collection replication and error decomposition](docs/cartpole_replication_results.md), [boundary-preserving results](docs/cartpole_boundary_results.md), [fixed-data diversity results](docs/cartpole_diversity_results.md), [learned-context results](docs/cartpole_context_results.md), [identification and independent-support results](docs/cartpole_identification_results.md), [expanded-validation results](docs/cartpole_revalidation_results.md), [sine reproduction](docs/sinusoid_reproduction_results.md), [Cartpole support-budget analysis](docs/cartpole_budget_diagnostic_results.md), and [task suitability memo](docs/task_suitability.md). Earlier [multi-step loss](docs/multistep_loss_results.md), [alignment](docs/alignment_results.md), [coverage](docs/coverage_diagnostic_results.md), and [initial pilot](docs/pilot_results.md) results remain preserved.
-- Task and dataset choices remain open. Prioritize identifiable hidden task variation, representative support/query data, and competitive context/identification baselines before extending to a second robot or visual domain.
+- The course experiment scope is closed to the completed sine, Cartpole, and Reacher studies. Remaining work is the report, presentation, team review, and submission; no new method or environment is planned.
 
 ## Installation
 
@@ -270,15 +281,16 @@ advantage. No state-structure experiment has been run.
 
 The [manuscript](paper/main.tex), [PDF](paper/report_draft.pdf), and
 [draft status and evidence map](paper/README.md) connect the sine positive
-control, Cartpole diagnostics, and paired Reacher budget experiment. The
+control, Cartpole exposure control, and paired Reacher budget experiment. The
 [literature matrix](docs/literature_matrix.md) now covers ten primary works.
 
-Writing exposed a source-exposure limitation: the nine-task Cartpole MAML and
-pooled references use 984,000 and 576,000 source draws per seed, respectively,
-despite equal unique data and optimizer-update counts. Their competitive results
-are explicitly qualified. Sine and the final Reacher study match source draws
-between methods. Any stronger Cartpole claim should first add the narrowly
-scoped exposure control described in the report; no new method search was run.
+The final Cartpole comparison now includes pooled-164, matching MAML's 984,000
+full-budget source draws while retaining the old 576,000-draw pooled-96 arm.
+The report distinguishes full budgets from selected checkpoint iterations and
+discloses the inherited H10 checkpoint rule. Sine and Reacher also match source
+draw budgets. The nine-page draft retains both positive results and failure
+boundaries; see the [completed control](docs/cartpole_fairness_results.md) for
+full tables, costs, audits, and reproduction instructions.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/build_course_report_assets.py

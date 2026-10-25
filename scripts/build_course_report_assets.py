@@ -24,6 +24,11 @@ SOURCES = [
     "results/reacher_budget_v1/analysis/test_group_curves.csv.gz",
     "configs/cartpole_diversity.json",
     "configs/reacher_pilot.json",
+    "results/cartpole_fairness_v1/test/summary.csv",
+    "results/cartpole_fairness_v1/test_analysis/paired_comparisons.csv",
+    "results/cartpole_fairness_v1/test_analysis/global_worst.csv",
+    "results/cartpole_fairness_v1/validation/selection_seal.json",
+    "results/cartpole_fairness_v1/validation/training_audit.json",
 ]
 
 
@@ -94,6 +99,32 @@ def main():
         lines,
         "lrrrrr",
         r"Group & $K$ & MAML frozen & MAML adapted & Pooled frozen & Fine-tuned",
+    )
+    fairness = read("results/cartpole_fairness_v1/test/summary.csv")
+    lines = []
+    for k in (20, 100):
+        for group, label in (
+            ("single", "Single"),
+            ("composition", "Combination"),
+            ("ood", "Out of range"),
+        ):
+            for metric, display in (("h100_nmse", "Mean"), ("h100_p95", "p95")):
+                values = [
+                    lookup(
+                        fairness,
+                        group=group,
+                        budget=k,
+                        method=m,
+                        candidate="selected",
+                        metric=metric,
+                    )
+                    for m in ("maml", "pooled96", "pooled164")
+                ]
+                lines.append(
+                    rf"{k} & {label} & {display} & {fmt(values[0])} & {fmt(values[1])} & {fmt(values[2])} \\"
+                )
+    save_table(
+        "cartpole_fairness.tex", lines, "rllrrr", r"$K$ & Group & Metric & MAML & FT96 & FT164"
     )
     lines = []
     for k in (20, 100):
@@ -226,11 +257,34 @@ def main():
                     "checkpoint_sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
                 }
             )
+    matched_training = []
+    for seed in range(3):
+        path = ROOT / f"outputs/cartpole_fairness_v1/training/seed_{seed}/pooled164/model.pt"
+        matched = torch.load(path, weights_only=True)
+        reference = torch.load(
+            ROOT / f"outputs/cartpole_diversity_v1/tasks9/seed_{seed}/maml.pt", weights_only=True
+        )
+        assert matched["source_transition_draws"] == reference["source_transition_draws"] == 984000
+        assert matched["initial_state_sha256"] == reference["initial_state_sha256"]
+        assert matched["task_schedule_sha256"] == reference["task_schedule_sha256"]
+        for name in ("state_mean", "state_std", "delta_mean", "delta_std"):
+            assert torch.equal(matched["state_dict"][name], reference["state_dict"][name])
+        matched_training.append(
+            {
+                "seed": seed,
+                "method": "pooled164",
+                "source_transition_draws": 984000,
+                "outer_target_terms": matched["outer_target_terms"],
+                "initialization_task_schedule_and_normalization_match": True,
+                "checkpoint_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            }
+        )
     manifest = {
         "date": "2026-10-25",
-        "status": "Draft evidence extraction; no new experiments",
+        "status": "Report updated after the sealed Cartpole exposure-matched control",
         "source_hashes": {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in SOURCES},
         "cartpole_training_exposure": training,
+        "cartpole_matched_training_exposure": matched_training,
         "caution": "Equal unique data and optimizer updates do not imply equal source draws or computation.",
     }
     (PAPER / "evidence_manifest.json").write_text(
@@ -239,10 +293,10 @@ def main():
     print(
         json.dumps(
             {
-                "tables": 3,
+                "tables": 4,
                 "figures": 2,
                 "source_files": len(SOURCES),
-                "cartpole_checkpoints_verified": len(training),
+                "cartpole_checkpoints_verified": len(training) + len(matched_training),
             }
         )
     )

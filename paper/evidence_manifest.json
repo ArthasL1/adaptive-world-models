@@ -1,6 +1,6 @@
 {
   "date": "2026-10-25",
-  "status": "Draft evidence extraction; no new experiments",
+  "status": "Report updated after the sealed Cartpole exposure-matched control",
   "source_hashes": {
     "results/sinusoid_reproduction_v1/summary.csv": "13988aaa11325bca07cdf2a118367baaaa613e59cc4220fd26b5ffe1ae5be6cc",
     "results/cartpole_replication_v1/summary.csv": "0cb17fb3956a660074647b234c3538cd0f62a888d77b37fc59c2f4c4922b1876",
@@ -10,6 +10,11 @@
     "results/reacher_budget_v1/analysis/test_group_curves.csv.gz": "c79490b321fb7c3e1906713cd39fe6e25093468133e71de0f3c2ff670a1c07d0",
     "configs/cartpole_diversity.json": "a211c434ac1ecebe34e06693ab99102f74ab85cc9de0b771c129e8ca5123eb82",
     "configs/reacher_pilot.json": "474eeef4c080498c3449ad5070c329be5548359a3c7274a05f0b05d06019cd07",
+    "results/cartpole_fairness_v1/test/summary.csv": "9ffdbed0f7078d7ec0adb5d801592c515421e7df659729264e87c12b2d020906",
+    "results/cartpole_fairness_v1/test_analysis/paired_comparisons.csv": "c9e6df797a93ee5850a918a32eebe55807c3add5e4a3db888eff5f10a4c69112",
+    "results/cartpole_fairness_v1/test_analysis/global_worst.csv": "a316992dae0bd75448c003b9cf87c895395acaeb814c74daea3ea714d08e841a",
+    "results/cartpole_fairness_v1/validation/selection_seal.json": "e7d5fdfc1e5ac34952427bd0e2bf02de4cf609c06d5a2d4820956a9e15df2d5e",
+    "results/cartpole_fairness_v1/validation/training_audit.json": "d825430a5304a27ad3e9e97f0f2db9daecd69b225a79698674993a9dd5eb26ae",
     "results/reacher_budget_v1/validation/seed_0_maml_training.jsonl": "d558ddabe43c54a25b6301a7f92ff6d098b373cecfdd57b7fa009ad2d3e9614f",
     "results/reacher_budget_v1/validation/seed_1_maml_training.jsonl": "594c4546d9ba4a15ff720014a6d46471cd4ea8282ff01306205899e989695976",
     "results/reacher_budget_v1/validation/seed_2_maml_training.jsonl": "61a2ece54a9496a71fd1f824c249da36da2ff122f5b49ff013331d57a6c5ddbc",
@@ -65,6 +70,32 @@
       "source_transition_draws": 576000,
       "outer_target_terms": 576000,
       "checkpoint_sha256": "b155aeb0070429658eda02ffd8051d8fd4c6437689a032d8b09cbc5ec1492906"
+    }
+  ],
+  "cartpole_matched_training_exposure": [
+    {
+      "seed": 0,
+      "method": "pooled164",
+      "source_transition_draws": 984000,
+      "outer_target_terms": 984000,
+      "initialization_task_schedule_and_normalization_match": true,
+      "checkpoint_sha256": "773dfd9e6915841969dd83506bf422325bda9fb38fbbf51c038ac1204ea9f298"
+    },
+    {
+      "seed": 1,
+      "method": "pooled164",
+      "source_transition_draws": 984000,
+      "outer_target_terms": 984000,
+      "initialization_task_schedule_and_normalization_match": true,
+      "checkpoint_sha256": "b884bba345d77bd5f4d7a8443d4f21514bf47ae0a06e33a5a565150ed4f46b11"
+    },
+    {
+      "seed": 2,
+      "method": "pooled164",
+      "source_transition_draws": 984000,
+      "outer_target_terms": 984000,
+      "initialization_task_schedule_and_normalization_match": true,
+      "checkpoint_sha256": "781a12c5a62f99d655ffc8556a8415a6fd87c0185238f45b37943947b02a063f"
     }
   ],
   "caution": "Equal unique data and optimizer updates do not imply equal source draws or computation."
