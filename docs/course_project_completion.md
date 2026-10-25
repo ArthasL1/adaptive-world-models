@@ -5,7 +5,7 @@
 - Origin Skill: academic-research-suite / experiment-agent
 - Origin Mode: evidence handoff and course scope control
 - Date: 2026-10-25
-- Version: course_completion_v4
+- Version: course_completion_v5
 - Experimental status: the sealed Reacher studies and the final authorized Cartpole source-exposure control are complete; method exploration is closed.
 - Source of requirements: `D:/CUHK/Research/CSCI5150/csci5150_courseProj.pdf`,
   text checked directly on this date.
@@ -14,13 +14,18 @@
 
 ## Fixed course question
 
-**When Does Few-Shot Adaptation Improve Learned Dynamics Prediction? A Controlled
-Study of MAML and Fine-Tuning**
+**Few-Shot Dynamics Adaptation for State-Based World Models with MAML**
 
 Application: predict a robot's next states and longer action-conditioned
 trajectories after its physical dynamics change, using a small labeled target
 support set. MAML is the central learning method. Ordinary pretraining with
 fine-tuning and both unadapted initializations are essential comparisons.
+
+The world-model scope is its action-conditioned dynamics component, using
+observed low-dimensional states. The study evaluates few-shot adaptation and
+recursive prediction, without learning perception, rewards, termination, or
+policies. This framing makes the original application motivation explicit while
+preserving every experiment and the boundary on downstream control claims.
 
 The project follows the ML application option. The course asks for an ML-based
 solution to an application and comparison with existing ML and/or non-ML

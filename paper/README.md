@@ -1,11 +1,21 @@
 # Course Report Draft
 
+**Title:** Few-Shot Dynamics Adaptation for State-Based World Models with MAML
+
 ## Scope and decision
 
 The canonical English manuscript is `main.tex`, with bibliography
 `references.bib` and compiled deliverable `report_draft.pdf`. It follows the
 course's ML application route and the required Abstract, Introduction, Related
 Work, Proposed Methodology/Solution, Experiment, and Conclusion structure.
+
+The paper studies the dynamics component of state-based world models: a learned,
+action-conditioned predictor of observed states, adapted from a small support
+set and evaluated through open-loop rollouts. The abstract, introduction, and
+discussion connect physical changes, model adaptation, and recursive error.
+Perception learning, reward/termination prediction, planning, and policy learning
+are outside the implementation. Prediction gains do not establish control gains.
+The title and framing revision changes no experiments or numerical conclusions.
 
 Close broad method and environment exploration. The evidence supports a useful
 application story: a sine positive control, a completed Cartpole source-exposure

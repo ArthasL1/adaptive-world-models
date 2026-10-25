@@ -1,9 +1,9 @@
 {
   "date": "2026-10-25",
-  "status": "Updated after the final Cartpole source-exposure control; author review and course deliverables pending",
+  "status": "World-model title and framing updated; author review and course deliverables pending",
   "canonical_source": "main.tex",
   "output": "report_draft.pdf",
-  "pdf_sha256": "e8d9b2fc8679e5144f718515bca2239499ef78e8f8c6dd5eadf3296906a2c14b",
+  "pdf_sha256": "80a1c237f926622484380c769ca5bfa6bfd83929bce14eedc32f0273a723d32f",
   "format": {
     "style": "Official unmodified NeurIPS 2025, preprint option",
     "pages_including_references": 9,
@@ -22,16 +22,26 @@
   "visual_review": {
     "renderer": "Poppler pdftoppm",
     "dpi": 110,
-    "pages_inspected": [1, 2, 3, 4, 5, 6, 7, 8, 9],
-    "individual_figures_inspected": 1,
-    "figure_review_scope": "New Cartpole comparison figure inspected separately; both unchanged Reacher figures inspected in the final rendered report pages.",
+    "pages_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "individual_figures_inspected": 0,
+    "figure_review_scope": "Existing figures are unchanged and were inspected in the final rendered report pages. All nine final pages reviewed.",
     "result": "No clipped text, overlapping content, broken tables, or missing glyphs observed."
   },
   "evidence": {
     "existing_experiment_revision": "df870884d4544f26f348a9ab093e9a321c9fb3b8",
     "cartpole_protocol_revision": "8d3c54a8e6497ab058fdc4638a699080062289eb",
     "cartpole_selection_revision_before_test": "0c40200267bd05cfb26abc08adc99b6eec28b00c",
-    "new_experiments": "Only the authorized Cartpole source-exposure control; no new method",
+    "new_experiments": false,
     "source_file_hashes_verified": 19,
     "cartpole_checkpoint_counters_verified": 9,
     "cartpole_validation_records_reconstructed": 16524,
@@ -45,7 +55,8 @@
     "selected_iteration_and_compute_limits_disclosed": true,
     "preserved_h10_checkpoint_rule_disclosed": true,
     "global_worst_episode_distinguished_from_mean_cell_maximum": true,
-    "three_seeds_not_treated_as_nine_independent_models": true
+    "three_seeds_not_treated_as_nine_independent_models": true,
+    "latest_completed_experiment": "Previously completed Cartpole source-exposure control; unchanged in this revision"
   },
   "references": {
     "primary_works": 10,
@@ -57,8 +68,14 @@
   },
   "acronym_advisory": {
     "checker": "ars-acronym-check/1.0",
-    "scopes": ["body", "abstract_en"],
-    "common_terms_allowed_by_assistant": ["CPU", "AI"],
+    "scopes": [
+      "body",
+      "abstract_en"
+    ],
+    "common_terms_allowed_by_assistant": [
+      "CPU",
+      "AI"
+    ],
     "findings_after_allowlist": 0,
     "coverage": "Partial: checker cannot recognize the hyphenated MAML expansion; independently inspected its definitions in abstract and body. Table labels and captions checked visually."
   },
@@ -66,12 +83,28 @@
     "new_runner_test_analyzer_asset_script_ruff_check": "Passed",
     "new_runner_test_analyzer_asset_script_ruff_format": "Passed",
     "experiment_code_changed": "New standalone fairness runner; historical experimental modules unchanged",
-    "test_suite": "95 passing correctness tests before full experiment; no sealed experimental code changes after validation selection."
+    "test_suite": "95 passing correctness tests before full experiment; no sealed experimental code changes after validation selection.",
+    "current_revision": "No experimental code or tests changed; the prior 95-test result remains historical and was not rerun for prose edits."
   },
   "review_limits": [
     "No external or blind peer review was performed.",
     "This is not certification of a complete academic-research-suite pipeline.",
     "Author review, actual contribution statements, course disclosure check, presentation, and submission remain.",
     "The completed Cartpole control matches full available source-draw budgets, not selected-iteration exposure or computation."
-  ]
+  ],
+  "current_revision": {
+    "kind": "User-authorized manuscript framing revision",
+    "baseline_revision": "b84facf7b61a9d1c1db9d13fea47ff93d0e09161",
+    "title": "Few-Shot Dynamics Adaptation for State-Based World Models with MAML",
+    "scope": "Title, abstract, introduction, related-work positioning, model scope, discussion, conclusion, and supporting documentation",
+    "new_experiments": false,
+    "numeric_literals_excluding_citation_keys_unchanged": true,
+    "numeric_literal_count": 362,
+    "experiment_section_before_discussion_identical": true,
+    "code_tables_figures_bibliography_and_archived_evidence_unchanged": true,
+    "source_evidence_hashes_reverified": 19,
+    "abstract_updated_under_explicit_author_instruction": true,
+    "method_and_conclusion_boundaries_preserved": true,
+    "validation_scope": "Native LaTeX patch, textual/numerical consistency checks, compilation, acronym advisory, and visual inspection; no external peer review or pipeline certification"
+  }
 }

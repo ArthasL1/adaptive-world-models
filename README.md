@@ -279,10 +279,18 @@ advantage. No state-structure experiment has been run.
 
 ## English course report draft
 
+**Title:** Few-Shot Dynamics Adaptation for State-Based World Models with MAML
+
 The [manuscript](paper/main.tex), [PDF](paper/report_draft.pdf), and
 [draft status and evidence map](paper/README.md) connect the sine positive
 control, Cartpole exposure control, and paired Reacher budget experiment. The
 [literature matrix](docs/literature_matrix.md) now covers ten primary works.
+
+The world-model framing is explicit: we adapt an action-conditioned model of
+observed state transitions and evaluate its recursive predictions under changed
+physics. Perception, reward/termination modeling, planning, and learned control
+are outside the implementation. The framing update adds no experiment or claim
+of downstream control improvement.
 
 The final Cartpole comparison now includes pooled-164, matching MAML's 984,000
 full-budget source draws while retaining the old 576,000-draw pooled-96 arm.
