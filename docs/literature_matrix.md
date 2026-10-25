@@ -1,10 +1,9 @@
 # Focused Literature Matrix
 
-Updated 25 October 2026 for the course report. Primary sources and the specified
-sections were checked with AI assistance. This is a focused review, not a
-systematic search or an attestation that every team member has read each paper.
-Human reading and final author approval remain unverified. Bibliographic entries
-are maintained in `../paper/references.bib`.
+Primary sources supporting the course report, checked on 25 October 2026 with
+AI assistance. The table records the sections supporting each claim and the
+relationship of each work to this project. Bibliographic entries are maintained
+in [references.bib](../paper/references.bib).
 
 | Primary work | Supported claim and checked scope | Relationship to this project |
 | --- | --- | --- |

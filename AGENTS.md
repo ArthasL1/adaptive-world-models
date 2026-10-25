@@ -1,7 +1,8 @@
 # Project Instructions
 
 - Communicate with the user in Chinese. Write every repository artifact in English, including code, comments, documentation, logs, figures, reports, and commit messages.
-- Research question: Can MAML adapt a world model to held-out combinations of physical dynamics changes with fewer target transitions than ordinary pretraining and fine-tuning?
+- Research question: When does MAML improve few-shot adaptation of state-based world-model dynamics relative to ordinary pretraining and fine-tuning?
+- The completed study covers sine regression, Cartpole, and Reacher. Use `paper/main.tex`, `docs/results.md`, and `docs/reproduction.md` as the current scientific and usage entry points. Plans and next-step statements under `docs/archive/` describe historical stages.
 - Preserve MAML as the primary method. Label first-order approximations explicitly.
 - Task families and datasets are revisable. Select them for identifiable task variation, meaningful support/query transfer, and fair baselines; do not choose final benchmarks based on observed test wins.
 - Use the project-local `.venv`. Do not modify other projects or their environments.

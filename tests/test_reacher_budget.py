@@ -8,7 +8,6 @@ import pytest
 import torch
 
 from adaptive_world_models.reacher_budget import (
-    load_tasks,
     prefix_audit,
     select_arms,
     train_budget,
@@ -53,10 +52,19 @@ def test_budget_runner_matches_original_training_and_sample_stream(tmp_path):
     config = training_config(protocol())
     config["model"]["width"] = 8
     config["training"].update(iterations=4, validate_every=2, inner_steps=2, meta_batch_size=2)
-    dataset = {
-        "train": load_tasks(Path("data/reacher_pilot_v1/source"))[:2],
-        "validation": load_tasks(Path("data/reacher_pilot_v1/validation_0"))[:2],
-    }
+
+    # Exercise both training paths with deterministic trajectories available in a fresh clone.
+    def task(index):
+        generator = torch.Generator().manual_seed(1401 + index)
+        actions = torch.rand(12, 100, 2, generator=generator) * 2 - 1
+        states = torch.empty(12, 101, 6)
+        states[:, 0] = torch.randn(12, 6, generator=generator) * 0.5
+        response = torch.randn(2, 6, generator=generator) * 0.1
+        for step in range(100):
+            states[:, step + 1] = 0.98 * states[:, step] + actions[:, step] @ response
+        return {"id": f"fixture_{index}", "states": states, "actions": actions}
+
+    dataset = {"train": [task(0), task(1)], "validation": [task(2), task(3)]}
     train(dataset, config, 3, tmp_path / "original", torch.device("cpu"))
     train_budget(dataset, config, 3, tmp_path / "budget")
     for method in ("maml", "pretrained"):
