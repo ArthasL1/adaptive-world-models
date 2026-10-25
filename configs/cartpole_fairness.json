@@ -1,0 +1,195 @@
+{
+  "experiment": "cartpole_fairness_v1",
+  "reference_commit": "99d869cdc75f79b468d3bd10f1864111ece02f12",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "budgets": [
+    20,
+    100
+  ],
+  "learning_rates": [
+    0.001,
+    0.01,
+    0.05,
+    0.1
+  ],
+  "update_steps": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "group_harm_guard": 1.1,
+  "source_updates": 1500,
+  "pooled_batch_sizes": [
+    96,
+    164
+  ],
+  "source_draws": {
+    "maml": 984000,
+    "pooled96": 576000,
+    "pooled164": 984000
+  },
+  "checkpoint_selection": "Preserve original diversity H10 rule: K100, rate0.1/20, every50, same source-independent validation arrays and three support pools.",
+  "adaptation_selection": "Reuse independent conservative validation data; equal-group/seed/collection H100 mean and p95 ratios to own frozen model; guard each group/metric ratio <=1.1; shared choice across seeds.",
+  "validation_support_seed": 760100101,
+  "test_support_seed": 1710100101,
+  "test_collection_seeds": [
+    1610100101,
+    1620100101,
+    1630100101
+  ],
+  "timeout_seconds": 2400,
+  "test_environments": {
+    "test_single": [
+      {
+        "id": "cf_single_00",
+        "actuator_scale": 0.6286,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "cf_single_01",
+        "actuator_scale": 0.8286,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "cf_single_02",
+        "actuator_scale": 1.1286,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "cf_single_03",
+        "actuator_scale": 1.3286,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "cf_single_04",
+        "actuator_scale": 1,
+        "damping_addition": 0.0186
+      },
+      {
+        "id": "cf_single_05",
+        "actuator_scale": 1,
+        "damping_addition": 0.0486
+      },
+      {
+        "id": "cf_single_06",
+        "actuator_scale": 1,
+        "damping_addition": 0.1486
+      },
+      {
+        "id": "cf_single_07",
+        "actuator_scale": 1,
+        "damping_addition": 0.1886
+      }
+    ],
+    "test_composition": [
+      {
+        "id": "cf_composition_00",
+        "actuator_scale": 0.6686,
+        "damping_addition": 0.0186
+      },
+      {
+        "id": "cf_composition_01",
+        "actuator_scale": 0.8186,
+        "damping_addition": 0.0386
+      },
+      {
+        "id": "cf_composition_02",
+        "actuator_scale": 0.9686,
+        "damping_addition": 0.0586
+      },
+      {
+        "id": "cf_composition_03",
+        "actuator_scale": 0.6686,
+        "damping_addition": 0.1086
+      },
+      {
+        "id": "cf_composition_04",
+        "actuator_scale": 0.8186,
+        "damping_addition": 0.1686
+      },
+      {
+        "id": "cf_composition_05",
+        "actuator_scale": 0.9686,
+        "damping_addition": 0.1986
+      },
+      {
+        "id": "cf_composition_06",
+        "actuator_scale": 1.0686,
+        "damping_addition": 0.0186
+      },
+      {
+        "id": "cf_composition_07",
+        "actuator_scale": 1.2186,
+        "damping_addition": 0.0386
+      },
+      {
+        "id": "cf_composition_08",
+        "actuator_scale": 1.3686,
+        "damping_addition": 0.0586
+      },
+      {
+        "id": "cf_composition_09",
+        "actuator_scale": 1.0686,
+        "damping_addition": 0.1086
+      },
+      {
+        "id": "cf_composition_10",
+        "actuator_scale": 1.2186,
+        "damping_addition": 0.1686
+      },
+      {
+        "id": "cf_composition_11",
+        "actuator_scale": 1.3686,
+        "damping_addition": 0.1986
+      }
+    ],
+    "test_ood": [
+      {
+        "id": "cf_ood_00",
+        "actuator_scale": 0.4486,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "cf_ood_01",
+        "actuator_scale": 1.5986,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "cf_ood_02",
+        "actuator_scale": 1.8986,
+        "damping_addition": 0.05
+      },
+      {
+        "id": "cf_ood_03",
+        "actuator_scale": 1,
+        "damping_addition": 0.2986
+      },
+      {
+        "id": "cf_ood_04",
+        "actuator_scale": 1,
+        "damping_addition": 0.4486
+      },
+      {
+        "id": "cf_ood_05",
+        "actuator_scale": 0.4486,
+        "damping_addition": 0.2986
+      },
+      {
+        "id": "cf_ood_06",
+        "actuator_scale": 1.5986,
+        "damping_addition": 0.2986
+      },
+      {
+        "id": "cf_ood_07",
+        "actuator_scale": 1.8986,
+        "damping_addition": 0.4486
+      }
+    ]
+  },
+  "stop_rule": "Complete the exposure control and update the report; do not add methods or revise settings after testing."
+}
