@@ -1,9 +1,9 @@
 {
   "date": "2026-10-25",
-  "status": "World-model title and framing updated; author review and course deliverables pending",
+  "status": "Whole-manuscript editorial revision complete; author review and course deliverables pending",
   "canonical_source": "main.tex",
   "output": "report_draft.pdf",
-  "pdf_sha256": "80a1c237f926622484380c769ca5bfa6bfd83929bce14eedc32f0273a723d32f",
+  "pdf_sha256": "b8dd87e37dc1a5f08095ebb059ec6df63ed254be55d2507c88e7c1475fc37a0d",
   "format": {
     "style": "Official unmodified NeurIPS 2025, preprint option",
     "pages_including_references": 9,
@@ -34,7 +34,7 @@
       9
     ],
     "individual_figures_inspected": 0,
-    "figure_review_scope": "Existing figures are unchanged and were inspected in the final rendered report pages. All nine final pages reviewed.",
+    "figure_review_scope": "Unchanged figures reviewed in rendered pages. All nine pages inspected; final pages 1--6 match the preceding reviewed render by SHA-256, and final pages 7--9 were reinspected.",
     "result": "No clipped text, overlapping content, broken tables, or missing glyphs observed."
   },
   "evidence": {
@@ -93,18 +93,33 @@
     "The completed Cartpole control matches full available source-draw budgets, not selected-iteration exposure or computation."
   ],
   "current_revision": {
-    "kind": "User-authorized manuscript framing revision",
-    "baseline_revision": "b84facf7b61a9d1c1db9d13fea47ff93d0e09161",
+    "kind": "User-authorized whole-manuscript editorial revision",
+    "baseline_revision": "b528cc8f0d390a9b7472060c1cddae6afee05fe3",
     "title": "Few-Shot Dynamics Adaptation for State-Based World Models with MAML",
-    "scope": "Title, abstract, introduction, related-work positioning, model scope, discussion, conclusion, and supporting documentation",
+    "scope": "Complete manuscript, including abstract, introduction, related work, methodological prose, result interpretation, discussion, limitations, and conclusion",
     "new_experiments": false,
-    "numeric_literals_excluding_citation_keys_unchanged": true,
-    "numeric_literal_count": 362,
-    "experiment_section_before_discussion_identical": true,
-    "code_tables_figures_bibliography_and_archived_evidence_unchanged": true,
+    "title_unchanged": true,
+    "all_percentage_and_decimal_occurrences_unchanged": true,
+    "numeric_occurrences_excluding_citations_and_metric_labels_unchanged": true,
+    "raw_numeric_token_difference": "Two fewer H100 mentions and two additional p95 mentions; no numerical result changed.",
+    "all_equations_unchanged": true,
+    "code_tables_figures_bibliography_evidence_and_official_style_unchanged": true,
     "source_evidence_hashes_reverified": 19,
     "abstract_updated_under_explicit_author_instruction": true,
-    "method_and_conclusion_boundaries_preserved": true,
-    "validation_scope": "Native LaTeX patch, textual/numerical consistency checks, compilation, acronym advisory, and visual inspection; no external peer review or pipeline certification"
+    "manuscript_sha256": "830b9885eb6501d14734535b6fa52680ad604559d2199a30debb62e9303bae1f",
+    "manual_claim_review": [
+      "Sine adaptation gains and fixed-rate instability retained.",
+      "Cartpole combination K=100 mean/p95 gains, K=20 fine-tuning advantage, and adverse extreme errors retained.",
+      "Reacher budget gains and K=100 out-of-range mean advantage retained alongside K=20 and tail boundaries.",
+      "Seed/collection agreement, sample-pool costs, selected-iteration differences, and direct source-target roles retained.",
+      "General scope and selection constraints consolidated in Limitations; no new control or mechanistic claim introduced."
+    ],
+    "editorial_changes": [
+      "Lead abstract and introduction with the application and supported contribution.",
+      "Replace repetitive disclaimers with direct definitions, comparisons, and findings.",
+      "Separate world-model implications from general limitations.",
+      "Conclude with empirical findings and evaluation lessons."
+    ],
+    "validation_scope": "Native LaTeX edits; evidence-preservation checks; full-text review; compilation; acronym advisory; all-page visual inspection."
   }
 }

@@ -15,7 +15,7 @@ set and evaluated through open-loop rollouts. The abstract, introduction, and
 discussion connect physical changes, model adaptation, and recursive error.
 Perception learning, reward/termination prediction, planning, and policy learning
 are outside the implementation. Prediction gains do not establish control gains.
-The title and framing revision changes no experiments or numerical conclusions.
+The title, framing, and editorial revisions change no experiments or numerical conclusions.
 
 Close broad method and environment exploration. The evidence supports a useful
 application story: a sine positive control, a completed Cartpole source-exposure
@@ -34,6 +34,23 @@ matched fine-tuning, with all seed averages agreeing but mixed collections and
 worse maximum error. Reacher retains its 10.68% out-of-range mean advantage.
 Ordinary fine-tuning wins the primary K=20 comparisons. The report presents
 conditional benefits with their boundaries. Presentation and submission remain.
+
+## Editorial revision
+
+The whole manuscript was reviewed for repetitive scope disclaimers and hesitant
+framing. The abstract and introduction now state the application and empirical
+contribution directly. Related work explains relationships to prior approaches;
+results report measured comparisons and their interpretation. A separate
+Discussion explains the implications for world-model prediction, followed by a
+dedicated Limitations subsection for general scope and selection constraints.
+
+The revision retains adverse evidence where it affects interpretation: the
+K=20 fine-tuning advantage, variable tail comparisons, sine update instability,
+and unsuccessful development controls. All numerical results, equations,
+tables, figures, bibliography entries, and experimental artifacts are preserved.
+The conclusion emphasizes the study's findings and evaluation lessons. The
+revised PDF remains nine pages including references, using the unchanged course
+format. This was an editorial revision; no new experiments were run.
 
 ## Evidence map
 
