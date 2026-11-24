@@ -104,7 +104,8 @@ def main():
     timed = talk.get("timing_mode", "timed") == "timed"
     if timed:
         assert sum(s["seconds"] for s in talk["slides"]) == talk["main_seconds"]
-    words = sum(len(re.findall(r"\b[\w]+(?:[-'][\w]+)*\b", s["script"])) for s in talk["slides"])
+    closing = talk["closing"]
+    words = sum(len(re.findall(r"\b[\w]+(?:[-'][\w]+)*\b", s["script"])) for s in [*talk["slides"], closing])
     lines = [
         f"# {talk['title']}",
         "",
@@ -140,6 +141,12 @@ def main():
             "",
         ]
     lines += [
+        f"## Slide {len(talk['slides']) + 1}: Thank you / Questions",
+        "",
+        closing["script"],
+        "",
+        f"**Delivery cue:** {closing['cue']}",
+        "",
         "## Questions",
         "",
         "Return to the complete comparison tables on slides 7 and 10 when useful. See [the Q&A preparation](qa_notes.md) for suggested answers. Keep explanations focused on the question and distinguish measured results from possible mechanisms.",
@@ -152,7 +159,10 @@ def main():
             {
                 "spoken_words": words,
                 "talk_seconds": elapsed if timed else None,
-                "words_by_slide": {s["number"]: len(s["script"].split()) for s in talk["slides"]},
+                "words_by_slide": {
+                    **{s["number"]: len(s["script"].split()) for s in talk["slides"]},
+                    len(talk["slides"]) + 1: len(closing["script"].split()),
+                },
                 "data_records": {k: len(data[k]) for k in ["sine", "cartpole", "reacher"]},
             }
         )

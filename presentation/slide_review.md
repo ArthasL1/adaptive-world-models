@@ -2,7 +2,7 @@
 
 Review date: 2026-11-24. Reviewed the rendered 14-slide deck and checked scientific definitions against `paper/main.tex`. The audience should be able to follow the complete deck without hearing the narration. Speaker notes do not substitute for essential visible definitions.
 
-Status: slide 2 was revised in version 5. Slides 3 and 4 are revised in version 6. Slides 5 and 6 are revised in version 7. Slides 7 and 8 are revised in version 8. Slides 9 and 10 are revised in version 9. Slides 11 and 12 are revised in version 10. Slides 13 and 14 remain under collaborative review. The original paper figure and scientific result images remain unchanged.
+Status: slide 2 was revised in version 5. Slides 3 and 4 are revised in version 6. Slides 5 and 6 are revised in version 7. Slides 7 and 8 are revised in version 8. Slides 9 and 10 are revised in version 9. Slides 11 and 12 are revised in version 10. Slides 13 and 14 are revised in version 11. The complete 14-slide sequence has now been reviewed. The original paper figure and scientific result images remain unchanged.
 
 ## Slide 1: Title
 
@@ -100,49 +100,39 @@ Two statements specify the contribution: a shared MAML implementation across sin
 
 ## Slide 13: Conclusions
 
-Priority: medium. Specify the metric and comparator in the two physical-task gains: **H100 mean relative to ordinary pretraining + fine-tuning.** Keep the K=100 conditions, matched-source Cartpole comparison, and extended-training Reacher setting.
+Implemented in version 11. The first statement ties useful few-shot adaptation to the sine-regression positive control. A shared comparison line defines the two dynamics gains as H100 mean relative to ordinary pretraining plus fine-tuning with K=100 target transitions.
 
-Link the opening statement to the positive control: **Sine regression verifies useful few-shot adaptation in our implementation.** Keep the observation that fine-tuning leads at K=20 in the final dynamics comparisons. End with the measured dimensions that govern the outcome: support size, source training budget, and prediction horizon. Do not generalize the observed conditions into a universal guarantee about MAML.
+The two findings identify their experimental conditions: Cartpole combination tasks with matched full source draws and a 24.85% mean reduction; Reacher out-of-range tasks under the 1,500-update source budget and a 10.68% mean reduction. The page retains the K=20 boundary in the final dynamics comparisons. It closes on support size, source training, and prediction horizon as conditions shaping the benefit of adaptation.
+
+The footer defines H100 and the observed-state scope. The speaker script completes the scientific conclusion here and advances to slide 14 before the closing invitation.
 
 ## Slide 14: Closing
 
-Keep Thank you / Questions last. The team and repository address are sufficient for this page. Make the repository URL clickable in a future edit. Repository metadata checked on 2026-11-24 reports private visibility, so the audience needs repository access to use the link. This review did not change visibility.
+Implemented in version 11. Thank you, Questions, the three authors, and the repository address share the same horizontal center. The repository address is a clickable external hyperlink. The original sparse closing style is preserved, and no page follows it.
 
-## Revision order
+The closing invitation now has its own script and delivery cue in `talk.closing`, included in the English script and PowerPoint notes. Notes refer back to the full tables on slides 7 and 10 for questions. Repository metadata checked on 2026-11-24 reports private visibility; the professor needs access before using the link. This review does not change visibility or invite collaborators.
 
-Slides 2-12 are now refined. The final pair is slides 13 and 14. After those edits, check the complete sequence for consistent terms, numbering, citations, and speaker-note transitions before considering timing compression.
+## Complete-deck review
 
-## Next detailed pass: slides 13 and 14
+The rendered 14-slide sequence was reviewed again after the final revisions. The title and authors match throughout. The research question on slide 2 is answered by the conditional findings on slide 13. The original MAML figure on slide 3 and all five scientific images retain their original content.
 
-### Slide 13: state the evidence and answer the research question
+| Pages | Review outcome |
+| --- | --- |
+| 1-2 | Establish project identity, state-based world-model dynamics, physical tasks, transition labels, and the research question. |
+| 3-4 | Explain MAML with the original paper figure, then define support/query data, baselines, validation selection, and metrics. |
+| 5 | Identify the sine positive control and map each improvement to its support size. |
+| 6-7 | Present the matched-source Cartpole comparison, visible task-group definitions, complete results, and seed/tail conventions. |
+| 8-10 | Separate the Reacher source-budget comparison from within-method adaptation and the final comparison with fine-tuning. |
+| 11 | Identify the experiment and show why method rankings must be evaluated at the intended horizon. |
+| 12 | Connect identifiable prior work to the project's concrete empirical contribution. |
+| 13-14 | Answer the research question with the supported conditions, then close with the team and repository link. |
 
-The current page has a clear hierarchy but leaves the two percentage reductions underspecified. An independent reader needs the metric, comparator, and experimental setting. Keep the page concise by stating the shared comparison once above the two dynamics findings:
+The independent-reading sequence contains the definitions needed to interpret the main figures and conclusions. H100 consistently denotes the step-100 endpoint error. The result tables distinguish seed standard deviation from the within-cell 95th-percentile episode error. Numeric claims retain their method comparator and task/support conditions. The three training seeds and three trajectory collections are not described as nine independent trained models.
 
-**Dynamics results: H100 mean vs. pretraining + fine-tuning; K=100 target transitions.**
+The complete tables on slides 7 and 10 remain the densest pages. They support independent inspection and questions, while their highlights identify the main results. Their speaking time can be reduced during a later timing pass without removing evidence. All result tables remain before the closing screen, as requested.
 
-Then identify each condition directly:
+The English narration follows the visible page order and separates the conclusion from the closing invitation. The scientific figures, experiment data, and study conclusions are unchanged. No additional slide, diagram, or experiment is needed to complete this content pass.
 
-- **Cartpole combination tasks: 24.85% lower error with matched source draws.**
-- **Reacher out-of-range tasks: 10.68% lower error with the 1,500-update budget.**
+## Remaining presentation preparation
 
-Tie the first statement to the implementation positive control:
-
-**Sine regression confirms useful few-shot adaptation in our implementation.**
-
-Preserve the measured support-size boundary in one sentence:
-
-**At K=20, fine-tuning leads in the final dynamics comparisons.**
-
-End on the conditions relevant to using a state-based world model:
-
-**Support size, source training, and prediction horizon shape the benefit of adaptation.**
-
-These statements answer the title's question using the completed evidence. Keep the scope in a brief positive footer: observed-state dynamics in Cartpole and Reacher. Do not add a new general superiority claim or repeat detailed limitations in the main conclusion.
-
-### Slide 14: make the closing screen useful for distribution
-
-Keep Thank you / Questions last, with the three authors and the existing repository address. No additional result or backup page should follow it.
-
-Use a common horizontal center for the closing title, question prompt, author line, and repository link. Preserve the supplied template's sparse closing-page style and readable type sizes. Add a clickable hyperlink to the existing repository address so the exported PPTX is useful without narration. GitHub repository metadata checked on 2026-11-24 reports private visibility. The professor needs existing access, or the owner needs to arrange access before sharing. This review does not change visibility or invite collaborators.
-
-The English script should complete the scientific conclusion on slide 13 and use slide 14 for the closing invitation. The full result tables remain on slides 7 and 10 for questions. No extra decoration or explanatory diagram is needed.
+The page-by-page content pass is complete. Timing is deliberately unassigned. A later rehearsal can set the nine-minute speaking plan, shorten narration for the complete tables, and reserve one minute for questions. Presenter allocation can be decided then. Repository access is the remaining distribution consideration because the repository is currently private.

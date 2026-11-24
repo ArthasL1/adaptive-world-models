@@ -4,7 +4,7 @@
 
 This explanatory draft prioritizes clarity and complete evidence. Timing will be set after content review.
 
-The script contains approximately 1532 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
+The script contains approximately 1537 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
 
 Slides 1-4 introduce the application, MAML with the original paper figure, and the evaluation. Slides 5-11 present the experiments and complete comparisons. Slides 12-13 connect the findings to prior research and conclude. Slide 14 is the final Thank you / Questions screen.
 
@@ -101,9 +101,15 @@ Our project connects four research foundations. MAML supplies an initialization 
 
 ## Slide 13: When MAML helps world-model prediction
 
-We can now answer the research question. Our shared implementation learns useful few-shot adaptation on sine regression. For state-based world-model dynamics, competitive gains depend on the setting. With one hundred support transitions, MAML lowers Cartpole combination-task mean and p95 under matched source exposure. After extended source training, it also lowers Reacher out-of-range mean error. Ordinary fine-tuning remains stronger with twenty transitions in the final dynamics studies. The practical lesson is to evaluate adaptation at the intended prediction horizon and support budget, comparing both frozen and fine-tuned baselines and checking tail behavior. These results make the value of meta-learned adaptation concrete and identify the conditions that govern it. Thank you. We welcome your questions.
+We can now answer the research question. Sine regression confirms useful few-shot adaptation in our shared MAML implementation. For physical dynamics, the two main gains compare hundred-step mean error with ordinary pretraining plus fine-tuning, using one hundred target transitions. On Cartpole combination tasks, MAML lowers this error by twenty-four point eight five percent after matching full source draws. On Reacher out-of-range tasks, it lowers the error by ten point six eight percent with the fifteen-hundred-update source budget and validation-selected models. At twenty target transitions, fine-tuning leads in the final dynamics comparisons. These findings identify support size, source training, and prediction horizon as key conditions for using meta-learned adaptation in state-based world models.
 
-**Delivery cue:** Close with the supported gains and the evaluation lesson. Leave the final Thank you / Questions slide on screen.
+**Delivery cue:** Connect the sine positive control to the two conditional dynamics gains. State the shared metric and baseline once, then close on the conditions governing adaptation. Advance to the closing slide before inviting questions.
+
+## Slide 14: Thank you / Questions
+
+Thank you. We welcome your questions.
+
+**Delivery cue:** Leave this slide on screen. Return to the complete result tables on slides 7 and 10 when useful.
 
 ## Questions
 

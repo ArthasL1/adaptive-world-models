@@ -123,19 +123,27 @@ export async function buildSlides({ presentation, input }) {
       table(s, [['Metric', 'MAML', 'Fine-tuning', 'MAML vs. fine-tuning'], ['One-step NMSE', r.maml.teacher_nmse.mean.toFixed(4), r.finetune.teacher_nmse.mean.toFixed(4), '22.13% lower'], ['Step-100 NMSE', r.maml.h100_nmse.mean.toFixed(4), r.finetune.h100_nmse.mean.toFixed(4), '49.40% higher']], 60, 232, [228, 165, 175, 272], 192, 21);
       text(s, 'Evaluate adaptation at the intended prediction horizon.', 60, 468, 840, 74, 28, C.purple, true);
     } else if (key === 'conclusion') {
-      header(s, root, 'When MAML helps world-model prediction', n, 'Evidence scope: observed-state dynamics in two simulators. Control returns need separate evaluation.');
-      text(s, 'MAML learns useful few-shot adaptation', 65, 116, 840, 55, 30, C.purple, true);
-      text(s, 'Cartpole: 24.85% lower combination-task mean at K=100', 65, 218, 830, 55, 24);
-      text(s, 'Reacher: 10.68% lower out-of-range mean at K=100', 65, 295, 830, 55, 24);
-      text(s, 'Ordinary fine-tuning remains stronger at K=20.', 65, 372, 830, 55, 24);
-      text(s, 'Support size, source training, and prediction horizon\nshape the value of adaptation.', 65, 464, 830, 83, 27, C.teal);
+      header(s, root, 'When MAML helps world-model prediction', n, 'Evidence: observed-state dynamics in Cartpole and Reacher.\nH100 = step-100 normalized state error.');
+      text(s, 'Sine regression confirms useful few-shot adaptation\nin our implementation.', 60, 80, 840, 67, 27, C.purple, true);
+      text(s, 'Dynamics: H100 mean vs. pretraining + fine-tuning.\nK=100 target transitions.', 60, 172, 840, 58, 23);
+      text(s, 'Cartpole combination tasks: 24.85% lower error\nwith matched source draws.', 60, 248, 840, 65, 24);
+      text(s, 'Reacher out-of-range tasks: 10.68% lower error\nwith a 1,500-update source budget.', 60, 328, 840, 65, 24);
+      text(s, 'At K=20, fine-tuning leads in the final dynamics comparisons.', 60, 416, 840, 32, 22);
+      text(s, 'Support size, source training, and prediction horizon\nshape the benefit of adaptation.', 60, 478, 840, 66, 26, C.teal);
     } else if (key === 'closing') {
-      text(s, 'Thank you', 345, 225, 390, 70, 48, '#4472C4');
-      text(s, 'Questions', 405, 318, 270, 45, 29, C.teal);
-      text(s, 'Zeqi Li, Shengnan Cai, and Zhaotan Lin', 245, 430, 650, 42, 22, C.purple);
-      text(s, 'github.com/ArthasL1/adaptive-world-models', 245, 485, 650, 40, 21, C.blue);
+      const closingLines = [
+        ['Thank you', 225, 70, 48, '#4472C4'],
+        ['Questions', 318, 45, 29, C.teal],
+        ['Zeqi Li, Shengnan Cai, and Zhaotan Lin', 430, 42, 22, C.purple],
+        ['github.com/ArthasL1/adaptive-world-models', 485, 40, 21, C.blue, 'https://github.com/ArthasL1/adaptive-world-models'],
+      ];
+      for (const [value, y, h, size, color, uri] of closingLines) {
+        const line = text(s, value, 90, y, 780, h, size, color);
+        line.text.style = { typeface: FONT, fontSize: size, color, alignment: 'center' };
+        if (uri) line.hyperlink = { uri, isExternal: true };
+      }
       text(s, `${n}/${TOTAL}`, 882, 565, 58, 27, 15.56, C.purple);
-      s.speakerNotes.text = 'Questions. See the complete tables on slides 7 and 10 when useful.\n\n' + (input.qaText || 'See presentation/qa_notes.md.');
+      s.speakerNotes.text = `${talk.closing.script}\n\nDelivery cue: ${talk.closing.cue}\n\n` + (input.qaText || 'See presentation/qa_notes.md.');
     } else if (key === 'cartpole_full' || key === 'reacher_full') {
       const cp = key === 'cartpole_full';
       header(s, root, cp ? 'Cartpole: complete final comparisons' : 'Reacher: final results (1,500-update budget)', n,
