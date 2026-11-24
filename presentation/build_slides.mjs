@@ -62,15 +62,15 @@ export async function buildSlides({ presentation, input }) {
       text(s, 'CSCI5150 Course Project\nMachine Learning Algorithms and Applications', 141, 399, 710, 65, 20, C.blue);
       text(s, 'The Chinese University of Hong Kong', 149, 488, 700, 34, 20, C.teal);
     } else if (key === 'world_model') {
-      header(s, root, 'Can a world model adapt when the physics changes?', n, 'State-based dynamics component. World Models: Ha and Schmidhuber (2018).');
-      text(s, 'State-based world models', 60, 79, 840, 35, 25, C.purple, true);
-      text(s, 'Predict the next physical state from the current state and action.\nRepeated predictions generate a future trajectory.', 60, 119, 840, 65, 23);
-      text(s, 'Why adaptation is needed', 60, 196, 840, 35, 25, C.purple, true);
-      text(s, 'Changes in motor strength or damping alter the outcome of the\nsame action, making previously learned predictions inaccurate.', 60, 236, 840, 65, 23);
-      text(s, 'Our setting', 60, 313, 840, 35, 25, C.purple, true);
-      text(s, 'Cartpole: actuator gain and damping. Reacher: two joint gains.\nTask = fixed physical configuration. Sample = (state, action, next state).', 60, 353, 840, 65, 23);
-      text(s, 'Research question', 60, 438, 840, 35, 25, C.purple, true);
-      text(s, 'When does MAML improve prediction over pretraining + fine-tuning\nusing only 20 or 100 new transitions?', 60, 478, 840, 70, 23, C.purple);
+      header(s, root, 'Can a world model adapt when the physics changes?', n, 'Task = fixed physical configuration. Sample = (state, action, next state).\nDirect simulator views: DeepMind Control Suite (Tassa et al., 2018). Models use states and actions.');
+      text(s, 'Predict the next state from state + action.\nRepeated predictions generate a future trajectory.', 60, 72, 840, 60, 23);
+      text(s, 'Cartpole', 60, 141, 400, 32, 25, C.purple, true);
+      text(s, 'Reacher', 500, 141, 400, 32, 25, C.purple, true);
+      image(s, root, 'presentation/figures/cartpole_environment.png', 60, 177, 400, 240, 'Direct rendering of the project Cartpole environment with a stratified reset');
+      image(s, root, 'presentation/figures/reacher_environment.png', 500, 177, 400, 240, 'Direct rendering of the project Reacher environment with an official reset');
+      text(s, 'Change actuator gain and damping.', 60, 426, 400, 51, 21);
+      text(s, 'Change shoulder and wrist gains.', 500, 426, 400, 51, 21);
+      text(s, 'Can MAML adapt these predictions using\nonly 20 or 100 new transitions?', 60, 487, 840, 65, 25, C.purple, true);
     } else if (key === 'maml_intuition') {
       header(s, root, 'MAML: Model-Agnostic Meta-Learning', n, 'Original Figure 1: Finn, Abbeel, and Levine (2017), ICML. proceedings.mlr.press/v70/finn17a');
       image(s, root, 'presentation/figures/maml_figure1.png', 45, 105, 555, 307, 'Original MAML paper Figure 1: meta-learning an initialization that can adapt to different task optima');
@@ -80,16 +80,16 @@ export async function buildSlides({ presentation, input }) {
       text(s, 'Improve the shared\ninitialization using query\nerror after adaptation.', 625, 339, 285, 112, 23);
       text(s, 'θ: shared initialization. θ*: task-specific optima.\n∇L: gradients of the task losses.', 60, 429, 545, 59, 21);
       text(s, 'MAML optimizes prediction after adaptation.\nPretraining optimizes pooled prediction before adaptation.', 60, 500, 840, 58, 23, C.purple, true);
-    } else if (key === 'protocol') {
-      header(s, root, 'Paired evaluation on unseen dynamics', n, 'Same architecture and target data. Source-state normalization. Matched full source-draw budgets.');
-      text(s, 'Methods', 60, 88, 165, 38, 25, C.purple, true);
-      text(s, 'MAML vs. pooled pretraining + fine-tuning (FT).\nFrozen control: no updates on the target task.', 240, 85, 665, 68, 23);
-      text(s, 'Target data', 60, 194, 165, 38, 25, C.purple, true);
-      text(s, 'Support: K = 20 or 100 transitions for adaptation.\nQuery: separate episodes for evaluation.\n3 trained seeds × 3 independent trajectory collections.', 240, 191, 665, 100, 23);
-      text(s, 'Selection', 60, 325, 165, 38, 25, C.purple, true);
-      text(s, 'Train on source tasks. Select checkpoints and adaptation\nsettings on validation tasks. Evaluate on new test tasks.', 240, 322, 665, 70, 23);
-      text(s, 'Metrics', 60, 431, 165, 38, 25, C.purple, true);
-      text(s, 'NMSE: normalized mean squared error (lower is better).\nH100: state error at the 100th recursive prediction.\np95: 95th percentile of episode endpoint errors.', 240, 428, 665, 100, 23);
+    } else if (key === 'fewshot_example') {
+      header(s, root, 'Few-shot adaptation on one unseen function', n, 'Original experiment figure: seed 0, test task 2. Same support points; validation-selected learning rates.\nDense curves illustrate the fit. Reported errors use separate query points.');
+      text(s, 'Both methods adapt to the same sine function using only 5 labeled points.', 60, 76, 840, 48, 23);
+      text(s, 'MAML', 60, 134, 400, 32, 24, C.purple, true);
+      text(s, 'Pretraining + fine-tuning', 500, 134, 400, 32, 24, C.purple, true);
+      const example = 'results/sinusoid_reproduction_v1/example_functions.png';
+      image(s, root, example, 40, 168, 420, 282.6923, 'Original MAML test-task-2 panel: five support points and prediction before and after five updates', { left: 1560 / 2340, top: 154 / 1260, right: 0, bottom: 581 / 1260 });
+      image(s, root, example, 500, 168, 420, 282.6923, 'Original paired pretraining test-task-2 panel with the same support points', { left: 1560 / 2340, top: 719 / 1260, right: 0, bottom: 16 / 1260 });
+      text(s, 'Purple: 5 support points. Dashed: true function.\nBlue: before adaptation. Orange: after 5 updates.', 60, 456, 840, 49, 20);
+      text(s, 'Adapt on support points; evaluate on unseen query points.', 60, 521, 840, 32, 23, C.purple, true);
     } else if (key === 'sine') {
       header(s, root, 'Sine regression: few-shot adaptation', n, 'MSE = mean squared prediction error. Shading: ±1 standard deviation across 3 trained seeds.\nEqual source-label budgets. Learning rates selected on validation tasks.');
       text(s, 'Each task has its own amplitude A and phase φ: y = A sin(x − φ).\nK = 5, 10, or 20 labeled points per function. Test: 600 new functions.', 60, 76, 850, 64, 23);
@@ -97,8 +97,8 @@ export async function buildSlides({ presentation, input }) {
       text(s, 'After 5 updates, MAML lowers MSE vs. pretraining + FT:', 60, 484, 850, 34, 23, C.purple, true);
       text(s, 'K=5: 74.8%       K=10: 86.8%       K=20: 93.1%', 60, 519, 850, 34, 25, C.purple, true);
     } else if (key === 'cartpole') {
-      header(s, root, 'Cartpole: adaptation under matched source exposure', n, 'Error bars: standard deviation across 3 trained seeds after averaging 3 trajectory collections.');
-      text(s, 'K=100 target transitions. Both methods: 984,000 full source draws/seed.', 60, 71, 850, 32, 22);
+      header(s, root, 'Cartpole: adaptation under matched source exposure', n, 'H100 = step-100 normalized state error (lower is better). Normalization uses source data.\nError bars: standard deviation over 3 trained seeds after averaging 3 independent trajectory collections.');
+      text(s, 'K=100 transitions. Same model/data; 984,000 full source draws per method/seed.', 60, 71, 850, 32, 21);
       text(s, 'Single / Combination: one / two parameters change within source ranges.\nOut of range: at least one parameter exceeds its source range.', 60, 106, 850, 51, 20.5);
       image(s, root, 'presentation/figures/cartpole_fairness.png', 25, 155, 910, 320, 'Scientific mean and p95 comparisons for Cartpole K=100 under matched source draws');
       text(s, 'Combination tasks: MAML lowers H100 mean by 24.85%\nand p95 by 8.79% vs. matched pretraining + fine-tuning.', 60, 477, 855, 59, 23, C.purple, true);
@@ -139,7 +139,7 @@ export async function buildSlides({ presentation, input }) {
     } else if (key === 'cartpole_full' || key === 'reacher_full') {
       const cp = key === 'cartpole_full';
       header(s, root, cp ? 'Cartpole: complete final comparisons' : 'Reacher: final results (1,500-update budget)', n,
-        'Entries: mean ± standard deviation over 3 trained seeds, after averaging 3 collections.\np95 is calculated within each seed/group/collection, then averaged.');
+        'Validation-selected settings; disjoint support/query episodes. Entries: mean ± seed SD.\nThree seeds, each averaged over 3 collections. p95: within-cell 95th percentile, then averaged.');
       text(s, 'Step-100 normalized MSE (lower is better). K = target support labels.\nFT = pretraining + fine-tuning. p95 = 95th-percentile episode error.', 60, 70, 850, 56, 21);
       const rows = cp ? data.cartpole : data.reacher.filter(r => r.arm === 'updates1500');
       const ft = cp ? 'pooled164' : 'finetune';

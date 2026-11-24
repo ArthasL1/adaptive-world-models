@@ -1,0 +1,34 @@
+{
+  "source": "results/sinusoid_reproduction_v1/example_functions.png",
+  "sha256": "c5119bfc546dad9ae7be894aaa3deaa1ec694d03e7d5e68c329893b3bce500a5",
+  "source_dimensions": [
+    2340,
+    1260
+  ],
+  "view": "Paired task-2 panels from the original predeclared example figure; original legend retained.",
+  "training_seed": 0,
+  "test_task_index": 2,
+  "support_points": 5,
+  "adaptation_steps": 5,
+  "learning_rates": {
+    "maml": 0.003,
+    "pretrained": 0.01
+  },
+  "crop_pixel_bounds": {
+    "maml": [
+      1560,
+      154,
+      2340,
+      679
+    ],
+    "pretrained": [
+      1560,
+      719,
+      2340,
+      1244
+    ]
+  },
+  "operation": "Native presentation image crops; original scientific image is embedded unchanged.",
+  "evaluation": "The dense curves are illustrative. Quantitative results use independent saved query points.",
+  "new_training_or_evaluation": false
+}

@@ -1,0 +1,72 @@
+{
+  "purpose": "Illustrative views of the study environments; not an adaptation result or a new quantitative experiment.",
+  "rendering": "Direct dm_control/MuJoCo RGB output; no image compositing or retouching.",
+  "model_inputs": "Observed states and actions, not rendered pixels.",
+  "versions": {
+    "dm_control": "1.0.49",
+    "mujoco": "3.16.0"
+  },
+  "sources": {
+    "src/adaptive_world_models/environments.py": "6bbd68a96e3b7d7e622e3e97c4d5b5422f81c9fe1e87bf21d04bcb9440011368",
+    "src/adaptive_world_models/reacher_pilot.py": "d2549f94586b24077e5291913459fda03b7a619248401ab7a2326ae8a05ec6ca"
+  },
+  "images": [
+    {
+      "path": "presentation/figures/cartpole_environment.png",
+      "sha256": "8be77478809ff04ef984890d8622a5980433de378db9f07d15882ea0b214a497",
+      "parameters": {
+        "actuator_scale": 1.0,
+        "damping_addition": 0.05
+      },
+      "reset": {
+        "mode": "stratified",
+        "seed": 0,
+        "episode": 0
+      },
+      "state": {
+        "qpos": [
+          -0.1511439373814929,
+          0.22081668659492426
+        ],
+        "qvel": [
+          0.05665056061898055,
+          -0.20504344553824905
+        ]
+      },
+      "camera_id": 0,
+      "dimensions": [
+        1000,
+        600
+      ]
+    },
+    {
+      "path": "presentation/figures/reacher_environment.png",
+      "sha256": "8cff431e81ce7ed71e80903ddcfc34faea5c09cbf5448e4996ec9f5206520936",
+      "parameters": {
+        "shoulder_scale": 1.0,
+        "wrist_scale": 1.0
+      },
+      "reset": {
+        "mode": "official",
+        "seed": 0,
+        "episode": 0
+      },
+      "state": {
+        "qpos": [
+          0.3067042906681201,
+          1.2018441467133076
+        ],
+        "qvel": [
+          0.0,
+          0.0
+        ]
+      },
+      "camera_id": 0,
+      "dimensions": [
+        1000,
+        600
+      ]
+    }
+  ],
+  "benchmark_reference": "https://arxiv.org/abs/1801.00690"
+}

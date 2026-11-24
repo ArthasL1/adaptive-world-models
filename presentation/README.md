@@ -13,24 +13,26 @@ This 12-slide draft introduces MAML on one page using Figure 1 from the original
 - [Chart and table data](data.json): archived results and source hashes.
 - [Slide builder](build_slides.mjs): content for the connected Artifact Session and local export.
 - [Scientific figure export](export_figures.py) and [provenance](figure_manifest.json): archived result plots and template assets.
+- [Simulator-view export](export_environment_views.py) and [provenance](environment_view_manifest.json): direct simulator images.
+- [Paired example provenance](example_view_manifest.json): original scientific image and native crop bounds.
 - [MAML figure extraction](extract_maml_figure.py) and [provenance](method_figure_manifest.json): source PDF hash and crop coordinates.
 
-The editable deck is saved in the author's ChatGPT Spaces account with Page ID `page_6c0a2a1ff6c481919d7add860161a0f7`. Personal deck access is separate from repository access. The current local PowerPoint is `CSCI5150_Few_Shot_Dynamics_Adaptation_v12.pptx`, including speaker notes. Versioned PowerPoint binaries are local deliverables rather than tracked source files.
+The editable deck is saved in the author's ChatGPT Spaces account with Page ID `page_6c0a2a1ff6c481919d7add860161a0f7`. Personal deck access is separate from repository access. The current local PowerPoint is `CSCI5150_Few_Shot_Dynamics_Adaptation_v13.pptx`, including speaker notes. Versioned PowerPoint binaries are local deliverables rather than tracked source files.
 
 ## Talk structure
 
 | Slides | Purpose |
 | --- | --- |
-| 1-2 | Research question, physical tasks, and labeled transitions |
+| 1-2 | Research question and actual Cartpole/Reacher simulator views |
 | 3 | MAML with original Figure 1, inner loop, and outer loop |
-| 4 | Comparisons, validation, target data, and prediction metrics |
+| 4 | Original paired sine-regression example: five points and five updates |
 | 5 | Sine-regression positive control |
 | 6-7 | Cartpole source-exposure control and complete results |
 | 8-10 | Reacher training budget, adaptation, and complete results |
 | 11 | Local accuracy versus recursive prediction and closing implication |
 | 12 | Thank you / Questions |
 
-The original MAML figure explains a shared initialization, task-specific adaptation, and meta-learning. A symbol key and two short annotations explain the original figure and the inner and outer loops. Slide 4 defines support, query, frozen prediction, FT, NMSE, H100, and p95. Narration explains support and query data, the difference from ordinary pretraining, and the application to physical configurations. No custom explanatory flowcharts are used.
+The original MAML figure explains a shared initialization, task-specific adaptation, and meta-learning. A symbol key and two short annotations explain the original figure and the inner and outer loops. Slide 2 uses direct simulator views to introduce the physical tasks. Slide 4 displays a paired task from the original sine-regression experiment, making support points and adaptation visible. The physical evaluation setup and metric definitions appear with the Cartpole results; the complete tables state validation selection and disjoint support/query episodes. Frozen prediction is defined alongside the Reacher rollout curves. No custom explanatory flowcharts are used.
 
 Slide 5 defines the sine tasks and maps each reduction to its support size. Slide 6 defines the physical-shift groups and matched source-exposure comparison. Slide 7 provides a table-reading key and distinguishes p95 from seed variability. Slide 8 explains the checkpoint markers and the within-MAML training-budget comparison. Slide 9 separates within-method adaptation gains from the comparison with fine-tuning and states both support-size outcomes. Slide 10 supplies the complete Reacher metric key, seed-variability convention, and the smaller, less consistent p95 difference. Slide 11 identifies the setting, input protocols, and baseline for the horizon-dependent ranking reversal. The narration closes on slide 11, followed directly by Thank you / Questions on slide 12. Research context and contribution details are available in the Q&A preparation and report. Full Cartpole and Reacher tables follow their respective result figures. Row highlights locate the principal positive results while retaining every task group and both support budgets. The report, experiments, and scientific conclusions are unchanged.
 
@@ -40,7 +42,9 @@ The deck follows `D:/CUHK/Template/ppt-template/2025-cuda-ppt.pptx`: a 960 x 600
 
 | Slide | Figure | Provenance |
 | --- | --- | --- |
+| 2 | Cartpole and Reacher environment views | Direct RGB renders from the project simulators; [provenance](environment_view_manifest.json) |
 | 3 | MAML conceptual illustration | Original Figure 1, PDF page 2 of [Finn et al. (2017)](https://proceedings.mlr.press/v70/finn17a/finn17a.pdf), directly rasterized at 600 dpi |
+| 4 | Paired sine-regression fit | Native crops of original task-2 panels in `results/sinusoid_reproduction_v1/example_functions.png`; [provenance](example_view_manifest.json) |
 | 5 | Sine adaptation at K=5, 10, and 20 | `figures/sine_adaptation.png`, exported from `results/sinusoid_reproduction_v1/summary.csv` |
 | 6 | Cartpole K=100 mean and p95 | `figures/cartpole_fairness.png`, exported from `results/cartpole_fairness_v1/test/summary.csv` |
 | 8 | Reacher training and checkpoint selection | Unmodified manuscript Figure 1, `paper/figures/training_budget.png` |
@@ -56,8 +60,9 @@ From the repository root:
 .\.venv\Scripts\python.exe presentation/prepare_deck.py
 .\.venv\Scripts\python.exe presentation/export_figures.py
 .\.venv\Scripts\python.exe presentation/extract_maml_figure.py
+.\.venv\Scripts\python.exe presentation/export_environment_views.py
 ```
 
-The first command regenerates data and narration from existing summaries and `talk.json`. The second regenerates scientific plot exports and template assets, requiring the template at the path above. The third downloads the official MAML PDF if absent and extracts Figure 1 using Poppler `pdftoppm` on PATH. No command runs an experiment. Checked-in images are sufficient to build the deck without extracting them again.
+The first command regenerates data and narration from existing summaries and `talk.json`. The second regenerates scientific plot exports and template assets, requiring the template at the path above. The third downloads the official MAML PDF if absent and extracts Figure 1 using Poppler `pdftoppm` on PATH. The fourth renders illustrative reset states from the project simulators without training or evaluating a model. No command runs a new quantitative experiment. Checked-in images are sufficient to build the deck without extracting them again.
 
-The current script contains approximately 1,341 spoken words, with no assigned durations. For an Artifact Session, import `build_slides.mjs` and pass `{ talk, data, root, from, to, qaText }` to `buildSlides`, using the connected Page. Indexes are zero-based and inclusive. Eleven narrative records are followed by a separate closing script and cue in `talk.closing`. Process changes in small batches. The optional `assetBytes` map embeds the same original image bytes for a local PowerPoint export.
+The current script contains approximately 1,336 spoken words, with no assigned durations. For an Artifact Session, import `build_slides.mjs` and pass `{ talk, data, root, from, to, qaText }` to `buildSlides`, using the connected Page. Indexes are zero-based and inclusive. Eleven narrative records are followed by a separate closing script and cue in `talk.closing`. Process changes in small batches. The optional `assetBytes` map embeds the same original image bytes for a local PowerPoint export.

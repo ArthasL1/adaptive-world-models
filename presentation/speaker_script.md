@@ -4,7 +4,7 @@
 
 This explanatory draft prioritizes clarity and complete evidence. Timing will be set after content review.
 
-The script contains approximately 1341 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
+The script contains approximately 1336 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
 
 Slides 1-4 introduce the application, MAML with the original paper figure, and the evaluation. Slides 5-10 present the experiments and complete comparisons. Slide 11 closes with the prediction-horizon finding. Slide 12 is the final Thank you / Questions screen.
 
@@ -15,7 +15,7 @@ The script uses a single-presenter voice. The team may assign sections without i
 | 1 | Few-Shot Dynamics Adaptation for State-Based World Models with MAML |
 | 2 | Can a world model adapt when the physics changes? |
 | 3 | MAML: Model-Agnostic Meta-Learning |
-| 4 | Paired evaluation on unseen dynamics |
+| 4 | Few-shot adaptation on one unseen function |
 | 5 | Sine regression: few-shot adaptation |
 | 6 | Cartpole: adaptation under matched source exposure |
 | 7 | Cartpole: complete final comparisons |
@@ -33,9 +33,9 @@ Hello everyone. We are Zeqi Li, Shengnan Cai, and Zhaotan Lin. Our project asks 
 
 ## Slide 2: Can a world model adapt when the physics changes?
 
-A state-based world model predicts the next physical state from the current state and action. Repeating these predictions produces a future trajectory. If motor strength or damping changes, the same action can produce a different motion, and the learned predictor may become inaccurate. Each fixed physical configuration is one task. Cartpole varies actuator gain and damping; Reacher varies its two joint actuator gains. One labeled sample is a state, action, and next-state transition. The physical parameters are never supplied to the model. We ask when MAML improves prediction over ordinary pretraining and fine-tuning using only twenty or one hundred new transition labels.
+These are the two physical environments in our study, rendered directly from the simulator. Cartpole varies actuator gain and damping. Reacher varies the gains of its shoulder and wrist actuators. Each fixed physical configuration is one task. Changing these parameters changes the motion produced by an action. Our state-based world model takes the current state and action and predicts the next state. Repeating this prediction generates a future trajectory. The model receives states and actions rather than these rendered images or the hidden physical parameters. We ask whether MAML can adapt its predictions using only twenty or one hundred new transition labels, compared with ordinary pretraining and fine-tuning.
 
-**Delivery cue:** Follow the four visible sections: world-model prediction, physical change, task definition, and the comparison being tested.
+**Delivery cue:** Identify the cart and pole, then the two-joint arm. Point to the parameters that vary and close on the few-shot prediction question.
 
 ## Slide 3: MAML: Model-Agnostic Meta-Learning
 
@@ -43,11 +43,11 @@ MAML stands for Model-Agnostic Meta-Learning. This is Figure One from the origin
 
 **Delivery cue:** Use the original figure and symbol key to connect the shared initialization, task optima, and the two loops. Finish with the visible training-objective comparison.
 
-## Slide 4: Paired evaluation on unseen dynamics
+## Slide 4: Few-shot adaptation on one unseen function
 
-We compare MAML with pooled pretraining followed by fine-tuning, abbreviated FT. Both use the same architecture and receive identical target data. Each method also has a frozen control with no target updates. Support data are the twenty or one hundred transitions used for adaptation. Query episodes are separate and used for evaluation. We repeat the comparisons with three trained seeds and three independent trajectory collections. Source tasks train the models. Validation tasks select checkpoints and adaptation settings, and new test tasks evaluate those fixed choices. NMSE means normalized mean squared state error, using scales fitted on source data. Lower is better. H100 is the endpoint error at the hundredth recursive prediction, where previous predictions become later inputs. The mean describes average endpoint quality; p95 is the ninety-fifth percentile of episode endpoint errors.
+Here is a concrete example from our existing sine-regression experiment. Both panels show the same previously unseen function and the same five labeled support points, marked in purple. The dashed curve is the true function. Blue shows the prediction before adaptation; orange shows it after five gradient updates. The left panel starts from MAML's learned initialization, while the right starts from ordinary pooled pretraining. The two methods use learning rates selected on separate validation functions. The support points guide the updates, and independent query points measure generalization. These original curves illustrate what adaptation does on one task. The next page evaluates the comparison across six hundred unseen functions and three training seeds.
 
-**Delivery cue:** Define support, query, and frozen before explaining validation selection. Emphasize that H100 is an endpoint metric and p95 describes the episode-error tail.
+**Delivery cue:** Read the shared color key before comparing the paired original panels. Distinguish the five support points from the independent query points used for the aggregate evaluation.
 
 ## Slide 5: Sine regression: few-shot adaptation
 
@@ -57,9 +57,9 @@ Each sine-regression task is a function with its own amplitude and phase. K coun
 
 ## Slide 6: Cartpole: adaptation under matched source exposure
 
-This final Cartpole comparison matches the full source-draw budget at nine hundred eighty-four thousand per method and seed, while preserving the dataset, model, loss, and available update count. The plotted target budget is one hundred transition labels. Single tasks change one physical parameter within its source range. Combination tasks change both within their ranges. Out-of-range tasks place at least one beyond its source range. The left panel reports mean hundred-step error and the right reports the ninety-fifth percentile. Error bars show training-seed variation after averaging trajectory collections. On combination tasks, MAML lowers mean error by twenty-four point eight five percent and p95 by eight point seven nine percent relative to matched pretraining and fine-tuning. With twenty labels, fine-tuning leads. With one hundred, out-of-range p95 remains higher for MAML.
+We now move to physical dynamics. Both methods use the same architecture and data. Source tasks train the models; independent validation tasks select checkpoints and adaptation settings before fresh testing. The full source-draw budget is matched at nine hundred eighty-four thousand per method and seed. The plotted target budget is one hundred transition labels. Support and query episodes are disjoint. Single tasks change one physical parameter within its source range; combination tasks change both; out-of-range tasks place at least one beyond its source range. H100 is normalized error at the hundredth recursive prediction, and lower is better. The left panel shows its mean, while the right shows the ninety-fifth-percentile episode error. On combination tasks, MAML lowers mean error by twenty-four point eight five percent and p95 by eight point seven nine percent. With twenty labels, fine-tuning leads.
 
-**Delivery cue:** Explain the matched exposure and three shift groups. Read the mean and p95 panels together, then identify the supported combination-task gain and the remaining boundaries.
+**Delivery cue:** Introduce the physical-data split and matched comparison, then define H100 before reading the original mean and p95 panels.
 
 ## Slide 7: Cartpole: complete final comparisons
 

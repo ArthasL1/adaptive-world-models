@@ -2,15 +2,17 @@
 
 Review date: 2026-11-24. Reviewed the rendered 12-slide deck and checked scientific definitions against `paper/main.tex`. The audience should be able to follow the complete deck without hearing the narration. Speaker notes do not substitute for essential visible definitions.
 
-Status: the deck now has 12 slides. Version 12 removes the standalone research-context and conclusion pages after user feedback about repetition and visual density. Slides 1-11 retain their reviewed visible content; the closing page is now slide 12. The original paper figure and scientific result images remain unchanged.
+Status: the deck has 12 slides. Version 13 replaces the text-heavy introduction and protocol pages with direct simulator views and an original paired experimental example. Metric and protocol definitions are integrated into the relevant result pages. Scientific result values and the original figure content remain unchanged.
 
 ## Slide 1: Title
 
 Keep the current title, authors, course, and template. The cover establishes scope and identity. Definitions belong in the following slides.
 
-## Slide 2: Motivation and research question
+## Slide 2: Physical task views and research question
 
-Implemented four visible sections: state-based world-model prediction, why physical changes require adaptation, physical tasks and transition labels, and the comparison with pretraining plus fine-tuning at 20 or 100 new transitions. Repeated prediction now connects the next-state predictor to a future trajectory. The narration follows the same sequence.
+Revised in version 13. Direct renders of the study's Cartpole and Reacher simulators replace the text-only introduction. Each image is paired with the physical parameters that vary. Two short statements explain state/action prediction and the few-shot research question. The footer defines a task and a labeled transition and identifies the benchmark.
+
+The images are illustrative environment views, not model predictions. Their nominal parameters, resets, camera, simulator versions, source-code hashes, and output hashes are recorded in `environment_view_manifest.json`. The model consumes states and actions. No image encoder or new quantitative result is implied.
 
 ## Slide 3: MAML
 
@@ -32,21 +34,13 @@ Implemented bottom statement: **MAML optimizes prediction after adaptation. Pret
 
 Support and query are defined on slide 4. The starred points are conceptual optima, not a claim that a few updates exactly reach them. The symbol key is below the image. Repeated wording was replaced to preserve readable type sizes and the original artwork.
 
-## Slide 4: Evaluation protocol
+## Slide 4: A concrete few-shot adaptation example
 
-Implemented in version 6. Four text groups now define the comparison methods, target data, validation selection, and error metrics before the result slides:
+Revised in version 13. The slide shows the paired task-2 panels from the existing sine-regression example figure. The original image bytes are embedded unchanged, using native crops to display MAML and ordinary pretraining side by side. Both panels retain their axes, true function, support points, and before/after curves. A readable common key explains the original colors; the MAML panel also retains the original legend.
 
-- Support: labeled examples used for target updates; K is their count.
-- Query: separate episodes used only for evaluation.
-- Frozen: zero target updates.
-- FT: ordinary pooled pretraining followed by fine-tuning.
-- NMSE: normalized mean squared state error, using source-state scales; lower is better.
-- H100: the error at the hundredth recursive prediction, rather than an accumulated sum.
-- p95: the 95th percentile of episode endpoint errors, computed within each evaluation cell before aggregation.
+The view uses the same five support points and five updates. Validation-selected rates and the distinction between illustrative dense curves and independent evaluation queries remain in the source caption and notes. The example introduces adaptation visually before the aggregate results on slide 5. The crop manifest records the precise original region and selection.
 
-The visible text preserves validation-only checkpoint and adaptation selection, shared architecture and target data, and three trained seeds with three trajectory collections. Nine paired evaluation cells are based on three independently trained models per arm.
-
-Core definitions are in the main body, at 23 px in the 960-by-600 layout. Source-state normalization and matched full source-draw budgets remain in the footer. Within-cell calculation and aggregation details stay in notes and should be repeated concisely in the full-result table captions. No extra page was needed.
+The previous protocol information is retained at its point of use: matched architecture/data and H100 on slide 6; validation-selected settings, disjoint episodes, seed variation, and p95 aggregation on slides 7 and 10; frozen controls beside the original rollout curves on slide 9. The complete protocol also remains in the Q&A notes and report.
 
 ## Slide 5: Sine regression
 
@@ -66,7 +60,7 @@ Full source-draw matching controls sampled exposure rather than compute, and sel
 
 Implemented in version 8. Two reading lines above the unchanged table define step-100 normalized MSE, the direction of improvement, K, FT, and p95. All values, rows, column widths, and the highlighted combination-task row are preserved.
 
-The footer spells out standard deviation across three trained seeds after collection averaging, and states that p95 is calculated within each seed/group/collection cell before averaging. These distinguish episode-error tails from training-seed variability. The narration explicitly distinguishes the plus/minus terms from a 95% confidence interval.
+The version-13 footer adds validation-only selection and disjoint support/query episodes. It identifies the plus/minus terms as seed standard deviation after collection averaging and defines p95 within each cell before averaging. These distinguish episode-error tails from training-seed variability. The narration explicitly distinguishes the plus/minus terms from a 95% confidence interval.
 
 ## Slide 8: Reacher training budget
 
@@ -102,7 +96,7 @@ The final two sentences of slide 11's narration summarize the established findin
 
 The 12-slide sequence retains the research question, original MAML explanation, evaluation protocol, sine positive control, complete Cartpole and Reacher evidence, and the prediction-horizon implication. The main gains and their conditions remain visible on the result pages. The complete tables on slides 7 and 10 remain before Thank you for independent inspection and questions.
 
-All original scientific images and the three numeric tables are preserved. Changes to retained page images are limited to the page-count footers. Speaker notes, the English script, Q&A page references, and presentation documentation use the new sequence.
+All original scientific images and the three numeric tables are preserved. Version 13 changes slides 2 and 4 and the explanatory text on slides 6, 7, and 10. Speaker notes, the English script, Q&A page references, and presentation documentation use the new sequence.
 
 The removed research-context and conclusion pages remain recoverable in version 11 and Git history. Repository metadata checked on 2026-11-24 reports private visibility, so the professor needs access to use the repository link. This revision does not change visibility.
 

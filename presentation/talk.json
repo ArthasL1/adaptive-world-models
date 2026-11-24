@@ -24,16 +24,18 @@
       "number": 2,
       "key": "world_model",
       "title": "Can a world model adapt when the physics changes?",
-      "script": "A state-based world model predicts the next physical state from the current state and action. Repeating these predictions produces a future trajectory. If motor strength or damping changes, the same action can produce a different motion, and the learned predictor may become inaccurate. Each fixed physical configuration is one task. Cartpole varies actuator gain and damping; Reacher varies its two joint actuator gains. One labeled sample is a state, action, and next-state transition. The physical parameters are never supplied to the model. We ask when MAML improves prediction over ordinary pretraining and fine-tuning using only twenty or one hundred new transition labels.",
-      "cue": "Follow the four visible sections: world-model prediction, physical change, task definition, and the comparison being tested.",
+      "script": "These are the two physical environments in our study, rendered directly from the simulator. Cartpole varies actuator gain and damping. Reacher varies the gains of its shoulder and wrist actuators. Each fixed physical configuration is one task. Changing these parameters changes the motion produced by an action. Our state-based world model takes the current state and action and predicts the next state. Repeating this prediction generates a future trajectory. The model receives states and actions rather than these rendered images or the hidden physical parameters. We ask whether MAML can adapt its predictions using only twenty or one hundred new transition labels, compared with ordinary pretraining and fine-tuning.",
+      "cue": "Identify the cart and pole, then the two-joint arm. Point to the parameters that vary and close on the few-shot prediction question.",
       "sources": [
         "paper/main.tex: Introduction and Task definition",
         "Tassa et al. (2018), DeepMind Control Suite, https://arxiv.org/abs/1801.00690",
         "Ha and Schmidhuber (2018), World Models, https://arxiv.org/abs/1803.10122",
         "Nagabandi et al. (2019), https://arxiv.org/abs/1803.11347",
-        "Tassa et al. (2018), https://arxiv.org/abs/1801.00690"
+        "Tassa et al. (2018), https://arxiv.org/abs/1801.00690",
+        "presentation/environment_view_manifest.json: direct simulator rendering and reset provenance",
+        "presentation/export_environment_views.py"
       ],
-      "note": "Single-factor tests vary one parameter within source ranges. Combination tests vary both within those ranges. Out-of-range tests place at least one parameter beyond its source range."
+      "note": "The images illustrate the benchmark environments at nominal actuator settings. They are direct simulator renders, not predictions or performance comparisons. Cartpole uses the study's stratified reset and Reacher uses its official reset. State inputs and physical interventions follow paper/main.tex."
     },
     {
       "number": 3,
@@ -51,16 +53,17 @@
     },
     {
       "number": 4,
-      "key": "protocol",
-      "title": "Paired evaluation on unseen dynamics",
-      "script": "We compare MAML with pooled pretraining followed by fine-tuning, abbreviated FT. Both use the same architecture and receive identical target data. Each method also has a frozen control with no target updates. Support data are the twenty or one hundred transitions used for adaptation. Query episodes are separate and used for evaluation. We repeat the comparisons with three trained seeds and three independent trajectory collections. Source tasks train the models. Validation tasks select checkpoints and adaptation settings, and new test tasks evaluate those fixed choices. NMSE means normalized mean squared state error, using scales fitted on source data. Lower is better. H100 is the endpoint error at the hundredth recursive prediction, where previous predictions become later inputs. The mean describes average endpoint quality; p95 is the ninety-fifth percentile of episode endpoint errors.",
-      "cue": "Define support, query, and frozen before explaining validation selection. Emphasize that H100 is an endpoint metric and p95 describes the episode-error tail.",
+      "key": "fewshot_example",
+      "title": "Few-shot adaptation on one unseen function",
+      "script": "Here is a concrete example from our existing sine-regression experiment. Both panels show the same previously unseen function and the same five labeled support points, marked in purple. The dashed curve is the true function. Blue shows the prediction before adaptation; orange shows it after five gradient updates. The left panel starts from MAML's learned initialization, while the right starts from ordinary pooled pretraining. The two methods use learning rates selected on separate validation functions. The support points guide the updates, and independent query points measure generalization. These original curves illustrate what adaptation does on one task. The next page evaluates the comparison across six hundred unseen functions and three training seeds.",
+      "cue": "Read the shared color key before comparing the paired original panels. Distinguish the five support points from the independent query points used for the aggregate evaluation.",
       "sources": [
-        "paper/main.tex: Task definition and data separation",
-        "paper/main.tex: Budget controls and validation policies",
-        "paper/main.tex: Prediction metrics and uncertainty reporting"
+        "results/sinusoid_reproduction_v1/example_functions.png",
+        "scripts/analyze_sinusoid.py: predeclared seed-0 test tasks 0/1/2",
+        "presentation/example_view_manifest.json",
+        "results/sinusoid_reproduction_v1/summary.csv"
       ],
-      "note": "Each domain has 10,800 unique source transitions. Target supports are sampled from a 400-transition pool. Final tests use 28 Cartpole configurations and 24 Reacher configurations. Three seeds times three collections are nine paired cells, not nine independently trained models. Source-normalized H100 p95 is calculated within cells before averaging. Full available source draws are matched; computation and checkpoint-selected exposure can differ."
+      "note": "The slide crops the original task-2 panels from the predeclared three-task figure; the rightmost column contains the original legend. The original image bytes, curve geometry, axes, and support locations are preserved. Training seed 0; K=5; five adaptation steps; validation-selected rates 0.003 for MAML and 0.01 for pooled pretraining. The dense x grid is illustrative, whereas reported metrics use independent saved query points."
     },
     {
       "number": 5,
@@ -80,8 +83,8 @@
       "number": 6,
       "key": "cartpole",
       "title": "Cartpole: adaptation under matched source exposure",
-      "script": "This final Cartpole comparison matches the full source-draw budget at nine hundred eighty-four thousand per method and seed, while preserving the dataset, model, loss, and available update count. The plotted target budget is one hundred transition labels. Single tasks change one physical parameter within its source range. Combination tasks change both within their ranges. Out-of-range tasks place at least one beyond its source range. The left panel reports mean hundred-step error and the right reports the ninety-fifth percentile. Error bars show training-seed variation after averaging trajectory collections. On combination tasks, MAML lowers mean error by twenty-four point eight five percent and p95 by eight point seven nine percent relative to matched pretraining and fine-tuning. With twenty labels, fine-tuning leads. With one hundred, out-of-range p95 remains higher for MAML.",
-      "cue": "Explain the matched exposure and three shift groups. Read the mean and p95 panels together, then identify the supported combination-task gain and the remaining boundaries.",
+      "script": "We now move to physical dynamics. Both methods use the same architecture and data. Source tasks train the models; independent validation tasks select checkpoints and adaptation settings before fresh testing. The full source-draw budget is matched at nine hundred eighty-four thousand per method and seed. The plotted target budget is one hundred transition labels. Support and query episodes are disjoint. Single tasks change one physical parameter within its source range; combination tasks change both; out-of-range tasks place at least one beyond its source range. H100 is normalized error at the hundredth recursive prediction, and lower is better. The left panel shows its mean, while the right shows the ninety-fifth-percentile episode error. On combination tasks, MAML lowers mean error by twenty-four point eight five percent and p95 by eight point seven nine percent. With twenty labels, fine-tuning leads.",
+      "cue": "Introduce the physical-data split and matched comparison, then define H100 before reading the original mean and p95 panels.",
       "sources": [
         "results/cartpole_fairness_v1/test/summary.csv",
         "results/cartpole_fairness_v1/test_analysis/paired_comparisons.csv",
@@ -89,7 +92,7 @@
         "presentation/figures/cartpole_fairness.png: scientific export from archived CSV; all K=100 groups",
         "results/cartpole_fairness_v1/test_analysis/fairness_summary.png: original experiment figure"
       ],
-      "note": "Full source draws count sampled exposure before checkpoint selection, not equal computation or equal exposure at selected iterations. Three trained seeds and three trajectory collections are paired across methods. The plotted K=100 comparison uses the matched pooled-164 fine-tuning baseline."
+      "note": "Full source draws count sampled exposure before checkpoint selection, not equal computation or equal exposure at selected iterations. Three trained seeds and three trajectory collections are paired across methods. The plotted K=100 comparison uses the matched pooled-164 fine-tuning baseline. State normalization uses source data only. Checkpoints and adaptation settings are selected on validation tasks before new test data are evaluated. Every method also has a frozen, zero-target-update control, shown for Reacher on slide 9."
     },
     {
       "number": 7,
