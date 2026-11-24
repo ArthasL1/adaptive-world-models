@@ -91,16 +91,18 @@ export async function buildSlides({ presentation, input }) {
       text(s, 'Metrics', 60, 431, 165, 38, 25, C.purple, true);
       text(s, 'NMSE: normalized mean squared error (lower is better).\nH100: state error at the 100th recursive prediction.\np95: 95th percentile of episode endpoint errors.', 240, 428, 665, 100, 23);
     } else if (key === 'sine') {
-      header(s, root, 'Sine regression: few-shot adaptation', n, 'Archived sine experiment. Shading: ±1 training-seed SD. Validation-selected learning rates.');
-      text(s, 'y = A sin(x − φ). 600 new functions. Equal source-label budgets.', 60, 82, 850, 40, 24);
-      image(s, root, 'presentation/figures/sine_adaptation.png', 25, 130, 910, 340, 'Scientific adaptation curves at K=5, 10, and 20 with training-seed standard deviations');
-      text(s, 'After 5 updates: 74.8–93.1% lower MSE than fine-tuning', 60, 490, 850, 42, 25, C.purple, true);
+      header(s, root, 'Sine regression: few-shot adaptation', n, 'MSE = mean squared prediction error. Shading: ±1 standard deviation across 3 trained seeds.\nEqual source-label budgets. Learning rates selected on validation tasks.');
+      text(s, 'Each task has its own amplitude A and phase φ: y = A sin(x − φ).\nK = 5, 10, or 20 labeled points per function. Test: 600 new functions.', 60, 76, 850, 64, 23);
+      image(s, root, 'presentation/figures/sine_adaptation.png', 25, 143, 910, 330, 'Scientific adaptation curves at K=5, 10, and 20 with training-seed standard deviations');
+      text(s, 'After 5 updates, MAML lowers MSE vs. pretraining + FT:', 60, 484, 850, 34, 23, C.purple, true);
+      text(s, 'K=5: 74.8%       K=10: 86.8%       K=20: 93.1%', 60, 519, 850, 34, 25, C.purple, true);
     } else if (key === 'cartpole') {
-      header(s, root, 'Cartpole: adaptation under matched source exposure', n, 'K=100. Error bars: training-seed SD after collection averaging. Full source draws: 984,000/seed.');
-      text(s, 'The final comparison covers every task group.', 60, 82, 850, 40, 24);
-      image(s, root, 'presentation/figures/cartpole_fairness.png', 25, 130, 910, 340, 'Scientific mean and p95 comparisons for Cartpole K=100 under matched source draws');
-      text(s, 'Combination tasks: 24.85% lower mean and 8.79% lower p95', 60, 490, 855, 36, 25, C.purple, true);
-      text(s, 'K=20 favors fine-tuning. Tail improvements depend on the task group.', 60, 530, 855, 27, 20, C.gray);
+      header(s, root, 'Cartpole: adaptation under matched source exposure', n, 'Error bars: standard deviation across 3 trained seeds after averaging 3 trajectory collections.');
+      text(s, 'K=100 target transitions. Both methods: 984,000 full source draws/seed.', 60, 71, 850, 32, 22);
+      text(s, 'Single / Combination: one / two parameters change within source ranges.\nOut of range: at least one parameter exceeds its source range.', 60, 106, 850, 51, 20.5);
+      image(s, root, 'presentation/figures/cartpole_fairness.png', 25, 155, 910, 320, 'Scientific mean and p95 comparisons for Cartpole K=100 under matched source draws');
+      text(s, 'Combination tasks: MAML lowers H100 mean by 24.85%\nand p95 by 8.79% vs. matched pretraining + fine-tuning.', 60, 477, 855, 59, 23, C.purple, true);
+      text(s, 'K=20 favors fine-tuning. K=100 out-of-range p95 is higher with MAML.', 60, 536, 855, 25, 18, C.gray);
     } else if (key === 'reacher_budget') {
       header(s, root, 'Reacher: training budget and checkpoint selection', n, 'Original manuscript Figure 1. Curves show the inherited validation criterion, before adaptation retuning.');
       text(s, 'Both methods: 300 to 1,500 available source updates', 60, 80, 850, 42, 24);

@@ -4,7 +4,7 @@
 
 This explanatory draft prioritizes clarity and complete evidence. Timing will be set after content review.
 
-The script contains approximately 1401 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
+The script contains approximately 1416 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
 
 Slides 1-4 introduce the application, MAML with the original paper figure, and the evaluation. Slides 5-11 present the experiments and complete comparisons. Slides 12-13 connect the findings to prior research and conclude. Slide 14 is the final Thank you / Questions screen.
 
@@ -53,15 +53,15 @@ We compare MAML with pooled pretraining followed by fine-tuning, abbreviated FT.
 
 ## Slide 5: Sine regression: few-shot adaptation
 
-Each sine-regression task is a different amplitude and phase. The model sees a few input-output pairs from that function and predicts other points. Before interpreting the physical tasks, we checked that our shared MAML implementation could learn to adapt. We used the original paper's sine-regression task family, with new amplitudes and phases at test time. These curves show test error after each support update. Shaded bands show variation across the three training seeds. Both methods receive the same source-label budget. After five validation-tuned updates, MAML reduces test error by about seventy-five percent with five samples, eighty-seven percent with ten, and ninety-three percent with twenty. Every seed favors MAML at each support size. The advantage emerges through adaptation, giving us a positive control before we move to physical prediction.
+Each sine-regression task is a function with its own amplitude and phase. K counts the labeled input-output points available from that new function: five, ten, or twenty. The curves measure mean squared prediction error on six hundred unseen test functions as support updates are applied. MAML and ordinary pretraining receive the same source-label budget. Shaded bands show variation across three trained seeds, and learning rates are selected on separate validation tasks. After five updates, MAML lowers error by seventy-four point eight percent at K equals five, eighty-six point eight percent at ten, and ninety-three point one percent at twenty, relative to pretraining and fine-tuning. All three seeds favor MAML at each support size. This confirms useful few-shot adaptation in the shared implementation before we interpret physical prediction.
 
-**Delivery cue:** Explain what varies between sine tasks, then compare adaptation curves and their endpoints at update five.
+**Delivery cue:** Define each sine task and K before reading the curves. Match the three displayed reductions to the three panels at update five.
 
 ## Slide 6: Cartpole: adaptation under matched source exposure
 
-Our final Cartpole comparison matches ordinary pretraining's full source-draw budget to MAML, while keeping the dataset, architecture, loss, and available update count fixed. These scientific plots show every task group with one hundred support transitions. The left panel reports mean hundred-step error, and the right reports the ninety-fifth percentile. Error bars summarize variation across training seeds. For combination tasks, MAML lowers the mean by twenty-four point eight five percent and p95 by eight point seven nine percent. All three seed averages agree, although agreement across trajectory collections is weaker. Out-of-range tails remain larger, and with twenty support transitions, fine-tuning still leads. The supported benefit concerns adapting to combinations with more support data.
+This final Cartpole comparison matches the full source-draw budget at nine hundred eighty-four thousand per method and seed, while preserving the dataset, model, loss, and available update count. The plotted target budget is one hundred transition labels. Single tasks change one physical parameter within its source range. Combination tasks change both within their ranges. Out-of-range tasks place at least one beyond its source range. The left panel reports mean hundred-step error and the right reports the ninety-fifth percentile. Error bars show training-seed variation after averaging trajectory collections. On combination tasks, MAML lowers mean error by twenty-four point eight five percent and p95 by eight point seven nine percent relative to matched pretraining and fine-tuning. With twenty labels, fine-tuning leads. With one hundred, out-of-range p95 remains higher for MAML.
 
-**Delivery cue:** Identify mean versus p95, then point to the combination bars. Keep the out-of-range boundary explicit.
+**Delivery cue:** Explain the matched exposure and three shift groups. Read the mean and p95 panels together, then identify the supported combination-task gain and the remaining boundaries.
 
 ## Slide 7: Cartpole: complete final comparisons
 

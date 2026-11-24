@@ -2,7 +2,7 @@
 
 Review date: 2026-11-24. Reviewed the rendered 14-slide deck and checked scientific definitions against `paper/main.tex`. The audience should be able to follow the complete deck without hearing the narration. Speaker notes do not substitute for essential visible definitions.
 
-Status: slide 2 was revised in version 5. Slides 3 and 4 are revised in version 6. Slides 5-14 remain under collaborative review. The original paper figure and scientific result images remain unchanged.
+Status: slide 2 was revised in version 5. Slides 3 and 4 are revised in version 6. Slides 5 and 6 are revised in version 7. Slides 7-14 remain under collaborative review. The original paper figure and scientific result images remain unchanged.
 
 ## Slide 1: Title
 
@@ -50,27 +50,17 @@ Core definitions are in the main body, at 23 px in the 960-by-600 layout. Source
 
 ## Slide 5: Sine regression
 
-Priority: medium. Keep all three adaptation curves. The page already shows a clear effect, but should identify what changes between tasks and what K counts in this domain.
+Implemented in version 7. The setup defines a task as a function with its own amplitude and phase, and defines K as the number of labeled points from that function. It identifies the 600 unseen test functions. The conclusion maps the five-update MSE reductions directly to K=5, 10, and 20: 74.8%, 86.8%, and 93.1% relative to pretraining plus fine-tuning.
 
-Suggested setup: **One task is a sine function with its own amplitude A and phase phi. K = 5, 10, or 20 labeled input-output pairs; evaluate on 600 unseen functions.**
-
-Define MSE as mean squared prediction error and spell out FT or define it on slide 4. Retain the three-training-seed uncertainty description and validation-selected learning rates. Map the reported reductions to their support sizes: **74.8%, 86.8%, and 93.1% lower MSE at K = 5, 10, and 20 after five updates.**
-
-The conclusion concerns the shared implementation's useful few-shot adaptation, not an exact replication of every original-paper setting.
+The original image, all three panels, and their display width are preserved. The caption spells out MSE and the standard deviation across three training seeds, and retains equal source-label budgets and validation-selected learning rates. This is evidence of useful few-shot adaptation in the shared implementation, not an exact replication of every original-paper setting.
 
 ## Slide 6: Cartpole source-exposure control
 
-Priority: high. Replace the generic sentence about covering every task group with the experiment's intervention and target support budget. State **K = 100 transition labels; full source draws matched at 984,000 per method and seed.**
+Implemented in version 7. The setup states K=100 target transitions and 984,000 full source draws per method and seed. A two-line reading key defines Single and Combination as one and two changed physical parameters within their source ranges, and Out of range as at least one parameter beyond its source range.
 
-Define the plotted shift groups at their first appearance:
+The original all-group plot and its display width are preserved. The conclusion names MAML, the H100 mean and p95 improvements (24.85% and 8.79%), and the matched pretraining-plus-fine-tuning comparator. The K=20 boundary and the higher K=100 out-of-range MAML p95 remain visible. Error bars are identified as standard deviations over three trained seeds after averaging three collections.
 
-- Single: one physical parameter changes within its source range.
-- Combination: both change within their source ranges.
-- Out of range: at least one exceeds its source range.
-
-Explain H100 NMSE and p95 on slide 4 or in a readable caption. The positive statement must identify its comparator: **On combination tasks, MAML has 24.85% lower mean and 8.79% lower p95 than matched pretraining + fine-tuning.**
-
-Keep the all-group image and the K=20 boundary. Matched full source draws do not mean equal compute or equal exposure at selected checkpoints.
+Full source-draw matching controls sampled exposure rather than compute, and selected checkpoints can have different exposure. These distinctions remain in the notes.
 
 ## Slide 7: Complete Cartpole table
 
@@ -124,28 +114,32 @@ Keep Thank you / Questions last. The team and repository address are sufficient 
 
 ## Revision order
 
-Slides 3 and 4 now establish the vocabulary used by the rest of the deck. Next revise slides 5 and 6, then the table reading keys and Reacher annotations. Finish with the contribution and conclusion pages. Keep figures intact and reuse space by replacing generic wording instead of adding dense paragraphs.
+Slides 2-6 are now refined. Next revise slides 7 and 8, then the Reacher comparison and horizon pages. Finish with research context and conclusions. Keep figures intact and replace generic wording with essential reading cues.
 
-## Next detailed pass: slides 5 and 6
+## Next detailed pass: slides 7 and 8
 
-For slide 5, replace the current setup sentence with two readable lines:
+### Slide 7: separate the metric, the tail, and the uncertainty
 
-**One task: y = A sin(x - phi), with task-specific amplitude A and phase phi.**
+Use the whitespace above the table for two concise reading lines:
 
-**K = 5, 10, or 20 labeled points per function; test on 600 unseen functions.**
+**Step-100 normalized MSE (lower is better). K = target support labels.**
 
-Keep the original plot. Explain MSE as mean squared prediction error, and retain the three-seed shading description. Replace the range-only conclusion with:
+**FT = pretraining + fine-tuning. p95 = 95th-percentile episode error.**
 
-**After five updates, MAML lowers MSE by 74.8%, 86.8%, and 93.1% at K = 5, 10, and 20, respectively, relative to pretraining + fine-tuning.**
+The footer should distinguish two meanings that readers can otherwise confuse: p95 describes the tail of episode endpoint errors, while the plus/minus value is the standard deviation across three trained seeds after averaging three trajectory collections. It is not a 95% confidence interval. Each cell's p95 is calculated within a seed/group/collection cell before averaging. Keep every result row and the highlighted K=100 combination row.
 
-For slide 6, replace the generic setup sentence with:
+Suggested conclusion: **At K=100, combination tasks favor MAML on both mean and p95.** The visible table retains the K=20 and out-of-range boundaries.
 
-**K = 100 target transitions; full source draws matched at 984,000 per method and seed.**
+### Slide 8: explain what the larger budget selects
 
-Add a concise reading key for the three plotted groups. Single and Combination mean one and two changed physical parameters within the source ranges; Out of range means at least one parameter beyond those ranges. This key is essential when those group names first appear. Keep the plot large by replacing generic wording and using the caption area.
+Add a compact original-figure reading key:
 
-The conclusion should explicitly name its comparator:
+**Dotted line: previous 300-update budget. Dots: validation-selected checkpoints.**
 
-**Combination tasks: MAML lowers H100 mean by 24.85% and p95 by 8.79% relative to matched pretraining + fine-tuning.**
+Clarify that both methods have up to 1,500 source updates with the same data, model, and loss. Each budget selects its best validation checkpoint. This is why the highlighted points occur before the end of training. Selected MAML checkpoints are 500, 650, and 750 updates, while pretraining selects 450, 450, and 500.
 
-Keep the K=20 boundary and the out-of-range tail result visible. Full source-draw matching is a sampled-exposure control, not an equal-compute claim.
+Separate the plotted validation curves from the fresh-test summary. The test comparison is with MAML's own 300-update-budget arm, not ordinary fine-tuning:
+
+**Fresh test: extended-budget MAML lowers H100 mean by 47.4-66.2% relative to 300-budget MAML.**
+
+That range covers the six group/support combinations, not an uncertainty interval. Keep the original paper figure. Its curves use the inherited validation criterion before adaptation retuning. Avoid describing the terminal 1,500-update weights as the selected models.
