@@ -12,18 +12,18 @@
     {
       "number": 1,
       "title": "Few-Shot Dynamics Adaptation for State-Based World Models with MAML",
-      "seconds": 25,
+      "seconds": 20,
       "script": "Hello everyone. We are Zeqi Li, Shengnan Cai, and Zhaotan Lin. Our project asks whether a world model can adapt when the physical environment changes, using only a small set of new observations. We study MAML and identify the conditions where it improves prediction over ordinary pretraining and fine-tuning.",
       "cue": "Introduce the team, then pause on the research question.",
       "sources": [
         "paper/main.tex: Abstract and Introduction"
       ],
-      "window": "0:00-0:25"
+      "window": "0:00-0:20"
     },
     {
       "number": 2,
       "title": "World-model adaptation under physical change",
-      "seconds": 55,
+      "seconds": 50,
       "script": "A world model predicts how an environment evolves under actions. Our model takes an observed state and an action, predicts the next state, and feeds that prediction back to generate a longer trajectory. When motor strength or damping changes, the old model can become inaccurate. We ask whether a few labeled transitions from the new environment can restore useful predictions. We use two established DeepMind Control Suite environments. In Cartpole, we vary actuator gain and damping. In Reacher, we vary the two joint actuator gains. The model never receives these physical parameters. This isolates the dynamics component of a state-based world model, with prediction quality as our application objective.",
       "cue": "Explain recursive prediction before naming the two environments.",
       "sources": [
@@ -31,12 +31,12 @@
         "Tassa et al. (2018), DeepMind Control Suite, https://arxiv.org/abs/1801.00690",
         "Ha and Schmidhuber (2018), World Models, https://arxiv.org/abs/1803.10122"
       ],
-      "window": "0:25-1:20"
+      "window": "0:20-1:10"
     },
     {
       "number": 3,
       "title": "Learning an initialization for adaptation",
-      "seconds": 65,
+      "seconds": 60,
       "script": "MAML stands for model-agnostic meta-learning. It learns an initialization that performs well after a small number of gradient updates. For each source task, an inner loop updates the model using support data. An outer loop evaluates that updated model on separate query data and improves the shared initialization. We implement the exact second-order gradient through the inner updates. Our main baseline uses the same neural network, but pretrains it directly on pooled source transitions. At test time, both methods adapt using exactly the same support samples. We also evaluate each model with zero updates. Those frozen controls tell us whether adaptation helps, while ordinary fine-tuning tells us whether meta-training adds value. The application follows prior work on meta-learned dynamics adaptation, with our contribution centered on controlled prediction experiments.",
       "cue": "Contrast the training objectives, then distinguish the two comparisons.",
       "sources": [
@@ -44,23 +44,23 @@
         "Finn et al. (2017), https://proceedings.mlr.press/v70/finn17a.html",
         "Nagabandi et al. (2019), https://arxiv.org/abs/1803.11347"
       ],
-      "window": "1:20-2:25"
+      "window": "1:10-2:10"
     },
     {
       "number": 4,
       "title": "Paired evaluation on unseen dynamics",
-      "seconds": 55,
+      "seconds": 50,
       "script": "We separate source training, validation, and final testing. Validation alone selects checkpoints, adaptation learning rates, and update counts. The final dynamics studies use three trained seeds and three independently collected batches of support and query trajectories. Every method sees the same target data, and support and query episodes are separate. We test single-parameter changes, new combinations within the source ranges, and changes outside those ranges. The support budget K is twenty or one hundred transition labels. We measure both one-step prediction and the error at step one hundred of a recursive rollout. We also report the ninety-fifth percentile to track large errors. Final comparisons match the full source-sampling budgets.",
       "cue": "Define K and H100 explicitly. Leave implementation details for questions.",
       "sources": [
         "paper/main.tex: Task definition, Budget controls, Prediction metrics, and Evidence sequence"
       ],
-      "window": "2:25-3:20"
+      "window": "2:10-3:00"
     },
     {
       "number": 5,
       "title": "Sine regression: few-shot adaptation",
-      "seconds": 55,
+      "seconds": 50,
       "script": "Before interpreting the physical tasks, we checked that our shared MAML implementation could learn to adapt. We used the original paper's sine-regression task family, with new amplitudes and phases at test time. These curves show test error after each support update. Shaded bands show variation across the three training seeds. Both methods receive the same source-label budget. After five validation-tuned updates, MAML reduces test error by about seventy-five percent with five samples, eighty-seven percent with ten, and ninety-three percent with twenty. Every seed favors MAML at each support size. The advantage emerges through adaptation, giving us a positive control before we move to physical prediction.",
       "cue": "Follow the blue adaptation curves across the three panels. Compare endpoints at update 5.",
       "sources": [
@@ -70,7 +70,7 @@
         "presentation/figures/sine_adaptation.png: scientific export from archived CSV; mean +/- training-seed SD",
         "results/sinusoid_reproduction_v1/adaptation_curves.png: original experiment figure"
       ],
-      "window": "3:20-4:15"
+      "window": "3:00-3:50"
     },
     {
       "number": 6,
@@ -85,7 +85,7 @@
         "presentation/figures/cartpole_fairness.png: scientific export from archived CSV; all K=100 groups",
         "results/cartpole_fairness_v1/test_analysis/fairness_summary.png: original experiment figure"
       ],
-      "window": "4:15-5:20"
+      "window": "3:50-4:55"
     },
     {
       "number": 7,
@@ -98,7 +98,7 @@
         "paper/main.tex: Reacher training budget",
         "paper/figures/training_budget.png: unchanged manuscript Figure 1"
       ],
-      "window": "5:20-6:20"
+      "window": "4:55-5:55"
     },
     {
       "number": 8,
@@ -112,30 +112,70 @@
         "paper/main.tex: Reacher",
         "paper/figures/reacher_rollouts.png: unchanged manuscript Figure 2"
       ],
-      "window": "6:20-7:25"
+      "window": "5:55-7:00"
     },
     {
       "number": 9,
       "title": "Local accuracy and rollout quality can disagree",
-      "seconds": 60,
+      "seconds": 55,
       "script": "The connection to world models becomes especially important when we compare prediction horizons. In Reacher, MAML has lower one-step error across the evaluated groups and support budgets. Yet at twenty support transitions on out-of-range tasks, its one-step error is twenty-two percent lower than fine-tuning, while its hundred-step error is forty-nine percent higher. In a recursive rollout, the model feeds its own predicted state into the next step. Small local errors can change future inputs, so a better one-step score does not guarantee a better long trajectory. Our experiments establish this ranking change, while its exact mechanism remains open. The practical implication is to evaluate adaptation at the intended prediction horizon and to inspect both average and tail behavior.",
       "cue": "Compare the raw normalized errors in the table. Pause on the ranking reversal between one-step and step-100 prediction.",
       "sources": [
         "results/reacher_budget_v1/test/summary.csv",
         "paper/main.tex: Reacher local accuracy and Discussion"
       ],
-      "window": "7:25-8:25"
+      "window": "7:00-7:55"
     },
     {
       "number": 10,
       "title": "When MAML helps world-model prediction",
       "seconds": 35,
-      "script": "Our study confirms useful few-shot adaptation and identifies two settings where MAML improves hundred-step prediction: Cartpole combinations and Reacher extrapolation, both with one hundred support transitions. Ordinary fine-tuning remains stronger with twenty. Support size, source training, and prediction horizon shape the value of adaptation. Our paired comparisons provide a framework for evaluating these conditions. Thank you. We welcome your questions.",
-      "cue": "Finish the final sentence by 9:00 and switch to the questions slide.",
+      "script": "Our study confirms useful few-shot adaptation and identifies two settings where MAML improves hundred-step prediction: Cartpole combinations and Reacher extrapolation, both with one hundred support transitions. Ordinary fine-tuning remains stronger with twenty. Support size, source training, and prediction horizon shape the value of adaptation. Our paired comparisons provide a framework for evaluating these conditions. The following tables show the complete comparisons.",
+      "cue": "Summarize the supported gains, then transition to the complete tables for a brief visual review.",
       "sources": [
         "paper/main.tex: Discussion and Conclusion"
       ],
-      "window": "8:25-9:00"
+      "window": "7:55-8:30"
+    },
+    {
+      "number": 11,
+      "title": "Cartpole: complete final comparisons",
+      "seconds": 10,
+      "script": "These are all final Cartpole comparisons at both support budgets. The combination-task benefit at one hundred transitions appears in both mean and p95.",
+      "cue": "Show the whole table. Point to the K=100 combination row without reading each number. Allow a brief viewing pause.",
+      "sources": [
+        "results/cartpole_fairness_v1/test/summary.csv"
+      ],
+      "note": "p95 is calculated within group/seed/collection cells, then averaged. SD is over three trained seeds after collection averaging.",
+      "window": "8:30-8:40"
+    },
+    {
+      "number": 12,
+      "title": "Reacher: complete final comparisons",
+      "seconds": 10,
+      "script": "Here are the complete Reacher results. MAML's competitive mean-error gain appears outside the source range with one hundred support transitions.",
+      "cue": "Point to the final row and allow a brief viewing pause. The full table also shows the other task groups.",
+      "sources": [
+        "results/reacher_budget_v1/test/summary.csv"
+      ],
+      "note": "Extended-budget models, validation-selected adaptation. SD is over three trained seeds after collection averaging.",
+      "window": "8:40-8:50"
+    },
+    {
+      "number": 13,
+      "title": "Research context and evaluation scope",
+      "seconds": 10,
+      "script": "These studies frame our contribution: adapting observed-state dynamics and evaluating recursive predictions. Thank you. We welcome your questions.",
+      "cue": "Briefly show the research foundations and scope, then switch to the final Thank you / Questions slide by 9:00.",
+      "sources": [
+        "Finn et al. (2017), https://proceedings.mlr.press/v70/finn17a.html",
+        "Nagabandi et al. (2019), https://arxiv.org/abs/1803.11347",
+        "Tassa et al. (2018), https://arxiv.org/abs/1801.00690",
+        "Ha and Schmidhuber (2018), https://arxiv.org/abs/1803.10122",
+        "paper/references.bib"
+      ],
+      "note": "AI assistance supported code, experiments, literature retrieval, and manuscript/presentation preparation. The team should review the claims and course disclosure requirements.",
+      "window": "8:50-9:00"
     }
   ]
 }

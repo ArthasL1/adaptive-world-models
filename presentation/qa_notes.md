@@ -1,6 +1,6 @@
 # Questions and short answers
 
-Use these as preparation, not as additional material in the nine-minute talk. Aim for 20-30 seconds per answer. Slides 12-14 provide backup evidence.
+Use these as preparation, not as additional material in the nine-minute talk. Aim for 20-30 seconds per answer. Slides 11-13 provide the complete comparisons and research context. Slide 14 is the final question screen.
 
 ## 1. What makes this a world-model project?
 

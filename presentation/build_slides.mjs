@@ -114,32 +114,30 @@ export async function buildSlides({ presentation, input }) {
       text(s, 'Reacher: 10.68% lower out-of-range mean at K=100', 65, 295, 830, 55, 24);
       text(s, 'Ordinary fine-tuning remains stronger at K=20.', 65, 372, 830, 55, 24);
       text(s, 'Support size, source training, and prediction horizon\nshape the value of adaptation.', 65, 464, 830, 83, 27, C.teal);
-    } else if (n === 11) {
+    } else if (n === 14) {
       text(s, 'Thank you', 345, 225, 390, 70, 48, '#4472C4');
       text(s, 'Questions', 405, 318, 270, 45, 29, C.teal);
       text(s, 'Zeqi Li, Shengnan Cai, and Zhaotan Lin', 245, 430, 650, 42, 22, C.purple);
       text(s, 'github.com/ArthasL1/adaptive-world-models', 245, 485, 650, 40, 21, C.blue);
-      text(s, '11/14', 882, 565, 58, 27, 15.56, C.purple);
+      text(s, '14/14', 882, 565, 58, 27, 15.56, C.purple);
       s.speakerNotes.text = '9:00-10:00. Keep each answer to about 20-30 seconds.\n\n' + (input.qaText || 'See presentation/qa_notes.md.');
-    } else if (n === 12 || n === 13) {
-      const cp = n === 12;
+    } else if (n === 11 || n === 12) {
+      const cp = n === 11;
       header(s, root, `${cp ? 'Cartpole' : 'Reacher'}: complete final comparisons`, n, 'Mean ± SD over 3 trained seeds after collection averaging. H100 is the step-100 endpoint error.');
       const rows = cp ? data.cartpole : data.reacher.filter(r => r.arm === 'updates1500');
       const ft = cp ? 'pooled164' : 'finetune';
       table(s, [['K / group', 'MAML mean', 'FT mean', 'MAML p95', 'FT p95'], ...rows.map(r => [`${r.k} / ${groupName(r.group)}`, summary(r, 'maml', 'h100_nmse'), summary(r, ft, 'h100_nmse'), summary(r, 'maml', 'h100_p95'), summary(r, ft, 'h100_p95')])], 30, 134, [220, 170, 170, 170, 170], 360, 18);
       text(s, cp ? 'Matched full source-draw budgets.' : 'Extended training budget for both methods.', 60, 510, 850, 35, 23, C.teal);
-      s.speakerNotes.text = `Backup evidence: ${cp ? 'Cartpole fairness' : 'Reacher budget'} final test summary. p95 is calculated within group/seed/collection cells, then averaged. The three training seeds are the independent trained models.`;
-    } else if (n === 14) {
+    } else if (n === 13) {
       header(s, root, 'Research context and evaluation scope', n);
       text(s, 'Research foundations', 65, 105, 830, 45, 28, C.purple, true);
       text(s, 'Finn et al. (2017): Model-Agnostic Meta-Learning\nNagabandi et al. (2019): meta-learned dynamics adaptation\nTassa et al. (2018): DeepMind Control Suite\nHa and Schmidhuber (2018): World Models', 65, 166, 835, 170, 23);
       text(s, 'Scope of the evidence', 65, 366, 830, 45, 28, C.purple, true);
       text(s, 'Observed states, fixed task parameters, recursive prediction.\nFull source draws match. Selected iterations and compute can differ.\nPerception, planning, and control returns need separate evaluation.', 65, 430, 835, 120, 21);
-      s.speakerNotes.text = 'References: Finn et al. (2017), https://proceedings.mlr.press/v70/finn17a.html. Nagabandi et al. (2019), https://arxiv.org/abs/1803.11347. Tassa et al. (2018), https://arxiv.org/abs/1801.00690. Ha and Schmidhuber (2018), https://arxiv.org/abs/1803.10122. Complete bibliography: paper/references.bib. AI assistance supported code, experiments, literature retrieval, and manuscript/presentation preparation. The team should review the claims and course disclosure requirements.';
     }
-    if (n <= 10) {
+    if (n <= 13) {
       const t = talk.slides[index];
-      s.speakerNotes.text = `${t.window} (${t.seconds} seconds)\n\n${t.script}\n\nDelivery cue: ${t.cue}\n\nSources:\n${t.sources.join('\n')}`;
+      s.speakerNotes.text = `${t.window} (${t.seconds} seconds)\n\n${t.script}\n\nDelivery cue: ${t.cue}\n\nSources:\n${t.sources.join('\n')}${t.note ? '\n\n'+t.note : ''}`;
     }
   }
   return { slideCount: presentation.slides.items.length, updated: [from + 1, to + 1], canvas: [960, 600] };

@@ -112,7 +112,7 @@ def main():
         "",
         f"The script contains approximately {words} spoken words. The time allocations are rehearsal targets, not measured delivery times. Aim for a clear pace with short pauses for the charts. If rehearsal runs long, shorten explanations rather than rushing the results.",
         "",
-        "Slides 1-10 form the talk. Slide 11 remains on screen for questions. Slides 12-14 are backup material and are outside the nine-minute talk.",
+        "Slides 1-10 present the main narrative. Slides 11-13 provide a quick review of the complete results and research context, with ten seconds allocated to each. Slide 14 is the final Thank you / Questions screen. All thirteen content slides fit within the nine-minute talk.",
         "",
         "The script uses a single-presenter voice. The team may assign sections without implying individual research contributions.",
         "",
@@ -127,7 +127,7 @@ def main():
             f"| {slide['number']} | {slide['title']} | {slide['window']} | {slide['seconds']} s |"
         )
         elapsed = end
-    lines += ["| 11 | Questions | 9:00-10:00 | 60 s |", ""]
+    lines += ["| 14 | Thank you / Questions | 9:00-10:00 | 60 s |", ""]
     for slide in talk["slides"]:
         lines += [
             f"## Slide {slide['number']}: {slide['title']}",
@@ -142,7 +142,7 @@ def main():
     lines += [
         "## Questions: 9:00-10:00",
         "",
-        "Keep each answer to about 20-30 seconds. Use the backup tables only when they directly answer a question. See [the Q&A preparation](qa_notes.md) for suggested answers.",
+        "Keep each answer to about 20-30 seconds. Return to the complete comparison tables on slides 11-12 when useful. See [the Q&A preparation](qa_notes.md) for suggested answers.",
         "",
     ]
     (OUT / "speaker_script.md").write_text("\n".join(lines), encoding="utf-8")
