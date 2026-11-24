@@ -8,14 +8,14 @@ This 14-slide draft introduces MAML on one page using Figure 1 from the original
 
 - [English speaker script](speaker_script.md): narration and figure-reading cues.
 - [Question preparation](qa_notes.md): likely questions and metric definitions.
-- [Independent-reading review](slide_review.md): implemented revisions to slides 2-8 and proposed refinements for the remaining pages.
+- [Independent-reading review](slide_review.md): implemented revisions to slides 2-10 and proposed refinements for the remaining pages.
 - [Narration source](talk.json): slide keys, notes, and evidence references.
 - [Chart and table data](data.json): archived results and source hashes.
 - [Slide builder](build_slides.mjs): content for the connected Artifact Session and local export.
 - [Scientific figure export](export_figures.py) and [provenance](figure_manifest.json): archived result plots and template assets.
 - [MAML figure extraction](extract_maml_figure.py) and [provenance](method_figure_manifest.json): source PDF hash and crop coordinates.
 
-The editable deck is saved in the author's ChatGPT Spaces account with Page ID `page_6c0a2a1ff6c481919d7add860161a0f7`. Personal deck access is separate from repository access. The current local PowerPoint is `CSCI5150_Few_Shot_Dynamics_Adaptation_v8.pptx`, including speaker notes. Versioned PowerPoint binaries are local deliverables rather than tracked source files.
+The editable deck is saved in the author's ChatGPT Spaces account with Page ID `page_6c0a2a1ff6c481919d7add860161a0f7`. Personal deck access is separate from repository access. The current local PowerPoint is `CSCI5150_Few_Shot_Dynamics_Adaptation_v9.pptx`, including speaker notes. Versioned PowerPoint binaries are local deliverables rather than tracked source files.
 
 ## Talk structure
 
@@ -33,7 +33,7 @@ The editable deck is saved in the author's ChatGPT Spaces account with Page ID `
 
 The original MAML figure explains a shared initialization, task-specific adaptation, and meta-learning. A symbol key and two short annotations explain the original figure and the inner and outer loops. Slide 4 defines support, query, frozen prediction, FT, NMSE, H100, and p95. Narration explains support and query data, the difference from ordinary pretraining, and the application to physical configurations. No custom explanatory flowcharts are used.
 
-Slide 5 defines the sine tasks and maps each reduction to its support size. Slide 6 defines the physical-shift groups and matched source-exposure comparison. Slide 7 provides a table-reading key and distinguishes p95 from seed variability. Slide 8 explains the checkpoint markers and the within-MAML training-budget comparison. Full Cartpole and Reacher tables follow their respective result figures. Row highlights locate the principal positive results while retaining every task group and both support budgets. The report, experiments, and scientific conclusions are unchanged.
+Slide 5 defines the sine tasks and maps each reduction to its support size. Slide 6 defines the physical-shift groups and matched source-exposure comparison. Slide 7 provides a table-reading key and distinguishes p95 from seed variability. Slide 8 explains the checkpoint markers and the within-MAML training-budget comparison. Slide 9 separates within-method adaptation gains from the comparison with fine-tuning and states both support-size outcomes. Slide 10 supplies the complete Reacher metric key, seed-variability convention, and the smaller, less consistent p95 difference. Full Cartpole and Reacher tables follow their respective result figures. Row highlights locate the principal positive results while retaining every task group and both support budgets. The report, experiments, and scientific conclusions are unchanged.
 
 ## Template and figures
 
@@ -61,4 +61,4 @@ From the repository root:
 
 The first command regenerates data and narration from existing summaries and `talk.json`. The second regenerates scientific plot exports and template assets, requiring the template at the path above. The third downloads the official MAML PDF if absent and extracts Figure 1 using Poppler `pdftoppm` on PATH. No command runs an experiment. Checked-in images are sufficient to build the deck without extracting them again.
 
-The current script contains approximately 1,462 spoken words, with no assigned durations. For an Artifact Session, import `build_slides.mjs` and pass `{ talk, data, root, from, to, qaText }` to `buildSlides`, using the connected Page. Indexes are zero-based and inclusive. Thirteen narrative records are followed by the closing slide. Process changes in small batches. The optional `assetBytes` map embeds the same original image bytes for a local PowerPoint export.
+The current script contains approximately 1,515 spoken words, with no assigned durations. For an Artifact Session, import `build_slides.mjs` and pass `{ talk, data, root, from, to, qaText }` to `buildSlides`, using the connected Page. Indexes are zero-based and inclusive. Thirteen narrative records are followed by the closing slide. Process changes in small batches. The optional `assetBytes` map embeds the same original image bytes for a local PowerPoint export.

@@ -4,7 +4,7 @@
 
 This explanatory draft prioritizes clarity and complete evidence. Timing will be set after content review.
 
-The script contains approximately 1462 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
+The script contains approximately 1515 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
 
 Slides 1-4 introduce the application, MAML with the original paper figure, and the evaluation. Slides 5-11 present the experiments and complete comparisons. Slides 12-13 connect the findings to prior research and conclude. Slide 14 is the final Thank you / Questions screen.
 
@@ -21,7 +21,7 @@ The script uses a single-presenter voice. The team may assign sections without i
 | 7 | Cartpole: complete final comparisons |
 | 8 | Reacher: training budget and checkpoint selection |
 | 9 | Reacher: adaptation and recursive prediction |
-| 10 | Reacher: complete final comparisons |
+| 10 | Reacher: final results (1,500-update budget) |
 | 11 | Local accuracy and rollout quality can disagree |
 | 12 | Research foundations and contribution |
 | 13 | When MAML helps world-model prediction |
@@ -77,15 +77,15 @@ We compare source-training budgets of three hundred and fifteen hundred updates 
 
 ## Slide 9: Reacher: adaptation and recursive prediction
 
-These rollout curves come directly from our paper. The left panel uses twenty support transitions, and the right uses one hundred. Dashed lines show frozen models, while solid lines show adapted models. Blue represents MAML and orange represents pooled pretraining. At twenty transitions, ordinary fine-tuning has lower hundred-step error. At one hundred, MAML lowers the endpoint mean from about zero point three zero one to zero point two six nine, a ten point six eight percent improvement. All three seed averages and all three collection averages favor MAML. Adaptation also improves MAML substantially relative to its own frozen predictor. Its p95 advantage over fine-tuning is smaller and less consistent. The competitive benefit therefore depends on the support budget.
+These original manuscript curves show out-of-range Reacher tasks, using models selected within the fifteen-hundred-update source budget. K counts target transition labels: twenty in the left panel and one hundred in the right. Blue is MAML and orange is pooled pretraining. Dashed lines are frozen predictors with no target updates; solid lines are adapted predictors. Compare dashed and solid lines of the same color to see adaptation gains. Compare the two solid lines to judge MAML against ordinary fine-tuning. At twenty labels, fine-tuning has lower hundred-step mean error. At one hundred, MAML reaches about zero point two six nine versus zero point three zero one, a ten point six eight percent reduction. All three seed averages and all three collection averages favor MAML at this endpoint. The next table gives every task group and the tail errors.
 
-**Delivery cue:** Explain the colors and line styles before comparing the endpoints. The curves average the same paired evaluation cells.
+**Delivery cue:** Identify the two panels, colors, and line styles. Separate within-method adaptation gains from the comparison between adapted methods. Read the hundred-step endpoints.
 
-## Slide 10: Reacher: complete final comparisons
+## Slide 10: Reacher: final results (1,500-update budget)
 
-The complete Reacher table shows that the advantage is concentrated in out-of-range prediction with one hundred support transitions. The highlighted row gives mean error of about zero point two six nine for MAML and zero point three zero one for fine-tuning. The p95 difference is much smaller. Fine-tuning remains stronger at twenty transitions and in the in-range groups. This separates the substantial improvement from MAML's own frozen predictor from its narrower competitive advantage over fine-tuning. The variation across seeds and collections is part of the result, so we keep both the full table and the rollout curves.
+This table completes the Reacher comparison for validation-selected models from the extended source budget. Every value is a step-one-hundred normalized prediction error, so lower is better. K is the number of target labels, FT is pretraining plus fine-tuning, and p95 measures the episode-error tail. The plus-or-minus terms are standard deviations across three trained seeds after averaging three collections; they are not confidence intervals. The highlighted final row locates MAML's competitive mean advantage: out-of-range tasks with one hundred labels. Mean error is ten point six eight percent lower than fine-tuning. The p95 average is two point four nine percent lower, with mixed agreement across seeds and collections. Fine-tuning leads in the other five rows. Together with the curves, the full table shows how the benefit depends on target support size and task variation.
 
-**Delivery cue:** Anchor the explanation on the highlighted final row, then identify where fine-tuning remains stronger.
+**Delivery cue:** Read the metric key, then compare the highlighted final row. Distinguish the episode-tail statistic from the seed standard deviation and the stronger mean result from the smaller tail difference.
 
 ## Slide 11: Local accuracy and rollout quality can disagree
 

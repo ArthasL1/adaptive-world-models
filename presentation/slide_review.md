@@ -2,7 +2,7 @@
 
 Review date: 2026-11-24. Reviewed the rendered 14-slide deck and checked scientific definitions against `paper/main.tex`. The audience should be able to follow the complete deck without hearing the narration. Speaker notes do not substitute for essential visible definitions.
 
-Status: slide 2 was revised in version 5. Slides 3 and 4 are revised in version 6. Slides 5 and 6 are revised in version 7. Slides 7 and 8 are revised in version 8. Slides 9-14 remain under collaborative review. The original paper figure and scientific result images remain unchanged.
+Status: slide 2 was revised in version 5. Slides 3 and 4 are revised in version 6. Slides 5 and 6 are revised in version 7. Slides 7 and 8 are revised in version 8. Slides 9 and 10 are revised in version 9. Slides 11-14 remain under collaborative review. The original paper figure and scientific result images remain unchanged.
 
 ## Slide 1: Title
 
@@ -76,15 +76,15 @@ The two-line test statement explicitly compares extended-budget MAML with its ow
 
 ## Slide 9: Reacher recursive prediction
 
-Priority: medium. The original image includes colors and line styles. Add the semantic key **Frozen = no target updates; pooled adapted = ordinary pretraining + fine-tuning.** Identify the 1,500-update available source budget and out-of-range tasks.
+Implemented in version 9. The setup identifies out-of-range tasks and models selected within a 1,500-update source budget. A visible legend key defines frozen prediction and pooled adaptation. The original figure and its display dimensions are unchanged.
 
-Keep K definitions readable. State both visible conditions: **Fine-tuning leads at K=20. At K=100, MAML lowers step-100 mean from 0.301 to 0.269 (10.68%).** The curves average three training seeds and three trajectory collections. The next page reports tails.
+The two-line conclusion states both conditions: fine-tuning has lower H100 mean at K=20; MAML reaches 0.269 versus 0.301 at K=100, a 10.68% reduction. The source line defines K and the three-seed, three-collection averaging. Narration distinguishes dashed-to-solid comparisons within a method from the solid-line comparison between methods. Tail results follow on slide 10.
 
 ## Slide 10: Complete Reacher table
 
-Priority: medium. Add the same metric and abbreviation key as slide 7 and identify the extended-budget models. The highlighted row gives the clearest mean benefit. Keep every other group and both support budgets.
+Implemented in version 9. The title identifies the 1,500-update source budget. The same two-line key as the Cartpole table defines step-100 normalized MSE, the direction of improvement, K, FT, and p95. All six data rows, numeric cells, column widths, and the highlighted final row are preserved.
 
-The p95 column reports averages of within-cell 95th percentiles. It should not be described as a globally pooled quantile or as a uniformly consistent improvement. No new statistical claim is needed.
+The conclusion locates MAML's mean advantage on out-of-range tasks at K=100. A secondary line states the 2.49% average p95 reduction and mixed agreement across seeds and collections. The footer distinguishes seed standard deviation from within-cell p95 calculation and averaging. Notes give the validation-selection protocol and exact seed/collection agreement counts.
 
 ## Slide 11: One-step versus recursive prediction
 
@@ -112,36 +112,36 @@ Keep Thank you / Questions last. The team and repository address are sufficient 
 
 ## Revision order
 
-Slides 2-8 are now refined. Next revise slides 9 and 10, followed by the horizon comparison, research context, and conclusions. Preserve the original figures and complete tables.
+Slides 2-10 are now refined. Next revise slides 11 and 12, followed by the conclusions and closing. Preserve the original figures and complete tables.
 
-## Next detailed pass: slides 9 and 10
+## Next detailed pass: slides 11 and 12
 
-### Slide 9: distinguish adaptation from competitive performance
+### Slide 11: make the horizon comparison self-contained
 
-State the setting in a compact subtitle: out-of-range Reacher tasks and checkpoints selected within a 1,500-update source budget. K counts target support-transition labels.
+The current page contains the measured ranking reversal, but its experimental setting is buried in the footer. Promote this subtitle to the body:
 
-The original figure legend needs a semantic reading key:
+**Reacher, out-of-range tasks, K=20. Models selected within a 1,500-update source budget.**
 
-**Frozen = no target updates. Pooled adapted = ordinary pretraining + fine-tuning.**
+Keep the input distinction visible: one-step prediction uses the true current state; recursive prediction feeds the model's predicted state into the next step. Define NMSE as normalized MSE and state that lower is better.
 
-The same-model dashed-to-solid comparison measures adaptation gain. The blue-to-orange solid-line comparison measures MAML's competitive performance after adaptation. Keep the original figure, line styles, and colors.
-
-Suggested two-condition conclusion:
-
-**K=20: fine-tuning has lower H100 mean.**
-
-**K=100: MAML lowers H100 mean from 0.301 to 0.269 (10.68%).**
-
-This is an endpoint comparison. The curves average the same three training seeds and three independent trajectory collections. They do not display p95; the following complete table supplies that result. This page should explain the conditional change in method ranking, not suggest that adaptation gain alone proves superiority over the baseline.
-
-### Slide 10: show where the Reacher advantage holds
-
-Use the same reading conventions as slide 7: step-100 normalized state error, lower is better, K as target labels, FT as ordinary pretraining plus fine-tuning, and p95 as the episode-error tail. Explicitly identify models selected within the 1,500-update budget.
-
-Keep all six task-group/support rows and the highlighted K=100 out-of-range row. The mean values are 0.268683 versus 0.300818 (10.68% lower), while p95 values are 0.810891 versus 0.831640 (2.49% lower). Fine-tuning leads in the other five rows. State the mean benefit precisely without claiming uniformly improved tails: p95 agreement across seeds and collections is mixed.
+Rename the last column **MAML vs. fine-tuning** to identify the denominator. Four decimal places are sufficient for the raw values: one-step 0.0163 versus 0.0209, and H100 0.4747 versus 0.3177. The percentages should continue to be calculated from the original unrounded data: 22.13% lower and 49.40% higher, respectively.
 
 Suggested conclusion:
 
-**MAML's competitive mean advantage occurs on out-of-range tasks at K=100.**
+**Evaluate adaptation at the intended prediction horizon.**
 
-Retain standard-deviation and p95-aggregation explanations, as in the Cartpole table. An independent reader should be able to distinguish the robustly repeated mean result from the smaller, less consistent tail difference without relying on the narration.
+This presents the ranking reversal as a useful world-model evaluation finding. It supports horizon-specific evaluation; it does not by itself identify the exact causal mechanism of error accumulation. Keep that distinction in the narration without filling the slide with defensive qualifications.
+
+### Slide 12: connect identifiable prior work to a concrete contribution
+
+Retain the literature-to-project table. Use recognizable titles as well as author-year labels. For the closest dynamics-adaptation work, use **Learning to Adapt · Nagabandi et al. (2019)** as a compact label and link to the full paper, **Learning to Adapt in Dynamic, Real-World Environments Through Meta-Reinforcement Learning** (ICLR 2019, https://arxiv.org/abs/1803.11347). The existing bibliography contains the full citation.
+
+The four connections are complementary: MAML supplies adaptation-oriented initialization; Nagabandi et al. connect meta-learning to dynamics adaptation; World Models motivates learned future trajectories; DeepMind Control Suite supplies the physical benchmarks.
+
+Replace the generic contribution sentence with two concrete statements:
+
+**Our study: sine regression, Cartpole, and Reacher with a shared MAML implementation.**
+
+**We measure how source training budget, support size, and prediction horizon affect adaptation.**
+
+A short supporting line can identify paired target data, source-exposure controls, and mean/tail evaluation. Keep the footer focused positively on the evaluated scope: **Observed-state dynamics and recorded-action rollouts in two simulators.** Detailed exclusions need not compete with the contribution in the main body. This is an empirical evaluation contribution, consistent with the course project and the completed evidence.
