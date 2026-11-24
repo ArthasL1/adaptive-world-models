@@ -1,6 +1,6 @@
 # Questions and short answers
 
-Use these to prepare focused answers. The current 19-slide explanatory draft has no fixed delivery time. Slides 12 and 15 contain the complete comparisons, slide 17 gives research context, and slide 19 is the final question screen.
+Use these to prepare focused answers. The current 14-slide explanatory draft has no fixed delivery time. Slides 7 and 10 contain the complete comparisons, slide 12 gives research context, and slide 14 is the final question screen.
 
 ## 1. What makes this a world-model project?
 

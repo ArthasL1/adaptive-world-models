@@ -112,9 +112,9 @@ def main():
         "",
         "This explanatory draft prioritizes clarity and complete evidence. Timing will be set after content review.",
         "",
-        f"The script contains approximately {words} spoken words. Pause at diagrams and figures so the audience can identify inputs, comparisons, and axes before interpreting the results.",
+        f"The script contains approximately {words} spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.",
         "",
-        "Slides 1-9 introduce the application, MAML, and the evaluation. Slides 10-16 present the experiments and complete comparisons. Slides 17-18 connect the findings to prior research and conclude. Slide 19 is the final Thank you / Questions screen.",
+        "Slides 1-4 introduce the application, MAML with the original paper figure, and the evaluation. Slides 5-11 present the experiments and complete comparisons. Slides 12-13 connect the findings to prior research and conclude. Slide 14 is the final Thank you / Questions screen.",
         "",
         "The script uses a single-presenter voice. The team may assign sections without implying individual research contributions.",
         "",
@@ -142,7 +142,7 @@ def main():
     lines += [
         "## Questions",
         "",
-        "Return to the complete comparison tables on slides 12 and 15 when useful. See [the Q&A preparation](qa_notes.md) for suggested answers. Keep explanations focused on the question and distinguish measured results from possible mechanisms.",
+        "Return to the complete comparison tables on slides 7 and 10 when useful. See [the Q&A preparation](qa_notes.md) for suggested answers. Keep explanations focused on the question and distinguish measured results from possible mechanisms.",
         "",
     ]
     (OUT / "speaker_script.md").write_text("\n".join(lines), encoding="utf-8")

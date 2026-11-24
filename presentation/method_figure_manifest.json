@@ -1,0 +1,17 @@
+{
+  "source_url": "https://proceedings.mlr.press/v70/finn17a/finn17a.pdf",
+  "citation": "Finn, C., Abbeel, P., and Levine, S. (2017). Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks. ICML, PMLR 70:1126-1135.",
+  "source_pdf_sha256": "e9f197b4b3a18c7d5f693e87442ce8ec7837726b4218451eb726565799612353",
+  "figure": 1,
+  "pdf_page_one_based": 2,
+  "crop_points_top_left": [
+    330,
+    66,
+    522,
+    172
+  ],
+  "dpi": 600,
+  "output": "presentation/figures/maml_figure1.png",
+  "output_sha256": "e40c145e651425a6d554c8f27465bb45db64af14f64abe1202cc5efb0dd19a21",
+  "transformation": "Direct PDF-region rasterization. No redrawing, recoloring, or annotation. Original diagram and legend retained. Caption replaced with slide attribution."
+}

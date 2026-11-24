@@ -4,62 +4,60 @@
 
 Zeqi Li, Shengnan Cai, and Zhaotan Lin
 
-This 19-slide explanatory draft prioritizes a clear introduction to MAML and a complete research narrative. It has no fixed delivery time. Compression for the course presentation will be considered after content review. Thank you / Questions remains the final slide.
+This 14-slide draft introduces MAML on one page using Figure 1 from the original paper. The deck has no fixed delivery time. Complete results appear before the final Thank you / Questions slide.
 
-- [English speaker script](speaker_script.md): complete narration and figure-reading cues.
-- [Question preparation](qa_notes.md): short answers to likely questions and precise metric definitions.
-- [Narration source](talk.json): slide keys, notes, evidence references, and the explicit untimed status.
-- [Chart and table data](data.json): values extracted from the final archived result summaries, including seed standard deviations and source hashes.
-- [Slide builder](build_slides.mjs): editable slide content for the connected Artifact Session.
-- [Scientific figure export](export_figures.py): reproducible plots from the archived experiment summaries.
-- [Figure provenance](figure_manifest.json): source hashes, plotted records, and template asset hashes.
+- [English speaker script](speaker_script.md): narration and figure-reading cues.
+- [Question preparation](qa_notes.md): likely questions and metric definitions.
+- [Narration source](talk.json): slide keys, notes, and evidence references.
+- [Chart and table data](data.json): archived results and source hashes.
+- [Slide builder](build_slides.mjs): content for the connected Artifact Session and local export.
+- [Scientific figure export](export_figures.py) and [provenance](figure_manifest.json): archived result plots and template assets.
+- [MAML figure extraction](extract_maml_figure.py) and [provenance](method_figure_manifest.json): source PDF hash and crop coordinates.
 
-The editable deck is saved in the author's ChatGPT Spaces account with Page ID `page_6c0a2a1ff6c481919d7add860161a0f7`. The viewer can export a PowerPoint `.pptx`, including speaker notes. Access to the personal deck is separate from access to this repository. The repository includes the English narration and source material rather than a public deck-sharing link.
+The editable deck is saved in the author's ChatGPT Spaces account with Page ID `page_6c0a2a1ff6c481919d7add860161a0f7`. Personal deck access is separate from repository access. The current local PowerPoint is `CSCI5150_Few_Shot_Dynamics_Adaptation_v4.pptx`, including speaker notes. Versioned PowerPoint binaries are local deliverables rather than tracked source files.
 
 ## Talk structure
 
 | Slides | Purpose |
 | --- | --- |
-| 1-3 | Research question, world-model dynamics, tasks, and labeled transitions |
-| 4-6 | MAML intuition, meta-training, target adaptation, and baseline comparisons |
-| 7-9 | Paired evaluation, prediction metrics, and the evidence sequence |
-| 10 | Sine-regression positive control |
-| 11-12 | Cartpole source-exposure control and complete results |
-| 13-15 | Reacher training budget, adaptation, and complete results |
-| 16 | The ranking reversal between local and recursive prediction |
-| 17-18 | Research foundations, empirical contribution, and conclusions |
-| 19 | Thank you / Questions |
+| 1-2 | Research question, physical tasks, and labeled transitions |
+| 3 | MAML with original Figure 1, inner loop, and outer loop |
+| 4 | Comparisons, validation, target data, and prediction metrics |
+| 5 | Sine-regression positive control |
+| 6-7 | Cartpole source-exposure control and complete results |
+| 8-10 | Reacher training budget, adaptation, and complete results |
+| 11 | Local accuracy versus recursive prediction |
+| 12-13 | Research context and conclusions |
+| 14 | Thank you / Questions |
 
-The introduction defines a task, a labeled transition, support/query roles, and the distinction between source, validation, and test data. Editable diagrams show world-model prediction, MAML training, adaptation of both methods, and one-step versus recursive evaluation. Adaptation gains relative to a model's frozen initialization are distinguished from competitive gains over fine-tuning.
+The original MAML figure explains a shared initialization, task-specific adaptation, and meta-learning. Two short annotations distinguish the inner and outer loops. Narration explains support and query data, the difference from ordinary pretraining, and the application to physical configurations. No custom explanatory flowcharts are used.
 
-The training-budget figure shows validation curves and selected checkpoints for both methods. Its fresh-test statistic compares extended MAML training with short-budget MAML. The complete result tables follow their respective domains and retain every final group and both support budgets. A light row highlight locates each principal positive result without hiding the other comparisons. The report, experiment summaries, and scientific conclusions are unchanged.
+Full Cartpole and Reacher tables follow their respective result figures. Row highlights locate the principal positive results while retaining every task group and both support budgets. The report, experiments, and scientific conclusions are unchanged.
 
-## Template and scientific figures
+## Template and figures
 
-The deck follows the user-supplied `D:/CUHK/Template/ppt-template/2025-cuda-ppt.pptx`: a 960 × 600 (16:10) canvas, Palatino Linotype typography, purple and gold title bands, and the original CUHK cover artwork and crest. The two original image assets are stored in `template_assets/`. The slide builder recreates the measured layout with editable text and tables. It does not copy the template author's sample research content or personal details.
-
-Result figures are embedded scientific images with their original axes, legends, and uncertainty conventions. Their underlying data and generating code remain in the repository.
+The deck follows `D:/CUHK/Template/ppt-template/2025-cuda-ppt.pptx`: a 960 x 600 canvas, Palatino Linotype, purple and gold title bands, and the original CUHK cover and crest. Original assets are stored in `template_assets/`. The builder recreates the measured layout with editable text and tables.
 
 | Slide | Figure | Provenance |
 | --- | --- | --- |
-| 10 | Sine adaptation at K=5, 10, and 20 | `figures/sine_adaptation.png`, exported from `results/sinusoid_reproduction_v1/summary.csv` |
-| 11 | Cartpole K=100 mean and p95 for every task group | `figures/cartpole_fairness.png`, exported from `results/cartpole_fairness_v1/test/summary.csv` |
-| 13 | Reacher training and checkpoint selection | Unmodified manuscript Figure 1, `paper/figures/training_budget.png` |
-| 14 | Reacher frozen and adapted rollout curves | Unmodified manuscript Figure 2, `paper/figures/reacher_rollouts.png` |
+| 3 | MAML conceptual illustration | Original Figure 1, PDF page 2 of [Finn et al. (2017)](https://proceedings.mlr.press/v70/finn17a/finn17a.pdf), directly rasterized at 600 dpi |
+| 5 | Sine adaptation at K=5, 10, and 20 | `figures/sine_adaptation.png`, exported from `results/sinusoid_reproduction_v1/summary.csv` |
+| 6 | Cartpole K=100 mean and p95 | `figures/cartpole_fairness.png`, exported from `results/cartpole_fairness_v1/test/summary.csv` |
+| 8 | Reacher training and checkpoint selection | Unmodified manuscript Figure 1, `paper/figures/training_budget.png` |
+| 9 | Reacher frozen and adapted rollouts | Unmodified manuscript Figure 2, `paper/figures/reacher_rollouts.png` |
 
-The sine and Cartpole exports select panels for projection using the same archived summaries and plotting conventions as the existing experiment analysis scripts. Their PDF versions are included in `figures/`. The original experiment figures and manuscript figures remain unchanged. Slides 12, 15, and 16 use editable tables of the archived metrics.
+The MAML diagram retains the original labels, paths, and legend without redrawing or recoloring. The article caption and surrounding text are excluded; attribution appears on the slide and in the notes. Result images retain their axes, legends, and uncertainty conventions. Slides 7, 10, and 11 use editable result tables.
 
-## Refresh the source materials
+## Refresh source materials
 
 From the repository root:
 
 ```powershell
 .\.venv\Scripts\python.exe presentation/prepare_deck.py
 .\.venv\Scripts\python.exe presentation/export_figures.py
+.\.venv\Scripts\python.exe presentation/extract_maml_figure.py
 ```
 
-The first command reads existing result CSVs and regenerates `data.json` and `speaker_script.md`. The second regenerates the two presentation figures, extracts the original template images, and records their provenance. It requires the template at the path above. The checked-in figures and template assets are sufficient to build the slides without that external file. Neither command runs an experiment. Edit narration in `talk.json` before regenerating the script. The current spoken script contains approximately 1,908 words; no slide durations are assigned.
+The first command regenerates data and narration from existing summaries and `talk.json`. The second regenerates scientific plot exports and template assets, requiring the template at the path above. The third downloads the official MAML PDF if absent and extracts Figure 1 using Poppler `pdftoppm` on PATH. No command runs an experiment. Checked-in images are sufficient to build the deck without extracting them again.
 
-For an Artifact Session, import `build_slides.mjs`, read `talk.json` and `data.json`, and call the exported `buildSlides` callback with input `{ talk, data, root, from, to, qaText }`, where `root` is the absolute repository path and `qaText` is the content of `qa_notes.md`. Indexes are zero-based and inclusive. The 18 narrative records have stable content keys, followed by the closing slide. Process slides in small batches. The builder uses scientific image files, native tables, and editable method diagrams. It updates existing slides in place, retaining their IDs. Connect to the saved Page for revisions. For a local export, the optional `assetBytes` map embeds the same image bytes by repository-relative source path.
-
-Review the full explanation first, then rehearse and choose what to compress for the course time limit. Confirm team speaking roles and repository/deck access before the class session.
+The current script contains approximately 1,390 spoken words, with no assigned durations. For an Artifact Session, import `build_slides.mjs` and pass `{ talk, data, root, from, to, qaText }` to `buildSlides`, using the connected Page. Indexes are zero-based and inclusive. Thirteen narrative records are followed by the closing slide. Process changes in small batches. The optional `assetBytes` map embeds the same original image bytes for a local PowerPoint export.

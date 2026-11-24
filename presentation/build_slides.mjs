@@ -1,10 +1,10 @@
 // Revise the connected deck using the measured CUHK template design.
 // Input: { talk, data, root, from, to, qaText?, assetBytes? }; indexes are inclusive and zero-based.
-// Figures are manuscript originals or scientific exports of archived experiment data.
+// Figures are original published artwork, manuscript figures, or archived scientific exports.
 
 const C = { purple: '#722C72', gold: '#C69422', teal: '#00828D', blue: '#016FBF', ink: '#171717', gray: '#555555' };
 const FONT = 'Palatino Linotype';
-const TOTAL = 19;
+const TOTAL = 14;
 let embeddedAssets = {};
 
 function text(s, value, x, y, w, h, size = 24, color = C.ink, bold = false) {
@@ -28,19 +28,6 @@ function header(s, root, title, n, source = '') {
   text(s, title, 63, 12, 825, 36, 26.67, '#FFFFFF');
   text(s, `${n}/${TOTAL}`, 882, 565, 58, 27, 15.56, C.purple);
   if (source) text(s, source, 58, 558, 804, 38, 14, C.gray);
-}
-
-// Editable explanatory diagrams. The rectangles and arrows represent model/data flow.
-function node(s, label, x, y, w, h, color = C.purple, size = 23) {
-  const box = s.shapes.add({ geometry: 'rect', name: label, position: { left: x, top: y, width: w, height: h }, fill: '#FFFFFF', line: { fill: color, width: 1.6 } });
-  box.text = label;
-  box.text.style = { typeface: FONT, fontSize: size, color, alignment: 'center', verticalAlignment: 'middle' };
-  box.text.insets = { left: 7, right: 7, top: 9, bottom: 7 };
-  return box;
-}
-
-function arrow(s, x, y, w = 55, color = C.gray) {
-  return s.shapes.add({ geometry: 'rightArrow', name: 'Data flow', position: { left: x, top: y, width: w, height: 17 }, fill: color, line: { fill: color, width: 0 } });
 }
 
 function table(s, values, x, y, widths, height, size = 21) {
@@ -75,95 +62,30 @@ export async function buildSlides({ presentation, input }) {
       text(s, 'CSCI5150 Course Project\nMachine Learning Algorithms and Applications', 141, 399, 710, 65, 20, C.blue);
       text(s, 'The Chinese University of Hong Kong', 149, 488, 700, 34, 20, C.teal);
     } else if (key === 'world_model') {
-      header(s, root, 'World-model prediction under physical change', n, 'State-based dynamics component. World Models: Ha and Schmidhuber (2018).');
-      text(s, 'A learned model predicts what happens after an action.', 60, 98, 845, 70, 28, C.purple, true);
-      node(s, 'Observed state\n+ action', 60, 227, 215, 86, C.teal);
-      arrow(s, 291, 260, 58);
-      node(s, 'Neural dynamics\nmodel', 365, 227, 235, 86);
-      arrow(s, 616, 260, 58);
-      node(s, 'Predicted\nnext state', 690, 227, 210, 86, C.teal);
-      text(s, 'Feed predictions back to imagine a longer trajectory.', 60, 350, 840, 50, 24);
-      text(s, 'Changed motor strength or damping changes the dynamics.', 60, 419, 840, 50, 23);
-      text(s, 'Can a few new transitions restore useful predictions?', 60, 490, 840, 58, 27, C.purple, true);
-    } else if (key === 'tasks') {
-      header(s, root, 'What is a task, and what is a sample?', n, 'Physical parameters remain fixed within each task. They are never provided to the learner.');
-      text(s, 'One task = one physical configuration', 60, 92, 840, 50, 29, C.purple, true);
-      text(s, 'Cartpole', 60, 174, 400, 35, 26, C.teal, true);
-      text(s, 'Actuator gain and joint damping', 60, 219, 410, 62, 23);
-      text(s, 'Reacher', 520, 174, 380, 35, 26, C.teal, true);
-      text(s, 'Shoulder and wrist actuator gains', 520, 219, 380, 62, 23);
-      table(s, [['Test group', 'Physical change'], ['Single-factor', 'One parameter changes within its source range'], ['Combination', 'Both parameters change within their source ranges'], ['Out of range', 'At least one parameter exceeds its source range']], 60, 300, [225, 615], 200, 21);
-      text(s, 'One labeled sample = (state, action, next state)', 60, 515, 840, 40, 25, C.purple);
+      header(s, root, 'Can a world model adapt when the physics changes?', n, 'State-based dynamics component. World Models: Ha and Schmidhuber (2018).');
+      text(s, 'Predict the next state from the current state and action.', 60, 108, 840, 80, 30, C.purple, true);
+      text(s, 'Cartpole: actuator gain and damping\nReacher: shoulder and wrist actuator gains', 60, 234, 840, 94, 27);
+      text(s, 'One task = one physical configuration\nOne sample = (state, action, next state)', 60, 363, 840, 90, 26);
+      text(s, 'Can a few new transitions restore useful predictions?', 60, 491, 840, 55, 27, C.purple, true);
     } else if (key === 'maml_intuition') {
-      header(s, root, 'MAML: learning a starting point that adapts', n, 'Finn, Abbeel, and Levine (2017), Model-Agnostic Meta-Learning.');
-      text(s, 'Model-Agnostic Meta-Learning', 60, 93, 840, 45, 30, C.purple, true);
-      text(s, 'Learn initial parameters that improve quickly with new data.', 60, 151, 840, 75, 27);
-      text(s, 'Ordinary pretraining', 60, 274, 400, 42, 27, C.teal, true);
-      text(s, 'Optimize prediction\non pooled source examples.', 60, 332, 395, 90, 25);
-      text(s, 'MAML', 520, 274, 380, 42, 27, C.purple, true);
-      text(s, 'Optimize prediction after\na few task-specific updates.', 520, 332, 380, 90, 25);
-      text(s, 'Few-shot learning uses few target labels after learning\nfrom many source tasks.', 60, 468, 840, 82, 25, C.purple);
-    } else if (key === 'maml_training') {
-      header(s, root, 'How MAML trains across tasks', n, 'Schematic meta-training batch. Query losses update the shared initialization through adaptation.');
-      text(s, 'θ denotes the shared initial model parameters.', 60, 64, 840, 30, 20, C.gray);
-      text(s, 'Same starting point', 60, 100, 245, 42, 24, C.purple, true);
-      text(s, 'Inner loop: support', 363, 100, 250, 42, 24, C.teal, true);
-      text(s, 'Evaluate queries', 684, 100, 230, 42, 24, C.purple, true);
-      ['A', 'B', 'C'].forEach((label, i) => {
-        const y = 172 + i * 91;
-        node(s, `Task ${label}: copy θ`, 60, y, 232, 60, C.purple, 24);
-        arrow(s, 307, y + 21, 42);
-        node(s, `Adapted model ${label}`, 365, y, 235, 60, C.teal, 23);
-        arrow(s, 616, y + 21, 45);
-        node(s, `Query loss ${label}`, 679, y, 221, 60, C.purple, 23);
-      });
-      text(s, 'Outer loop: improve θ using the average query loss', 60, 459, 840, 50, 28, C.purple, true);
-      text(s, 'Repeat across tasks so the next starting point adapts better.', 60, 515, 840, 40, 23);
-    } else if (key === 'adaptation') {
-      header(s, root, 'Adaptation in a new environment', n, 'Both dynamics models: residual MLP, two 64-unit tanh layers. Adaptation settings are validation-selected.');
-      text(s, 'Support: K labels for updates. Query: other episodes for evaluation.', 60, 95, 840, 70, 26, C.purple, true);
-      node(s, 'MAML\ninitialization', 60, 207, 215, 82, C.purple, 24);
-      arrow(s, 291, 238, 58);
-      node(s, 'Adapt on K\nsupport labels', 365, 207, 235, 82, C.teal, 24);
-      arrow(s, 616, 238, 58);
-      node(s, 'Predict query\ntrajectories', 690, 207, 210, 82, C.purple, 23);
-      node(s, 'Pretrained\ninitialization', 60, 324, 215, 82, C.purple, 24);
-      arrow(s, 291, 355, 58);
-      node(s, 'Fine-tune on\nthe same labels', 365, 324, 235, 82, C.teal, 24);
-      arrow(s, 616, 355, 58);
-      node(s, 'Predict the same\ntrajectories', 690, 324, 210, 82, C.purple, 23);
-      text(s, 'Adaptation gain: compare each model with its frozen control.', 60, 454, 840, 45, 23);
-      text(s, 'Competitive gain: compare adapted MAML with fine-tuning.', 60, 505, 840, 45, 23, C.purple);
+      header(s, root, 'MAML: learn an initialization for fast adaptation', n, 'Original Figure 1: Finn, Abbeel, and Levine (2017), ICML. proceedings.mlr.press/v70/finn17a');
+      text(s, 'Model-Agnostic Meta-Learning', 60, 95, 840, 48, 30, C.purple, true);
+      image(s, root, 'presentation/figures/maml_figure1.png', 45, 174, 555, 307, 'Original MAML paper Figure 1: meta-learning an initialization that can adapt to different task optima');
+      text(s, 'Inner loop', 635, 192, 265, 42, 26, C.teal, true);
+      text(s, 'Adapt to one task\nwith a few examples.', 635, 242, 275, 87, 25);
+      text(s, 'Outer loop', 635, 350, 265, 42, 26, C.purple, true);
+      text(s, 'Improve the starting\npoint across tasks.', 635, 400, 280, 90, 25);
+      text(s, 'Train for good predictions after adaptation.', 60, 507, 840, 44, 28, C.purple, true);
     } else if (key === 'protocol') {
-      header(s, root, 'Paired evaluation on unseen dynamics', n, 'K counts adaptation labels from a 400-transition pool. Each dynamics domain has 10,800 source transitions.');
-      table(s, [['Stage', 'Purpose'], ['Source tasks', 'Train the initialization'], ['Validation tasks', 'Select checkpoints and adaptation settings'], ['New test tasks', 'Evaluate fixed choices on fresh trajectories']], 60, 114, [225, 615], 245, 23);
-      text(s, '3 trained seeds × 3 independent trajectory collections', 65, 393, 830, 45, 25, C.teal);
-      text(s, 'K = 20 / 100. Identical supports and queries across methods.', 65, 451, 835, 45, 23);
-      text(s, 'Matched full source draws. Source-only normalization.', 65, 505, 835, 40, 23);
-    } else if (key === 'metrics') {
-      header(s, root, 'One-step accuracy and recursive prediction', n, 'All errors use source-state scales. The recorded action sequence is supplied in both evaluations.');
-      text(s, 'One-step: start from the true state at every prediction', 60, 93, 840, 50, 26, C.purple, true);
-      node(s, 'True state', 60, 170, 210, 57, C.teal);
-      arrow(s, 289, 190, 60);
-      node(s, 'Model + action', 365, 170, 235, 57);
-      arrow(s, 617, 190, 58);
-      node(s, 'Next-state prediction', 692, 170, 208, 57, C.teal, 20);
-      text(s, 'Recursive: use predicted states as later inputs', 60, 274, 840, 50, 26, C.purple, true);
-      node(s, 'True initial\nstate', 60, 350, 150, 74, C.teal, 21);
-      arrow(s, 224, 377, 31);
-      node(s, 'Model\n+ action', 270, 350, 140, 74, C.purple, 21);
-      arrow(s, 423, 377, 31);
-      node(s, 'Predicted\nstate', 468, 350, 145, 74, C.teal, 21);
-      arrow(s, 627, 377, 31);
-      node(s, 'Model\n+ action', 673, 350, 140, 74, C.purple, 21);
-      arrow(s, 827, 377, 31);
-      text(s, '…', 869, 358, 50, 50, 32, C.teal);
-      text(s, 'H100 = normalized error at the hundredth predicted state', 60, 471, 840, 42, 24, C.purple);
-      text(s, 'Mean: average endpoint error.  p95: upper tail of episode errors.', 60, 520, 840, 35, 22);
-    } else if (key === 'evidence') {
-      header(s, root, 'The experimental evidence sequence', n, 'Completed studies using the shared differentiable adaptation core.');
-      table(s, [['Study', 'Question', 'Key control'], ['Sine regression', 'Can our implementation\nlearn few-shot adaptation?', 'Matched source\nlabel counts'], ['Cartpole', 'Do gains survive matched\nsource-sample exposure?', '984,000 draws\nper method / seed'], ['Reacher', 'Does source-training\nbudget explain performance?', '300 vs. 1,500\navailable updates']], 60, 124, [210, 380, 250], 320, 22);
-      text(s, 'From a positive control to physical prediction', 60, 475, 840, 50, 28, C.purple, true);
+      header(s, root, 'Paired evaluation on unseen dynamics', n, 'Matched full source draws. Source-only normalization. Support and query episodes are disjoint.');
+      text(s, 'Methods', 60, 107, 205, 42, 26, C.purple, true);
+      text(s, 'MAML and pretraining + fine-tuning\nEach compared with its own frozen initialization', 275, 103, 630, 85, 24);
+      text(s, 'Selection', 60, 219, 205, 42, 26, C.purple, true);
+      text(s, 'Train on source tasks; tune on validation tasks\nEvaluate fixed choices on new test tasks', 275, 215, 630, 85, 24);
+      text(s, 'Target data', 60, 331, 205, 42, 26, C.purple, true);
+      text(s, 'K = 20 / 100 shared support labels\n3 trained seeds × 3 trajectory collections', 275, 327, 630, 85, 24);
+      text(s, 'Metrics', 60, 443, 205, 42, 26, C.purple, true);
+      text(s, 'One-step error and recursive step-100 error\nReport endpoint mean and p95 tail error', 275, 439, 630, 85, 24);
     } else if (key === 'sine') {
       header(s, root, 'Sine regression: few-shot adaptation', n, 'Archived sine experiment. Shading: ±1 training-seed SD. Validation-selected learning rates.');
       text(s, 'y = A sin(x − φ). 600 new functions. Equal source-label budgets.', 60, 82, 850, 40, 24);
@@ -204,7 +126,7 @@ export async function buildSlides({ presentation, input }) {
       text(s, 'Zeqi Li, Shengnan Cai, and Zhaotan Lin', 245, 430, 650, 42, 22, C.purple);
       text(s, 'github.com/ArthasL1/adaptive-world-models', 245, 485, 650, 40, 21, C.blue);
       text(s, `${n}/${TOTAL}`, 882, 565, 58, 27, 15.56, C.purple);
-      s.speakerNotes.text = 'Questions. See the complete tables on slides 12 and 15 when useful.\n\n' + (input.qaText || 'See presentation/qa_notes.md.');
+      s.speakerNotes.text = 'Questions. See the complete tables on slides 7 and 10 when useful.\n\n' + (input.qaText || 'See presentation/qa_notes.md.');
     } else if (key === 'cartpole_full' || key === 'reacher_full') {
       const cp = key === 'cartpole_full';
       header(s, root, `${cp ? 'Cartpole' : 'Reacher'}: complete final comparisons`, n, 'Mean ± SD over 3 trained seeds after collection averaging. H100 is the step-100 endpoint error.');
