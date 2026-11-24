@@ -4,7 +4,7 @@
 
 The Chinese University of Hong Kong · CSCI5150 Course Project
 
-[Report](paper/report_draft.pdf) · [Results](docs/results.md) · [Reproduction](docs/reproduction.md) · [Research archive](docs/archive/README.md)
+[Report](paper/report_draft.pdf) · [Presentation](presentation/README.md) · [Results](docs/results.md) · [Reproduction](docs/reproduction.md) · [Research archive](docs/archive/README.md)
 
 How quickly can a learned world model adapt when the physical environment changes?
 We study exact second-order MAML for action-conditioned state prediction, using
@@ -60,6 +60,7 @@ the recorded dependency lock, and the complete sine experiment.
 | Location | Contents |
 | --- | --- |
 | [paper/](paper/README.md) | English report, LaTeX source, bibliography, figures, and evidence manifest |
+| [presentation/](presentation/README.md) | Nine-minute English talk, speaker script, Q&A preparation, and editable slide source |
 | [src/adaptive_world_models/](src/adaptive_world_models) | Shared MAML, training, evaluation, simulation, and experiment runners |
 | [configs/](configs) | Experiment protocols, task splits, seeds, and budgets |
 | [scripts/](scripts) | Result analysis and manuscript asset generation |

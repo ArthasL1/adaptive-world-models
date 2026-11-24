@@ -5,6 +5,7 @@ Start with the [project overview](../README.md) or the [report](../paper/report_
 | Guide | Purpose |
 | --- | --- |
 | [Results](results.md) | Final comparisons, interpretation, and links to evidence |
+| [Presentation](../presentation/README.md) | Nine-minute English talk and one-minute Q&A preparation |
 | [Reproduction](reproduction.md) | Installation, runnable checks, and experiment dependencies |
 | [Literature matrix](literature_matrix.md) | Primary sources and their relationship to the project |
 | [Research archive](archive/README.md) | Original experiment protocols and detailed stage-specific reports |
