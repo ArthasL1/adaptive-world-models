@@ -1,4 +1,4 @@
-"""Prepare slide data and a timed script from the completed study.
+"""Prepare slide data and an English script from the completed study.
 
 Reads archived summaries only. It does not run or modify experiments.
 """
@@ -101,48 +101,48 @@ def main():
         path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest() for path in source_paths
     }
     (OUT / "data.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-    assert sum(s["seconds"] for s in talk["slides"]) == 540
+    timed = talk.get("timing_mode", "timed") == "timed"
+    if timed:
+        assert sum(s["seconds"] for s in talk["slides"]) == talk["main_seconds"]
     words = sum(len(re.findall(r"\b[\w]+(?:[-'][\w]+)*\b", s["script"])) for s in talk["slides"])
     lines = [
         f"# {talk['title']}",
         "",
         "## English presentation script",
         "",
-        "Nine minutes of presentation, followed by one minute of questions.",
+        "This explanatory draft prioritizes clarity and complete evidence. Timing will be set after content review.",
         "",
-        f"The script contains approximately {words} spoken words. The time allocations are rehearsal targets, not measured delivery times. Aim for a clear pace with short pauses for the charts. If rehearsal runs long, shorten explanations rather than rushing the results.",
+        f"The script contains approximately {words} spoken words. Pause at diagrams and figures so the audience can identify inputs, comparisons, and axes before interpreting the results.",
         "",
-        "Slides 1-10 present the main narrative. Slides 11-13 provide a quick review of the complete results and research context, with ten seconds allocated to each. Slide 14 is the final Thank you / Questions screen. All thirteen content slides fit within the nine-minute talk.",
+        "Slides 1-9 introduce the application, MAML, and the evaluation. Slides 10-16 present the experiments and complete comparisons. Slides 17-18 connect the findings to prior research and conclude. Slide 19 is the final Thank you / Questions screen.",
         "",
         "The script uses a single-presenter voice. The team may assign sections without implying individual research contributions.",
         "",
-        "| Slide | Topic | Window | Duration |",
-        "| --- | --- | --- | --- |",
+        "| Slide | Topic |",
+        "| --- | --- |",
     ]
     elapsed = 0
     for slide in talk["slides"]:
-        end = elapsed + slide["seconds"]
-        slide["window"] = f"{clock(elapsed)}-{clock(end)}"
-        lines.append(
-            f"| {slide['number']} | {slide['title']} | {slide['window']} | {slide['seconds']} s |"
-        )
-        elapsed = end
-    lines += ["| 14 | Thank you / Questions | 9:00-10:00 | 60 s |", ""]
+        if timed:
+            end = elapsed + slide["seconds"]
+            slide["window"] = f"{clock(elapsed)}-{clock(end)}"
+            elapsed = end
+        lines.append(f"| {slide['number']} | {slide['title']} |")
+    lines += [f"| {len(talk['slides']) + 1} | Thank you / Questions |", ""]
     for slide in talk["slides"]:
         lines += [
             f"## Slide {slide['number']}: {slide['title']}",
             "",
-            f"**Timing:** {slide['window']} ({slide['seconds']} seconds)",
-            "",
+            *([f"**Timing:** {slide['window']} ({slide['seconds']} seconds)", ""] if timed else []),
             slide["script"],
             "",
             f"**Delivery cue:** {slide['cue']}",
             "",
         ]
     lines += [
-        "## Questions: 9:00-10:00",
+        "## Questions",
         "",
-        "Keep each answer to about 20-30 seconds. Return to the complete comparison tables on slides 11-12 when useful. See [the Q&A preparation](qa_notes.md) for suggested answers.",
+        "Return to the complete comparison tables on slides 12 and 15 when useful. See [the Q&A preparation](qa_notes.md) for suggested answers. Keep explanations focused on the question and distinguish measured results from possible mechanisms.",
         "",
     ]
     (OUT / "speaker_script.md").write_text("\n".join(lines), encoding="utf-8")
@@ -151,7 +151,7 @@ def main():
         json.dumps(
             {
                 "spoken_words": words,
-                "talk_seconds": elapsed,
+                "talk_seconds": elapsed if timed else None,
                 "words_by_slide": {s["number"]: len(s["script"].split()) for s in talk["slides"]},
                 "data_records": {k: len(data[k]) for k in ["sine", "cartpole", "reacher"]},
             }

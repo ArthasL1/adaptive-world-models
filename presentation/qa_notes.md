@@ -1,6 +1,6 @@
 # Questions and short answers
 
-Use these as preparation, not as additional material in the nine-minute talk. Aim for 20-30 seconds per answer. Slides 11-13 provide the complete comparisons and research context. Slide 14 is the final question screen.
+Use these to prepare focused answers. The current 19-slide explanatory draft has no fixed delivery time. Slides 12 and 15 contain the complete comparisons, slide 17 gives research context, and slide 19 is the final question screen.
 
 ## 1. What makes this a world-model project?
 
@@ -51,6 +51,24 @@ We reproduce its qualitative sine-regression behavior using the same differentia
 Source, validation, and test configurations are separate. Normalization uses source data only. Support and query data come from disjoint episodes. We select settings on independent validation tasks and freeze them before collecting the final test data. Both methods then receive identical target support samples and query trajectories.
 
 ## Precise definitions for follow-up questions
+
+### What does MAML learn?
+
+It learns a shared set of initial parameters. During source training, each task adapts a copy of those parameters using support examples. The outer objective evaluates query error after that adaptation and updates the common starting point. At test time, a new task adapts a fresh copy using its own support data.
+
+### Are meta-training queries the same as final test queries?
+
+No. Source-task queries contribute to the meta-training objective. Independent validation tasks select checkpoints and adaptation settings. Final test queries only evaluate fixed choices on new tasks and episodes. Support and query name the roles within a task, while source, validation, and test describe the experimental split.
+
+### What does model-agnostic mean?
+
+The method uses gradients of a task loss and can be applied to different differentiable model architectures. It does not remove the need for related source tasks, a suitable loss, or validation. Our dynamics comparison uses the same residual multilayer perceptron for MAML and pooled pretraining.
+
+### How do the inner and outer objectives differ mathematically?
+
+For one illustrative inner step, `theta_task = theta - alpha * gradient(L_support(theta))`. The outer objective minimizes the average `L_query(theta_task)` over source tasks. Exact second-order MAML differentiates through the inner update when changing `theta`. Our dynamics runs use multiple inner steps, with the same distinction between adapting a task copy and improving the shared initialization.
+
+### Metric and protocol glossary
 
 - **H100:** state-normalized squared error at step 100, averaged over state dimensions. It is an endpoint metric.
 - **p95:** the 95th percentile of episode endpoint errors within each group/seed/collection, then averaged across collections and seeds.

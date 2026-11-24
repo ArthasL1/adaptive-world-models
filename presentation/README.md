@@ -4,11 +4,11 @@
 
 Zeqi Li, Shengnan Cai, and Zhaotan Lin
 
-The presentation uses nine minutes for the research talk and one minute for questions. Slides 1-10 cover the main narrative. Slides 11-13 briefly display the complete results and research context, with ten seconds allocated to each. Slide 14 is the final Thank you / Questions screen.
+This 19-slide explanatory draft prioritizes a clear introduction to MAML and a complete research narrative. It has no fixed delivery time. Compression for the course presentation will be considered after content review. Thank you / Questions remains the final slide.
 
-- [English speaker script](speaker_script.md): complete narration, slide timings, and delivery cues.
+- [English speaker script](speaker_script.md): complete narration and figure-reading cues.
 - [Question preparation](qa_notes.md): short answers to likely questions and precise metric definitions.
-- [Narration source](talk.json): structured timing, notes, and evidence references.
+- [Narration source](talk.json): slide keys, notes, evidence references, and the explicit untimed status.
 - [Chart and table data](data.json): values extracted from the final archived result summaries, including seed standard deviations and source hashes.
 - [Slide builder](build_slides.mjs): editable slide content for the connected Artifact Session.
 - [Scientific figure export](export_figures.py): reproducible plots from the archived experiment summaries.
@@ -18,18 +18,21 @@ The editable deck is saved in the author's ChatGPT Spaces account with Page ID `
 
 ## Talk structure
 
-| Slides | Purpose | Time |
-| --- | --- | --- |
-| 1-2 | Research question and world-model application | 0:00-1:10 |
-| 3-4 | MAML, baseline, and paired evaluation | 1:10-3:00 |
-| 5 | Sine-regression positive control | 3:00-3:50 |
-| 6 | Cartpole under matched source exposure | 3:50-4:55 |
-| 7-8 | Reacher training budget and extrapolation | 4:55-7:00 |
-| 9-10 | Recursive prediction and conclusions | 7:00-8:30 |
-| 11-13 | Complete comparisons and research context | 8:30-9:00 |
-| 14 | Thank you / Questions | 9:00-10:00 |
+| Slides | Purpose |
+| --- | --- |
+| 1-3 | Research question, world-model dynamics, tasks, and labeled transitions |
+| 4-6 | MAML intuition, meta-training, target adaptation, and baseline comparisons |
+| 7-9 | Paired evaluation, prediction metrics, and the evidence sequence |
+| 10 | Sine-regression positive control |
+| 11-12 | Cartpole source-exposure control and complete results |
+| 13-15 | Reacher training budget, adaptation, and complete results |
+| 16 | The ranking reversal between local and recursive prediction |
+| 17-18 | Research foundations, empirical contribution, and conclusions |
+| 19 | Thank you / Questions |
 
-The talk emphasizes supported gains while keeping the conditions attached to each comparison. The training-budget figure shows validation curves and selected checkpoints for both methods. Its accompanying fresh-test statistic compares extended MAML training with short-budget MAML. The Cartpole and Reacher adaptation figures compare MAML with ordinary fine-tuning. The complete tables include every final task group and both support budgets. Show each overview briefly and state its main point without reading every number.
+The introduction defines a task, a labeled transition, support/query roles, and the distinction between source, validation, and test data. Editable diagrams show world-model prediction, MAML training, adaptation of both methods, and one-step versus recursive evaluation. Adaptation gains relative to a model's frozen initialization are distinguished from competitive gains over fine-tuning.
+
+The training-budget figure shows validation curves and selected checkpoints for both methods. Its fresh-test statistic compares extended MAML training with short-budget MAML. The complete result tables follow their respective domains and retain every final group and both support budgets. A light row highlight locates each principal positive result without hiding the other comparisons. The report, experiment summaries, and scientific conclusions are unchanged.
 
 ## Template and scientific figures
 
@@ -39,12 +42,12 @@ Result figures are embedded scientific images with their original axes, legends,
 
 | Slide | Figure | Provenance |
 | --- | --- | --- |
-| 5 | Sine adaptation at K=5, 10, and 20 | `figures/sine_adaptation.png`, exported from `results/sinusoid_reproduction_v1/summary.csv` |
-| 6 | Cartpole K=100 mean and p95 for every task group | `figures/cartpole_fairness.png`, exported from `results/cartpole_fairness_v1/test/summary.csv` |
-| 7 | Reacher training and checkpoint selection | Unmodified manuscript Figure 1, `paper/figures/training_budget.png` |
-| 8 | Reacher frozen and adapted rollout curves | Unmodified manuscript Figure 2, `paper/figures/reacher_rollouts.png` |
+| 10 | Sine adaptation at K=5, 10, and 20 | `figures/sine_adaptation.png`, exported from `results/sinusoid_reproduction_v1/summary.csv` |
+| 11 | Cartpole K=100 mean and p95 for every task group | `figures/cartpole_fairness.png`, exported from `results/cartpole_fairness_v1/test/summary.csv` |
+| 13 | Reacher training and checkpoint selection | Unmodified manuscript Figure 1, `paper/figures/training_budget.png` |
+| 14 | Reacher frozen and adapted rollout curves | Unmodified manuscript Figure 2, `paper/figures/reacher_rollouts.png` |
 
-The sine and Cartpole exports select panels for projection using the same archived summaries and plotting conventions as the existing experiment analysis scripts. Their PDF versions are included in `figures/`. The original experiment figures and manuscript figures remain unchanged. Slides 9, 11, and 12 use editable tables of the archived metrics.
+The sine and Cartpole exports select panels for projection using the same archived summaries and plotting conventions as the existing experiment analysis scripts. Their PDF versions are included in `figures/`. The original experiment figures and manuscript figures remain unchanged. Slides 12, 15, and 16 use editable tables of the archived metrics.
 
 ## Refresh the source materials
 
@@ -55,8 +58,8 @@ From the repository root:
 .\.venv\Scripts\python.exe presentation/export_figures.py
 ```
 
-The first command reads existing result CSVs and regenerates `data.json` and `speaker_script.md`. The second regenerates the two presentation figures, extracts the original template images, and records their provenance. It requires the template at the path above. The checked-in figures and template assets are sufficient to build the slides without that external file. Neither command runs an experiment. Edit narration in `talk.json` before regenerating the script. The declared content-slide durations must total 540 seconds. The current spoken script contains approximately 1,086 words.
+The first command reads existing result CSVs and regenerates `data.json` and `speaker_script.md`. The second regenerates the two presentation figures, extracts the original template images, and records their provenance. It requires the template at the path above. The checked-in figures and template assets are sufficient to build the slides without that external file. Neither command runs an experiment. Edit narration in `talk.json` before regenerating the script. The current spoken script contains approximately 1,908 words; no slide durations are assigned.
 
-For an Artifact Session, import `build_slides.mjs`, read `talk.json` and `data.json`, and call the exported `buildSlides` callback with input `{ talk, data, root, from, to, qaText }`, where `root` is the absolute repository path and `qaText` is the content of `qa_notes.md`. Indexes are zero-based and inclusive. Start with `{ from: 0, to: 0 }` for the cover, then process remaining slides in small batches. The builder uses scientific image files and native tables. It updates existing slides in place, retaining their IDs. Connect to the saved Page for any revision of the existing deck rather than creating another copy.
+For an Artifact Session, import `build_slides.mjs`, read `talk.json` and `data.json`, and call the exported `buildSlides` callback with input `{ talk, data, root, from, to, qaText }`, where `root` is the absolute repository path and `qaText` is the content of `qa_notes.md`. Indexes are zero-based and inclusive. The 18 narrative records have stable content keys, followed by the closing slide. Process slides in small batches. The builder uses scientific image files, native tables, and editable method diagrams. It updates existing slides in place, retaining their IDs. Connect to the saved Page for revisions. For a local export, the optional `assetBytes` map embeds the same image bytes by repository-relative source path.
 
-Rehearse the talk aloud and adjust pacing before presenting. The planned durations are not measured speaking times. Confirm team speaking roles and repository/deck access before the class session.
+Review the full explanation first, then rehearse and choose what to compress for the course time limit. Confirm team speaking roles and repository/deck access before the class session.
