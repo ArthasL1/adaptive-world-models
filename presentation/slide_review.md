@@ -2,7 +2,7 @@
 
 Review date: 2026-11-24. Reviewed the rendered 14-slide deck and checked scientific definitions against `paper/main.tex`. The audience should be able to follow the complete deck without hearing the narration. Speaker notes do not substitute for essential visible definitions.
 
-Status: slide 2 was revised in version 5. Slides 3 and 4 are revised in version 6. Slides 5 and 6 are revised in version 7. Slides 7-14 remain under collaborative review. The original paper figure and scientific result images remain unchanged.
+Status: slide 2 was revised in version 5. Slides 3 and 4 are revised in version 6. Slides 5 and 6 are revised in version 7. Slides 7 and 8 are revised in version 8. Slides 9-14 remain under collaborative review. The original paper figure and scientific result images remain unchanged.
 
 ## Slide 1: Title
 
@@ -64,17 +64,15 @@ Full source-draw matching controls sampled exposure rather than compute, and sel
 
 ## Slide 7: Complete Cartpole table
 
-Priority: medium. Use the whitespace above the table for a reading key: **Step-100 normalized MSE; lower is better. K = support labels. FT = pretraining + fine-tuning.** Define p95 on the protocol page or beside this key.
+Implemented in version 8. Two reading lines above the unchanged table define step-100 normalized MSE, the direction of improvement, K, FT, and p95. All values, rows, column widths, and the highlighted combination-task row are preserved.
 
-Preserve every row and the highlighted K=100 combination row. Expand SD to standard deviation across three trained seeds after collection averaging. The two different summaries must be distinguishable: p95 describes the episode-error tail, while the plus/minus term describes variation across training seeds.
+The footer spells out standard deviation across three trained seeds after collection averaging, and states that p95 is calculated within each seed/group/collection cell before averaging. These distinguish episode-error tails from training-seed variability. The narration explicitly distinguishes the plus/minus terms from a 95% confidence interval.
 
 ## Slide 8: Reacher training budget
 
-Priority: high. Define the original figure's markers visibly: **Dotted vertical line: previous 300-update budget. Filled dots: validation-selected checkpoints.** The colored curves represent three training seeds.
+Implemented in version 8. The setup gives both source budgets and identifies the fixed data, model, and loss. A visible figure key explains the dotted 300-update limit and the validation-selected checkpoints. The original manuscript figure remains unchanged at the same display size.
 
-State that both methods receive a larger available budget with the same data, model, and loss, and the best validation checkpoint is selected within each budget. The plotted metric is validation H100 before subsequent adaptation retuning.
-
-The test statement compares MAML with its own shorter-budget arm: **Fresh test: extended-budget MAML lowers H100 mean by 47.4-66.2% relative to 300-budget MAML across the six group/support comparisons.** It is not a percentage improvement over fine-tuning, and the selected models are not necessarily the terminal 1,500-update weights.
+The two-line test statement explicitly compares extended-budget MAML with its own 300-update-budget models. The footer distinguishes validation curves before retuning from the fresh-test range across three task groups and two support budgets, and states that each budget selects its best validation checkpoint. Notes retain the exact selected iterations and clarify that all source runs continue to 1,500.
 
 ## Slide 9: Reacher recursive prediction
 
@@ -114,32 +112,36 @@ Keep Thank you / Questions last. The team and repository address are sufficient 
 
 ## Revision order
 
-Slides 2-6 are now refined. Next revise slides 7 and 8, then the Reacher comparison and horizon pages. Finish with research context and conclusions. Keep figures intact and replace generic wording with essential reading cues.
+Slides 2-8 are now refined. Next revise slides 9 and 10, followed by the horizon comparison, research context, and conclusions. Preserve the original figures and complete tables.
 
-## Next detailed pass: slides 7 and 8
+## Next detailed pass: slides 9 and 10
 
-### Slide 7: separate the metric, the tail, and the uncertainty
+### Slide 9: distinguish adaptation from competitive performance
 
-Use the whitespace above the table for two concise reading lines:
+State the setting in a compact subtitle: out-of-range Reacher tasks and checkpoints selected within a 1,500-update source budget. K counts target support-transition labels.
 
-**Step-100 normalized MSE (lower is better). K = target support labels.**
+The original figure legend needs a semantic reading key:
 
-**FT = pretraining + fine-tuning. p95 = 95th-percentile episode error.**
+**Frozen = no target updates. Pooled adapted = ordinary pretraining + fine-tuning.**
 
-The footer should distinguish two meanings that readers can otherwise confuse: p95 describes the tail of episode endpoint errors, while the plus/minus value is the standard deviation across three trained seeds after averaging three trajectory collections. It is not a 95% confidence interval. Each cell's p95 is calculated within a seed/group/collection cell before averaging. Keep every result row and the highlighted K=100 combination row.
+The same-model dashed-to-solid comparison measures adaptation gain. The blue-to-orange solid-line comparison measures MAML's competitive performance after adaptation. Keep the original figure, line styles, and colors.
 
-Suggested conclusion: **At K=100, combination tasks favor MAML on both mean and p95.** The visible table retains the K=20 and out-of-range boundaries.
+Suggested two-condition conclusion:
 
-### Slide 8: explain what the larger budget selects
+**K=20: fine-tuning has lower H100 mean.**
 
-Add a compact original-figure reading key:
+**K=100: MAML lowers H100 mean from 0.301 to 0.269 (10.68%).**
 
-**Dotted line: previous 300-update budget. Dots: validation-selected checkpoints.**
+This is an endpoint comparison. The curves average the same three training seeds and three independent trajectory collections. They do not display p95; the following complete table supplies that result. This page should explain the conditional change in method ranking, not suggest that adaptation gain alone proves superiority over the baseline.
 
-Clarify that both methods have up to 1,500 source updates with the same data, model, and loss. Each budget selects its best validation checkpoint. This is why the highlighted points occur before the end of training. Selected MAML checkpoints are 500, 650, and 750 updates, while pretraining selects 450, 450, and 500.
+### Slide 10: show where the Reacher advantage holds
 
-Separate the plotted validation curves from the fresh-test summary. The test comparison is with MAML's own 300-update-budget arm, not ordinary fine-tuning:
+Use the same reading conventions as slide 7: step-100 normalized state error, lower is better, K as target labels, FT as ordinary pretraining plus fine-tuning, and p95 as the episode-error tail. Explicitly identify models selected within the 1,500-update budget.
 
-**Fresh test: extended-budget MAML lowers H100 mean by 47.4-66.2% relative to 300-budget MAML.**
+Keep all six task-group/support rows and the highlighted K=100 out-of-range row. The mean values are 0.268683 versus 0.300818 (10.68% lower), while p95 values are 0.810891 versus 0.831640 (2.49% lower). Fine-tuning leads in the other five rows. State the mean benefit precisely without claiming uniformly improved tails: p95 agreement across seeds and collections is mixed.
 
-That range covers the six group/support combinations, not an uncertainty interval. Keep the original paper figure. Its curves use the inherited validation criterion before adaptation retuning. Avoid describing the terminal 1,500-update weights as the selected models.
+Suggested conclusion:
+
+**MAML's competitive mean advantage occurs on out-of-range tasks at K=100.**
+
+Retain standard-deviation and p95-aggregation explanations, as in the Cartpole table. An independent reader should be able to distinguish the robustly repeated mean result from the smaller, less consistent tail difference without relying on the narration.

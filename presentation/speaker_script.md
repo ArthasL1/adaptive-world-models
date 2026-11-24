@@ -4,7 +4,7 @@
 
 This explanatory draft prioritizes clarity and complete evidence. Timing will be set after content review.
 
-The script contains approximately 1416 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
+The script contains approximately 1462 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
 
 Slides 1-4 introduce the application, MAML with the original paper figure, and the evaluation. Slides 5-11 present the experiments and complete comparisons. Slides 12-13 connect the findings to prior research and conclude. Slide 14 is the final Thank you / Questions screen.
 
@@ -65,15 +65,15 @@ This final Cartpole comparison matches the full source-draw budget at nine hundr
 
 ## Slide 7: Cartpole: complete final comparisons
 
-This table shows every final Cartpole group and both support budgets. Fine-tuning has lower mean and p95 in all groups with twenty transitions. With one hundred transitions, the combination-task row favors MAML on both metrics. Out-of-range mean also falls slightly, but its p95 is substantially larger. The entries report means and standard deviations across the three trained seeds after averaging trajectory collections. The full table therefore locates the positive result precisely: the clearest competitive benefit concerns combinations with more support data. Mean improvement alone is not enough to describe the tail behavior.
+This table contains every final Cartpole task group at both support budgets. All metrics describe normalized error at the hundredth recursive prediction, and lower is better. K is the number of target support labels. FT is ordinary pretraining and fine-tuning with the matched source-draw budget. The mean columns describe average episode error, while p95 describes the episode-error tail. Every plus-minus term is the standard deviation across three trained seeds after averaging the three trajectory collections. It is not a ninety-five percent confidence interval. With twenty labels, fine-tuning leads on mean and p95 in all groups. At one hundred labels, the highlighted combination row favors MAML on both metrics. Out-of-range mean is slightly lower for MAML, while its p95 is larger.
 
-**Delivery cue:** Use the highlighted K=100 combination row as the anchor. Compare the out-of-range mean and p95 without reading every cell.
+**Delivery cue:** Start with the reading key, distinguish p95 from seed standard deviation, and then anchor the comparison on the highlighted K=100 combination row.
 
 ## Slide 8: Reacher: training budget and checkpoint selection
 
-The initial Reacher experiment allowed only three hundred source updates. We extended both methods to fifteen hundred while preserving the data, architecture, loss, and checkpoint rule. These are the validation curves from our paper. Each color represents a training seed. The vertical dotted line marks the old budget, and the dots mark the selected checkpoints. Both methods reach their selected checkpoints after the old limit. On fresh test tasks, MAML's hundred-step mean error improves by forty-seven to sixty-six percent across groups and support budgets. Mean and tail metrics improve in every paired seed and collection cell. The final weights are not the best checkpoints, so the result supports a larger training budget together with validation-based selection.
+We compare source-training budgets of three hundred and fifteen hundred updates for both Reacher methods, holding the data, model, and loss fixed. Each budget selects its best checkpoint using validation tasks. In this original paper figure, colors identify the training seeds. The dotted vertical line marks the old three-hundred-update limit. Filled dots show the validation-selected checkpoints within the extended budget; they occur before the end of training. The plotted curves use the inherited validation criterion before adaptation retuning. The statement below the graph reports a separate fresh-test comparison. Extended-budget MAML reduces its hundred-step mean error by forty-seven point four to sixty-six point two percent relative to its own three-hundred-budget models. That range covers three task groups and two support budgets. This establishes the benefit available from a larger training budget together with checkpoint selection.
 
-**Delivery cue:** Identify the dotted 300-update line and selected dots. Distinguish the plotted validation curves from the stated fresh-test improvement.
+**Delivery cue:** Explain the dotted limit and selected dots before discussing the test result. Explicitly compare extended-budget MAML with its own 300-update-budget arm.
 
 ## Slide 9: Reacher: adaptation and recursive prediction
 

@@ -104,10 +104,11 @@ export async function buildSlides({ presentation, input }) {
       text(s, 'Combination tasks: MAML lowers H100 mean by 24.85%\nand p95 by 8.79% vs. matched pretraining + fine-tuning.', 60, 477, 855, 59, 23, C.purple, true);
       text(s, 'K=20 favors fine-tuning. K=100 out-of-range p95 is higher with MAML.', 60, 536, 855, 25, 18, C.gray);
     } else if (key === 'reacher_budget') {
-      header(s, root, 'Reacher: training budget and checkpoint selection', n, 'Original manuscript Figure 1. Curves show the inherited validation criterion, before adaptation retuning.');
-      text(s, 'Both methods: 300 to 1,500 available source updates', 60, 80, 850, 42, 24);
+      header(s, root, 'Reacher: training budget and checkpoint selection', n, 'Original manuscript Figure 1. Each budget selects its best validation checkpoint.\nValidation curves precede retuning. Test range spans 3 task groups × 2 support budgets.');
+      text(s, 'Budgets per method: 300 vs. 1,500 updates. Same data, model and loss.', 60, 72, 850, 31, 22);
+      text(s, 'Dotted line: 300-update limit. Dots: best validation checkpoints.', 60, 107, 850, 29, 21);
       image(s, root, 'paper/figures/training_budget.png', 32, 137, 896, 359, 'Original manuscript validation curves for all three MAML and pretraining seeds');
-      text(s, 'Fresh test: 47.4–66.2% lower MAML H100 mean vs. 300 updates', 60, 514, 850, 38, 23, C.purple, true);
+      text(s, 'Fresh test: extended-budget MAML lowers H100 mean\nby 47.4–66.2% vs. its own 300-update-budget models.', 60, 503, 850, 57, 23, C.purple, true);
     } else if (key === 'reacher_rollouts') {
       header(s, root, 'Reacher: adaptation and recursive prediction', n, 'Original manuscript Figure 2. Curves average 3 seeds and 3 independent trajectory collections.');
       text(s, 'Extended-budget models on out-of-range physical tasks', 60, 80, 850, 42, 24);
@@ -135,13 +136,16 @@ export async function buildSlides({ presentation, input }) {
       s.speakerNotes.text = 'Questions. See the complete tables on slides 7 and 10 when useful.\n\n' + (input.qaText || 'See presentation/qa_notes.md.');
     } else if (key === 'cartpole_full' || key === 'reacher_full') {
       const cp = key === 'cartpole_full';
-      header(s, root, `${cp ? 'Cartpole' : 'Reacher'}: complete final comparisons`, n, 'Mean ± SD over 3 trained seeds after collection averaging. H100 is the step-100 endpoint error.');
+      header(s, root, `${cp ? 'Cartpole' : 'Reacher'}: complete final comparisons`, n, cp
+        ? 'Entries: mean ± standard deviation over 3 trained seeds, after averaging 3 collections.\np95 is calculated within each seed/group/collection, then averaged.'
+        : 'Mean ± SD over 3 trained seeds after collection averaging. H100 is the step-100 endpoint error.');
+      if (cp) text(s, 'Step-100 normalized MSE (lower is better). K = target support labels.\nFT = pretraining + fine-tuning. p95 = 95th-percentile episode error.', 60, 70, 850, 56, 21);
       const rows = cp ? data.cartpole : data.reacher.filter(r => r.arm === 'updates1500');
       const ft = cp ? 'pooled164' : 'finetune';
       const full = table(s, [['K / group', 'MAML mean', 'FT mean', 'MAML p95', 'FT p95'], ...rows.map(r => [`${r.k} / ${groupName(r.group)}`, summary(r, 'maml', 'h100_nmse'), summary(r, ft, 'h100_nmse'), summary(r, 'maml', 'h100_p95'), summary(r, ft, 'h100_p95')])], 30, 134, [220, 170, 170, 170, 170], 360, 18);
       full.cells.block({ row: cp ? 5 : 6, column: 0, rowCount: 1, columnCount: 5 }).assign({ fill: '#F4EAF4' });
       full.cells.block({ row: cp ? 5 : 6, column: 1, rowCount: 1, columnCount: 1 }).assign({ textStyle: { bold: true, color: C.purple } });
-      text(s, cp ? 'K=100 combinations favor MAML on mean and p95.' : 'K=100 out-of-range mean favors MAML.', 60, 510, 850, 35, 23, C.teal);
+      text(s, cp ? 'At K=100, combination tasks favor MAML on mean and p95.' : 'K=100 out-of-range mean favors MAML.', 60, 510, 850, 35, 23, C.teal);
     } else if (key === 'context') {
       header(s, root, 'Research foundations and contribution', n, 'Scope: observed-state dynamics and recorded-action rollouts. Control returns require a separate study.');
       table(s, [['Research foundation', 'Connection to this project'], ['MAML · Finn et al. (2017)', 'An initialization optimized for adaptation'], ['Nagabandi et al. (2019)', 'Meta-learned dynamics adaptation'], ['World Models · Ha and\nSchmidhuber (2018)', 'Learned dynamics for imagined trajectories'], ['Control Suite · Tassa et al. (2018)', 'Established physical environments']], 60, 110, [375, 465], 300, 21);
