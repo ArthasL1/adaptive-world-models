@@ -24,8 +24,8 @@
       "number": 2,
       "key": "world_model",
       "title": "Can a world model adapt when the physics changes?",
-      "script": "A world model predicts how an environment evolves under actions. We study its dynamics component: predicting the next observed state from the current state and action. Repeated prediction produces an imagined trajectory. When motor strength or damping changes, the same action can produce a different motion. Each fixed physical configuration is one task. Cartpole varies actuator gain and damping, while Reacher varies two actuator gains. One labeled sample is a state, action, and next-state triple. The physical parameters are never supplied to the model. Our question is whether a few new transitions can restore useful predictions.",
-      "cue": "Define a physical task and a transition sample, then state the adaptation question.",
+      "script": "A state-based world model predicts the next physical state from the current state and action. Repeating these predictions produces a future trajectory. If motor strength or damping changes, the same action can produce a different motion, and the learned predictor may become inaccurate. Each fixed physical configuration is one task. Cartpole varies actuator gain and damping; Reacher varies its two joint actuator gains. One labeled sample is a state, action, and next-state transition. The physical parameters are never supplied to the model. We ask when MAML improves prediction over ordinary pretraining and fine-tuning using only twenty or one hundred new transition labels.",
+      "cue": "Follow the four visible sections: world-model prediction, physical change, task definition, and the comparison being tested.",
       "sources": [
         "paper/main.tex: Introduction and Task definition",
         "Tassa et al. (2018), DeepMind Control Suite, https://arxiv.org/abs/1801.00690",

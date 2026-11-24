@@ -4,7 +4,7 @@
 
 This explanatory draft prioritizes clarity and complete evidence. Timing will be set after content review.
 
-The script contains approximately 1390 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
+The script contains approximately 1396 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
 
 Slides 1-4 introduce the application, MAML with the original paper figure, and the evaluation. Slides 5-11 present the experiments and complete comparisons. Slides 12-13 connect the findings to prior research and conclude. Slide 14 is the final Thank you / Questions screen.
 
@@ -35,9 +35,9 @@ Hello everyone. We are Zeqi Li, Shengnan Cai, and Zhaotan Lin. Our project asks 
 
 ## Slide 2: Can a world model adapt when the physics changes?
 
-A world model predicts how an environment evolves under actions. We study its dynamics component: predicting the next observed state from the current state and action. Repeated prediction produces an imagined trajectory. When motor strength or damping changes, the same action can produce a different motion. Each fixed physical configuration is one task. Cartpole varies actuator gain and damping, while Reacher varies two actuator gains. One labeled sample is a state, action, and next-state triple. The physical parameters are never supplied to the model. Our question is whether a few new transitions can restore useful predictions.
+A state-based world model predicts the next physical state from the current state and action. Repeating these predictions produces a future trajectory. If motor strength or damping changes, the same action can produce a different motion, and the learned predictor may become inaccurate. Each fixed physical configuration is one task. Cartpole varies actuator gain and damping; Reacher varies its two joint actuator gains. One labeled sample is a state, action, and next-state transition. The physical parameters are never supplied to the model. We ask when MAML improves prediction over ordinary pretraining and fine-tuning using only twenty or one hundred new transition labels.
 
-**Delivery cue:** Define a physical task and a transition sample, then state the adaptation question.
+**Delivery cue:** Follow the four visible sections: world-model prediction, physical change, task definition, and the comparison being tested.
 
 ## Slide 3: MAML: learn an initialization for fast adaptation
 

@@ -63,10 +63,14 @@ export async function buildSlides({ presentation, input }) {
       text(s, 'The Chinese University of Hong Kong', 149, 488, 700, 34, 20, C.teal);
     } else if (key === 'world_model') {
       header(s, root, 'Can a world model adapt when the physics changes?', n, 'State-based dynamics component. World Models: Ha and Schmidhuber (2018).');
-      text(s, 'Predict the next state from the current state and action.', 60, 108, 840, 80, 30, C.purple, true);
-      text(s, 'Cartpole: actuator gain and damping\nReacher: shoulder and wrist actuator gains', 60, 234, 840, 94, 27);
-      text(s, 'One task = one physical configuration\nOne sample = (state, action, next state)', 60, 363, 840, 90, 26);
-      text(s, 'Can a few new transitions restore useful predictions?', 60, 491, 840, 55, 27, C.purple, true);
+      text(s, 'State-based world models', 60, 79, 840, 35, 25, C.purple, true);
+      text(s, 'Predict the next physical state from the current state and action.\nRepeated predictions generate a future trajectory.', 60, 119, 840, 65, 23);
+      text(s, 'Why adaptation is needed', 60, 196, 840, 35, 25, C.purple, true);
+      text(s, 'Changes in motor strength or damping alter the outcome of the\nsame action, making previously learned predictions inaccurate.', 60, 236, 840, 65, 23);
+      text(s, 'Our setting', 60, 313, 840, 35, 25, C.purple, true);
+      text(s, 'Cartpole: actuator gain and damping. Reacher: two joint gains.\nTask = fixed physical configuration. Sample = (state, action, next state).', 60, 353, 840, 65, 23);
+      text(s, 'Research question', 60, 438, 840, 35, 25, C.purple, true);
+      text(s, 'When does MAML improve prediction over pretraining + fine-tuning\nusing only 20 or 100 new transitions?', 60, 478, 840, 70, 23, C.purple);
     } else if (key === 'maml_intuition') {
       header(s, root, 'MAML: learn an initialization for fast adaptation', n, 'Original Figure 1: Finn, Abbeel, and Levine (2017), ICML. proceedings.mlr.press/v70/finn17a');
       text(s, 'Model-Agnostic Meta-Learning', 60, 95, 840, 48, 30, C.purple, true);

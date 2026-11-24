@@ -8,13 +8,14 @@ This 14-slide draft introduces MAML on one page using Figure 1 from the original
 
 - [English speaker script](speaker_script.md): narration and figure-reading cues.
 - [Question preparation](qa_notes.md): likely questions and metric definitions.
+- [Independent-reading review](slide_review.md): slide 2 revision and proposed refinements for the remaining pages.
 - [Narration source](talk.json): slide keys, notes, and evidence references.
 - [Chart and table data](data.json): archived results and source hashes.
 - [Slide builder](build_slides.mjs): content for the connected Artifact Session and local export.
 - [Scientific figure export](export_figures.py) and [provenance](figure_manifest.json): archived result plots and template assets.
 - [MAML figure extraction](extract_maml_figure.py) and [provenance](method_figure_manifest.json): source PDF hash and crop coordinates.
 
-The editable deck is saved in the author's ChatGPT Spaces account with Page ID `page_6c0a2a1ff6c481919d7add860161a0f7`. Personal deck access is separate from repository access. The current local PowerPoint is `CSCI5150_Few_Shot_Dynamics_Adaptation_v4.pptx`, including speaker notes. Versioned PowerPoint binaries are local deliverables rather than tracked source files.
+The editable deck is saved in the author's ChatGPT Spaces account with Page ID `page_6c0a2a1ff6c481919d7add860161a0f7`. Personal deck access is separate from repository access. The current local PowerPoint is `CSCI5150_Few_Shot_Dynamics_Adaptation_v5.pptx`, including speaker notes. Versioned PowerPoint binaries are local deliverables rather than tracked source files.
 
 ## Talk structure
 
@@ -60,4 +61,4 @@ From the repository root:
 
 The first command regenerates data and narration from existing summaries and `talk.json`. The second regenerates scientific plot exports and template assets, requiring the template at the path above. The third downloads the official MAML PDF if absent and extracts Figure 1 using Poppler `pdftoppm` on PATH. No command runs an experiment. Checked-in images are sufficient to build the deck without extracting them again.
 
-The current script contains approximately 1,390 spoken words, with no assigned durations. For an Artifact Session, import `build_slides.mjs` and pass `{ talk, data, root, from, to, qaText }` to `buildSlides`, using the connected Page. Indexes are zero-based and inclusive. Thirteen narrative records are followed by the closing slide. Process changes in small batches. The optional `assetBytes` map embeds the same original image bytes for a local PowerPoint export.
+The current script contains approximately 1,396 spoken words, with no assigned durations. For an Artifact Session, import `build_slides.mjs` and pass `{ talk, data, root, from, to, qaText }` to `buildSlides`, using the connected Page. Indexes are zero-based and inclusive. Thirteen narrative records are followed by the closing slide. Process changes in small batches. The optional `assetBytes` map embeds the same original image bytes for a local PowerPoint export.
