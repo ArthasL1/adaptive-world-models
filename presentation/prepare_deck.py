@@ -115,7 +115,7 @@ def main():
         "",
         f"The script contains approximately {words} spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.",
         "",
-        "Slides 1-4 introduce the application, MAML with the original paper figure, and the evaluation. Slides 5-11 present the experiments and complete comparisons. Slides 12-13 connect the findings to prior research and conclude. Slide 14 is the final Thank you / Questions screen.",
+        "Slides 1-4 introduce the application, MAML with the original paper figure, and the evaluation. Slides 5-10 present the experiments and complete comparisons. Slide 11 closes with the prediction-horizon finding. Slide 12 is the final Thank you / Questions screen.",
         "",
         "The script uses a single-presenter voice. The team may assign sections without implying individual research contributions.",
         "",

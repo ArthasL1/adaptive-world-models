@@ -1,8 +1,8 @@
 # Slide-by-slide independent-reading review
 
-Review date: 2026-11-24. Reviewed the rendered 14-slide deck and checked scientific definitions against `paper/main.tex`. The audience should be able to follow the complete deck without hearing the narration. Speaker notes do not substitute for essential visible definitions.
+Review date: 2026-11-24. Reviewed the rendered 12-slide deck and checked scientific definitions against `paper/main.tex`. The audience should be able to follow the complete deck without hearing the narration. Speaker notes do not substitute for essential visible definitions.
 
-Status: slide 2 was revised in version 5. Slides 3 and 4 are revised in version 6. Slides 5 and 6 are revised in version 7. Slides 7 and 8 are revised in version 8. Slides 9 and 10 are revised in version 9. Slides 11 and 12 are revised in version 10. Slides 13 and 14 are revised in version 11. The complete 14-slide sequence has now been reviewed. The original paper figure and scientific result images remain unchanged.
+Status: the deck now has 12 slides. Version 12 removes the standalone research-context and conclusion pages after user feedback about repetition and visual density. Slides 1-11 retain their reviewed visible content; the closing page is now slide 12. The original paper figure and scientific result images remain unchanged.
 
 ## Slide 1: Title
 
@@ -92,47 +92,20 @@ Implemented in version 10. The visible setup identifies Reacher, out-of-range ta
 
 The last column is now labeled MAML vs. fine-tuning. Raw errors display four decimal places, while the 22.13% reduction and 49.40% increase retain calculations from the original unrounded data. The conclusion is Evaluate adaptation at the intended prediction horizon. The source line identifies three-seed, three-collection averaging. Narration presents the measured ranking reversal and its evaluation implication; notes retain the distinction between an observed reversal and an isolated causal explanation.
 
-## Slide 12: Research foundations and contribution
+## Slide 12: Closing
 
-Implemented in version 10. The table retains four literature-to-project connections, with clickable titles for MAML, Learning to Adapt, World Models, and DeepMind Control Suite. Author-year labels remain visible. The closest prior paper is abbreviated on the slide, with its full title and source in the notes.
+The centered Thank you / Questions page follows the prediction-horizon result directly. The authors and clickable repository address are retained. All footer numbers use a 12-slide total, and no page follows the closing screen.
 
-Two statements specify the contribution: a shared MAML implementation across sine regression, Cartpole, and Reacher; and analysis of source training budget, support size, and prediction horizon. The footer identifies observed-state dynamics, recorded-action rollouts, paired target data, source-exposure controls, and mean/tail evaluation. All content remains consistent with the completed prediction study.
-
-## Slide 13: Conclusions
-
-Implemented in version 11. The first statement ties useful few-shot adaptation to the sine-regression positive control. A shared comparison line defines the two dynamics gains as H100 mean relative to ordinary pretraining plus fine-tuning with K=100 target transitions.
-
-The two findings identify their experimental conditions: Cartpole combination tasks with matched full source draws and a 24.85% mean reduction; Reacher out-of-range tasks under the 1,500-update source budget and a 10.68% mean reduction. The page retains the K=20 boundary in the final dynamics comparisons. It closes on support size, source training, and prediction horizon as conditions shaping the benefit of adaptation.
-
-The footer defines H100 and the observed-state scope. The speaker script completes the scientific conclusion here and advances to slide 14 before the closing invitation.
-
-## Slide 14: Closing
-
-Implemented in version 11. Thank you, Questions, the three authors, and the repository address share the same horizontal center. The repository address is a clickable external hyperlink. The original sparse closing style is preserved, and no page follows it.
-
-The closing invitation now has its own script and delivery cue in `talk.closing`, included in the English script and PowerPoint notes. Notes refer back to the full tables on slides 7 and 10 for questions. Repository metadata checked on 2026-11-24 reports private visibility; the professor needs access before using the link. This review does not change visibility or invite collaborators.
+The final two sentences of slide 11's narration summarize the established findings before the closing invitation. Related work, the contribution statement, and the full bibliography remain available in the Q&A notes and report. The deck does not repeat those materials on standalone text-heavy pages.
 
 ## Complete-deck review
 
-The rendered 14-slide sequence was reviewed again after the final revisions. The title and authors match throughout. The research question on slide 2 is answered by the conditional findings on slide 13. The original MAML figure on slide 3 and all five scientific images retain their original content.
+The 12-slide sequence retains the research question, original MAML explanation, evaluation protocol, sine positive control, complete Cartpole and Reacher evidence, and the prediction-horizon implication. The main gains and their conditions remain visible on the result pages. The complete tables on slides 7 and 10 remain before Thank you for independent inspection and questions.
 
-| Pages | Review outcome |
-| --- | --- |
-| 1-2 | Establish project identity, state-based world-model dynamics, physical tasks, transition labels, and the research question. |
-| 3-4 | Explain MAML with the original paper figure, then define support/query data, baselines, validation selection, and metrics. |
-| 5 | Identify the sine positive control and map each improvement to its support size. |
-| 6-7 | Present the matched-source Cartpole comparison, visible task-group definitions, complete results, and seed/tail conventions. |
-| 8-10 | Separate the Reacher source-budget comparison from within-method adaptation and the final comparison with fine-tuning. |
-| 11 | Identify the experiment and show why method rankings must be evaluated at the intended horizon. |
-| 12 | Connect identifiable prior work to the project's concrete empirical contribution. |
-| 13-14 | Answer the research question with the supported conditions, then close with the team and repository link. |
+All original scientific images and the three numeric tables are preserved. Changes to retained page images are limited to the page-count footers. Speaker notes, the English script, Q&A page references, and presentation documentation use the new sequence.
 
-The independent-reading sequence contains the definitions needed to interpret the main figures and conclusions. H100 consistently denotes the step-100 endpoint error. The result tables distinguish seed standard deviation from the within-cell 95th-percentile episode error. Numeric claims retain their method comparator and task/support conditions. The three training seeds and three trajectory collections are not described as nine independent trained models.
-
-The complete tables on slides 7 and 10 remain the densest pages. They support independent inspection and questions, while their highlights identify the main results. Their speaking time can be reduced during a later timing pass without removing evidence. All result tables remain before the closing screen, as requested.
-
-The English narration follows the visible page order and separates the conclusion from the closing invitation. The scientific figures, experiment data, and study conclusions are unchanged. No additional slide, diagram, or experiment is needed to complete this content pass.
+The removed research-context and conclusion pages remain recoverable in version 11 and Git history. Repository metadata checked on 2026-11-24 reports private visibility, so the professor needs access to use the repository link. This revision does not change visibility.
 
 ## Remaining presentation preparation
 
-The page-by-page content pass is complete. Timing is deliberately unassigned. A later rehearsal can set the nine-minute speaking plan, shorten narration for the complete tables, and reserve one minute for questions. Presenter allocation can be decided then. Repository access is the remaining distribution consideration because the repository is currently private.
+The content sequence is complete. Timing is deliberately unassigned. A later rehearsal can set the nine-minute speaking plan and one-minute question period, with brief treatment of the complete tables. Presenter allocation can be decided then.

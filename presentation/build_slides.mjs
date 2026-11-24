@@ -4,7 +4,7 @@
 
 const C = { purple: '#722C72', gold: '#C69422', teal: '#00828D', blue: '#016FBF', ink: '#171717', gray: '#555555' };
 const FONT = 'Palatino Linotype';
-const TOTAL = 14;
+const TOTAL = 12;
 let embeddedAssets = {};
 
 function text(s, value, x, y, w, h, size = 24, color = C.ink, bold = false) {
@@ -122,14 +122,6 @@ export async function buildSlides({ presentation, input }) {
       text(s, 'One step: input the true state. Rollout: reuse predicted states.\nNMSE = normalized mean squared error; lower is better.', 60, 150, 850, 60, 22);
       table(s, [['Metric', 'MAML', 'Fine-tuning', 'MAML vs. fine-tuning'], ['One-step NMSE', r.maml.teacher_nmse.mean.toFixed(4), r.finetune.teacher_nmse.mean.toFixed(4), '22.13% lower'], ['Step-100 NMSE', r.maml.h100_nmse.mean.toFixed(4), r.finetune.h100_nmse.mean.toFixed(4), '49.40% higher']], 60, 232, [228, 165, 175, 272], 192, 21);
       text(s, 'Evaluate adaptation at the intended prediction horizon.', 60, 468, 840, 74, 28, C.purple, true);
-    } else if (key === 'conclusion') {
-      header(s, root, 'When MAML helps world-model prediction', n, 'Evidence: observed-state dynamics in Cartpole and Reacher.\nH100 = step-100 normalized state error.');
-      text(s, 'Sine regression confirms useful few-shot adaptation\nin our implementation.', 60, 80, 840, 67, 27, C.purple, true);
-      text(s, 'Dynamics: H100 mean vs. pretraining + fine-tuning.\nK=100 target transitions.', 60, 172, 840, 58, 23);
-      text(s, 'Cartpole combination tasks: 24.85% lower error\nwith matched source draws.', 60, 248, 840, 65, 24);
-      text(s, 'Reacher out-of-range tasks: 10.68% lower error\nwith a 1,500-update source budget.', 60, 328, 840, 65, 24);
-      text(s, 'At K=20, fine-tuning leads in the final dynamics comparisons.', 60, 416, 840, 32, 22);
-      text(s, 'Support size, source training, and prediction horizon\nshape the benefit of adaptation.', 60, 478, 840, 66, 26, C.teal);
     } else if (key === 'closing') {
       const closingLines = [
         ['Thank you', 225, 70, 48, '#4472C4'],
@@ -159,22 +151,7 @@ export async function buildSlides({ presentation, input }) {
         text(s, "MAML's mean advantage is on out-of-range tasks at K=100.", 60, 502, 850, 33, 23, C.teal);
         text(s, 'p95 is 2.49% lower on average, with mixed seed/collection agreement.', 60, 535, 850, 24, 18);
       }
-    } else if (key === 'context') {
-      header(s, root, 'Research foundations and contribution', n, 'Scope: observed-state dynamics and recorded-action rollouts in two simulators.\nPaired target data, source-exposure controls, and mean/tail evaluation.');
-      const foundations = table(s, [['Research foundation', 'Connection to this project'], ['MAML · Finn et al. (2017)', 'Initialization optimized for adaptation'], ['Learning to Adapt\nNagabandi et al. (2019)', 'Meta-learning for dynamics adaptation'], ['World Models · Ha and\nSchmidhuber (2018)', 'Learned dynamics for imagined trajectories'], ['DeepMind Control Suite\nTassa et al. (2018)', 'Physical benchmarks for our task families']], 60, 80, [390, 450], 320, 21);
-      foundations.cells.block({ row: 0, column: 0, rowCount: 5, columnCount: 2 }).assign({ margins: { left: 10, right: 7, top: 6, bottom: 6 } });
-      const papers = [
-        [1, 'MAML', 'https://proceedings.mlr.press/v70/finn17a.html'],
-        [2, 'Learning to Adapt', 'https://arxiv.org/abs/1803.11347'],
-        [3, 'World Models', 'https://arxiv.org/abs/1803.10122'],
-        [4, 'DeepMind Control Suite', 'https://arxiv.org/abs/1801.00690'],
-      ];
-      for (const [row, title, uri] of papers) {
-        const label = foundations.getCell(row, 0).text.get(title);
-        label.link = { uri, isExternal: true };
-      }
-      text(s, 'Our study: sine regression, Cartpole, and Reacher\nwith a shared MAML implementation.', 60, 419, 840, 60, 24, C.purple, true);
-      text(s, 'We measure how source training budget, support size,\nand prediction horizon affect adaptation.', 60, 490, 840, 60, 23);
+
     }
     if (key !== 'closing') {
       const t = talk.slides[index];

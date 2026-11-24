@@ -1,6 +1,6 @@
 # Questions and short answers
 
-Use these to prepare focused answers. The current 14-slide explanatory draft has no fixed delivery time. Slides 7 and 10 contain the complete comparisons, slide 12 gives research context, and slide 14 is the final question screen.
+Use these to prepare focused answers. The current 12-slide draft has no fixed delivery time. Slides 7 and 10 contain the complete comparisons. Slide 11 closes the scientific discussion, and slide 12 is the final question screen. Research context and the contribution statement remain available here for questions.
 
 ## 1. What makes this a world-model project?
 
@@ -81,3 +81,14 @@ For one illustrative inner step, `theta_task = theta - alpha * gradient(L_suppor
 ## Sources
 
 The numerical answers follow [the report](../paper/main.tex), [the final results](../docs/results.md), and the archived summaries referenced in [data.json](data.json). For the full bibliography, see [the report references](../paper/references.bib).
+
+## Research foundations
+
+- [MAML, Finn et al. (2017)](https://proceedings.mlr.press/v70/finn17a.html): an initialization optimized for fast adaptation and the sine-regression positive control.
+- [Learning to Adapt in Dynamic, Real-World Environments Through Meta-Reinforcement Learning, Nagabandi et al. (2019)](https://arxiv.org/abs/1803.11347): the closest connection between meta-learning and dynamics adaptation.
+- [World Models, Ha and Schmidhuber (2018)](https://arxiv.org/abs/1803.10122): learned dynamics for future trajectories.
+- [DeepMind Control Suite, Tassa et al. (2018)](https://arxiv.org/abs/1801.00690): the physical benchmark environments.
+
+## Preparation disclosure
+
+AI assistance supported code, experiments, literature retrieval, and manuscript/presentation preparation. The authors should review scientific claims and the course disclosure requirements before submission.

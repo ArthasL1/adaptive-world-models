@@ -4,9 +4,9 @@
 
 This explanatory draft prioritizes clarity and complete evidence. Timing will be set after content review.
 
-The script contains approximately 1537 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
+The script contains approximately 1341 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
 
-Slides 1-4 introduce the application, MAML with the original paper figure, and the evaluation. Slides 5-11 present the experiments and complete comparisons. Slides 12-13 connect the findings to prior research and conclude. Slide 14 is the final Thank you / Questions screen.
+Slides 1-4 introduce the application, MAML with the original paper figure, and the evaluation. Slides 5-10 present the experiments and complete comparisons. Slide 11 closes with the prediction-horizon finding. Slide 12 is the final Thank you / Questions screen.
 
 The script uses a single-presenter voice. The team may assign sections without implying individual research contributions.
 
@@ -23,9 +23,7 @@ The script uses a single-presenter voice. The team may assign sections without i
 | 9 | Reacher: adaptation and recursive prediction |
 | 10 | Reacher: final results (1,500-update budget) |
 | 11 | Local accuracy and rollout quality can disagree |
-| 12 | Research foundations and contribution |
-| 13 | When MAML helps world-model prediction |
-| 14 | Thank you / Questions |
+| 12 | Thank you / Questions |
 
 ## Slide 1: Few-Shot Dynamics Adaptation for State-Based World Models with MAML
 
@@ -89,23 +87,11 @@ This table completes the Reacher comparison for validation-selected models from 
 
 ## Slide 11: Local accuracy and rollout quality can disagree
 
-This comparison shows why prediction horizon matters for a world model. The setting is Reacher with out-of-range physical parameters and twenty target transitions, using models selected within the fifteen-hundred-update source budget. One-step prediction starts from the true current state. A recursive rollout feeds each predicted state into the next prediction. Both rows report normalized mean squared error, so lower is better. The final column compares MAML with ordinary pretraining plus fine-tuning. MAML has twenty-two point one three percent lower one-step error, but forty-nine point four zero percent higher hundred-step error. The method ranking therefore changes with the prediction horizon. The practical lesson is to evaluate adaptation at the horizon for which the world model will be used, alongside average and tail errors.
+This comparison shows why prediction horizon matters for a world model. The setting is Reacher with out-of-range physical parameters and twenty target transitions, using models selected within the fifteen-hundred-update source budget. One-step prediction starts from the true current state. A recursive rollout feeds each predicted state into the next prediction. Both rows report normalized mean squared error, so lower is better. The final column compares MAML with ordinary pretraining plus fine-tuning. MAML has twenty-two point one three percent lower one-step error, but forty-nine point four zero percent higher hundred-step error. The method ranking therefore changes with the prediction horizon. The practical lesson is to evaluate adaptation at the horizon for which the world model will be used, alongside average and tail errors. Across the study, MAML demonstrates useful few-shot adaptation in sine regression and improves selected Cartpole and Reacher predictions at K=100. Support size, source training, and prediction horizon shape where those benefits appear.
 
-**Delivery cue:** Read the setting, distinguish the two input protocols, and compare the final column. End on the practical implication for world-model evaluation.
+**Delivery cue:** Read the setting, distinguish the two input protocols, and compare the final column. Use the final two sentences to close the study, then advance to Thank you / Questions.
 
-## Slide 12: Research foundations and contribution
-
-Our project connects four research foundations. MAML supplies an initialization optimized for fast adaptation and the sine-regression positive control. Learning to Adapt, by Nagabandi and colleagues, is the closest dynamics-adaptation work: it meta-learns a dynamics prior that can be updated from recent data for control. World Models motivates learned future trajectories, while the DeepMind Control Suite supplies our physical benchmarks. Our contribution is a controlled comparison of sine regression, Cartpole, and Reacher using a shared MAML implementation. We examine how source training budget, target support size, and prediction horizon affect adaptation. Paired target data, source-exposure controls, and mean and tail evaluation make the comparisons interpretable. The physical experiments study observed-state dynamics and recorded-action rollouts in two simulators.
-
-**Delivery cue:** Connect each linked paper title to its role in the project, then state the empirical contribution and the evaluated scope.
-
-## Slide 13: When MAML helps world-model prediction
-
-We can now answer the research question. Sine regression confirms useful few-shot adaptation in our shared MAML implementation. For physical dynamics, the two main gains compare hundred-step mean error with ordinary pretraining plus fine-tuning, using one hundred target transitions. On Cartpole combination tasks, MAML lowers this error by twenty-four point eight five percent after matching full source draws. On Reacher out-of-range tasks, it lowers the error by ten point six eight percent with the fifteen-hundred-update source budget and validation-selected models. At twenty target transitions, fine-tuning leads in the final dynamics comparisons. These findings identify support size, source training, and prediction horizon as key conditions for using meta-learned adaptation in state-based world models.
-
-**Delivery cue:** Connect the sine positive control to the two conditional dynamics gains. State the shared metric and baseline once, then close on the conditions governing adaptation. Advance to the closing slide before inviting questions.
-
-## Slide 14: Thank you / Questions
+## Slide 12: Thank you / Questions
 
 Thank you. We welcome your questions.
 

@@ -29,7 +29,9 @@
       "sources": [
         "paper/main.tex: Introduction and Task definition",
         "Tassa et al. (2018), DeepMind Control Suite, https://arxiv.org/abs/1801.00690",
-        "Ha and Schmidhuber (2018), World Models, https://arxiv.org/abs/1803.10122"
+        "Ha and Schmidhuber (2018), World Models, https://arxiv.org/abs/1803.10122",
+        "Nagabandi et al. (2019), https://arxiv.org/abs/1803.11347",
+        "Tassa et al. (2018), https://arxiv.org/abs/1801.00690"
       ],
       "note": "Single-factor tests vary one parameter within source ranges. Combination tests vary both within those ranges. Out-of-range tests place at least one parameter beyond its source range."
     },
@@ -142,41 +144,14 @@
       "number": 11,
       "key": "local_global",
       "title": "Local accuracy and rollout quality can disagree",
-      "script": "This comparison shows why prediction horizon matters for a world model. The setting is Reacher with out-of-range physical parameters and twenty target transitions, using models selected within the fifteen-hundred-update source budget. One-step prediction starts from the true current state. A recursive rollout feeds each predicted state into the next prediction. Both rows report normalized mean squared error, so lower is better. The final column compares MAML with ordinary pretraining plus fine-tuning. MAML has twenty-two point one three percent lower one-step error, but forty-nine point four zero percent higher hundred-step error. The method ranking therefore changes with the prediction horizon. The practical lesson is to evaluate adaptation at the horizon for which the world model will be used, alongside average and tail errors.",
-      "cue": "Read the setting, distinguish the two input protocols, and compare the final column. End on the practical implication for world-model evaluation.",
+      "script": "This comparison shows why prediction horizon matters for a world model. The setting is Reacher with out-of-range physical parameters and twenty target transitions, using models selected within the fifteen-hundred-update source budget. One-step prediction starts from the true current state. A recursive rollout feeds each predicted state into the next prediction. Both rows report normalized mean squared error, so lower is better. The final column compares MAML with ordinary pretraining plus fine-tuning. MAML has twenty-two point one three percent lower one-step error, but forty-nine point four zero percent higher hundred-step error. The method ranking therefore changes with the prediction horizon. The practical lesson is to evaluate adaptation at the horizon for which the world model will be used, alongside average and tail errors. Across the study, MAML demonstrates useful few-shot adaptation in sine regression and improves selected Cartpole and Reacher predictions at K=100. Support size, source training, and prediction horizon shape where those benefits appear.",
+      "cue": "Read the setting, distinguish the two input protocols, and compare the final column. Use the final two sentences to close the study, then advance to Thank you / Questions.",
       "sources": [
         "results/reacher_budget_v1/test/summary.csv",
-        "paper/main.tex: Reacher local accuracy and Discussion"
+        "paper/main.tex: Reacher local accuracy and Discussion",
+        "paper/main.tex: Conclusion"
       ],
       "note": "The table displays four decimal places; percentages are calculated from the original unrounded archived values. Results average three trained seeds and three independent trajectory collections. This comparison measures a ranking reversal. The specific causal mechanism of recursive error accumulation is not isolated by these results."
-    },
-    {
-      "number": 12,
-      "key": "context",
-      "title": "Research foundations and contribution",
-      "script": "Our project connects four research foundations. MAML supplies an initialization optimized for fast adaptation and the sine-regression positive control. Learning to Adapt, by Nagabandi and colleagues, is the closest dynamics-adaptation work: it meta-learns a dynamics prior that can be updated from recent data for control. World Models motivates learned future trajectories, while the DeepMind Control Suite supplies our physical benchmarks. Our contribution is a controlled comparison of sine regression, Cartpole, and Reacher using a shared MAML implementation. We examine how source training budget, target support size, and prediction horizon affect adaptation. Paired target data, source-exposure controls, and mean and tail evaluation make the comparisons interpretable. The physical experiments study observed-state dynamics and recorded-action rollouts in two simulators.",
-      "cue": "Connect each linked paper title to its role in the project, then state the empirical contribution and the evaluated scope.",
-      "sources": [
-        "Finn et al. (2017), https://proceedings.mlr.press/v70/finn17a.html",
-        "Nagabandi et al. (2019), https://arxiv.org/abs/1803.11347",
-        "Ha and Schmidhuber (2018), https://arxiv.org/abs/1803.10122",
-        "Tassa et al. (2018), https://arxiv.org/abs/1801.00690",
-        "paper/main.tex: Introduction, Related Work, and Discussion"
-      ],
-      "note": "Closest prior work: Learning to Adapt in Dynamic, Real-World Environments Through Meta-Reinforcement Learning, Nagabandi et al., ICLR 2019, https://arxiv.org/abs/1803.11347. The visible title is abbreviated to Learning to Adapt. The four paper titles link to their source pages. AI assistance supported code, experiments, literature retrieval, and manuscript/presentation preparation. The authors should review scientific claims and the course disclosure requirements before submission."
-    },
-    {
-      "number": 13,
-      "key": "conclusion",
-      "title": "When MAML helps world-model prediction",
-      "script": "We can now answer the research question. Sine regression confirms useful few-shot adaptation in our shared MAML implementation. For physical dynamics, the two main gains compare hundred-step mean error with ordinary pretraining plus fine-tuning, using one hundred target transitions. On Cartpole combination tasks, MAML lowers this error by twenty-four point eight five percent after matching full source draws. On Reacher out-of-range tasks, it lowers the error by ten point six eight percent with the fifteen-hundred-update source budget and validation-selected models. At twenty target transitions, fine-tuning leads in the final dynamics comparisons. These findings identify support size, source training, and prediction horizon as key conditions for using meta-learned adaptation in state-based world models.",
-      "cue": "Connect the sine positive control to the two conditional dynamics gains. State the shared metric and baseline once, then close on the conditions governing adaptation. Advance to the closing slide before inviting questions.",
-      "sources": [
-        "paper/main.tex: Discussion and Conclusion",
-        "results/cartpole_fairness_v1/test/summary.csv",
-        "results/reacher_budget_v1/test/summary.csv"
-      ],
-      "note": "The Cartpole result is the K=100 combination-task H100 mean comparison against pooled164 under matched full source-draw budgets. The Reacher result is the K=100 out-of-range H100 mean comparison using models selected within 1,500 source updates. The K=20 statement concerns the final dynamics comparisons, not sine regression."
     }
   ],
   "closing": {

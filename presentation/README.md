@@ -4,7 +4,7 @@
 
 Zeqi Li, Shengnan Cai, and Zhaotan Lin
 
-This 14-slide draft introduces MAML on one page using Figure 1 from the original paper. The deck has no fixed delivery time. Complete results appear before the final Thank you / Questions slide.
+This 12-slide draft introduces MAML on one page using Figure 1 from the original paper. The deck has no fixed delivery time. Complete results appear before the final Thank you / Questions slide.
 
 - [English speaker script](speaker_script.md): narration and figure-reading cues.
 - [Question preparation](qa_notes.md): likely questions and metric definitions.
@@ -15,7 +15,7 @@ This 14-slide draft introduces MAML on one page using Figure 1 from the original
 - [Scientific figure export](export_figures.py) and [provenance](figure_manifest.json): archived result plots and template assets.
 - [MAML figure extraction](extract_maml_figure.py) and [provenance](method_figure_manifest.json): source PDF hash and crop coordinates.
 
-The editable deck is saved in the author's ChatGPT Spaces account with Page ID `page_6c0a2a1ff6c481919d7add860161a0f7`. Personal deck access is separate from repository access. The current local PowerPoint is `CSCI5150_Few_Shot_Dynamics_Adaptation_v11.pptx`, including speaker notes. Versioned PowerPoint binaries are local deliverables rather than tracked source files.
+The editable deck is saved in the author's ChatGPT Spaces account with Page ID `page_6c0a2a1ff6c481919d7add860161a0f7`. Personal deck access is separate from repository access. The current local PowerPoint is `CSCI5150_Few_Shot_Dynamics_Adaptation_v12.pptx`, including speaker notes. Versioned PowerPoint binaries are local deliverables rather than tracked source files.
 
 ## Talk structure
 
@@ -27,13 +27,12 @@ The editable deck is saved in the author's ChatGPT Spaces account with Page ID `
 | 5 | Sine-regression positive control |
 | 6-7 | Cartpole source-exposure control and complete results |
 | 8-10 | Reacher training budget, adaptation, and complete results |
-| 11 | Local accuracy versus recursive prediction |
-| 12-13 | Research context and conclusions |
-| 14 | Thank you / Questions |
+| 11 | Local accuracy versus recursive prediction and closing implication |
+| 12 | Thank you / Questions |
 
 The original MAML figure explains a shared initialization, task-specific adaptation, and meta-learning. A symbol key and two short annotations explain the original figure and the inner and outer loops. Slide 4 defines support, query, frozen prediction, FT, NMSE, H100, and p95. Narration explains support and query data, the difference from ordinary pretraining, and the application to physical configurations. No custom explanatory flowcharts are used.
 
-Slide 5 defines the sine tasks and maps each reduction to its support size. Slide 6 defines the physical-shift groups and matched source-exposure comparison. Slide 7 provides a table-reading key and distinguishes p95 from seed variability. Slide 8 explains the checkpoint markers and the within-MAML training-budget comparison. Slide 9 separates within-method adaptation gains from the comparison with fine-tuning and states both support-size outcomes. Slide 10 supplies the complete Reacher metric key, seed-variability convention, and the smaller, less consistent p95 difference. Slide 11 identifies the setting, input protocols, and baseline for the horizon-dependent ranking reversal. Slide 12 links the four research foundations and states the three-family empirical contribution. Slide 13 states the metric, baseline, support budget, and experimental conditions for the two dynamics gains. Slide 14 centers the closing text and links to the repository. Full Cartpole and Reacher tables follow their respective result figures. Row highlights locate the principal positive results while retaining every task group and both support budgets. The report, experiments, and scientific conclusions are unchanged.
+Slide 5 defines the sine tasks and maps each reduction to its support size. Slide 6 defines the physical-shift groups and matched source-exposure comparison. Slide 7 provides a table-reading key and distinguishes p95 from seed variability. Slide 8 explains the checkpoint markers and the within-MAML training-budget comparison. Slide 9 separates within-method adaptation gains from the comparison with fine-tuning and states both support-size outcomes. Slide 10 supplies the complete Reacher metric key, seed-variability convention, and the smaller, less consistent p95 difference. Slide 11 identifies the setting, input protocols, and baseline for the horizon-dependent ranking reversal. The narration closes on slide 11, followed directly by Thank you / Questions on slide 12. Research context and contribution details are available in the Q&A preparation and report. Full Cartpole and Reacher tables follow their respective result figures. Row highlights locate the principal positive results while retaining every task group and both support budgets. The report, experiments, and scientific conclusions are unchanged.
 
 ## Template and figures
 
@@ -61,4 +60,4 @@ From the repository root:
 
 The first command regenerates data and narration from existing summaries and `talk.json`. The second regenerates scientific plot exports and template assets, requiring the template at the path above. The third downloads the official MAML PDF if absent and extracts Figure 1 using Poppler `pdftoppm` on PATH. No command runs an experiment. Checked-in images are sufficient to build the deck without extracting them again.
 
-The current script contains approximately 1,537 spoken words, with no assigned durations. For an Artifact Session, import `build_slides.mjs` and pass `{ talk, data, root, from, to, qaText }` to `buildSlides`, using the connected Page. Indexes are zero-based and inclusive. Thirteen narrative records are followed by a separate closing script and cue in `talk.closing`. Process changes in small batches. The optional `assetBytes` map embeds the same original image bytes for a local PowerPoint export.
+The current script contains approximately 1,341 spoken words, with no assigned durations. For an Artifact Session, import `build_slides.mjs` and pass `{ talk, data, root, from, to, qaText }` to `buildSlides`, using the connected Page. Indexes are zero-based and inclusive. Eleven narrative records are followed by a separate closing script and cue in `talk.closing`. Process changes in small batches. The optional `assetBytes` map embeds the same original image bytes for a local PowerPoint export.
