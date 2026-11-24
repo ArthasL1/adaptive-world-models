@@ -2,7 +2,7 @@
 
 Review date: 2026-11-24. Reviewed the rendered 14-slide deck and checked scientific definitions against `paper/main.tex`. The audience should be able to follow the complete deck without hearing the narration. Speaker notes do not substitute for essential visible definitions.
 
-Status: slide 2 was revised in version 5. Slides 3 and 4 are revised in version 6. Slides 5 and 6 are revised in version 7. Slides 7 and 8 are revised in version 8. Slides 9 and 10 are revised in version 9. Slides 11-14 remain under collaborative review. The original paper figure and scientific result images remain unchanged.
+Status: slide 2 was revised in version 5. Slides 3 and 4 are revised in version 6. Slides 5 and 6 are revised in version 7. Slides 7 and 8 are revised in version 8. Slides 9 and 10 are revised in version 9. Slides 11 and 12 are revised in version 10. Slides 13 and 14 remain under collaborative review. The original paper figure and scientific result images remain unchanged.
 
 ## Slide 1: Title
 
@@ -88,17 +88,15 @@ The conclusion locates MAML's mean advantage on out-of-range tasks at K=100. A s
 
 ## Slide 11: One-step versus recursive prediction
 
-Priority: medium. This is already a strong explanatory page. Promote **Reacher, out-of-range tasks, K=20, extended source budget** from the small footer to a readable subtitle.
+Implemented in version 10. The visible setup identifies Reacher, out-of-range tasks, K=20 target transitions, and model selection within a 1,500-update source budget. The input-protocol explanation distinguishes a true state for one-step prediction from a predicted state for the next recursive prediction. NMSE and its direction of improvement are stated above the table.
 
-Rename the final column **MAML vs. fine-tuning**. State that lower NMSE is better. Keep the distinction between true-state one-step inputs and recursively predicted inputs. Four decimal places would be sufficient for reading if the table is edited, while the source values remain unchanged.
-
-The practical conclusion is **Evaluate adaptation at the intended prediction horizon.** The ranking reversal is measured; its exact cause is not established by this comparison alone.
+The last column is now labeled MAML vs. fine-tuning. Raw errors display four decimal places, while the 22.13% reduction and 49.40% increase retain calculations from the original unrounded data. The conclusion is Evaluate adaptation at the intended prediction horizon. The source line identifies three-seed, three-collection averaging. Narration presents the measured ranking reversal and its evaluation implication; notes retain the distinction between an observed reversal and an isolated causal explanation.
 
 ## Slide 12: Research foundations and contribution
 
-Priority: low. Retain the literature-to-project mapping. Give the closest dynamics-adaptation paper a recognizable short title or a hyperlink so an independent reader can identify it from the deck.
+Implemented in version 10. The table retains four literature-to-project connections, with clickable titles for MAML, Learning to Adapt, World Models, and DeepMind Control Suite. Author-year labels remain visible. The closest prior paper is abbreviated on the slide, with its full title and source in the notes.
 
-Make the contribution concrete: **A controlled comparison across sine regression, Cartpole, and Reacher, measuring how source budget, target support size, and prediction horizon affect adaptation.** Preserve the prediction-level scope rather than implying an evaluated controller or real robot.
+Two statements specify the contribution: a shared MAML implementation across sine regression, Cartpole, and Reacher; and analysis of source training budget, support size, and prediction horizon. The footer identifies observed-state dynamics, recorded-action rollouts, paired target data, source-exposure controls, and mean/tail evaluation. All content remains consistent with the completed prediction study.
 
 ## Slide 13: Conclusions
 
@@ -108,40 +106,43 @@ Link the opening statement to the positive control: **Sine regression verifies u
 
 ## Slide 14: Closing
 
-Keep Thank you / Questions last. The team and repository address are sufficient for this page. Make the repository URL clickable in a future edit and check intended audience access before distribution. This review did not change repository visibility.
+Keep Thank you / Questions last. The team and repository address are sufficient for this page. Make the repository URL clickable in a future edit. Repository metadata checked on 2026-11-24 reports private visibility, so the audience needs repository access to use the link. This review did not change visibility.
 
 ## Revision order
 
-Slides 2-10 are now refined. Next revise slides 11 and 12, followed by the conclusions and closing. Preserve the original figures and complete tables.
+Slides 2-12 are now refined. The final pair is slides 13 and 14. After those edits, check the complete sequence for consistent terms, numbering, citations, and speaker-note transitions before considering timing compression.
 
-## Next detailed pass: slides 11 and 12
+## Next detailed pass: slides 13 and 14
 
-### Slide 11: make the horizon comparison self-contained
+### Slide 13: state the evidence and answer the research question
 
-The current page contains the measured ranking reversal, but its experimental setting is buried in the footer. Promote this subtitle to the body:
+The current page has a clear hierarchy but leaves the two percentage reductions underspecified. An independent reader needs the metric, comparator, and experimental setting. Keep the page concise by stating the shared comparison once above the two dynamics findings:
 
-**Reacher, out-of-range tasks, K=20. Models selected within a 1,500-update source budget.**
+**Dynamics results: H100 mean vs. pretraining + fine-tuning; K=100 target transitions.**
 
-Keep the input distinction visible: one-step prediction uses the true current state; recursive prediction feeds the model's predicted state into the next step. Define NMSE as normalized MSE and state that lower is better.
+Then identify each condition directly:
 
-Rename the last column **MAML vs. fine-tuning** to identify the denominator. Four decimal places are sufficient for the raw values: one-step 0.0163 versus 0.0209, and H100 0.4747 versus 0.3177. The percentages should continue to be calculated from the original unrounded data: 22.13% lower and 49.40% higher, respectively.
+- **Cartpole combination tasks: 24.85% lower error with matched source draws.**
+- **Reacher out-of-range tasks: 10.68% lower error with the 1,500-update budget.**
 
-Suggested conclusion:
+Tie the first statement to the implementation positive control:
 
-**Evaluate adaptation at the intended prediction horizon.**
+**Sine regression confirms useful few-shot adaptation in our implementation.**
 
-This presents the ranking reversal as a useful world-model evaluation finding. It supports horizon-specific evaluation; it does not by itself identify the exact causal mechanism of error accumulation. Keep that distinction in the narration without filling the slide with defensive qualifications.
+Preserve the measured support-size boundary in one sentence:
 
-### Slide 12: connect identifiable prior work to a concrete contribution
+**At K=20, fine-tuning leads in the final dynamics comparisons.**
 
-Retain the literature-to-project table. Use recognizable titles as well as author-year labels. For the closest dynamics-adaptation work, use **Learning to Adapt · Nagabandi et al. (2019)** as a compact label and link to the full paper, **Learning to Adapt in Dynamic, Real-World Environments Through Meta-Reinforcement Learning** (ICLR 2019, https://arxiv.org/abs/1803.11347). The existing bibliography contains the full citation.
+End on the conditions relevant to using a state-based world model:
 
-The four connections are complementary: MAML supplies adaptation-oriented initialization; Nagabandi et al. connect meta-learning to dynamics adaptation; World Models motivates learned future trajectories; DeepMind Control Suite supplies the physical benchmarks.
+**Support size, source training, and prediction horizon shape the benefit of adaptation.**
 
-Replace the generic contribution sentence with two concrete statements:
+These statements answer the title's question using the completed evidence. Keep the scope in a brief positive footer: observed-state dynamics in Cartpole and Reacher. Do not add a new general superiority claim or repeat detailed limitations in the main conclusion.
 
-**Our study: sine regression, Cartpole, and Reacher with a shared MAML implementation.**
+### Slide 14: make the closing screen useful for distribution
 
-**We measure how source training budget, support size, and prediction horizon affect adaptation.**
+Keep Thank you / Questions last, with the three authors and the existing repository address. No additional result or backup page should follow it.
 
-A short supporting line can identify paired target data, source-exposure controls, and mean/tail evaluation. Keep the footer focused positively on the evaluated scope: **Observed-state dynamics and recorded-action rollouts in two simulators.** Detailed exclusions need not compete with the contribution in the main body. This is an empirical evaluation contribution, consistent with the course project and the completed evidence.
+Use a common horizontal center for the closing title, question prompt, author line, and repository link. Preserve the supplied template's sparse closing-page style and readable type sizes. Add a clickable hyperlink to the existing repository address so the exported PPTX is useful without narration. GitHub repository metadata checked on 2026-11-24 reports private visibility. The professor needs existing access, or the owner needs to arrange access before sharing. This review does not change visibility or invite collaborators.
+
+The English script should complete the scientific conclusion on slide 13 and use slide 14 for the closing invitation. The full result tables remain on slides 7 and 10 for questions. No extra decoration or explanatory diagram is needed.

@@ -116,11 +116,12 @@ export async function buildSlides({ presentation, input }) {
       image(s, root, 'paper/figures/reacher_rollouts.png', 32, 137, 896, 365, 'Original manuscript rollout curves at K=20 and K=100 for frozen and adapted predictors');
       text(s, 'K=20: fine-tuning has lower H100 mean.\nK=100: MAML 0.269 vs. fine-tuning 0.301 (10.68% lower).', 60, 505, 855, 54, 23, C.purple, true);
     } else if (key === 'local_global') {
-      header(s, root, 'Local accuracy and rollout quality can disagree', n, 'Reacher extended budget, out-of-range tasks, K=20. Values from the archived test summary.');
+      header(s, root, 'Local accuracy and rollout quality can disagree', n, 'Means over 3 trained seeds and 3 trajectory collections. Percentages use unrounded errors.\nSource: archived Reacher test summary.');
       const r = data.reacher.find(r => r.arm === 'updates1500' && r.group === 'ood' && r.k === 20);
-      text(s, 'One-step predictions use true states. Rollouts use predicted states.', 60, 107, 850, 70, 24);
-      table(s, [['Metric', 'MAML', 'Fine-tuning', 'MAML change'], ['One-step NMSE', r.maml.teacher_nmse.mean.toFixed(6), r.finetune.teacher_nmse.mean.toFixed(6), '22.13% lower'], ['Step-100 NMSE', r.maml.h100_nmse.mean.toFixed(6), r.finetune.h100_nmse.mean.toFixed(6), '49.40% higher']], 60, 211, [240, 180, 180, 240], 192, 21);
-      text(s, 'Recursive evaluation captures behavior\nthat local accuracy misses.', 65, 449, 835, 90, 28, C.purple, true);
+      text(s, 'Reacher, out-of-range tasks, K=20 target transitions.\nModels selected within a 1,500-update source budget.', 60, 75, 850, 60, 22);
+      text(s, 'One step: input the true state. Rollout: reuse predicted states.\nNMSE = normalized mean squared error; lower is better.', 60, 150, 850, 60, 22);
+      table(s, [['Metric', 'MAML', 'Fine-tuning', 'MAML vs. fine-tuning'], ['One-step NMSE', r.maml.teacher_nmse.mean.toFixed(4), r.finetune.teacher_nmse.mean.toFixed(4), '22.13% lower'], ['Step-100 NMSE', r.maml.h100_nmse.mean.toFixed(4), r.finetune.h100_nmse.mean.toFixed(4), '49.40% higher']], 60, 232, [228, 165, 175, 272], 192, 21);
+      text(s, 'Evaluate adaptation at the intended prediction horizon.', 60, 468, 840, 74, 28, C.purple, true);
     } else if (key === 'conclusion') {
       header(s, root, 'When MAML helps world-model prediction', n, 'Evidence scope: observed-state dynamics in two simulators. Control returns need separate evaluation.');
       text(s, 'MAML learns useful few-shot adaptation', 65, 116, 840, 55, 30, C.purple, true);
@@ -151,10 +152,21 @@ export async function buildSlides({ presentation, input }) {
         text(s, 'p95 is 2.49% lower on average, with mixed seed/collection agreement.', 60, 535, 850, 24, 18);
       }
     } else if (key === 'context') {
-      header(s, root, 'Research foundations and contribution', n, 'Scope: observed-state dynamics and recorded-action rollouts. Control returns require a separate study.');
-      table(s, [['Research foundation', 'Connection to this project'], ['MAML · Finn et al. (2017)', 'An initialization optimized for adaptation'], ['Nagabandi et al. (2019)', 'Meta-learned dynamics adaptation'], ['World Models · Ha and\nSchmidhuber (2018)', 'Learned dynamics for imagined trajectories'], ['Control Suite · Tassa et al. (2018)', 'Established physical environments']], 60, 110, [375, 465], 300, 21);
-      text(s, 'Our contribution: controlled evidence about when adaptation helps', 60, 440, 840, 72, 26, C.purple, true);
-      text(s, 'Paired data, resource controls, recursive and tail-error evaluation.', 60, 516, 840, 35, 22);
+      header(s, root, 'Research foundations and contribution', n, 'Scope: observed-state dynamics and recorded-action rollouts in two simulators.\nPaired target data, source-exposure controls, and mean/tail evaluation.');
+      const foundations = table(s, [['Research foundation', 'Connection to this project'], ['MAML · Finn et al. (2017)', 'Initialization optimized for adaptation'], ['Learning to Adapt\nNagabandi et al. (2019)', 'Meta-learning for dynamics adaptation'], ['World Models · Ha and\nSchmidhuber (2018)', 'Learned dynamics for imagined trajectories'], ['DeepMind Control Suite\nTassa et al. (2018)', 'Physical benchmarks for our task families']], 60, 80, [390, 450], 320, 21);
+      foundations.cells.block({ row: 0, column: 0, rowCount: 5, columnCount: 2 }).assign({ margins: { left: 10, right: 7, top: 6, bottom: 6 } });
+      const papers = [
+        [1, 'MAML', 'https://proceedings.mlr.press/v70/finn17a.html'],
+        [2, 'Learning to Adapt', 'https://arxiv.org/abs/1803.11347'],
+        [3, 'World Models', 'https://arxiv.org/abs/1803.10122'],
+        [4, 'DeepMind Control Suite', 'https://arxiv.org/abs/1801.00690'],
+      ];
+      for (const [row, title, uri] of papers) {
+        const label = foundations.getCell(row, 0).text.get(title);
+        label.link = { uri, isExternal: true };
+      }
+      text(s, 'Our study: sine regression, Cartpole, and Reacher\nwith a shared MAML implementation.', 60, 419, 840, 60, 24, C.purple, true);
+      text(s, 'We measure how source training budget, support size,\nand prediction horizon affect adaptation.', 60, 490, 840, 60, 23);
     }
     if (key !== 'closing') {
       const t = talk.slides[index];
