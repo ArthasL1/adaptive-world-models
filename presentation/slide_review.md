@@ -2,7 +2,7 @@
 
 Review date: 2026-11-24. Reviewed the rendered 14-slide deck and checked scientific definitions against `paper/main.tex`. The audience should be able to follow the complete deck without hearing the narration. Speaker notes do not substitute for essential visible definitions.
 
-Status: slide 2 has been revised in version 5. Slides 3-14 were reviewed; recommendations below remain proposals for the next collaborative revisions. The original paper figure and scientific result images remain unchanged.
+Status: slide 2 was revised in version 5. Slides 3 and 4 are revised in version 6. Slides 5-14 remain under collaborative review. The original paper figure and scientific result images remain unchanged.
 
 ## Slide 1: Title
 
@@ -14,27 +14,27 @@ Implemented four visible sections: state-based world-model prediction, why physi
 
 ## Slide 3: MAML
 
-Priority: high. Keep original Figure 1 and a single method slide. The figure is suitable, but a reader unfamiliar with MAML needs a short symbol key and an explicit distinction between support and query use.
+Implemented in version 6. Original Figure 1 remains the only method illustration. Its dimensions and image bytes are preserved. The expanded method name is now in the title, freeing space for a symbol key and two concise loop descriptions.
 
-Suggested figure key:
+Implemented figure key:
 
 - `theta`: shared initial model parameters.
 - `theta_i*`: task-specific optima.
 - `gradient L_i`: the loss gradient for task i.
 
-Suggested right-hand text:
+Implemented right-hand text:
 
 **Inner loop:** Adapt a copy of the model using a task's support examples.
 
 **Outer loop:** Improve the shared initialization using query error after adaptation.
 
-Suggested bottom statement: **MAML optimizes performance after adaptation; pretraining optimizes pooled prediction before adaptation.**
+Implemented bottom statement: **MAML optimizes prediction after adaptation. Pretraining optimizes pooled prediction before adaptation.**
 
-Support and query should be defined on slide 4. The starred points are conceptual optima, not a claim that a few updates exactly reach them. Put the key beside or below the original image without changing its artwork. Fit the additions by replacing repeated wording and using the available whitespace.
+Support and query are defined on slide 4. The starred points are conceptual optima, not a claim that a few updates exactly reach them. The symbol key is below the image. Repeated wording was replaced to preserve readable type sizes and the original artwork.
 
 ## Slide 4: Evaluation protocol
 
-Priority: high. The stage separation is clear, but several central terms appear without visible definitions. Define them before the result slides:
+Implemented in version 6. Four text groups now define the comparison methods, target data, validation selection, and error metrics before the result slides:
 
 - Support: labeled examples used for target updates; K is their count.
 - Query: separate episodes used only for evaluation.
@@ -44,9 +44,9 @@ Priority: high. The stage separation is clear, but several central terms appear 
 - H100: the error at the hundredth recursive prediction, rather than an accumulated sum.
 - p95: the 95th percentile of episode endpoint errors, computed within each evaluation cell before aggregation.
 
-Preserve validation-only checkpoint and adaptation selection, shared architecture and target data, and three trained seeds with three trajectory collections. Nine paired evaluation cells are based on three independently trained models per arm.
+The visible text preserves validation-only checkpoint and adaptation selection, shared architecture and target data, and three trained seeds with three trajectory collections. Nine paired evaluation cells are based on three independently trained models per arm.
 
-Use short definitions at first appearance and concise captions on result slides. Avoid putting the entire glossary into a small footer. A dedicated evaluation-reading page is an option to discuss only if readable definitions cannot fit the existing layout.
+Core definitions are in the main body, at 23 px in the 960-by-600 layout. Source-state normalization and matched full source-draw budgets remain in the footer. Within-cell calculation and aggregation details stay in notes and should be repeated concisely in the full-result table captions. No extra page was needed.
 
 ## Slide 5: Sine regression
 
@@ -124,4 +124,28 @@ Keep Thank you / Questions last. The team and repository address are sufficient 
 
 ## Revision order
 
-Start with slides 3 and 4 because they establish the vocabulary used by the rest of the deck. Next revise slides 5 and 6, then the table reading keys and Reacher annotations. Finish with the contribution and conclusion pages. Keep figures intact and reuse space by replacing generic wording instead of adding dense paragraphs.
+Slides 3 and 4 now establish the vocabulary used by the rest of the deck. Next revise slides 5 and 6, then the table reading keys and Reacher annotations. Finish with the contribution and conclusion pages. Keep figures intact and reuse space by replacing generic wording instead of adding dense paragraphs.
+
+## Next detailed pass: slides 5 and 6
+
+For slide 5, replace the current setup sentence with two readable lines:
+
+**One task: y = A sin(x - phi), with task-specific amplitude A and phase phi.**
+
+**K = 5, 10, or 20 labeled points per function; test on 600 unseen functions.**
+
+Keep the original plot. Explain MSE as mean squared prediction error, and retain the three-seed shading description. Replace the range-only conclusion with:
+
+**After five updates, MAML lowers MSE by 74.8%, 86.8%, and 93.1% at K = 5, 10, and 20, respectively, relative to pretraining + fine-tuning.**
+
+For slide 6, replace the generic setup sentence with:
+
+**K = 100 target transitions; full source draws matched at 984,000 per method and seed.**
+
+Add a concise reading key for the three plotted groups. Single and Combination mean one and two changed physical parameters within the source ranges; Out of range means at least one parameter beyond those ranges. This key is essential when those group names first appear. Keep the plot large by replacing generic wording and using the caption area.
+
+The conclusion should explicitly name its comparator:
+
+**Combination tasks: MAML lowers H100 mean by 24.85% and p95 by 8.79% relative to matched pretraining + fine-tuning.**
+
+Keep the K=20 boundary and the out-of-range tail result visible. Full source-draw matching is a sampled-exposure control, not an equal-compute claim.

@@ -4,7 +4,7 @@
 
 This explanatory draft prioritizes clarity and complete evidence. Timing will be set after content review.
 
-The script contains approximately 1396 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
+The script contains approximately 1401 spoken words. Pause at the original MAML figure and result figures so the audience can identify inputs, comparisons, and axes before interpreting the results.
 
 Slides 1-4 introduce the application, MAML with the original paper figure, and the evaluation. Slides 5-11 present the experiments and complete comparisons. Slides 12-13 connect the findings to prior research and conclude. Slide 14 is the final Thank you / Questions screen.
 
@@ -14,8 +14,8 @@ The script uses a single-presenter voice. The team may assign sections without i
 | --- | --- |
 | 1 | Few-Shot Dynamics Adaptation for State-Based World Models with MAML |
 | 2 | Can a world model adapt when the physics changes? |
-| 3 | MAML: learn an initialization for fast adaptation |
-| 4 | A paired evaluation on unseen dynamics |
+| 3 | MAML: Model-Agnostic Meta-Learning |
+| 4 | Paired evaluation on unseen dynamics |
 | 5 | Sine regression: few-shot adaptation |
 | 6 | Cartpole: adaptation under matched source exposure |
 | 7 | Cartpole: complete final comparisons |
@@ -39,17 +39,17 @@ A state-based world model predicts the next physical state from the current stat
 
 **Delivery cue:** Follow the four visible sections: world-model prediction, physical change, task definition, and the comparison being tested.
 
-## Slide 3: MAML: learn an initialization for fast adaptation
+## Slide 3: MAML: Model-Agnostic Meta-Learning
 
-MAML stands for Model-Agnostic Meta-Learning. This is Figure One from the original paper. Theta represents the shared model parameters, and the starred points represent task-specific optima. The dashed paths illustrate adaptation to different tasks. The solid meta-learning path improves the common starting point so that task-specific learning becomes easier. In the inner loop, each task's model learns from a few support examples. The outer loop evaluates it on separate query examples and improves the shared initialization using the error after adaptation. This is the key difference from ordinary pretraining, which optimizes pooled prediction before adaptation. For us, each task is a physical configuration, and the examples are observed transitions. At test time, we adapt the learned initialization using observations from the new environment.
+MAML stands for Model-Agnostic Meta-Learning. This is Figure One from the original paper. Theta is the shared initialization. The starred points represent task-specific optima, and the gradient symbols describe how each task's loss changes with the parameters. The dashed paths illustrate task-specific adaptation. The solid meta-learning path improves the shared starting point. In the inner loop, each task uses a copy of the model and updates it on support examples. In the outer loop, separate query examples measure prediction after that adaptation. Their errors improve the shared initialization. This objective distinguishes MAML from ordinary pretraining: MAML optimizes prediction after adaptation, while pretraining optimizes pooled prediction before adaptation. For our dynamics models, tasks are physical configurations and examples are observed transitions.
 
-**Delivery cue:** Point to theta, the starred task optima, and the two line styles. Explain the inner and outer loops using the original figure.
+**Delivery cue:** Use the original figure and symbol key to connect the shared initialization, task optima, and the two loops. Finish with the visible training-objective comparison.
 
-## Slide 4: A paired evaluation on unseen dynamics
+## Slide 4: Paired evaluation on unseen dynamics
 
-We compare MAML with ordinary pretraining and fine-tuning, using the same architecture and paired target data. Each has a frozen, zero-update control. Source tasks train the initializations. Separate validation tasks select checkpoints, learning rates, and update counts before testing on fresh tasks. We use three independently trained seeds and three trajectory collections. Support sets contain twenty or one hundred labeled transitions. Queries come from different episodes. For one-step evaluation, each prediction starts from the true state. For recursive evaluation, the model feeds its own predictions back as inputs. H100 is the normalized state error at the hundredth prediction, not a sum over the trajectory. We report its mean and ninety-fifth percentile. Adapted versus frozen measures adaptation gain; adapted MAML versus fine-tuning measures competitive gain.
+We compare MAML with pooled pretraining followed by fine-tuning, abbreviated FT. Both use the same architecture and receive identical target data. Each method also has a frozen control with no target updates. Support data are the twenty or one hundred transitions used for adaptation. Query episodes are separate and used for evaluation. We repeat the comparisons with three trained seeds and three independent trajectory collections. Source tasks train the models. Validation tasks select checkpoints and adaptation settings, and new test tasks evaluate those fixed choices. NMSE means normalized mean squared state error, using scales fitted on source data. Lower is better. H100 is the endpoint error at the hundredth recursive prediction, where previous predictions become later inputs. The mean describes average endpoint quality; p95 is the ninety-fifth percentile of episode endpoint errors.
 
-**Delivery cue:** Define support/query roles, then distinguish local prediction from recursive prediction before presenting the results.
+**Delivery cue:** Define support, query, and frozen before explaining validation selection. Emphasize that H100 is an endpoint metric and p95 describes the episode-error tail.
 
 ## Slide 5: Sine regression: few-shot adaptation
 

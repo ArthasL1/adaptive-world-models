@@ -72,24 +72,24 @@ export async function buildSlides({ presentation, input }) {
       text(s, 'Research question', 60, 438, 840, 35, 25, C.purple, true);
       text(s, 'When does MAML improve prediction over pretraining + fine-tuning\nusing only 20 or 100 new transitions?', 60, 478, 840, 70, 23, C.purple);
     } else if (key === 'maml_intuition') {
-      header(s, root, 'MAML: learn an initialization for fast adaptation', n, 'Original Figure 1: Finn, Abbeel, and Levine (2017), ICML. proceedings.mlr.press/v70/finn17a');
-      text(s, 'Model-Agnostic Meta-Learning', 60, 95, 840, 48, 30, C.purple, true);
-      image(s, root, 'presentation/figures/maml_figure1.png', 45, 174, 555, 307, 'Original MAML paper Figure 1: meta-learning an initialization that can adapt to different task optima');
-      text(s, 'Inner loop', 635, 192, 265, 42, 26, C.teal, true);
-      text(s, 'Adapt to one task\nwith a few examples.', 635, 242, 275, 87, 25);
-      text(s, 'Outer loop', 635, 350, 265, 42, 26, C.purple, true);
-      text(s, 'Improve the starting\npoint across tasks.', 635, 400, 280, 90, 25);
-      text(s, 'Train for good predictions after adaptation.', 60, 507, 840, 44, 28, C.purple, true);
+      header(s, root, 'MAML: Model-Agnostic Meta-Learning', n, 'Original Figure 1: Finn, Abbeel, and Levine (2017), ICML. proceedings.mlr.press/v70/finn17a');
+      image(s, root, 'presentation/figures/maml_figure1.png', 45, 105, 555, 307, 'Original MAML paper Figure 1: meta-learning an initialization that can adapt to different task optima');
+      text(s, 'Inner loop', 625, 114, 280, 40, 26, C.teal, true);
+      text(s, "Adapt a copy of the model\nusing a task's support\nexamples.", 625, 161, 285, 112, 23);
+      text(s, 'Outer loop', 625, 292, 280, 40, 26, C.purple, true);
+      text(s, 'Improve the shared\ninitialization using query\nerror after adaptation.', 625, 339, 285, 112, 23);
+      text(s, 'θ: shared initialization. θ*: task-specific optima.\n∇L: gradients of the task losses.', 60, 429, 545, 59, 21);
+      text(s, 'MAML optimizes prediction after adaptation.\nPretraining optimizes pooled prediction before adaptation.', 60, 500, 840, 58, 23, C.purple, true);
     } else if (key === 'protocol') {
-      header(s, root, 'Paired evaluation on unseen dynamics', n, 'Matched full source draws. Source-only normalization. Support and query episodes are disjoint.');
-      text(s, 'Methods', 60, 107, 205, 42, 26, C.purple, true);
-      text(s, 'MAML and pretraining + fine-tuning\nEach compared with its own frozen initialization', 275, 103, 630, 85, 24);
-      text(s, 'Selection', 60, 219, 205, 42, 26, C.purple, true);
-      text(s, 'Train on source tasks; tune on validation tasks\nEvaluate fixed choices on new test tasks', 275, 215, 630, 85, 24);
-      text(s, 'Target data', 60, 331, 205, 42, 26, C.purple, true);
-      text(s, 'K = 20 / 100 shared support labels\n3 trained seeds × 3 trajectory collections', 275, 327, 630, 85, 24);
-      text(s, 'Metrics', 60, 443, 205, 42, 26, C.purple, true);
-      text(s, 'One-step error and recursive step-100 error\nReport endpoint mean and p95 tail error', 275, 439, 630, 85, 24);
+      header(s, root, 'Paired evaluation on unseen dynamics', n, 'Same architecture and target data. Source-state normalization. Matched full source-draw budgets.');
+      text(s, 'Methods', 60, 88, 165, 38, 25, C.purple, true);
+      text(s, 'MAML vs. pooled pretraining + fine-tuning (FT).\nFrozen control: no updates on the target task.', 240, 85, 665, 68, 23);
+      text(s, 'Target data', 60, 194, 165, 38, 25, C.purple, true);
+      text(s, 'Support: K = 20 or 100 transitions for adaptation.\nQuery: separate episodes for evaluation.\n3 trained seeds × 3 independent trajectory collections.', 240, 191, 665, 100, 23);
+      text(s, 'Selection', 60, 325, 165, 38, 25, C.purple, true);
+      text(s, 'Train on source tasks. Select checkpoints and adaptation\nsettings on validation tasks. Evaluate on new test tasks.', 240, 322, 665, 70, 23);
+      text(s, 'Metrics', 60, 431, 165, 38, 25, C.purple, true);
+      text(s, 'NMSE: normalized mean squared error (lower is better).\nH100: state error at the 100th recursive prediction.\np95: 95th percentile of episode endpoint errors.', 240, 428, 665, 100, 23);
     } else if (key === 'sine') {
       header(s, root, 'Sine regression: few-shot adaptation', n, 'Archived sine experiment. Shading: ±1 training-seed SD. Validation-selected learning rates.');
       text(s, 'y = A sin(x − φ). 600 new functions. Equal source-label budgets.', 60, 82, 850, 40, 24);
