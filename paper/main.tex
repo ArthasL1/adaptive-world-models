@@ -42,69 +42,77 @@ World Models and Dreamer use learned dynamics to generate trajectories for behav
 
 \section{Proposed Methodology and Solution}
 
-\subsection{Task definition and data separation}
+\subsection{Problem formulation}
+A task $\tau$ has fixed physical parameters and transition law $s_{t+1}=F_\tau(s_t,a_t)$, with observed state $s_t$ and action $a_t$. The learner receives transitions $(s_t,a_t,s_{t+1})$, without the physical parameters. Support transitions $S_\tau$ enable adaptation; disjoint query transitions $Q_\tau$ assess subsequent prediction. We learn an initialization from training tasks and select checkpoints and adaptation settings on separate validation tasks. Test tasks evaluate adaptation with these selections fixed.
 
-A task $\tau$ is a fixed physical configuration with transition law $s_{t+1}=F_\tau(s_t,a_t)$. The learner receives state-action-next-state triples but not the physical parameters. Source tasks train a shared predictor; validation tasks select checkpoints and adaptation settings; target test tasks evaluate the frozen selection. Single-factor targets change one parameter within its source range. Combination targets change both parameters within their ranges, including intermediate values. Out-of-range targets place at least one parameter beyond its source range. These groups classify physical-parameter shifts; state occupancy can also change within each group.
-
-For each target task and trajectory collection, four 100-step episodes form a candidate support pool and eight different episodes form the queries. We sample nested support sets with $K=20$ and $K=100$ transitions, identically across methods and model seeds. Here $K$ counts the transition labels used in adaptation; collecting the candidate pool costs 400 transitions. Supports therefore consist of transitions sampled within episodes. Actions are sampled uniformly within the environment bounds and held for five control steps. The predictor receives the initial query state and the recorded action sequence, then generates subsequent states recursively.
-
-Cartpole changes an actuator gain multiplier and additive joint damping. Its state contains cart position, pole cosine/sine, and two velocities. Source gain and damping ranges are $[0.6,1.4]$ and $[0,0.2]$, with a nominal pair $(1,0.05)$. Reacher changes shoulder and wrist actuator gains separately, with both source ranges $[0.6,1.4]$ and nominal pair $(1,1)$. Its state contains two joint cosine/sine pairs and two velocities; target-location geometry is excluded from joint dynamics prediction. We preserve Reacher's official resets and use stratified pole-angle resets in Cartpole. Physical parameters stay fixed throughout support and query collection.
-
-\subsection{Predictor, learning objectives, and adaptation}
-The residual dynamics baseline is a deterministic, two-hidden-layer, width-64 multilayer perceptron with tanh activations. For normalized input $z=[(s-\mu_s)\oslash\sigma_s,a]$, it predicts
+\subsection{Dynamics prediction and adaptation}
+The residual predictor adds a learned increment to the state using a deterministic multilayer perceptron $f_\theta$ with two width-64 tanh hidden layers. Let $\mu_s,\sigma_s$ and $\mu_\Delta,\sigma_\Delta$ be means and standard deviations of states and increments $\Delta=s'-s$. Statistics use training data only and remain fixed thereafter. The next-state predictor standardizes states and leaves actions unchanged:
 \begin{equation}
+ z=[(s-\mu_s)\oslash\sigma_s,a],\qquad
  g_\theta(s,a)=s+\mu_\Delta+\sigma_\Delta\odot f_\theta(z).
+ \label{eq:residual}
 \end{equation}
-All normalization statistics are fitted on source data and remain fixed. Given transition triples in $D$, both learners minimize the same physical-state loss,
+Here $\oslash,\odot$ denote elementwise division and multiplication. Both learners use the predictive loss
 \begin{equation}
  \mathcal L_D(\theta)=\frac{1}{|D|d}\sum_{(s,a,s')\in D}
  \left\|(g_\theta(s,a)-s')\oslash\sigma_\Delta\right\|_2^2,
+ \label{eq:loss}
 \end{equation}
-where $d$ is the state dimension. Starting at $\theta_\tau^{(0)}=\theta$, MAML applies
-\begin{equation}
- \theta_\tau^{(j+1)}=\theta_\tau^{(j)}-\alpha\nabla_{\theta_\tau^{(j)}}
- \mathcal L_{S_\tau}(\theta_\tau^{(j)}),\qquad
- \min_\theta\;\mathbb E_\tau\mathcal L_{Q_\tau}(\theta_\tau^{(J)}).
-\end{equation}
-We differentiate through every inner update, including second-order terms. Pooled pretraining optimizes prediction directly over pooled source transitions. Fine-tuning uses the same support-update routine as MAML; each test task starts from a saved initialization and adapts a temporary parameter copy. Both learners retain zero-update controls.
+where $D$ contains transitions and $d$ is the state dimension. MAML's inner loop takes $J$ support-set steps at rate $\alpha$, starting from $\theta_\tau^{(0)}=\theta$. The outer objective averages post-update query loss over training tasks $\tau\sim p_{\mathrm{train}}$:
+\begin{align}
+ \theta_\tau^{(j+1)}&=\theta_\tau^{(j)}-\alpha\nabla_{\theta_\tau^{(j)}}
+ \mathcal L_{S_\tau}(\theta_\tau^{(j)}),\qquad j=0,\ldots,J-1,
+ \label{eq:inner}\\
+ \min_\theta\;&\mathbb E_{\tau\sim p_{\mathrm{train}}}
+ \mathcal L_{Q_\tau}(\theta_\tau^{(J)}).
+ \label{eq:outer}
+\end{align}
+We differentiate through all inner updates, including second-order terms. Ordinary pretraining minimizes Equation~\ref{eq:loss} on pooled training transitions. Both methods adapt by Equation~\ref{eq:inner} with validation-selected settings, starting independently from their learned initialization for each test task. Zero-update controls evaluate the initialization without adaptation.
 
 \subsection{Geometry-preserving dynamics adaptation}
 \label{sec:geometry}
 
-For Reacher, write the state as $s=(u_1,u_2,v_1,v_2)$, where $u_j=(\cos q_j,\sin q_j)$ and $v_j$ is joint angular velocity. Our angular model retains the normalized eight-dimensional input and 64--64 tanh backbone, but outputs four normalized increments. After source-only de-normalization, these are $(\delta q_1,\delta q_2,\delta v_1,\delta v_2)$. The decoder computes
+Reacher has six-dimensional state $s=(u_1,u_2,v_1,v_2)$, where $u_j=(\cos q_j,\sin q_j)$ represents angle $q_j$ and $v_j$ is angular velocity, $j\in\{1,2\}$. Our angular predictor retains the standardized states, two actions, and 64--64 tanh hidden layers. Four-dimensional increment means and scales convert its four outputs to $(\delta q_1,\delta q_2,\delta v_1,\delta v_2)$. The decoder normalizes and rotates angle pairs, and adds velocity increments:
 \begin{equation}
  \hat u_j'=R(\delta q_j)\frac{u_j}{\|u_j\|_2},\qquad
  \hat v_j'=v_j+\delta v_j,\qquad
  R(\delta)=\begin{bmatrix}\cos\delta&-\sin\delta\\\sin\delta&\cos\delta\end{bmatrix}.
  \label{eq:angular}
 \end{equation}
-The implementation uses a defined $(1,0)$ fallback for near-zero pairs. Rotation preserves the unit-circle representation up to floating-point error. Source angular increments are computed by $\operatorname{atan2}(c s'-s c',c c'+s s')$, avoiding discontinuities from subtracting wrapped angles. Their means and scales, like velocity-increment statistics, use source transitions only.
+Hats denote predictions and primes the next step. Pairs with norm at most $10^{-8}$ use $(1,0)$ before rotation. Outputs preserve the unit-circle constraint up to floating-point error. Increment statistics use training transitions only, with $\delta q_j=\operatorname{atan2}(\sin(q_j'-q_j),\cos(q_j'-q_j))$ computed from observed angle pairs to avoid spurious $2\pi$ jumps across the wrapping boundary.
 
-The decoded six-dimensional state enters the unchanged loss in both MAML loops and ordinary pretraining/fine-tuning. Thus the geometry is enforced during learning, adaptation, and recursive prediction. The angular model has 4,996 trainable parameters, versus 5,126 for the residual predictor; the intervention changes the representation and output dimension while retaining the backbone. It enforces angular geometry rather than energy conservation or a prescribed equation of motion.
+The decoded state enters Equation~\ref{eq:loss} with its original six-dimensional scale $\sigma_\Delta$ in both MAML loops and ordinary pretraining/fine-tuning. The constraint therefore holds during learning, adaptation, and recursive prediction. The angular and residual models have 4,996 and 5,126 parameters, respectively, with identical hidden layers.
 
 \paragraph{Projection controls.}
-Let $P$ normalize each predicted angle pair and leave both velocities unchanged. \emph{Output projection} reports $P(\hat s_t)$ while feeding the raw $\hat s_t$ forward; \emph{recursive projection} instead uses $\hat s_{t+1}=P(g_{\theta'}(\hat s_t,a_t))$. The two have identical first-step predictions, but only recursive projection changes subsequent model inputs. Their velocity predictions provide a useful control: output projection cannot directly change a velocity error. The angular model is evaluated with its native decoder. Every representation is compared under both MAML and ordinary fine-tuning.
+Projection normalizes angle pairs without changing velocities. For the same adapted residual model, \emph{output projection} measures error after projection but feeds raw states forward; \emph{recursive projection} feeds projected states forward. Their first-step projected predictions coincide. Output projection leaves the velocity trajectory unchanged; recursive projection can affect velocity through subsequent inputs. Both controls and the angular predictor are evaluated under MAML and ordinary fine-tuning.
 
-\subsection{Budget controls and validation policies}
-All dynamics arms use nine source configurations and 10,800 unique transitions. Training uses Adam at rate $0.001$, four tasks per update, and gradient clipping at norm 5. MAML uses 100 support and 64 query transitions per task, with 20 inner updates at rate $0.1$ and a one-step outer loss. Initial weights are paired between learners within each architecture and training seed.
-
-The Cartpole exposure control increases pooled sampling from 96 to 164 transitions per task, matching MAML's full source-draw budget of 984,000 over 1,500 updates; the historical pooled arm has 576,000 draws. Its data, architecture, optimizer, loss, and checkpoint policy remain fixed. Reacher compares 300 and 1,500 updates, with both learners receiving 196,800 and 984,000 draws, respectively. The structured Reacher models retain the 1,500-update settings and reproduce each historical learner's exact sampling stream. Draw counts include support and query sampling but exclude repeated inner-loop reuse; computation is reported separately.
-
-Checkpoints are selected every 50 updates. Cartpole retains its validation H10 rule at $K=100$ on 14 tasks and three support pools; Reacher uses H100 at $K=20$ on six checkpoint-validation tasks. Both rules use rate-$0.1$, 20-step adaptation. Every full run reaches its prescribed update budget even if an earlier checkpoint is selected.
-
-Separate target-adaptation validation uses 18 Cartpole or 12 Reacher tasks and three collections. The 17 candidates are zero updates and rates $\{0.001,0.01,0.05,0.1\}$ crossed with $\{1,5,10,20\}$ updates. The selection score averages H100 mean and p95 ratios to the same model's frozen control, equally weighting groups, seeds, and collections. A candidate is rejected if either metric's average ratio within a group exceeds 1.10; ties prefer fewer updates and then a smaller rate. One setting per learner, architecture, and $K$ is shared across seeds and groups. Validation includes extrapolation, so test configurations are new instances within a known shift family. Checkpoints, choices, and task specifications are locked before fresh test collection.
-
-\subsection{Prediction metrics and uncertainty reporting}
-
-For an open-loop query, $\hat s_0=s_0$ and $\hat s_{t+1}=g_{\theta'}(\hat s_t,a_t)$. The horizon-$h$ normalized mean squared error (NMSE) is
+\subsection{Evaluation metrics and aggregation}
+Recursive prediction uses adapted parameters $\theta'$, initial state $\hat s_0=s_0$, and recorded actions: $\hat s_{t+1}=g_{\theta'}(\hat s_t,a_t)$, without true intermediate states. Horizon-$h$ normalized mean squared error (NMSE) is
 \begin{equation}
  E_h=\frac{1}{d}\left\|(\hat s_h-s_h)\oslash\sigma_s\right\|_2^2.
 \end{equation}
-H100 denotes endpoint error $E_{100}$. We separately measure true-state one-step error using $g_{\theta'}(s_t,a_t)$, averaged across query times, and retain complete recursive error curves. Training uses delta scales; evaluation uses state scales. NMSE comparisons use the same domain-specific normalization. The geometry analysis also measures wrapped-angle MSE in radians squared, state-normalized velocity MSE, and angle-pair defect $|c^2+s^2-1|$.
+H10 and H100 denote endpoint errors $E_{10}$ and $E_{100}$. One-step NMSE uses true-state inputs $g_{\theta'}(s_t,a_t)$ and averages query times; recursive errors are reported by horizon. Training uses increment scales $\sigma_\Delta$; evaluation uses state scales $\sigma_s$, shared across methods within each environment. Wrapped-angle mean squared error (radians squared), velocity NMSE, and circle defect $|u_{j,1}^2+u_{j,2}^2-1|$ each average over the two joints.
 
-Within each task group, trained seed, and collection, we average episode H100 values and calculate their 95th percentile (p95) and maximum. We then average collections within each seed and report means and sample standard deviations (SDs) over three trained seeds. We distinguish the mean cell maximum from the globally worst episode. Three collection batches crossed with three trained seeds create nine paired cells; the number of independently trained models remains three per arm. Agreement counts and SDs summarize observed variability descriptively.
+Within each task group, seed, and collection, pooled query-episode H100 errors yield a mean, 95th percentile (p95), and maximum. We average these across collections, then report means and sample standard deviations (SDs) over three training seeds. Reported p95 thus averages separately computed percentiles. The analogous mean cell maximum differs from the globally worst episode across all seeds and collections. Each method has three independently trained models, each evaluated on three collections. Seed agreement counts runs showing improvement; SDs and agreement are descriptive.
 
 \section{Experiment}
+
+\subsection{Experimental setup}
+\paragraph{Environments and task groups.}
+Cartpole varies actuator gain multiplier $[0.6,1.4]$ and additive damping increment $[0,0.2]$, with reference $(1,0.05)$. Its five state coordinates are cart position, pole cosine/sine, cart velocity, and pole angular velocity. Reacher varies shoulder and wrist gain multipliers within $[0.6,1.4]$, with reference $(1,1)$; its joint state excludes target position. Reacher uses official resets; Cartpole initializes pole angles near upright, downward, and both horizontal orientations.
+
+Single-factor tasks change one parameter within its training range, keeping the other at its reference value. Combination tasks change both within their ranges, including values between training configurations. Out-of-range tasks place at least one parameter beyond its training range. These groups describe physical parameters. Main dynamics comparisons use nine training configurations and 10,800 unique transitions per environment.
+
+\paragraph{Support and query data.}
+Each target task and collection uses twelve 100-step episodes: four for support and eight for queries. Nested samples of $K=20$ and $K=100$ transitions are shared across methods and training seeds. Thus $K$ counts adaptation samples drawn from a 400-transition candidate pool. Uniformly sampled actions within environment bounds are held for five control steps; transitions are recorded every step.
+
+\paragraph{Training budgets.}
+MAML outer updates and pretraining use Adam at rate $0.001$, four tasks per update, and gradient clipping at norm 5. MAML uses 100 support and 64 query transitions per task, 20 inner steps at rate $0.1$, and a one-step query loss. Initial weights match between learners within each architecture and seed. Cartpole compares pooled sampling of 96 or 164 transitions per task: 576,000 or 984,000 draws over 1,500 updates, the latter matching MAML. Data, architecture, optimizer, loss, and checkpoint rules are identical. Reacher compares 300 and 1,500 updates: 196,800 and 984,000 draws per learner. At 1,500 updates, residual and angular models match draw sequences within each learner and seed. Counts include support/query draws, excluding inner-loop reuse; computation is reported separately.
+
+\paragraph{Validation-only selection.}
+Every 50 updates, checkpoints are evaluated using rate-$0.1$, 20-step adaptation. Selection minimizes validation H10 at $K=100$ on 14 Cartpole tasks and three support pools, or mean H100 at $K=20$ on six Reacher tasks. Runs complete their training budget even when earlier checkpoints are selected.
+
+Separate adaptation validation uses 18 Cartpole or 12 Reacher tasks and three collections. Candidates comprise zero updates and rates $\{0.001,0.01,0.05,0.1\}$ crossed with $\{1,5,10,20\}$ steps. Selection minimizes averaged H100 mean and p95 ratios to the model's zero-update control, weighting groups, seeds, and collections equally. Candidates with either metric's group-average ratio above 1.10 are excluded; ties favor fewer steps, then smaller rates. One setting per learner, architecture, and $K$ is shared across seeds and groups. All selections precede independent test collection. Validation and test configurations are distinct but drawn from the same predefined shift groups, including out-of-range shifts.
 
 \subsection{Evidence sequence and reproducibility}
 Our evidence sequence comprises sine regression, matched-resource dynamics comparisons, a validation-only geometry intervention, and a fresh test of the angular model. All stages use training seeds 0, 1, and 2. Cartpole's final exposure comparison uses 28 new configurations and three collections. Reacher's earlier training-budget test uses 24 configurations; the later structure experiment uses \emph{another} 24 previously unused configurations, eight per group, and three independent collections. Each Reacher test costs 86,400 transitions. For the structure comparison, all original models are re-evaluated on the new test alongside the angular models; comparisons never mix absolute scores from the two test sets.

@@ -157,12 +157,14 @@
   "evidence_sources_verified": 32,
   "trace_files_verified": 6,
   "same_k100_maml_adaptation_verified": true,
-  "task_definition_unchanged": true,
+  "task_definition_rewritten_without_protocol_change": true,
+  "methodology_and_relocated_setup_revision_scope_verified": true,
+  "abstract_introduction_related_work_and_existing_results_byte_unchanged": true,
   "title_and_official_style_unchanged": true,
   "missing_citations": 0,
   "undefined_references": 0,
   "overfull_boxes": 0,
   "appendix": false,
-  "pdf_sha256": "1c2a884d33c2c66f39186fbc165434ec64739dafc74c4c8ea628a6ca576109b7",
-  "manuscript_sha256": "99abb8418131cd75596c0aea54a7bfdd75332b1b9b2e80125f0f38fb2d2a3069"
+  "pdf_sha256": "18cc323b60adc9499dd5a52ce64fd7e62a3e4ddcb79041be863ef72a94b3ffef",
+  "manuscript_sha256": "5f30b2ccce42acf6ce9e2c889ec00db92382c079eac235467bef67bc8520b391"
 }

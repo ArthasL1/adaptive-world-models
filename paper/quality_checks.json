@@ -1,10 +1,10 @@
 {
   "date": "2026-12-01",
-  "status": "Related Work revision complete; scope, citation, numerical, compilation, and visual checks passed; section-by-section author review continues",
+  "status": "Methodology revision complete; scope, implementation, numerical, compilation, and visual checks passed; section-by-section author review continues",
   "canonical_source": "main.tex",
   "output": "report_draft.pdf",
-  "pdf_sha256": "1c2a884d33c2c66f39186fbc165434ec64739dafc74c4c8ea628a6ca576109b7",
-  "manuscript_sha256": "99abb8418131cd75596c0aea54a7bfdd75332b1b9b2e80125f0f38fb2d2a3069",
+  "pdf_sha256": "18cc323b60adc9499dd5a52ce64fd7e62a3e4ddcb79041be863ef72a94b3ffef",
+  "manuscript_sha256": "5f30b2ccce42acf6ce9e2c889ec00db92382c079eac235467bef67bc8520b391",
   "format": {
     "style": "Official unmodified NeurIPS 2025, preprint option",
     "pages_including_references": 9,
@@ -33,8 +33,8 @@
       8,
       9
     ],
-    "scope": "Page 1 matches the previously reviewed Introduction-revision render by SHA-256. Pages 2-9 were rendered and inspected after the Related Work revision.",
-    "result": "No clipped text, overlapping content, broken tables, or missing glyphs observed. Figures and equations remain legible after repagination."
+    "scope": "Page 1 matches the previously reviewed render by SHA-256. Pages 2-9 were rendered at 110 dpi and inspected after the Methodology revision.",
+    "result": "No clipped text, overlaps, broken tables, missing glyphs, or equation overflow observed. Normal paragraph continuation across pages remains; all nine pages satisfy the unchanged official layout."
   },
   "evidence": {
     "baseline_experiment_revision": "da9d622cb103ffc4914b8c3627cd6a0f1e3dc093",
@@ -97,10 +97,10 @@
     "The study measures state prediction under fixed task parameters, not closed-loop control performance."
   ],
   "acronym_advisory": {
-    "scope": "Related Work with the preceding Introduction included as definition context",
-    "coverage": "Partial",
+    "scope": "Methodology and relocated Experimental setup, with Introduction and Related Work as definition context",
+    "coverage": "Complete for the supplied body excerpt; equations omitted",
     "findings": 0,
-    "manual_follow_up": "MAML is expanded at its first use in the Introduction; the checker cannot parse that hyphenated expansion. MAML++ is the cited method name. No new acronym was introduced."
+    "manual_follow_up": "MAML is expanded in the Introduction and allowlisted because the checker cannot parse its hyphenated expansion. NMSE and SDs are defined in Methodology. No new unexplained acronym found."
   },
   "revision_history": [
     {
@@ -144,29 +144,59 @@
       "introductory_result_comparisons_rechecked": 6,
       "claim_source": "../results/reacher_structured_v1/test_diagnostics/paired_contrasts.csv",
       "validation_scope": "Exact section-boundary byte comparison, six result-preview contrasts, existing evidence checks, citations, compilation, all-page visual inspection"
+    },
+    {
+      "kind": "User-approved Related Work refinement following sentence-by-sentence review",
+      "baseline_revision": "de558ce67ff851eebd3c0fd0af197579498e3109",
+      "scope": "Related Work only; current PDF and check metadata refreshed",
+      "abstract_regenerated": false,
+      "abstract_byte_unchanged": true,
+      "introduction_byte_unchanged": true,
+      "all_other_manuscript_sections_byte_unchanged": true,
+      "title_and_authors_unchanged": true,
+      "experimental_data_code_figures_tables_and_bibliography_unchanged": true,
+      "new_experiments": false,
+      "paragraph_count": 4,
+      "editorial_changes": [
+        "Organize related work around gradient-based meta-learning, adaptive dynamics, world models and prediction error, and structure-preserving dynamics.",
+        "Distinguish internal feature reuse, inferred dynamics context, and the geometry of physical state coordinates.",
+        "Explain parameter adaptation and context-conditioned dynamics without introducing experimental support/query protocols.",
+        "Replace compressed world-model and model-rollout terminology with explicit descriptions.",
+        "Describe the geometric prior in LieFVIN without requiring background in Lie groups and symplectic integration.",
+        "Replace the claim to isolate an interaction with a bounded description of what the comparisons examine.",
+        "Remove the redundant benchmark paragraph; environment attribution remains in the Introduction and task construction remains in Methodology."
+      ],
+      "validation_scope": "Exact section-boundary byte comparison, primary-source claim alignment from the approved review, bibliography and cross-references, existing evidence checks, compilation, rendered-page inspection"
     }
   ],
   "current_revision": {
-    "kind": "User-approved Related Work refinement following sentence-by-sentence review",
-    "baseline_revision": "de558ce67ff851eebd3c0fd0af197579498e3109",
-    "scope": "Related Work only; current PDF and check metadata refreshed",
+    "kind": "User-approved Methodology refinement following sentence-by-sentence review",
+    "baseline_revision": "12410333a8d77d336466eb783f29a6727fb7e2cc",
+    "scope": "Methodology and relocation of environment, sampling, training-budget, and selection details to Experimental setup",
     "abstract_regenerated": false,
     "abstract_byte_unchanged": true,
-    "introduction_byte_unchanged": true,
-    "all_other_manuscript_sections_byte_unchanged": true,
+    "introduction_and_related_work_byte_unchanged": true,
+    "existing_results_discussion_conclusion_and_references_byte_unchanged": true,
     "title_and_authors_unchanged": true,
     "experimental_data_code_figures_tables_and_bibliography_unchanged": true,
     "new_experiments": false,
-    "paragraph_count": 4,
     "editorial_changes": [
-      "Organize related work around gradient-based meta-learning, adaptive dynamics, world models and prediction error, and structure-preserving dynamics.",
-      "Distinguish internal feature reuse, inferred dynamics context, and the geometry of physical state coordinates.",
-      "Explain parameter adaptation and context-conditioned dynamics without introducing experimental support/query protocols.",
-      "Replace compressed world-model and model-rollout terminology with explicit descriptions.",
-      "Describe the geometric prior in LieFVIN without requiring background in Lie groups and symplectic integration.",
-      "Replace the claim to isolate an interaction with a bounded description of what the comparisons examine.",
-      "Remove the redundant benchmark paragraph; environment attribution remains in the Introduction and task construction remains in Methodology."
+      "Introduce states, actions, physical tasks, support/query sets, inner steps, and learning rates before their use.",
+      "Separate the MAML inner update and outer objective with distinct equation numbers; explain the shared predictive loss and the different training procedures.",
+      "Distinguish state, physical-increment, and four-dimensional decoder statistics; make unchanged actions and training-only normalization explicit.",
+      "Explain rotation decoding, numerical fallback, wrapped increments, output dimensions, and identical hidden layers.",
+      "Separate prediction-time projection controls from trained architectures and clarify their effects on recursive inputs and velocities.",
+      "Define H10, H100, p95, component errors, circle defect, and aggregation before validation-selection rules.",
+      "Preserve the 400-transition candidate pool, nested K budgets, disjoint episodes, draw-count definition, and three independently trained models.",
+      "Relocate experimental settings and replace historical process labels with the comparison design; retain all numerical results and evidence boundaries."
     ],
-    "validation_scope": "Exact section-boundary byte comparison, primary-source claim alignment from the approved review, bibliography and cross-references, existing evidence checks, compilation, rendered-page inspection"
+    "implementation_alignment": [
+      "models.py and adaptation.py: normalized-state inputs, unscaled actions, increment decoding, loss, and differentiable adaptation",
+      "reacher_structured.py: 8-64-64-4 architecture, wrapped increments, four-dimensional statistics, and six-dimensional physical loss",
+      "reacher_geometry.py: norm threshold/fallback, projection trajectories, joint-averaged defects, and percentile aggregation",
+      "evaluation.py and diversity.py: Reacher H100 and Cartpole H10 checkpoint selection",
+      "cartpole_fairness.json and reacher protocols: draw budgets, validation grid, group harm guard, and paired supports"
+    ],
+    "validation_scope": "Bounded native LaTeX diff, exact preservation outside the approved section and relocated setup, implementation checks, 20 numerical claim reconstructions, 32 source and six trace hashes, 799 preserved artifacts, citations, compilation, and all-page visual coverage"
   }
 }
