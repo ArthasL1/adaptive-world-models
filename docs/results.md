@@ -89,6 +89,44 @@ need separate evaluation.
 [Paired comparisons](../results/reacher_budget_v1/analysis/paired_comparisons.csv) ·
 [Detailed record](archive/reacher_budget_results.md)
 
+## Reacher: geometry-preserving adaptation
+
+The later structure experiment uses a separate fresh test: 24 new physical
+configurations, three independent trajectory collections, and the same three
+training seeds. Both learners retain 1,500 updates and matched source sampling
+streams. All original models are re-evaluated on these new tasks; the absolute
+scores below must not be compared directly with the earlier budget-test scores.
+
+The angular-increment model predicts joint rotations and velocity increments,
+keeping its angle representations on the unit circle during training, adaptation,
+and rollout. The comparison retains residual prediction, output-only projection,
+recursive projection, and frozen controls for both MAML and ordinary fine-tuning.
+
+| K | Learner | Residual mean / p95 | Recursive projection mean / p95 | Angular increments mean / p95 |
+| ---: | --- | ---: | ---: | ---: |
+| 20 | MAML | 0.59112 / 1.48839 | 0.48198 / 1.31101 | 0.42394 / 1.20186 |
+| 20 | Fine-tuning | 0.36002 / 0.89529 | 0.34575 / 0.91726 | 0.33006 / 0.91286 |
+| 100 | MAML | 0.33037 / 1.07459 | 0.28115 / 0.97087 | 0.23471 / 0.94598 |
+| 100 | Fine-tuning | 0.35431 / 0.92625 | 0.33635 / 0.88875 | 0.25379 / 1.03493 |
+
+On out-of-range tasks, angular MAML improves mean/p95 relative to residual MAML
+by 28.28%/19.25% at K=20 and 28.96%/11.97% at K=100. It improves these metrics
+over recursively projected MAML as well, with the same direction in all three
+seed averages. The K=100 comparison holds target adaptation settings unchanged.
+At K=20, a fixed-setting diagnostic still improves on residual MAML, while the
+larger selected-setting improvement also includes validation re-selection.
+
+With the same angular architecture at K=100 out of range, MAML has 7.52% lower
+mean and 8.60% lower p95 than fine-tuning. Fine-tuning remains stronger at K=20.
+The full group results retain important distinctions: recursive projection has
+lower K=20 compositional errors than angular MAML, and projected fine-tuning has
+lower out-of-range K=100 p95 despite a higher mean. Geometry and meta-learning
+therefore provide separate, conditional benefits.
+
+[Fresh-test summary](../results/reacher_structured_v1/test_diagnostics/summary.csv) ·
+[Paired contrasts](../results/reacher_structured_v1/test_diagnostics/paired_contrasts.csv) ·
+[Detailed record](reacher_structured_results.md)
+
 ## Reading the comparisons
 
 - **H100** is state-normalized squared error at step 100, averaged over state

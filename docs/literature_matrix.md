@@ -1,7 +1,8 @@
 # Focused Literature Matrix
 
-Primary sources supporting the course report, checked on 25 October 2026 with
-AI assistance. The table records the sections supporting each claim and the
+Primary sources supporting the course report. The original ten works were
+checked on 25 October 2026 with AI assistance; the structure-preserving dynamics
+entry was added and checked on 1 December 2026. The table records the sections supporting each claim and the
 relationship of each work to this project. Bibliographic entries are maintained
 in [references.bib](../paper/references.bib).
 
@@ -17,7 +18,8 @@ in [references.bib](../paper/references.bib).
 | [Chua et al., NeurIPS 2018](https://proceedings.neurips.cc/paper_files/paper/2018/hash/3de568f8597b94bda53149c7d7f5958c-Abstract.html), Deep Reinforcement Learning in a Handful of Trials Using Probabilistic Dynamics Models | Official abstract and introduction describe probabilistic ensembles and trajectory sampling for planning. | Context for uncertainty and recursive error; no PETS baseline is implemented. |
 | [Janner et al., NeurIPS 2019](https://proceedings.neurips.cc/paper/2019/hash/5faf461eff3099671ad63c6f3f094f7f-Abstract.html), When to Trust Your Model: Model-Based Policy Optimization | Official abstract describes short model rollouts branched from real data. | Motivation for distinguishing local prediction from long recursive use. Our work evaluates prediction without policy optimization. |
 | [Tassa et al., 2018](https://arxiv.org/abs/1801.00690), DeepMind Control Suite | Primary metadata and [official environment source](https://github.com/google-deepmind/dm_control/tree/main/dm_control/suite) checked. | Established simulator foundation. Hidden-parameter interventions, splits, behavior policies, and prediction scores are custom, not an official few-shot benchmark. |
+| [Duruisseaux et al., L4DC 2023](https://proceedings.mlr.press/v211/duruisseaux23a.html), Lie Group Forced Variational Integrator Networks for Learning and Control of Robot Systems | Official PMLR abstract and bibliographic metadata checked on 1 December 2026. LieFVIN preserves Lie group and symplectic structure in controlled mechanical dynamics. | Establishes structure-preserving dynamics as prior work. Our angular-increment model preserves two unit-circle representations and evaluates their interaction with few-shot MAML; it does not implement LieFVIN or enforce symplectic structure. |
 
-The report cites all ten works for the bounded claims above. No source is used
+The report cites all eleven works for the bounded claims above. No source is used
 as evidence that MAML must win on our tasks. External papers motivate methods
 and interpretation; all numerical project claims come from the local archives.

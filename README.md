@@ -14,7 +14,8 @@ pretraining followed by ordinary fine-tuning, with unadapted models retained as
 controls.
 
 The world model predicts observed state transitions and generates open-loop
-trajectories under recorded actions. Our experiments examine how source training,
+trajectories under recorded actions. We develop a geometry-preserving angular
+predictor for Reacher and examine how state representation, source training,
 support-set size, and prediction horizon affect adaptation.
 
 ## Main findings
@@ -25,13 +26,14 @@ support-set size, and prediction horizon affect adaptation.
 | Cartpole | Matched full source-draw budgets; K=100, combination shifts | MAML reduces 100-step mean error by 24.85% and p95 by 8.79% relative to fine-tuning. |
 | Reacher training budget | 300 versus 1,500 available updates; fixed data, model, and loss | MAML's 100-step mean error improves by 47.41-66.20% across groups and support budgets. |
 | Reacher adaptation | Matched full source-draw budgets; K=100, out-of-range shifts | MAML reduces 100-step mean error by 10.68% relative to fine-tuning. |
+| Reacher angular model | Matched training streams; fresh out-of-range tasks | Relative to residual MAML, H100 mean/p95 fall by 28.28%/19.25% at K=20 and 28.96%/11.97% at K=100. With the same angular architecture, MAML improves on fine-tuning at K=100. |
 
 All studies use three training seeds. The final dynamics comparisons also use
 three independent support/query collections. Ordinary fine-tuning performs better
 at K=20; tail-error advantages vary across settings. The [results guide](docs/results.md)
 reports the paired numbers, variability, and interpretation of each comparison.
 
-![Reacher open-loop prediction error before and after adaptation](paper/figures/reacher_rollouts.png)
+![Fresh Reacher test: angular geometry and recursive prediction](paper/figures/reacher_structure.png)
 
 *Reacher: adaptation improves MAML over its frozen initialization at both support
 budgets; its competitive 100-step advantage emerges at K=100.*

@@ -1,6 +1,6 @@
 {
-  "date": "2026-10-25",
-  "status": "Report updated after the sealed Cartpole exposure-matched control",
+  "date": "2026-12-01",
+  "status": "Report integrates the completed geometry-preserving Reacher study",
   "source_hashes": {
     "results/sinusoid_reproduction_v1/summary.csv": "13988aaa11325bca07cdf2a118367baaaa613e59cc4220fd26b5ffe1ae5be6cc",
     "results/cartpole_replication_v1/summary.csv": "0cb17fb3956a660074647b234c3538cd0f62a888d77b37fc59c2f4c4922b1876",
@@ -20,7 +20,20 @@
     "results/reacher_budget_v1/validation/seed_2_maml_training.jsonl": "61a2ece54a9496a71fd1f824c249da36da2ff122f5b49ff013331d57a6c5ddbc",
     "results/reacher_budget_v1/validation/seed_0_pretrained_training.jsonl": "48fe8cdbd66670784da2cac2386c68cb4e7e1ddd3b59874c2862f5d149737fe7",
     "results/reacher_budget_v1/validation/seed_1_pretrained_training.jsonl": "bfeddbb465b904d3946c472d6841aafbe3a76ddf330bda44134a0bd70efa4fd3",
-    "results/reacher_budget_v1/validation/seed_2_pretrained_training.jsonl": "adae1c0c77744044a5675a075bffc49cb133ee57f4d6f41d6c78c5988ceff0b7"
+    "results/reacher_budget_v1/validation/seed_2_pretrained_training.jsonl": "adae1c0c77744044a5675a075bffc49cb133ee57f4d6f41d6c78c5988ceff0b7",
+    "results/reacher_structured_v1/completion.json": "3360929f7e869ed2b14d5372623be20eb31e10d22694fa1612c8f6380d377459",
+    "results/reacher_structured_v1/test_seal.json": "477aa83e042c6dfe5a92afdca520251fb29ed4a63af3800903e30b1538019f5e",
+    "results/reacher_structured_v1/test_diagnostics/summary.csv": "cf4393fb7e98ec42f18c32a4180628649a03e8a45a65d28e64c36df22f9e1535",
+    "results/reacher_structured_v1/test_diagnostics/paired_contrasts.csv": "9751cb730cd13d2eef331fceced0cfaef9fc292a04435768dc90ee78a204bbf9",
+    "results/reacher_structured_v1/test_diagnostics/independent_audit.json": "29b895ba8a7629597262abeae7062964ff1bdbfa78906cfac6793c886b1823be",
+    "results/reacher_structured_v1/validation/training_metadata.json": "f324b6cd6c81bb4d5387de9f0f8ed85622e39e23b8230d9a93bd94dd9dd56fb7",
+    "results/reacher_geometry_v1/summary.csv": "a6a457884d14491cf38061960c9c65821e116dc8217399cefb9ea2c1884e6992",
+    "results/reacher_geometry_v1/gate.json": "ffde9dac04ceace0ca3db77e920300ac67fb639971fbbd12fe39b26865d72508",
+    "results/reacher_geometry_v1/independent_audit.json": "85b10286d2b41091db0c04c346300918b7f2a9a37715f60fd9ca2e8f30cc6747",
+    "configs/reacher_geometry.json": "f01a81b3e1303b61e6d9e7d062478b0001f0ce63608d8c24af6ff04231650d97",
+    "configs/reacher_structured.json": "a1feb11ea602bb7302b3e7bc1122ad4eca4871622bafa4d464c004c5e76fb5ce",
+    "configs/reacher_structure_test.json": "01f844ecdbb30f306ae19fc790f11fb025cbeb48510b0b5290059ecec48e5d33",
+    "src/adaptive_world_models/reacher_structured.py": "e3958873f635dc64df1a6b185a286c72e0b83bfab8d368616a419c8b060930d5"
   },
   "cartpole_training_exposure": [
     {
@@ -98,5 +111,14 @@
       "checkpoint_sha256": "781a12c5a62f99d655ffc8556a8415a6fd87c0185238f45b37943947b02a063f"
     }
   ],
-  "caution": "Equal unique data and optimizer updates do not imply equal source draws or computation."
+  "caution": "Equal unique data and optimizer updates do not imply equal source draws or computation.",
+  "structured_trace_hashes": {
+    "outputs/reacher_structured_v1/test_diagnostics/seed_0_traces.npz": "847789d2438f3d8bb81dab494218f5df28b6818aa87146fef0ddbcbc07fff2de",
+    "outputs/reacher_structured_v1/test_diagnostics/seed_0_trace_index.csv": "5af96119b466cd7da12bb2e847282d6e803c03fc80c2297b06f95a2babdb472b",
+    "outputs/reacher_structured_v1/test_diagnostics/seed_1_traces.npz": "a3730b2ead5130459a392be08b671bea5fdf41152dfe9af4af460fa2a8135b2c",
+    "outputs/reacher_structured_v1/test_diagnostics/seed_1_trace_index.csv": "f9813981484769e2541c4c4efef5327f0dadf3ea191650d0014c19a6e424f110",
+    "outputs/reacher_structured_v1/test_diagnostics/seed_2_traces.npz": "b3d1835ef82e89290c443ac77c63372e725b44dce7d74d246bfb9ff04497198d",
+    "outputs/reacher_structured_v1/test_diagnostics/seed_2_trace_index.csv": "44f78401ade086741be98b03dc966ac22df4c0206ee4c155c7d7459c7eeed69e"
+  },
+  "historical_preservation_scope": "Experiment-time manuscript hashes remain historical; the subsequent report revision was explicitly authorized."
 }

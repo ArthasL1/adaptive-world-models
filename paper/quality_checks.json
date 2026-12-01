@@ -1,9 +1,10 @@
 {
-  "date": "2026-10-25",
-  "status": "Whole-manuscript editorial revision complete; author review and course deliverables pending",
+  "date": "2026-12-01",
+  "status": "Completed structure-study integration; numerical, compilation, and visual checks passed; final author review pending",
   "canonical_source": "main.tex",
   "output": "report_draft.pdf",
-  "pdf_sha256": "b8dd87e37dc1a5f08095ebb059ec6df63ed254be55d2507c88e7c1475fc37a0d",
+  "pdf_sha256": "b849169b0d7b15e37016c5997159d018895a8862c34610ed38a35779e1034049",
+  "manuscript_sha256": "b15af5122478745571cc0673635e67a4c630c9b41b4fdbeba1a20d66d4b79509",
   "format": {
     "style": "Official unmodified NeurIPS 2025, preprint option",
     "pages_including_references": 9,
@@ -14,10 +15,9 @@
   "compilation": {
     "export_engine": "Tectonic 0.17.0",
     "export_success": true,
-    "desktop_editor_compile_success": true,
     "undefined_citations_or_references": 0,
     "overfull_boxes": 0,
-    "remaining_warnings": "Underfull boxes and UTF-8 inputenc ignored by XeTeX; rendered pages inspected."
+    "remaining_warnings": "Underfull boxes, UTF-8 inputenc ignored by XeTeX, and a fontconfig default-config warning; rendered text and figures inspected."
   },
   "visual_review": {
     "renderer": "Poppler pdftoppm",
@@ -33,93 +33,71 @@
       8,
       9
     ],
-    "individual_figures_inspected": 0,
-    "figure_review_scope": "Unchanged figures reviewed in rendered pages. All nine pages inspected; final pages 1--6 match the preceding reviewed render by SHA-256, and final pages 7--9 were reinspected.",
-    "result": "No clipped text, overlapping content, broken tables, or missing glyphs observed."
+    "scope": "All nine pages reviewed. Final pages 1, 3, 8, and 9 match the preceding reviewed render by SHA-256; final pages 2, 4, 5, 6, and 7 were reinspected.",
+    "result": "No clipped text, overlapping content, broken tables, or missing glyphs observed. The new scientific figure was inspected at its final paper size."
   },
   "evidence": {
-    "existing_experiment_revision": "df870884d4544f26f348a9ab093e9a321c9fb3b8",
-    "cartpole_protocol_revision": "8d3c54a8e6497ab058fdc4638a699080062289eb",
-    "cartpole_selection_revision_before_test": "0c40200267bd05cfb26abc08adc99b6eec28b00c",
-    "new_experiments": false,
-    "source_file_hashes_verified": 19,
-    "cartpole_checkpoint_counters_verified": 9,
-    "cartpole_validation_records_reconstructed": 16524,
-    "cartpole_test_records_reconstructed": 6048,
-    "cartpole_exact_historical_pooled_replays": 3,
-    "generated_numeric_tables": 4,
-    "generated_numeric_tables_in_report": 3,
-    "generated_scientific_figures": 2,
-    "historical_cartpole_source_draw_mismatch_disclosed": true,
-    "cartpole_full_source_draw_budget_now_matched": true,
-    "selected_iteration_and_compute_limits_disclosed": true,
-    "preserved_h10_checkpoint_rule_disclosed": true,
-    "global_worst_episode_distinguished_from_mean_cell_maximum": true,
+    "baseline_experiment_revision": "da9d622cb103ffc4914b8c3627cd6a0f1e3dc093",
+    "latest_completed_experiment": "Reacher angular-increment structure study: three training seeds, 24 fresh test tasks, and three independent trajectory collections",
+    "new_experiments_in_this_revision": false,
+    "source_file_hashes_verified": 32,
+    "structured_trace_and_index_hashes_verified": 6,
+    "preserved_experiment_and_presentation_files": 799,
+    "new_percentage_claims_recomputed": 20,
+    "numeric_audit": "claim_checks.json",
+    "tables_in_report": 3,
+    "scientific_figures_in_report": 1,
+    "figure_generated_from_saved_predictions": true,
+    "figure_h100_endpoints_checked_against_seed_summaries": true,
+    "older_and_fresh_reacher_tests_kept_separate": true,
+    "same_k100_maml_adaptation_settings_verified": true,
+    "geometry_validation_separate_from_fresh_test": true,
     "three_seeds_not_treated_as_nine_independent_models": true,
-    "latest_completed_experiment": "Previously completed Cartpole source-exposure control; unchanged in this revision"
+    "source_exposure_and_selected_iteration_limits_disclosed": true,
+    "historical_numeric_assets_preserved": true
   },
   "references": {
-    "primary_works": 10,
+    "primary_works": 11,
     "missing_citation_keys": 0,
     "uncited_bibliography_entries": 0,
-    "checked_scope": "Claim-specific primary metadata and sections listed in ../docs/literature_matrix.md",
+    "new_reference": "Duruisseaux et al. (2023), Lie Group Forced Variational Integrator Networks for Learning and Control of Robot Systems",
+    "new_reference_checked_against": "https://proceedings.mlr.press/v211/duruisseaux23a.html",
+    "historical_reference_review": "Ten earlier works checked on 2026-10-25; details retained in ../docs/literature_matrix.md",
     "human_full_paper_reading_attestation": "Unknown",
     "systematic_review_claim": false
   },
-  "acronym_advisory": {
-    "checker": "ars-acronym-check/1.0",
-    "scopes": [
-      "body",
-      "abstract_en"
-    ],
-    "common_terms_allowed_by_assistant": [
-      "CPU",
-      "AI"
-    ],
-    "findings_after_allowlist": 0,
-    "coverage": "Partial: checker cannot recognize the hyphenated MAML expansion; independently inspected its definitions in abstract and body. Table labels and captions checked visually."
-  },
   "code_checks": {
-    "new_runner_test_analyzer_asset_script_ruff_check": "Passed",
-    "new_runner_test_analyzer_asset_script_ruff_format": "Passed",
-    "experiment_code_changed": "New standalone fairness runner; historical experimental modules unchanged",
-    "test_suite": "95 passing correctness tests before full experiment; no sealed experimental code changes after validation selection.",
-    "current_revision": "No experimental code or tests changed; the prior 95-test result remains historical and was not rerun for prose edits."
+    "asset_script": "scripts/build_structured_report_assets.py",
+    "ruff_check": "Passed",
+    "ruff_format_check": "Passed",
+    "experiment_code_changed_in_this_revision": false,
+    "test_suite": "Not rerun for this manuscript revision. The historical pipeline's 95 correctness tests and six later structure-specific tests are reported as prior experimental checks, not new validation runs.",
+    "new_validation_scope": "Source and trace hashes, numerical claim reconstruction, figure endpoint agreement, citations and cross-references, official-style integrity, unchanged experimental artifacts, compilation, and rendered-page inspection"
+  },
+  "current_revision": {
+    "kind": "User-authorized integration of the completed geometry-preserving adaptation experiment",
+    "title": "Few-Shot Dynamics Adaptation for State-Based World Models with MAML",
+    "title_and_authors_unchanged": true,
+    "task_definition_unchanged": true,
+    "abstract_updated_under_explicit_author_instruction": true,
+    "method_addition": "Four normalized angular/velocity increments decoded into six physical-state coordinates, with second-order MAML through the rotation decoder and an unchanged physical-state loss",
+    "comparison_controls": [
+      "Residual prediction",
+      "Output-only projection",
+      "Recursive projection",
+      "Angular-increment MAML",
+      "Angular-increment ordinary pretraining and fine-tuning",
+      "Frozen initialization",
+      "Historical adaptation settings"
+    ],
+    "interpretation": "A representation-level technical contribution to few-shot dynamics adaptation, not a new MAML optimization algorithm or a new general geometric principle",
+    "retained_boundaries": "Ordinary fine-tuning remains stronger at K=20; gains depend on shift group, support size, and mean versus tail metric. Retuned settings and fixed-setting evidence are distinguished."
   },
   "review_limits": [
     "No external or blind peer review was performed.",
     "This is not certification of a complete academic-research-suite pipeline.",
-    "Author review, actual contribution statements, course disclosure check, presentation, and submission remain.",
-    "The completed Cartpole control matches full available source-draw budgets, not selected-iteration exposure or computation."
-  ],
-  "current_revision": {
-    "kind": "User-authorized whole-manuscript editorial revision",
-    "baseline_revision": "b528cc8f0d390a9b7472060c1cddae6afee05fe3",
-    "title": "Few-Shot Dynamics Adaptation for State-Based World Models with MAML",
-    "scope": "Complete manuscript, including abstract, introduction, related work, methodological prose, result interpretation, discussion, limitations, and conclusion",
-    "new_experiments": false,
-    "title_unchanged": true,
-    "all_percentage_and_decimal_occurrences_unchanged": true,
-    "numeric_occurrences_excluding_citations_and_metric_labels_unchanged": true,
-    "raw_numeric_token_difference": "Two fewer H100 mentions and two additional p95 mentions; no numerical result changed.",
-    "all_equations_unchanged": true,
-    "code_tables_figures_bibliography_evidence_and_official_style_unchanged": true,
-    "source_evidence_hashes_reverified": 19,
-    "abstract_updated_under_explicit_author_instruction": true,
-    "manuscript_sha256": "830b9885eb6501d14734535b6fa52680ad604559d2199a30debb62e9303bae1f",
-    "manual_claim_review": [
-      "Sine adaptation gains and fixed-rate instability retained.",
-      "Cartpole combination K=100 mean/p95 gains, K=20 fine-tuning advantage, and adverse extreme errors retained.",
-      "Reacher budget gains and K=100 out-of-range mean advantage retained alongside K=20 and tail boundaries.",
-      "Seed/collection agreement, sample-pool costs, selected-iteration differences, and direct source-target roles retained.",
-      "General scope and selection constraints consolidated in Limitations; no new control or mechanistic claim introduced."
-    ],
-    "editorial_changes": [
-      "Lead abstract and introduction with the application and supported contribution.",
-      "Replace repetitive disclaimers with direct definitions, comparisons, and findings.",
-      "Separate world-model implications from general limitations.",
-      "Conclude with empirical findings and evaluation lessons."
-    ],
-    "validation_scope": "Native LaTeX edits; evidence-preservation checks; full-text review; compilation; acronym advisory; all-page visual inspection."
-  }
+    "Final author review, contribution attribution, disclosure confirmation, and submission remain.",
+    "Three training seeds provide descriptive variability and agreement, not a statistical-significance claim.",
+    "The study measures state prediction under fixed task parameters, not closed-loop control performance."
+  ]
 }

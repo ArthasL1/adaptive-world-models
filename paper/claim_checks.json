@@ -1,0 +1,168 @@
+{
+  "status": "passed",
+  "pages": 9,
+  "citations": 11,
+  "new_percentage_claims_recomputed": 20,
+  "claims": [
+    {
+      "study": "fresh_structure_test",
+      "budget": 20,
+      "contrast": "structured_maml_vs_raw_maml",
+      "metric": "h100_nmse",
+      "reduction_percent": 28.280700961078498,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 20,
+      "contrast": "structured_maml_vs_raw_maml",
+      "metric": "h100_p95",
+      "reduction_percent": 19.250789041326712,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 20,
+      "contrast": "structured_maml_vs_projected_maml",
+      "metric": "h100_nmse",
+      "reduction_percent": 12.040785071748994,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 20,
+      "contrast": "structured_maml_vs_projected_maml",
+      "metric": "h100_p95",
+      "reduction_percent": 8.325581689940641,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 20,
+      "contrast": "structured_maml_adaptation_vs_frozen",
+      "metric": "h100_nmse",
+      "reduction_percent": 38.63884554482624,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 100,
+      "contrast": "structured_maml_vs_raw_maml",
+      "metric": "h100_nmse",
+      "reduction_percent": 28.955084611667026,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 100,
+      "contrast": "structured_maml_vs_raw_maml",
+      "metric": "h100_p95",
+      "reduction_percent": 11.968706102207861,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 100,
+      "contrast": "structured_maml_vs_projected_maml",
+      "metric": "h100_nmse",
+      "reduction_percent": 16.517153646766058,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 100,
+      "contrast": "structured_maml_vs_projected_maml",
+      "metric": "h100_p95",
+      "reduction_percent": 2.563741037603451,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 100,
+      "contrast": "structured_maml_adaptation_vs_frozen",
+      "metric": "h100_nmse",
+      "reduction_percent": 66.02775704359499,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 100,
+      "contrast": "structured_maml_vs_structured_finetune",
+      "metric": "h100_nmse",
+      "reduction_percent": 7.516441765114335,
+      "seed_agreement": 2
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 100,
+      "contrast": "structured_maml_vs_structured_finetune",
+      "metric": "h100_p95",
+      "reduction_percent": 8.59520042779991,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 20,
+      "contrast": "structured_maml_historical_vs_raw_maml",
+      "metric": "h100_nmse",
+      "reduction_percent": 20.421426072796677,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 20,
+      "contrast": "structured_maml_historical_vs_raw_maml",
+      "metric": "h100_p95",
+      "reduction_percent": 11.639299764028221,
+      "seed_agreement": 3
+    },
+    {
+      "study": "geometry_validation",
+      "budget": 20,
+      "metric": "h100_nmse",
+      "reduction_percent": 24.043283860148655
+    },
+    {
+      "study": "geometry_validation",
+      "budget": 20,
+      "metric": "h100_p95",
+      "reduction_percent": 26.794490143066906
+    },
+    {
+      "study": "geometry_validation",
+      "budget": 20,
+      "metric": "h100_velocity_nmse",
+      "reduction_percent": 3.4232675925942035
+    },
+    {
+      "study": "geometry_validation",
+      "budget": 100,
+      "metric": "h100_nmse",
+      "reduction_percent": 16.271790696898346
+    },
+    {
+      "study": "geometry_validation",
+      "budget": 100,
+      "metric": "h100_p95",
+      "reduction_percent": 7.577319418104356
+    },
+    {
+      "study": "geometry_validation",
+      "budget": 100,
+      "metric": "h100_velocity_nmse",
+      "reduction_percent": 3.002593856545266
+    }
+  ],
+  "experiment_and_presentation_files_unchanged": 799,
+  "evidence_sources_verified": 32,
+  "trace_files_verified": 6,
+  "same_k100_maml_adaptation_verified": true,
+  "task_definition_unchanged": true,
+  "title_and_official_style_unchanged": true,
+  "missing_citations": 0,
+  "undefined_references": 0,
+  "overfull_boxes": 0,
+  "appendix": false,
+  "pdf_sha256": "b849169b0d7b15e37016c5997159d018895a8862c34610ed38a35779e1034049",
+  "manuscript_sha256": "b15af5122478745571cc0673635e67a4c630c9b41b4fdbeba1a20d66d4b79509"
+}

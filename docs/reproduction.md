@@ -134,9 +134,17 @@ With those artifacts restored, run:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/build_course_report_assets.py
+.\.venv\Scripts\python.exe scripts/build_structured_report_assets.py
 ```
 
-This rewrites the generated tables, figures, and evidence manifest under `paper/`.
-Use the included assets to compile the report when those checkpoints are absent.
-The builder retains one historical Cartpole table alongside the three table
-bodies used by the current manuscript.
+The second builder additionally requires the three trace/index pairs under
+`outputs/reacher_structured_v1/test_diagnostics/`, whose hashes are recorded in
+the completed experiment. It verifies those arrays and generates the compact
+Cartpole table, structure comparison, and fresh-test rollout figure. It also
+exports the numerical curves used in that figure and updates the evidence map.
+
+These commands rewrite generated assets under `paper/` without running new
+experiments. Run the structured builder last so that the evidence manifest
+includes the new study. Use the versioned assets to compile when raw artifacts
+are absent. Historical tables and figures remain available but are not all
+included in the current manuscript.
