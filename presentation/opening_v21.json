@@ -1,0 +1,40 @@
+{
+  "slides": [
+    {
+      "number": 2,
+      "title": "Cartpole and Reacher",
+      "background": "Benchmarks for continuous control and reinforcement learning.",
+      "cartpole_goal": "Goal: swing up and balance the pole.",
+      "cartpole_challenge": "Challenge: move the cart to control\nan unstable pole.",
+      "reacher_goal": "Goal: move the arm tip to the target.",
+      "reacher_challenge": "Challenge: coordinate two joints\nfor accurate reaching.",
+      "transition": "One approach: learn a world model for planning and control.",
+      "footer": "Direct renders from the project environments in DeepMind Control Suite (Tassa et al., 2018).",
+      "script": "Let me first introduce Cartpole and Reacher, two benchmark environments used to study continuous control and reinforcement learning. On the left is Cartpole. We can apply a horizontal force to the cart, and the goal is to swing the pole upright and keep it balanced. The challenge is that we cannot directly rotate the pole. We have to influence it by moving the cart. Swinging it up requires coordinated movements, and once it is upright, small deviations must be corrected to prevent it from falling. On the right is Reacher, a simplified robotic arm with two joints. The goal is to move the tip of the arm to a target. Here, the challenge is coordinating the two joints. Moving either joint changes the position of the tip, and the arm's motion also depends on its current configuration and velocity. The controller must choose actions that bring the tip accurately to the target. These environments provide two different control problems: balancing an unstable system and coordinating a robotic arm. There are several ways to solve such problems. One established approach is to learn a world model, which predicts how the environment responds to actions. These predictions can then support planning and control. Our project focuses on the dynamics prediction component of this approach. On the next slide, I will explain how it works and what happens when the physical environment changes.",
+      "cue": "Point to each real environment image. Explain its control goal and one intuitive difficulty. Pause before introducing a world model as one established approach to planning and control. Hand over to the dynamics prediction component on slide 3.",
+      "sources": [
+        "Tassa et al. (2018), DeepMind Control Suite, https://arxiv.org/abs/1801.00690",
+        "Hafner et al. (2020), Dream to Control: Learning Behaviors by Latent Imagination, https://dreamrl.github.io/",
+        "presentation/environment_view_manifest.json",
+        "src/adaptive_world_models/environments.py",
+        "src/adaptive_world_models/reacher_pilot.py"
+      ],
+      "note": "The goals and challenges describe the benchmark control tasks. World models are one established route to control; explicit state prediction is not a requirement of the benchmark definitions. The physical challenges are intuitive descriptions of the simulator mechanisms. Our experiments evaluate dynamics prediction under recorded actions, not control-policy performance. Cartpole uses swingup with the study's stratified resets. Reacher uses the easy benchmark and its official resets. The original simulator images are preserved at their existing size and aspect ratio."
+    },
+    {
+      "number": 3,
+      "title": "World Models in Changing Environments",
+      "headline": "Our focus: the dynamics component of a world model.\nPredict the next physical state from the current state and action.",
+      "script": "Let us look at the prediction component of this approach. Our study uses a state-based dynamics model: given the current physical state and an action, it predicts the next state. This published network illustrates that mapping directly. The inputs on the left include physical measurements, such as joint angles and velocities, together with an action. The network predicts a change, which is added to the current observation to produce the next-state prediction on the right. By feeding each predicted state back into the model, we can predict a future trajectory for a given action sequence. We evaluate both one-step and longer-horizon predictions. Now imagine that a motor becomes weaker or damping increases. The same action can produce different motion, reducing the accuracy of the learned predictor. We ask whether twenty or one hundred new motion examples can help it adapt. Each example records a state, an action, and the resulting next state. Ordinary pretraining can be fine-tuned on these examples. MAML instead trains the starting parameters specifically for rapid adaptation.",
+      "cue": "Connect the control approach on slide 2 to its dynamics prediction component. Read the original diagram from physical measurements and action on the left to the predicted observation on the right. Explain that this is a published example of the prediction mapping. Connect changed physics to the small-data adaptation question, then introduce MAML on slide 4.",
+      "sources": [
+        "Byravan et al. (2021), Evaluating Model-Based Planning and Planner Amortization for Continuous Control, Figure 5 upper network detail, arXiv:2110.03363v1, https://arxiv.org/abs/2110.03363",
+        "Original PDF: https://arxiv.org/pdf/2110.03363, page 19. Subsequently published at ICLR 2022.",
+        "Nagabandi et al. (2019), Learning to Adapt in Dynamic, Real-World Environments Through Meta-Reinforcement Learning, https://arxiv.org/abs/1803.11347",
+        "presentation/forward_dynamics_figure_manifest.json",
+        "paper/main.tex: Introduction and Task definition"
+      ],
+      "note": "The figure is a rectangular crop of the original forward-dynamics network in Figure 5. It preserves the authors' input and output labels, layer widths, colors, and residual connection. Proprio observations are physical measurements of the robot. obs_k denotes one observation group, rather than the full state vector. The source uses separate 256-unit MLPs for observation groups and scales changes by the task timestep; these details describe the published example. Our predictor is a shared residual MLP with two 64-unit tanh hidden layers. Our study evaluates observed-state prediction and recursive trajectories, rather than control returns. K counts the transition labels used in adaptation; the candidate support pool contains 400 transitions. Physical parameters stay fixed within each support/query task."
+    }
+  ]
+}
