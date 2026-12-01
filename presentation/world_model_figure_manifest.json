@@ -1,0 +1,24 @@
+{
+  "source": "https://worldmodels.github.io/assets/world_model_schematic.svg",
+  "article": "https://worldmodels.github.io/",
+  "reference": "Ha and Schmidhuber (2018), World Models",
+  "downloaded_on": "2026-12-01",
+  "operation": "Direct rasterization of the original author SVG with Sharp at density 144. No redrawing, recoloring, cropping, or label replacement. Transparency is retained.",
+  "png_dimensions": [
+    984,
+    722
+  ],
+  "purpose": "Published visual-world-model context. The project itself studies observed-state dynamics adaptation.",
+  "assets": [
+    {
+      "path": "presentation/figures/world_model_schematic.svg",
+      "sha256": "3ae3bc198ecff9b9a32a9124cbab6a209ff5824ceac692abf8ff84c05a9b6611",
+      "bytes": 63921
+    },
+    {
+      "path": "presentation/figures/world_model_schematic.png",
+      "sha256": "bd96828f5e0dd1e706640064532f4dedf700e405a736782cf31523de513d0af8",
+      "bytes": 89367
+    }
+  ]
+}

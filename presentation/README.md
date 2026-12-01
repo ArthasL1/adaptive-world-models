@@ -4,9 +4,25 @@
 
 Zeqi Li, Shengnan Cai, and Zhaotan Lin
 
-The current local deck is `CSCI5150_Few_Shot_Dynamics_Adaptation_v15.pptx`, with 13 slides. It preserves the teammate's version-14 design, restores the full MAML name in slide 3, removes the repeated method-overview page, and defines H100 on the first Cartpole results page. Complete results and the conclusion precede Thank you / Questions.
+The current local deck is `CSCI5150_Few_Shot_Dynamics_Adaptation_v16.pptx`, with 14 slides. Its opening introduces Cartpole and Reacher on slide 2, world models and changing physics on slide 3, and Model-Agnostic Meta-Learning (MAML) on slide 4. The CUHK template, existing experimental evidence, complete results, and conclusion are preserved.
 
-Use the [version-15 English script](speaker_script_v15.md) and [complete speaker notes](speaker_notes_v15.json). The reproducible [version-14 revision script](revise_v14.mjs) imports the local teammate deck, checks its source hash, and applies these focused changes with the bundled Artifact Tool runtime. Set `RUNTIME_NODE_MODULES` to the bundled Node packages before running it. It writes a private draft and previews; final delivery also requires the presentation finalizer. Timing remains provisional.
+Use the [version-16 English script](speaker_script_v16.md) and [complete speaker notes](speaker_notes_v16.json). The [opening narration](opening_v16.json) includes source attribution and delivery cues. Slide 2 uses direct simulator renders; slide 3 uses Ha and Schmidhuber's original World Models architecture; slide 4 uses original Figure 1 from Finn et al. The original visual architecture provides background for our observed-state dynamics-prediction study. See the [World Models figure provenance](world_model_figure_manifest.json) and [rasterization helper](export_world_model_figure.mjs).
+
+The reproducible [version-15 revision script](revise_v15.mjs) imports the local V15 deck, checks its source hash, rebuilds the opening, and updates page references with the bundled Artifact Tool runtime. Set `RUNTIME_NODE_MODULES` to the bundled Node packages before running it. It writes a private draft and previews; final delivery also requires the presentation finalizer. The English script contains approximately 1,588 spoken words. Timing remains provisional.
+
+| V16 slides | Purpose |
+| --- | --- |
+| 1 | Title and research question |
+| 2-4 | Benchmarks, world-model adaptation, and MAML |
+| 5-6 | Paired sine example and aggregate few-shot results |
+| 7-8 | Cartpole source-exposure control and complete results |
+| 9-11 | Reacher training budget, rollouts, and complete results |
+| 12-13 | Prediction-horizon comparison and conclusion |
+| 14 | Thank you / Questions |
+
+V15 restored MAML's full name and removed the repeated overview from the teammate's V14 deck. Its [revision script](revise_v14.mjs), [script](speaker_script_v15.md), and [notes](speaker_notes_v15.json) remain as versioned history.
+
+## Historical V13 builder
 
 The material below documents the version-13 source builder and its 12-slide structure. Running `prepare_deck.py` or `build_slides.mjs` reproduces that historical version, not the teammate's subsequent layout edits. The versioned local PowerPoint and script above are the current rehearsal materials.
 
@@ -69,4 +85,4 @@ From the repository root:
 
 The first command regenerates data and narration from existing summaries and `talk.json`. The second regenerates scientific plot exports and template assets, requiring the template at the path above. The third downloads the official MAML PDF if absent and extracts Figure 1 using Poppler `pdftoppm` on PATH. The fourth renders illustrative reset states from the project simulators without training or evaluating a model. No command runs a new quantitative experiment. Checked-in images are sufficient to build the deck without extracting them again.
 
-The current script contains approximately 1,336 spoken words, with no assigned durations. For an Artifact Session, import `build_slides.mjs` and pass `{ talk, data, root, from, to, qaText }` to `buildSlides`, using the connected Page. Indexes are zero-based and inclusive. Eleven narrative records are followed by a separate closing script and cue in `talk.closing`. Process changes in small batches. The optional `assetBytes` map embeds the same original image bytes for a local PowerPoint export.
+The historical V13 script contains approximately 1,336 spoken words, with no assigned durations. For an Artifact Session, import `build_slides.mjs` and pass `{ talk, data, root, from, to, qaText }` to `buildSlides`, using the connected Page. Indexes are zero-based and inclusive. Eleven narrative records are followed by a separate closing script and cue in `talk.closing`. Process changes in small batches. The optional `assetBytes` map embeds the same original image bytes for a local PowerPoint export.
