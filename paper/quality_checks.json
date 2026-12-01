@@ -1,10 +1,10 @@
 {
   "date": "2026-12-01",
-  "status": "Introduction revision complete; scope, numerical, compilation, and visual checks passed; section-by-section author review continues",
+  "status": "Related Work revision complete; scope, citation, numerical, compilation, and visual checks passed; section-by-section author review continues",
   "canonical_source": "main.tex",
   "output": "report_draft.pdf",
-  "pdf_sha256": "c637e26490df454f0e30f2b8bd317912b4f3912db5868d5fc6ff76c9adccc066",
-  "manuscript_sha256": "870fd57681bcd7a8c580491e2226be8c780ca9f4e61d572bfdd3542021fac554",
+  "pdf_sha256": "1c2a884d33c2c66f39186fbc165434ec64739dafc74c4c8ea628a6ca576109b7",
+  "manuscript_sha256": "99abb8418131cd75596c0aea54a7bfdd75332b1b9b2e80125f0f38fb2d2a3069",
   "format": {
     "style": "Official unmodified NeurIPS 2025, preprint option",
     "pages_including_references": 9,
@@ -33,8 +33,8 @@
       8,
       9
     ],
-    "scope": "All nine pages reviewed after Introduction changes. Final pages 1 and 3 match the preceding reviewed render by SHA-256; final pages 2 and 4-9 were inspected directly.",
-    "result": "No clipped text, overlapping content, broken tables, or missing glyphs observed. The new scientific figure was inspected at its final paper size."
+    "scope": "Page 1 matches the previously reviewed Introduction-revision render by SHA-256. Pages 2-9 were rendered and inspected after the Related Work revision.",
+    "result": "No clipped text, overlapping content, broken tables, or missing glyphs observed. Figures and equations remain legible after repagination."
   },
   "evidence": {
     "baseline_experiment_revision": "da9d622cb103ffc4914b8c3627cd6a0f1e3dc093",
@@ -64,7 +64,22 @@
     "new_reference_checked_against": "https://proceedings.mlr.press/v211/duruisseaux23a.html",
     "historical_reference_review": "Ten earlier works checked on 2026-10-25; details retained in ../docs/literature_matrix.md",
     "human_full_paper_reading_attestation": "Unknown",
-    "systematic_review_claim": false
+    "systematic_review_claim": false,
+    "related_work_claim_review": {
+      "date": "2026-12-01",
+      "scope": "Primary abstracts and relevant method descriptions checked during the preceding sentence-by-sentence review; citation keys and bibliography consistency rechecked after editing.",
+      "checked_relationships": [
+        "MAML differentiates through adaptation; MAML++ modifies training for stability and efficiency.",
+        "Raghu et al. restrict the adaptation claim to their evaluated benchmarks and concern internal features.",
+        "Nagabandi et al. section 4 describes online gradient-based dynamics adaptation using recent transitions.",
+        "Lee et al. section 4 derives a context representation from recent transitions for conditional prediction.",
+        "World Models and Dreamer connect predicted trajectories to behavior learning.",
+        "PETS accounts for uncertainty; model-based policy optimization uses short trajectories starting from collected states.",
+        "LieFVIN incorporates geometric and mechanical structure; the manuscript distinguishes the angular constraint studied here."
+      ],
+      "new_bibliography_entries": 0,
+      "benchmark_citation_retained_in_introduction": true
+    }
   },
   "code_checks": {
     "asset_script": "scripts/build_structured_report_assets.py",
@@ -81,52 +96,77 @@
     "Three training seeds provide descriptive variability and agreement, not a statistical-significance claim.",
     "The study measures state prediction under fixed task parameters, not closed-loop control performance."
   ],
-  "previous_revision": {
-    "kind": "User-authorized integration of the completed geometry-preserving adaptation experiment",
-    "title": "Few-Shot Dynamics Adaptation for State-Based World Models with MAML",
-    "title_and_authors_unchanged": true,
-    "task_definition_unchanged": true,
-    "abstract_updated_under_explicit_author_instruction": true,
-    "method_addition": "Four normalized angular/velocity increments decoded into six physical-state coordinates, with second-order MAML through the rotation decoder and an unchanged physical-state loss",
-    "comparison_controls": [
-      "Residual prediction",
-      "Output-only projection",
-      "Recursive projection",
-      "Angular-increment MAML",
-      "Angular-increment ordinary pretraining and fine-tuning",
-      "Frozen initialization",
-      "Historical adaptation settings"
-    ],
-    "interpretation": "A representation-level technical contribution to few-shot dynamics adaptation, not a new MAML optimization algorithm or a new general geometric principle",
-    "retained_boundaries": "Ordinary fine-tuning remains stronger at K=20; gains depend on shift group, support size, and mean versus tail metric. Retuned settings and fixed-setting evidence are distinguished."
+  "acronym_advisory": {
+    "scope": "Related Work with the preceding Introduction included as definition context",
+    "coverage": "Partial",
+    "findings": 0,
+    "manual_follow_up": "MAML is expanded at its first use in the Introduction; the checker cannot parse that hyphenated expansion. MAML++ is the cited method name. No new acronym was introduced."
   },
+  "revision_history": [
+    {
+      "kind": "User-authorized integration of the completed geometry-preserving adaptation experiment",
+      "title": "Few-Shot Dynamics Adaptation for State-Based World Models with MAML",
+      "title_and_authors_unchanged": true,
+      "task_definition_unchanged": true,
+      "abstract_updated_under_explicit_author_instruction": true,
+      "method_addition": "Four normalized angular/velocity increments decoded into six physical-state coordinates, with second-order MAML through the rotation decoder and an unchanged physical-state loss",
+      "comparison_controls": [
+        "Residual prediction",
+        "Output-only projection",
+        "Recursive projection",
+        "Angular-increment MAML",
+        "Angular-increment ordinary pretraining and fine-tuning",
+        "Frozen initialization",
+        "Historical adaptation settings"
+      ],
+      "interpretation": "A representation-level technical contribution to few-shot dynamics adaptation, not a new MAML optimization algorithm or a new general geometric principle",
+      "retained_boundaries": "Ordinary fine-tuning remains stronger at K=20; gains depend on shift group, support size, and mean versus tail metric. Retuned settings and fixed-setting evidence are distinguished."
+    },
+    {
+      "kind": "User-approved Introduction refinement following sentence-by-sentence review",
+      "baseline_revision": "d8817317769eec16fbd02f4232dfba0e7645c1bc",
+      "scope": "Introduction only; current PDF and check metadata refreshed",
+      "abstract_regenerated": false,
+      "abstract_byte_unchanged": true,
+      "all_other_manuscript_sections_byte_unchanged": true,
+      "title_and_authors_unchanged": true,
+      "experimental_data_code_figures_tables_and_bibliography_unchanged": true,
+      "new_experiments": false,
+      "paragraph_count": 4,
+      "editorial_changes": [
+        "Define the state-based dynamics scope and explain recursive prediction before discussing error accumulation.",
+        "Explain physical configurations as tasks and introduce ordinary pretraining followed by fine-tuning.",
+        "Introduce Reacher and the unit-circle representation before describing angular increments.",
+        "Separate model design, projection-based analysis, and empirical adaptation conditions in the contributions.",
+        "Replace internal process labels and chronological experiment narration with scientific purposes.",
+        "Identify the different roles of sine regression, Cartpole, and Reacher and retain the conditions of the result preview."
+      ],
+      "introductory_result_comparisons_rechecked": 6,
+      "claim_source": "../results/reacher_structured_v1/test_diagnostics/paired_contrasts.csv",
+      "validation_scope": "Exact section-boundary byte comparison, six result-preview contrasts, existing evidence checks, citations, compilation, all-page visual inspection"
+    }
+  ],
   "current_revision": {
-    "kind": "User-approved Introduction refinement following sentence-by-sentence review",
-    "baseline_revision": "d8817317769eec16fbd02f4232dfba0e7645c1bc",
-    "scope": "Introduction only; current PDF and check metadata refreshed",
+    "kind": "User-approved Related Work refinement following sentence-by-sentence review",
+    "baseline_revision": "de558ce67ff851eebd3c0fd0af197579498e3109",
+    "scope": "Related Work only; current PDF and check metadata refreshed",
     "abstract_regenerated": false,
     "abstract_byte_unchanged": true,
+    "introduction_byte_unchanged": true,
     "all_other_manuscript_sections_byte_unchanged": true,
     "title_and_authors_unchanged": true,
     "experimental_data_code_figures_tables_and_bibliography_unchanged": true,
     "new_experiments": false,
     "paragraph_count": 4,
     "editorial_changes": [
-      "Define the state-based dynamics scope and explain recursive prediction before discussing error accumulation.",
-      "Explain physical configurations as tasks and introduce ordinary pretraining followed by fine-tuning.",
-      "Introduce Reacher and the unit-circle representation before describing angular increments.",
-      "Separate model design, projection-based analysis, and empirical adaptation conditions in the contributions.",
-      "Replace internal process labels and chronological experiment narration with scientific purposes.",
-      "Identify the different roles of sine regression, Cartpole, and Reacher and retain the conditions of the result preview."
+      "Organize related work around gradient-based meta-learning, adaptive dynamics, world models and prediction error, and structure-preserving dynamics.",
+      "Distinguish internal feature reuse, inferred dynamics context, and the geometry of physical state coordinates.",
+      "Explain parameter adaptation and context-conditioned dynamics without introducing experimental support/query protocols.",
+      "Replace compressed world-model and model-rollout terminology with explicit descriptions.",
+      "Describe the geometric prior in LieFVIN without requiring background in Lie groups and symplectic integration.",
+      "Replace the claim to isolate an interaction with a bounded description of what the comparisons examine.",
+      "Remove the redundant benchmark paragraph; environment attribution remains in the Introduction and task construction remains in Methodology."
     ],
-    "introductory_result_comparisons_rechecked": 6,
-    "claim_source": "../results/reacher_structured_v1/test_diagnostics/paired_contrasts.csv",
-    "validation_scope": "Exact section-boundary byte comparison, six result-preview contrasts, existing evidence checks, citations, compilation, all-page visual inspection"
-  },
-  "acronym_advisory": {
-    "scope": "Revised Introduction",
-    "coverage": "Partial",
-    "findings": 0,
-    "manual_follow_up": "The checker cannot recognize the hyphenated expansion Model-agnostic meta-learning (MAML); its definition was inspected manually at first use."
+    "validation_scope": "Exact section-boundary byte comparison, primary-source claim alignment from the approved review, bibliography and cross-references, existing evidence checks, compilation, rendered-page inspection"
   }
 }

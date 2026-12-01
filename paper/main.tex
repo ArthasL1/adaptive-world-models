@@ -29,16 +29,16 @@ Our contributions are threefold. \textbf{First}, we integrate the joint-angle co
 
 \section{Related Work}
 \paragraph{Gradient-based meta-learning.}
-MAML differentiates through task-specific updates to learn parameters from which small support sets yield useful generalization \citep{finn2017maml}. Its sine-regression setting supplies our implementation positive control. MAML++ addresses optimization instability through changes to training design \citep{antoniou2019maml}, while \citet{raghu2020reuse} examine adaptation restricted to the final layer and the role of feature reuse. We retain exact second-order MAML and study a complementary design choice: the representation of the predicted physical state.
+MAML optimizes an initialization by differentiating through task-specific adaptation updates \citep{finn2017maml}. MAML++ modifies the training procedure to improve stability and efficiency \citep{antoniou2019maml}. \citet{raghu2020reuse} show that adapting only the output layer can match full-network adaptation on the benchmarks they study, highlighting the role of reusable features. While feature reuse concerns internal network representations, we study geometric constraints on the predicted physical states.
 
-\paragraph{Adaptive dynamics and world models.}
-The closest adaptation work is \citet{nagabandi2019adapt}, who meta-learn online dynamics updates from recent trajectory segments and use them for control. Our support and query episodes are separate, and physical parameters remain stationary within each target task, enabling paired prediction comparisons. Context-aware dynamics offer another route to generalization \citep{lee2020context}. World Models and Dreamer connect learned dynamics to imagined behavior \citep{ha2018world,hafner2025dreamer}; our observed-state setting makes transition adaptation directly measurable. Probabilistic ensembles propagate model uncertainty during planning \citep{chua2018pets}, and model-based policy optimization uses short rollouts branched from real data \citep{janner2019mbpo}. Both motivate evaluating recursive error alongside local accuracy.
+\paragraph{Adaptive dynamics models.}
+\citet{nagabandi2019adapt} meta-train dynamics models for control, including a gradient-based method that updates model parameters online from recent transitions. \citet{lee2020context} infer a representation of local dynamics from recent transitions and condition next-state predictions on it. These approaches illustrate how recent experience can inform dynamics predictions through parameter updates or inferred context.
+
+\paragraph{World models and prediction error.}
+World Models and Dreamer use learned dynamics to generate trajectories for behavior learning \citep{ha2018world,hafner2025dreamer}. \citet{chua2018pets} account for uncertainty during planning using ensembles of probabilistic dynamics models. \citet{janner2019mbpo} generate short model trajectories starting from states in collected environment data. We therefore evaluate errors over increasing prediction horizons alongside one-step accuracy.
 
 \paragraph{Structure-preserving dynamics.}
-Lie group Forced Variational Integrator Networks preserve Lie group and symplectic structure when learning controlled mechanical dynamics \citep{duruisseaux2023liefvin}. Our model uses a narrower geometric constraint: rotating two unit-circle angle pairs while learning unrestricted velocity increments. We combine this representation with few-shot weight adaptation and test its benefit against post-hoc projection and ordinary fine-tuning. This isolates the interaction between angular representation and adaptation under a shared prediction objective.
-
-\paragraph{Benchmark foundation.}
-The DeepMind Control Suite provides the Cartpole and Reacher simulators \citep{tassa2018control}. We construct prediction tasks by changing hidden physical parameters and collecting paired support/query trajectories. This retains established environments while making adaptation under parameter shifts directly testable.
+\citet{duruisseaux2023liefvin} incorporate geometric and mechanical structure into learned models of robot dynamics. Our angular-increment predictor enforces the unit-circle constraint of joint-angle representations during few-shot adaptation and recursive prediction. We evaluate this representation under both MAML and ordinary pretraining followed by fine-tuning, and compare it with projecting unconstrained predictions onto the unit circle. These comparisons examine how preserving angular geometry affects prediction after adaptation.
 
 \section{Proposed Methodology and Solution}
 
