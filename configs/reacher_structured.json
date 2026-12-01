@@ -1,0 +1,11 @@
+{
+  "experiment": "reacher_structured_v1",
+  "reference_protocol": "configs/reacher_budget.json",
+  "seeds": [0, 1, 2],
+  "timeout_seconds": 2400,
+  "architecture": "8-64-64-4 angular and velocity increments decoded to 6 physical states",
+  "loss": "unchanged six-dimensional source-delta-normalized single-step MSE",
+  "primary": {"group": "ood", "budget": 20, "metrics": ["h100_nmse", "h100_p95"]},
+  "secondary_budget": 100,
+  "next_stage": "Seal validation choices, specify fresh tasks and streams, then evaluate both original and structured models with frozen controls. Do not modify the manuscript."
+}
