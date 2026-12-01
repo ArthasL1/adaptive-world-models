@@ -4,13 +4,13 @@
 
 Zeqi Li, Shengnan Cai, and Zhaotan Lin
 
-The current local deck is `CSCI5150_Few_Shot_Dynamics_Adaptation_v18.pptx`, with 14 slides. It merges the teammate's shorter narration on slides 5-8 into V17. Its opening introduces Cartpole and Reacher on slide 2, state-based world models and changing physics on slide 3, and Model-Agnostic Meta-Learning (MAML) on slide 4. The CUHK template, existing experimental evidence, complete results, and conclusion are preserved.
+The current local deck is `CSCI5150_Few_Shot_Dynamics_Adaptation_v19.pptx`, with 14 slides. Its conclusion connects the sine-regression positive control, selected dynamics gains, applicability conditions, and evaluation at the intended world-model prediction horizon. The compact conclusion table reports 24.85% and 10.68% lower mean error in the specified Cartpole and Reacher settings with 100 support transitions. The latest opening and the teammate's shorter narration on slides 5-8 are preserved.
 
-Use the [version-18 English script](speaker_script_v18.md) and [complete speaker notes](speaker_notes_v18.json). The [revised world-model narration](world_model_slide_v17.json) includes source attribution and delivery cues. Slide 2 uses direct simulator renders; slide 3 uses the original forward-dynamics network detail from Figure 5 of Byravan et al. (2021); slide 4 uses original Figure 1 from Finn et al. The third slide illustrates physical-state and action inputs producing a next-state prediction. Its label identifies the architecture as a published example, while the notes distinguish it from our shared residual MLP. See the [figure provenance](forward_dynamics_figure_manifest.json) and [direct PDF extraction script](extract_forward_dynamics_figure.py).
+Use the [version-19 English script](speaker_script_v19.md) and [complete speaker notes](speaker_notes_v19.json). The [conclusion source](conclusion_v19.json) records the displayed claims, narration, and evidence. The [world-model narration](world_model_slide_v17.json) includes source attribution and delivery cues. Slide 2 uses direct simulator renders; slide 3 uses the original forward-dynamics network detail from Figure 5 of Byravan et al. (2021); slide 4 uses original Figure 1 from Finn et al. The third slide illustrates physical-state and action inputs producing a next-state prediction. Its label identifies the architecture as a published example, while the notes distinguish it from our shared residual MLP. See the [figure provenance](forward_dynamics_figure_manifest.json) and [direct PDF extraction script](extract_forward_dynamics_figure.py).
 
-The reproducible [merge script](merge_v17_teammate.mjs) checks the V14 base, V17 current deck, and teammate V14(1) source hashes. It preserves V17's visible slides and merges the updated narration before each delivery cue on slides 5-8. The [merge manifest](merge_v18_manifest.json) records the review and preserved content. Set `RUNTIME_NODE_MODULES` to the bundled Node packages before running it. It writes a private draft and previews; final delivery also requires the presentation finalizer. The English script contains approximately 1,402 spoken words. Timing remains provisional.
+The reproducible [V18 revision script](revise_v18.mjs) imports the current saved V18 deck, checks its source hash, revises slide 13, and updates the transition from slide 12. Set `RUNTIME_NODE_MODULES` to the bundled Node packages before running it. It writes a private draft and previews; final delivery also requires the presentation finalizer. The English script contains approximately 1,405 spoken words. Timing remains provisional.
 
-| V18 slides | Purpose |
+| V19 slides | Purpose |
 | --- | --- |
 | 1 | Title and research question |
 | 2-4 | Benchmarks, world-model adaptation, and MAML |
@@ -20,7 +20,7 @@ The reproducible [merge script](merge_v17_teammate.mjs) checks the V14 base, V17
 | 12-13 | Prediction-horizon comparison and conclusion |
 | 14 | Thank you / Questions |
 
-V16 introduced the three-page opening using [this revision script](revise_v15.mjs) and [narration](opening_v16.json). V17 replaced its visual-world-model/control illustration with a state-dynamics predictor using [this revision script](revise_v16.mjs). V15 restored MAML's full name and removed the repeated overview from the teammate's V14 deck. Its [revision script](revise_v14.mjs), [script](speaker_script_v15.md), and [notes](speaker_notes_v15.json) remain as versioned history.
+V18 merged the teammate's shorter narration on slides 5-8 using the [merge script](merge_v17_teammate.mjs); its [manifest](merge_v18_manifest.json) records the source hashes. V16 introduced the three-page opening using [this revision script](revise_v15.mjs) and [narration](opening_v16.json). V17 replaced its visual-world-model/control illustration with a state-dynamics predictor using [this revision script](revise_v16.mjs). V15 restored MAML's full name and removed the repeated overview from the teammate's V14 deck. Its [revision script](revise_v14.mjs), [script](speaker_script_v15.md), and [notes](speaker_notes_v15.json) remain as versioned history.
 
 ## Historical V13 builder
 

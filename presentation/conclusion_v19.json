@@ -1,0 +1,26 @@
+{
+  "number": 13,
+  "title": "Conclusion",
+  "headline": "MAML can improve adaptation of world-model dynamics.",
+  "positive_control": "Sine regression confirms few-shot gains at K = 5, 10 and 20.",
+  "table": [
+    ["Dynamics setting\n100 support transitions", "MAML vs. fine-tuning\nMean error at step 100"],
+    ["Cartpole: combined changes", "24.85% lower"],
+    ["Reacher: out-of-range changes", "10.68% lower"]
+  ],
+  "table_note": "Selected gains. Reacher uses the 1,500-update source budget.",
+  "conditions": "Benefits depend on task variation, support size and source training.",
+  "boundary": "At K = 20, fine-tuning has lower mean H100 in both benchmarks.",
+  "implication": "For world models, evaluate the intended prediction horizon\nand report both mean and tail error.",
+  "script": "Our experiments show that MAML can learn useful initial parameters for few-shot adaptation. Sine regression confirms gains at all three tested support sizes. In the physical benchmarks, we identify two clear gains with one hundred support transitions: twenty-four point eight five percent lower hundred-step mean error for combined Cartpole changes, and ten point six eight percent lower error for out-of-range Reacher tasks after extended training. These benefits depend on the task variation, support size, and source training. With twenty transitions, ordinary fine-tuning has lower hundred-step mean error in both final physical benchmarks. For world models, the practical lesson is to evaluate adaptation at the prediction horizon the application needs, and to report both average and tail errors. This connects useful few-shot learning to the quality of the future trajectories a world model predicts.",
+  "cue": "Start with the sine-regression positive control. Read the two relative improvements and their 100-transition condition. Briefly state the 20-transition boundary, then close on prediction horizon and mean/tail evaluation for world models.",
+  "sources": [
+    "paper/main.tex: Sine regression, Cartpole, Reacher, Discussion, and Conclusion",
+    "results/sinusoid_reproduction_v1/summary.csv",
+    "results/cartpole_fairness_v1/test/summary.csv",
+    "results/cartpole_fairness_v1/test_analysis/paired_comparisons.csv",
+    "results/reacher_budget_v1/test/summary.csv",
+    "results/reacher_budget_v1/analysis/paired_comparisons.csv"
+  ],
+  "note": "The table summarizes selected competitive mean-error gains against validation-tuned pretraining plus fine-tuning, not gains against frozen models. Both rows use K=100 transition labels. Cartpole uses combined in-range physical changes and the matched full source-draw comparison; Reacher uses out-of-range physical changes and the extended 1,500-update source budget with validation-selected checkpoints. The percentages use unrounded archived means. The table does not imply a universal sample-count threshold or a MAML advantage in every K=100 group. At K=20, fine-tuning has lower H100 mean in every final physical task group. Reacher's competitive tail advantage is smaller and less consistent than its mean improvement. Full physical results appear on slides 8 and 11; the horizon-dependent ranking example appears on slide 12. K denotes support points in sine regression and transition labels in the physical studies. We evaluate observed-state prediction rather than control returns."
+}
