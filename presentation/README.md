@@ -4,7 +4,11 @@
 
 Zeqi Li, Shengnan Cai, and Zhaotan Lin
 
-This 12-slide draft introduces MAML on one page using Figure 1 from the original paper. The deck has no fixed delivery time. Complete results appear before the final Thank you / Questions slide.
+The current local deck is `CSCI5150_Few_Shot_Dynamics_Adaptation_v15.pptx`, with 13 slides. It preserves the teammate's version-14 design, restores the full MAML name in slide 3, removes the repeated method-overview page, and defines H100 on the first Cartpole results page. Complete results and the conclusion precede Thank you / Questions.
+
+Use the [version-15 English script](speaker_script_v15.md) and [complete speaker notes](speaker_notes_v15.json). The reproducible [version-14 revision script](revise_v14.mjs) imports the local teammate deck, checks its source hash, and applies these focused changes with the bundled Artifact Tool runtime. Set `RUNTIME_NODE_MODULES` to the bundled Node packages before running it. It writes a private draft and previews; final delivery also requires the presentation finalizer. Timing remains provisional.
+
+The material below documents the version-13 source builder and its 12-slide structure. Running `prepare_deck.py` or `build_slides.mjs` reproduces that historical version, not the teammate's subsequent layout edits. The versioned local PowerPoint and script above are the current rehearsal materials.
 
 - [English speaker script](speaker_script.md): narration and figure-reading cues.
 - [Question preparation](qa_notes.md): likely questions and metric definitions.
@@ -17,7 +21,7 @@ This 12-slide draft introduces MAML on one page using Figure 1 from the original
 - [Paired example provenance](example_view_manifest.json): original scientific image and native crop bounds.
 - [MAML figure extraction](extract_maml_figure.py) and [provenance](method_figure_manifest.json): source PDF hash and crop coordinates.
 
-The editable deck is saved in the author's ChatGPT Spaces account with Page ID `page_6c0a2a1ff6c481919d7add860161a0f7`. Personal deck access is separate from repository access. The current local PowerPoint is `CSCI5150_Few_Shot_Dynamics_Adaptation_v13.pptx`, including speaker notes. Versioned PowerPoint binaries are local deliverables rather than tracked source files.
+The earlier editable deck is saved in the author's ChatGPT Spaces account with Page ID `page_6c0a2a1ff6c481919d7add860161a0f7`. That online version predates the teammate's changes. Personal deck access is separate from repository access. Versioned PowerPoint binaries are local deliverables rather than tracked source files.
 
 ## Talk structure
 
