@@ -32,6 +32,33 @@ def run(role):
     )
     meta = json.loads((root / "provenance.json").read_text())
     assert meta["status"] == "completed"
+    training_audits = []
+    for seed in range(3):
+        directory = Path(f"outputs/reacher_structured_v1/training/seed_{seed}")
+        metadata = json.loads((directory / "metadata.json").read_text())
+        previous = json.loads(
+            Path(f"outputs/reacher_budget_v1/training/seed_{seed}/metadata.json").read_text()
+        )
+        for method in ("maml", "pretrained"):
+            log = [
+                json.loads(line)
+                for line in (directory / f"{method}_training.jsonl").read_text().splitlines()
+            ]
+            assert len(log) == 30 and log[-1]["iteration"] == 1500
+            best = min(log, key=lambda r: r["validation_post_adaptation_nmse"])
+            assert best["iteration"] == metadata[method]["best_iteration"]
+            assert best["validation_post_adaptation_nmse"] == metadata[method]["validation_score"]
+            for field in ("sample_stream_sha256", "outer_target_terms", "source_transition_draws"):
+                assert metadata[method][field] == previous[method][field]
+            training_audits.append(
+                {
+                    "seed": seed,
+                    "method": method,
+                    "selected_iteration": best["iteration"],
+                    "sample_stream_matched": True,
+                    "completed_updates": 1500,
+                }
+            )
     for base, items in (
         (Path("."), meta["input_hashes"]),
         (output, meta["output_hashes"]),
@@ -43,12 +70,21 @@ def run(role):
         "state_dict"
     ]["state_std"].numpy()
     targets = {}
+    episode_seeds = set()
     for collection in range(3):
         folder = data_root / f"collection_{collection}"
         manifest = json.loads((folder / "manifest_reacher.json").read_text())
         for task in manifest["files"]:
+            assert not episode_seeds.intersection(task["episode_seeds"])
+            episode_seeds.update(task["episode_seeds"])
             with np.load(folder / task["path"], allow_pickle=False) as arrays:
                 targets[str(collection), task["id"]] = arrays["states"][4:, 1:]
+    if role == "test":
+        for path in Path("data").rglob("manifest_reacher.json"):
+            if data_root not in path.parents:
+                prior = json.loads(path.read_text())
+                prior_seeds = {s for task in prior["files"] for s in task["episode_seeds"]}
+                assert not episode_seeds.intersection(prior_seeds), path
     fields = (
         "seed",
         "collection",
@@ -170,7 +206,7 @@ def run(role):
         writer.writeheader()
         writer.writerows(contrasts)
     figs = root / "figures"
-    figs.mkdir(exist_ok=False)
+    figs.mkdir(exist_ok=True)
     fig, axes = plt.subplots(2, 3, figsize=(13, 7), sharex=True)
     styles = [
         ("maml", "raw", "MAML: original", "#b7a7bd", ":"),
@@ -202,12 +238,12 @@ def run(role):
             ax.set_ylim(bottom=0)
             ax.grid(alpha=0.2)
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.95), ncol=2, fontsize=9)
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.91), ncol=2, fontsize=9)
     fig.suptitle(
         f"Reacher {role}: angular geometry and few-shot adaptation\nThree training seeds; bands are descriptive seed SD",
         fontsize=13,
     )
-    fig.tight_layout(rect=(0, 0, 1, 0.88))
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
     fig.savefig(figs / "rollouts.png", dpi=180)
     fig.savefig(figs / "rollouts.pdf")
     plt.close(fig)
@@ -220,9 +256,14 @@ def run(role):
         "nmse_reconstructed_from_predictions_and_query_targets": True,
         "all_input_trace_and_data_hashes_verified": True,
         "report_and_slides_unchanged": True,
+        "training_audits": training_audits,
+        "unique_episode_streams": len(episode_seeds),
+        "historical_episode_stream_audit": "passed"
+        if role == "test"
+        else "not_applicable_reused_validation",
     }
     (root / "independent_audit.json").write_text(
-        json.dumps(audit, indent=2) + "\n", encoding="utf-8"
+        json.dumps(audit, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     print(json.dumps(audit))
     for item in contrasts:

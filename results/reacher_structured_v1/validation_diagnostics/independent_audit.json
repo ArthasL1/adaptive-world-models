@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "scope": "validation",
+  "records_reconstructed": 3888,
+  "max_structured_circle_defect": 3.5762786865234375e-07,
+  "cell_p95_reconstructed": true,
+  "nmse_reconstructed_from_predictions_and_query_targets": true,
+  "all_input_trace_and_data_hashes_verified": true,
+  "report_and_slides_unchanged": true,
+  "training_audits": [
+    {
+      "seed": 0,
+      "method": "maml",
+      "selected_iteration": 1500,
+      "sample_stream_matched": true,
+      "completed_updates": 1500
+    },
+    {
+      "seed": 0,
+      "method": "pretrained",
+      "selected_iteration": 550,
+      "sample_stream_matched": true,
+      "completed_updates": 1500
+    },
+    {
+      "seed": 1,
+      "method": "maml",
+      "selected_iteration": 250,
+      "sample_stream_matched": true,
+      "completed_updates": 1500
+    },
+    {
+      "seed": 1,
+      "method": "pretrained",
+      "selected_iteration": 650,
+      "sample_stream_matched": true,
+      "completed_updates": 1500
+    },
+    {
+      "seed": 2,
+      "method": "maml",
+      "selected_iteration": 350,
+      "sample_stream_matched": true,
+      "completed_updates": 1500
+    },
+    {
+      "seed": 2,
+      "method": "pretrained",
+      "selected_iteration": 800,
+      "sample_stream_matched": true,
+      "completed_updates": 1500
+    }
+  ],
+  "unique_episode_streams": 432,
+  "historical_episode_stream_audit": "not_applicable_reused_validation"
+}
