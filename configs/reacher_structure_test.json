@@ -1,0 +1,184 @@
+{
+  "experiment": "reacher_structured_v1",
+  "task_generation_seed": 20261201,
+  "task_generation": "8 single-axis in-range, 8 compositional in-range, 8 out-of-range (4 single-axis and 4 opposing two-axis shifts); uniform draws within declared strata",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "budgets": [
+    20,
+    100
+  ],
+  "timeout_seconds": 1800,
+  "test_collection_seeds": [
+    1110120101,
+    1120120101,
+    1130120101
+  ],
+  "test_support_seed": 1150120101,
+  "test_tasks": [
+    {
+      "id": "rsg_test_single_0",
+      "group": "single",
+      "shoulder_scale": 1.133315,
+      "wrist_scale": 1.0
+    },
+    {
+      "id": "rsg_test_single_1",
+      "group": "single",
+      "shoulder_scale": 1.0,
+      "wrist_scale": 0.882653
+    },
+    {
+      "id": "rsg_test_single_2",
+      "group": "single",
+      "shoulder_scale": 1.098468,
+      "wrist_scale": 1.0
+    },
+    {
+      "id": "rsg_test_single_3",
+      "group": "single",
+      "shoulder_scale": 1.0,
+      "wrist_scale": 0.996476
+    },
+    {
+      "id": "rsg_test_single_4",
+      "group": "single",
+      "shoulder_scale": 0.750368,
+      "wrist_scale": 1.0
+    },
+    {
+      "id": "rsg_test_single_5",
+      "group": "single",
+      "shoulder_scale": 1.0,
+      "wrist_scale": 0.794072
+    },
+    {
+      "id": "rsg_test_single_6",
+      "group": "single",
+      "shoulder_scale": 0.830215,
+      "wrist_scale": 1.0
+    },
+    {
+      "id": "rsg_test_single_7",
+      "group": "single",
+      "shoulder_scale": 1.0,
+      "wrist_scale": 0.762697
+    },
+    {
+      "id": "rsg_test_composition_0",
+      "group": "composition",
+      "shoulder_scale": 1.015627,
+      "wrist_scale": 1.030673
+    },
+    {
+      "id": "rsg_test_composition_1",
+      "group": "composition",
+      "shoulder_scale": 1.13272,
+      "wrist_scale": 0.934006
+    },
+    {
+      "id": "rsg_test_composition_2",
+      "group": "composition",
+      "shoulder_scale": 1.173413,
+      "wrist_scale": 1.026152
+    },
+    {
+      "id": "rsg_test_composition_3",
+      "group": "composition",
+      "shoulder_scale": 0.835444,
+      "wrist_scale": 0.876508
+    },
+    {
+      "id": "rsg_test_composition_4",
+      "group": "composition",
+      "shoulder_scale": 0.935632,
+      "wrist_scale": 1.235503
+    },
+    {
+      "id": "rsg_test_composition_5",
+      "group": "composition",
+      "shoulder_scale": 1.257677,
+      "wrist_scale": 1.134148
+    },
+    {
+      "id": "rsg_test_composition_6",
+      "group": "composition",
+      "shoulder_scale": 0.978491,
+      "wrist_scale": 0.815104
+    },
+    {
+      "id": "rsg_test_composition_7",
+      "group": "composition",
+      "shoulder_scale": 0.805771,
+      "wrist_scale": 1.323369
+    },
+    {
+      "id": "rsg_test_ood_0",
+      "group": "ood",
+      "shoulder_scale": 0.402925,
+      "wrist_scale": 1.298408
+    },
+    {
+      "id": "rsg_test_ood_1",
+      "group": "ood",
+      "shoulder_scale": 1.432469,
+      "wrist_scale": 0.739382
+    },
+    {
+      "id": "rsg_test_ood_2",
+      "group": "ood",
+      "shoulder_scale": 0.672094,
+      "wrist_scale": 0.479895
+    },
+    {
+      "id": "rsg_test_ood_3",
+      "group": "ood",
+      "shoulder_scale": 1.106674,
+      "wrist_scale": 1.409146
+    },
+    {
+      "id": "rsg_test_ood_4",
+      "group": "ood",
+      "shoulder_scale": 0.463771,
+      "wrist_scale": 1.484465
+    },
+    {
+      "id": "rsg_test_ood_5",
+      "group": "ood",
+      "shoulder_scale": 1.487092,
+      "wrist_scale": 0.561447
+    },
+    {
+      "id": "rsg_test_ood_6",
+      "group": "ood",
+      "shoulder_scale": 0.431058,
+      "wrist_scale": 1.589372
+    },
+    {
+      "id": "rsg_test_ood_7",
+      "group": "ood",
+      "shoulder_scale": 1.493396,
+      "wrist_scale": 0.408183
+    }
+  ],
+  "primary": {
+    "group": "ood",
+    "budget": 20,
+    "adaptation": "selected",
+    "metrics": [
+      "h100_nmse",
+      "h100_p95"
+    ]
+  },
+  "data": {
+    "episodes_per_environment": 12,
+    "support_episodes": 4,
+    "steps": 100,
+    "action_hold": 5,
+    "reset_mode": "official"
+  },
+  "interpretation": "All methods and variants evaluated once on fresh paired tasks. No further tuning after final-test observations."
+}

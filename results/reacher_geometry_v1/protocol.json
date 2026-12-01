@@ -1,0 +1,48 @@
+{
+  "experiment": "reacher_geometry_v1",
+  "reference_protocol": "configs/reacher_budget.json",
+  "reference_selection": "results/reacher_budget_v1/validation/selection_seal.json",
+  "checkpoints": "outputs/reacher_budget_v1/training",
+  "validation_data": "data/reacher_revalidation_v1/validation",
+  "source_arm": "updates1500",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "budgets": [
+    20,
+    100
+  ],
+  "adaptation_modes": [
+    "frozen",
+    "selected"
+  ],
+  "prediction_modes": [
+    "raw",
+    "output_projection",
+    "recursive_projection"
+  ],
+  "projection_epsilon": 1e-08,
+  "timeout_seconds": 1800,
+  "primary": {
+    "group": "ood",
+    "budget": 20,
+    "adaptation": "selected"
+  },
+  "secondary": {
+    "group": "ood",
+    "budget": 100,
+    "adaptation": "selected"
+  },
+  "training_gate": {
+    "method": "maml",
+    "minimum_h100_mean_reduction": 0.05,
+    "maximum_h100_p95_ratio": 1.0,
+    "minimum_improved_seeds": 2,
+    "minimum_improved_collections": 2,
+    "maximum_any_group_mean_or_p95_ratio": 1.1,
+    "minimum_recursive_velocity_reduction_vs_output_projection": 0.02,
+    "interpretation": "Proceed to a separately specified structured-training pilot only if either declared support budget passes on validation. Keep K20 primary. Passing is a development decision, not a final test finding. Otherwise stop this intervention and preserve the completed diagnosis."
+  }
+}

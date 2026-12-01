@@ -1,0 +1,44 @@
+{
+  "smoke": false,
+  "scope": "validation_only",
+  "budgets": [
+    {
+      "budget": 20,
+      "mean_ratio": 0.7595671613985134,
+      "p95_ratio": 0.7320550985693308,
+      "improved_seeds": 3,
+      "improved_collections": 3,
+      "worst_group_metric_ratio": 0.8968491625366799,
+      "velocity_ratio_vs_output_projection": 0.9657673240740577,
+      "checks": {
+        "mean_reduction": true,
+        "p95_not_worse": true,
+        "seed_agreement": true,
+        "collection_agreement": true,
+        "group_harm_guard": true,
+        "feedback_velocity_benefit": true
+      },
+      "pass": true
+    },
+    {
+      "budget": 100,
+      "mean_ratio": 0.8372820930310164,
+      "p95_ratio": 0.9242268058189564,
+      "improved_seeds": 3,
+      "improved_collections": 3,
+      "worst_group_metric_ratio": 0.9921621445391354,
+      "velocity_ratio_vs_output_projection": 0.9699740614345471,
+      "checks": {
+        "mean_reduction": true,
+        "p95_not_worse": true,
+        "seed_agreement": true,
+        "collection_agreement": true,
+        "group_harm_guard": true,
+        "feedback_velocity_benefit": true
+      },
+      "pass": true
+    }
+  ],
+  "proceed_to_structured_training_pilot": true,
+  "interpretation": "Proceed to a separately specified structured-training pilot only if either declared support budget passes on validation. Keep K20 primary. Passing is a development decision, not a final test finding. Otherwise stop this intervention and preserve the completed diagnosis."
+}
