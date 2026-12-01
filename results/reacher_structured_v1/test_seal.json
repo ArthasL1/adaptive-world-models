@@ -1,0 +1,381 @@
+{
+  "config": {
+    "experiment": "reacher_structured_v1",
+    "task_generation_seed": 20261201,
+    "task_generation": "8 single-axis in-range, 8 compositional in-range, 8 out-of-range (4 single-axis and 4 opposing two-axis shifts); uniform draws within declared strata",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "budgets": [
+      20,
+      100
+    ],
+    "timeout_seconds": 1800,
+    "test_collection_seeds": [
+      1110120101,
+      1120120101,
+      1130120101
+    ],
+    "test_support_seed": 1150120101,
+    "test_tasks": [
+      {
+        "id": "rsg_test_single_0",
+        "group": "single",
+        "shoulder_scale": 1.133315,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rsg_test_single_1",
+        "group": "single",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 0.882653
+      },
+      {
+        "id": "rsg_test_single_2",
+        "group": "single",
+        "shoulder_scale": 1.098468,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rsg_test_single_3",
+        "group": "single",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 0.996476
+      },
+      {
+        "id": "rsg_test_single_4",
+        "group": "single",
+        "shoulder_scale": 0.750368,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rsg_test_single_5",
+        "group": "single",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 0.794072
+      },
+      {
+        "id": "rsg_test_single_6",
+        "group": "single",
+        "shoulder_scale": 0.830215,
+        "wrist_scale": 1.0
+      },
+      {
+        "id": "rsg_test_single_7",
+        "group": "single",
+        "shoulder_scale": 1.0,
+        "wrist_scale": 0.762697
+      },
+      {
+        "id": "rsg_test_composition_0",
+        "group": "composition",
+        "shoulder_scale": 1.015627,
+        "wrist_scale": 1.030673
+      },
+      {
+        "id": "rsg_test_composition_1",
+        "group": "composition",
+        "shoulder_scale": 1.13272,
+        "wrist_scale": 0.934006
+      },
+      {
+        "id": "rsg_test_composition_2",
+        "group": "composition",
+        "shoulder_scale": 1.173413,
+        "wrist_scale": 1.026152
+      },
+      {
+        "id": "rsg_test_composition_3",
+        "group": "composition",
+        "shoulder_scale": 0.835444,
+        "wrist_scale": 0.876508
+      },
+      {
+        "id": "rsg_test_composition_4",
+        "group": "composition",
+        "shoulder_scale": 0.935632,
+        "wrist_scale": 1.235503
+      },
+      {
+        "id": "rsg_test_composition_5",
+        "group": "composition",
+        "shoulder_scale": 1.257677,
+        "wrist_scale": 1.134148
+      },
+      {
+        "id": "rsg_test_composition_6",
+        "group": "composition",
+        "shoulder_scale": 0.978491,
+        "wrist_scale": 0.815104
+      },
+      {
+        "id": "rsg_test_composition_7",
+        "group": "composition",
+        "shoulder_scale": 0.805771,
+        "wrist_scale": 1.323369
+      },
+      {
+        "id": "rsg_test_ood_0",
+        "group": "ood",
+        "shoulder_scale": 0.402925,
+        "wrist_scale": 1.298408
+      },
+      {
+        "id": "rsg_test_ood_1",
+        "group": "ood",
+        "shoulder_scale": 1.432469,
+        "wrist_scale": 0.739382
+      },
+      {
+        "id": "rsg_test_ood_2",
+        "group": "ood",
+        "shoulder_scale": 0.672094,
+        "wrist_scale": 0.479895
+      },
+      {
+        "id": "rsg_test_ood_3",
+        "group": "ood",
+        "shoulder_scale": 1.106674,
+        "wrist_scale": 1.409146
+      },
+      {
+        "id": "rsg_test_ood_4",
+        "group": "ood",
+        "shoulder_scale": 0.463771,
+        "wrist_scale": 1.484465
+      },
+      {
+        "id": "rsg_test_ood_5",
+        "group": "ood",
+        "shoulder_scale": 1.487092,
+        "wrist_scale": 0.561447
+      },
+      {
+        "id": "rsg_test_ood_6",
+        "group": "ood",
+        "shoulder_scale": 0.431058,
+        "wrist_scale": 1.589372
+      },
+      {
+        "id": "rsg_test_ood_7",
+        "group": "ood",
+        "shoulder_scale": 1.493396,
+        "wrist_scale": 0.408183
+      }
+    ],
+    "primary": {
+      "group": "ood",
+      "budget": 20,
+      "adaptation": "selected",
+      "metrics": [
+        "h100_nmse",
+        "h100_p95"
+      ]
+    },
+    "data": {
+      "episodes_per_environment": 12,
+      "support_episodes": 4,
+      "steps": 100,
+      "action_hold": 5,
+      "reset_mode": "official"
+    },
+    "interpretation": "All methods and variants evaluated once on fresh paired tasks. No further tuning after final-test observations."
+  },
+  "selected": {
+    "original": {
+      "maml_k20": {
+        "candidate": "lr0.01_s20",
+        "learning_rate": 0.01,
+        "steps": 20
+      },
+      "finetune_k20": {
+        "candidate": "lr0.001_s10",
+        "learning_rate": 0.001,
+        "steps": 10
+      },
+      "maml_k100": {
+        "candidate": "lr0.05_s20",
+        "learning_rate": 0.05,
+        "steps": 20
+      },
+      "finetune_k100": {
+        "candidate": "lr0.01_s5",
+        "learning_rate": 0.01,
+        "steps": 5
+      }
+    },
+    "structured": {
+      "maml_k20": {
+        "candidate": "lr0.05_s10",
+        "learning_rate": 0.05,
+        "steps": 10
+      },
+      "finetune_k20": {
+        "candidate": "lr0.001_s20",
+        "learning_rate": 0.001,
+        "steps": 20
+      },
+      "maml_k100": {
+        "candidate": "lr0.05_s20",
+        "learning_rate": 0.05,
+        "steps": 20
+      },
+      "finetune_k100": {
+        "candidate": "lr0.05_s10",
+        "learning_rate": 0.05,
+        "steps": 10
+      }
+    }
+  },
+  "input_hashes": {
+    "results\\reacher_budget_v1\\validation\\selection_seal.json": "f5e6c24a9e627bcf08a5471fc59bde0e6a236980fa3e335cd9d8d84908add789",
+    "data/reacher_revalidation_v1/validation/collection_0/manifest_reacher.json": "c136dfda0984395e660781bc005c4a9dfd004b04e2ab037421382a3b317a1d92",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_composition_0.npz": "bd48408d7c135978d285b198a6a463516042244ca1c45b94a5f90a8a67785a9f",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_composition_1.npz": "63380201b03ecb627d20a222613df7c71655d9d8414342c05d45ddefd3879c57",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_composition_2.npz": "268bd8716817252b56d900d20a9a781c484589ffdef3c56f5e545f0c19bde055",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_composition_3.npz": "4968292c15e7e4182734ce94b76b3d17492131768ac11f16567d50f7d99845d6",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_ood_0.npz": "036978036a8623a421f54091ee0e1d6a39cc2cdbc2797253e32720fa25a785a2",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_ood_1.npz": "9d12f9338562f61df6bb66fb8fd00a25ea8797c3441f1d71f00215ceaa836981",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_ood_2.npz": "3063efa7a27b272dcbfa598a669a892776771e7107fe5c0f4166f1d758139ac8",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_ood_3.npz": "4d93ab663c6b96b0e206de21fa7a7d5be956a1689ed1bf8a9da7ab9df70d9dad",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_single_0.npz": "40c947aacb14d559eb388dfa852dc5057d909d4fbd7d4251a822f41655544f44",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_single_1.npz": "9ee0717eaca33c917fa5a896622f9537fe2b18369fddbac8fe3d7c49cf872053",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_single_2.npz": "fdf3e9524df23429d9115738a72c564eb3c212a00154fe6cae2fbc1f82e8acf8",
+    "data/reacher_revalidation_v1/validation/collection_0/rr_validation_single_3.npz": "6ea500ff01144cc57813c641b9b0df6b8be4862a93336ab39fce7182e134a3a8",
+    "data/reacher_revalidation_v1/validation/collection_1/manifest_reacher.json": "4d41615249f0f7ffff735b8f345101296438cb49ac402eb25ceb4071c98ae686",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_composition_0.npz": "4e79013ce023977555182acec06ea2c5918e0a331968808fc064a0f7605cec60",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_composition_1.npz": "694566932d37c78c0048558a36c65809fbfc56d091684d89d9da26c044c79296",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_composition_2.npz": "2abadfcce577e8c3dc54cc2856826d966aae07fe20ca911539ff805b00af3733",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_composition_3.npz": "89bb27fb74ad075746a045ba68cb40e82832beb1a75880c71cc63017a74b13a2",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_ood_0.npz": "3f7b2790e6751741b56b771eaffcc076a4ff54ad8b4dbc1a078d999a24340ad3",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_ood_1.npz": "619b79b36b34de0d221811ddf68a34e2dc0e238c71e93d007be8a3176fa88a05",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_ood_2.npz": "39bc069890e687b9238c6a9110e9456e1218ec53500971cbe2f7a3408a691fc7",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_ood_3.npz": "c31d11b8225e09c8b2a76383349aaa3320fd58e47875158f56fbd04ceb4ad502",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_single_0.npz": "c9de04e6bbf4fdfb8b2007ed4984287694056c06dcad8e95fdf0ca16230c2b6b",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_single_1.npz": "85467453b56d66f4118b19cd2091ad5c4df51c36f4f1a355b56f3b046e321564",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_single_2.npz": "10886c7145cb0493c3dc87362880f5e39d5b057522d567a651657b92ba57330c",
+    "data/reacher_revalidation_v1/validation/collection_1/rr_validation_single_3.npz": "3ee02024f4542b75c91cda4bf93dd1b7a5edd91e001d1df7d12293897154aac6",
+    "data/reacher_revalidation_v1/validation/collection_2/manifest_reacher.json": "c19737ed94949c5d640132ebd382913ac38915d38607d60e68b7002c2184462a",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_composition_0.npz": "0f8ce55f0b7c6aa53b842e42d8559a099ee21725956671e0fd23cf0e1442d314",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_composition_1.npz": "55516d94b3573ea5a26f225e6c8e6494dd43306fa8f7b78cf3ac509a6f8daac3",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_composition_2.npz": "e7c8c5e5bf0c91f36cac54115b46bcf9cb52c666d0ddcef088d1bfdc8ca9807a",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_composition_3.npz": "623619a0ada76a2cee6f8170f407d2c3fa7c7b0b43687af7c919010ddc7ea1cf",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_ood_0.npz": "a1e2ecbf30345247b362c41369e5a208fdaa3573a58f21f387805fd67634e9cc",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_ood_1.npz": "403c66f39cb01f16c91c98be4c645dca572b317300dd302a692178dee72978e7",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_ood_2.npz": "d18a2c52e368f29aff472c511b515827e903129e43fc076ce5782cba0641194f",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_ood_3.npz": "b195c6a2612a1d9b4411996974f3d950d70eed5d29f1ae3fce887ab2d24958c6",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_single_0.npz": "5c2675275a0c810ba0dba8d36971e559a1500128fa937d1581ca35efbbf4b94e",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_single_1.npz": "2f5336495f1e27ae41036ada03b17154703c4ada765868721bfcf5c6034f4e28",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_single_2.npz": "c5b7e408a226a81146b49f4aa27fc1be9a1f5895c52a72c5e86bb589c9c5a20a",
+    "data/reacher_revalidation_v1/validation/collection_2/rr_validation_single_3.npz": "0f6d900a0d7f2a69c528ae76eb628da0cd642809c37f405f0754ca7a6349a9a8",
+    "outputs/reacher_budget_v1/training/seed_0/maml.pt": "8112ee91fa1182dfffd3357bf4c3db79cb0db69b828518003a51dc147a07d3fa",
+    "outputs/reacher_budget_v1/training/seed_0/pretrained.pt": "50a911ab0acaa7cead15884ce639fbcfc4fad1a38de006282567c11acac957be",
+    "outputs/reacher_budget_v1/training/seed_0/random_init.pt": "7947b0447a5b4f682c203a144009557d11d1bd9cd5a5ad2e4e64dd98d663fb83",
+    "outputs/reacher_budget_v1/training/seed_1/maml.pt": "3f1928cd9a82de178344cb0479184220b327773c9ac9abbcbc70bf1333d190ac",
+    "outputs/reacher_budget_v1/training/seed_1/pretrained.pt": "bc3bdf91641240f67332490734f6ec6ca1ea6f843d949bd42d6f1131eafefd10",
+    "outputs/reacher_budget_v1/training/seed_1/random_init.pt": "8cb058d27693ee77aa7f40f5b715b8a3ff83107454992bd97b65c3e237b7abbd",
+    "outputs/reacher_budget_v1/training/seed_2/maml.pt": "d7a1cad5dfdeed590d80f97362a9e66b0cd5ba8c60bdd00d74595ed6e1121394",
+    "outputs/reacher_budget_v1/training/seed_2/pretrained.pt": "0a5bdc6befb08a0ce51627d41f9c85b2cae6ce113dcbc76281f030aeef2b151a",
+    "outputs/reacher_budget_v1/training/seed_2/random_init.pt": "6220167129cbb607540f6a6a6fe5bb5adc7d413ea335c2c5f96b96835d934ac6",
+    "paper/evidence_manifest.json": "8e249573c92e531fa72cffad582c64a62db88da4fa47b55f6defa69df0a5b2c8",
+    "paper/main.tex": "830b9885eb6501d14734535b6fa52680ad604559d2199a30debb62e9303bae1f",
+    "paper/neurips_2025.sty": "67a960f35da6fecb5a0ce0202fa400459f4c8bb6c294f1a3fdd82fbbd39244c2",
+    "paper/quality_checks.json": "60eb81c943d4410eec0a15420f7fd549f4b17b8ab74f7b0c7ee40c6a57eca1fc",
+    "paper/README.md": "56fec0f3344437a8a83d29544f964ec9bbb87bbef40196119b8fc87744835f1f",
+    "paper/references.bib": "ef188c13da875e13920b11b7558bd4e5e3dd5be6b9e4b9eff88050fb84d4455a",
+    "paper/report_draft.pdf": "b8dd87e37dc1a5f08095ebb059ec6df63ed254be55d2507c88e7c1475fc37a0d",
+    "paper/figures/reacher_rollouts.pdf": "fefd8977f6adac79e7a01fdcc26c29cc378eefa0c57bf9f45af3874ce4a7f84f",
+    "paper/figures/reacher_rollouts.png": "de1fefd786b700c4fedcf2dfb2caf54e84e64dcaa5f87034bc732dd0c94deeb5",
+    "paper/figures/training_budget.pdf": "508400b83e819ce48ac277afcaf7e8c74a86db4f19776fb9230c191e62b102f0",
+    "paper/figures/training_budget.png": "311c57fe70be0f40fc90bab54b480ad453f20bac9c8c6b20085be90daa1a1d8f",
+    "paper/tables/cartpole.tex": "8b3e17accbda3d5c83094543cd13e07bd9d813f064acd784043b1df71c15e725",
+    "paper/tables/cartpole_fairness.tex": "f7c5f84c1926f62ad63506f452ee397ced987dab0e00f3705b6f845a19c9626e",
+    "paper/tables/reacher.tex": "9f265642fd3d0096c93c7934ccccc6ace86268b7b1c5c3c9b09accc1f7826a99",
+    "paper/tables/sine.tex": "b96163defde9ef34d1a6068031a63b4a42c3bc5b2846544457fb2cc36b0130dc",
+    "presentation/CSCI5150_Few_Shot_Dynamics_Adaptation_v21.pptx": "bc59048493c79728844f17a7caf586f11c40012811ed664db242d29e9a641a10",
+    "presentation/speaker_script_v21.md": "e3eb802f66ff6b977426d46aae971bb3fffe95fb92b224977f64dd8ed9488643",
+    "results/reacher_budget_v1/validation/metrics.csv.gz": "28e441f125ab941c2dba17212acb6d8dff03bd23d013d4f19504fd9fa9d5ca1c",
+    "data/reacher_pilot_v1/source/manifest_reacher.json": "1f1f13c96f85d079236a4f387a85dbcac3aaa7c3034f25162ffb69f1a3df9f7d",
+    "data/reacher_pilot_v1/source/rs_nominal.npz": "a572b8b1de06247894c8077467e86cb95a4cefcecac3ff691b5ba58baffa8eae",
+    "data/reacher_pilot_v1/source/rs_shoulder_0.npz": "7a70ac3fcaa93f4fd36c016a84c9b826a283e74c819b809c797db86fa0c2847d",
+    "data/reacher_pilot_v1/source/rs_shoulder_1.npz": "af9f55f5eac4f9227d2eef943d3f06249f4d70135a8607753aa5f234244c5f6d",
+    "data/reacher_pilot_v1/source/rs_shoulder_2.npz": "d7adc41a289dcf815e3ef22397daf9b80c6909ce00663df4af34a0088bd25e41",
+    "data/reacher_pilot_v1/source/rs_shoulder_3.npz": "e8811478b64af7149793da47f6de0363090df812248f23c2f6f17d3fabe60398",
+    "data/reacher_pilot_v1/source/rs_wrist_0.npz": "cc5aa08c39457e726ced9af4198cc0409bdf188829aa4e4c548abf09ad1534b0",
+    "data/reacher_pilot_v1/source/rs_wrist_1.npz": "d27a29301bb14847f029139ecb887f880439e67f4f67d786696d18f16e601d32",
+    "data/reacher_pilot_v1/source/rs_wrist_2.npz": "72aa2398db452d4807fabe23e632606d44b0309478acec9b6ae16d060cddaa3f",
+    "data/reacher_pilot_v1/source/rs_wrist_3.npz": "29350fe327295efb6c9dfef735d44d8c2a5ed2d46cd7f78ae8defa6436682359",
+    "data/reacher_pilot_v1/validation_0/manifest_reacher.json": "061b78486667d72bec106fc8f531dc03db8be43b895ce4828a15c66ffffa11c7",
+    "data/reacher_pilot_v1/validation_0/rv_composition_2.npz": "6c8ccba7e1a5e2b53d8d316eb11a23cd69435e0dd61117be494638ef39d929bf",
+    "data/reacher_pilot_v1/validation_0/rv_composition_3.npz": "721087a245c1b873dbc089c986bcaf4743b4fa73493c5fda8f5e58ebf5d415bc",
+    "data/reacher_pilot_v1/validation_0/rv_ood_4.npz": "b6f2b4d77458ca16a6e8a7bb6970e935dc64351f94e4d27d5773e4ab3a1c29ed",
+    "data/reacher_pilot_v1/validation_0/rv_ood_5.npz": "e0d755997df95ea96507da1ee74112eb40905f1c9658b82027b1f56d1bf301da",
+    "data/reacher_pilot_v1/validation_0/rv_single_0.npz": "575ae2c2f10ce677dc61bdd5aea9204100d81507972eabf048cff65b52bb8602",
+    "data/reacher_pilot_v1/validation_0/rv_single_1.npz": "c52be11ef3feda68f271e14ab0926bf473be2fa6a78b5816e596a122318604e7",
+    "configs/reacher_structure_test.json": "01f844ecdbb30f306ae19fc790f11fb025cbeb48510b0b5290059ecec48e5d33",
+    "scripts/evaluate_reacher_structure.py": "daed46ae5fcc011362e89b0b089187e3c8d1ba98a432db85490896d60a968525",
+    "scripts/specify_reacher_structure_test.py": "be66f0c452a26d4ebc62561696e884beea022dbe2393dc96ead6b7eb87daa7ef",
+    "results/reacher_structured_v1/validation/selection_seal.json": "f6803db54d92f5dfab00f8f72d1825575f71fa28a4ff7712bbd74c11b547f991",
+    "results/reacher_structured_v1/validation/metrics.csv.gz": "ecedc87b4e3297ab427c1cc2a6ebc11d4fe4fead2f850ff33cb7ac476cc7d218",
+    "outputs/reacher_structured_v1/training/seed_0/maml.pt": "b1223377623aaa13a3cd88b389a1c82d4c2a52041013f39d11a9eb78e8964bfb",
+    "outputs/reacher_structured_v1/training/seed_0/maml_final.pt": "b7398d3210094682e45db8df63edb86e34b55f9f36b2ed90ea0076c99fbe1b63",
+    "outputs/reacher_structured_v1/training/seed_0/maml_training.jsonl": "0c004dce61e78f24429265b5dfd3da79457082f3d8cc831a05ee354718dafef7",
+    "outputs/reacher_structured_v1/training/seed_0/metadata.json": "9f855571e161cae6585ab4884a47a2089833898ce0e02355a1bf8bd048fb5af1",
+    "outputs/reacher_structured_v1/training/seed_0/pretrained.pt": "3e8acb5b6391e1425ee83ed49f762de8741222810faf5a95a8f4d8b91d94cc0a",
+    "outputs/reacher_structured_v1/training/seed_0/pretrained_final.pt": "4e3f4d7385493fd5188644a44a7b891aa91c4332f2508f7c0971d6920d7a39e4",
+    "outputs/reacher_structured_v1/training/seed_0/pretrained_training.jsonl": "bd5a8f27877377b045821267a70883fe7e9d637b300420766e67748970dcd200",
+    "outputs/reacher_structured_v1/training/seed_0/random_init.pt": "14a6974a317f3512d7e879aa7a35ace5810cdbf16db639ee0b385e573dc0e03f",
+    "outputs/reacher_structured_v1/training/seed_1/maml.pt": "8f72163d5d816062777af581a1fe628c2826a2894a3bf03e41bee75eca3b8ac7",
+    "outputs/reacher_structured_v1/training/seed_1/maml_final.pt": "397530c3ecbed6873021d8a5084da6556b9c2aaf24de16e0f9243656860ef233",
+    "outputs/reacher_structured_v1/training/seed_1/maml_training.jsonl": "27e48d7bfacaca6141977f990c969cce740c243b90d54f3a08028bea8312d175",
+    "outputs/reacher_structured_v1/training/seed_1/metadata.json": "0a9134023123e81e6a08504c9e7fbbbc34a2ce1bec02b584e76a12e113ee4f2b",
+    "outputs/reacher_structured_v1/training/seed_1/pretrained.pt": "324264e819c657754371a8fc79073e5f72a7515c6ae4a61f1eb30d53bd96127d",
+    "outputs/reacher_structured_v1/training/seed_1/pretrained_final.pt": "821fff2020d6f90cefb1c9a37748bffe00d1cb6d6a5bc6a2db1d1c6a9452384c",
+    "outputs/reacher_structured_v1/training/seed_1/pretrained_training.jsonl": "71098d09c922a71527d6bdbfba9b8049857ad624406fd8912030d1564597aaa0",
+    "outputs/reacher_structured_v1/training/seed_1/random_init.pt": "d582a7835d4cd9bb07d81c09ddc54178890e8631d7acdcafbd1fe887c4e34698",
+    "outputs/reacher_structured_v1/training/seed_2/maml.pt": "7b6ad4e6b949421fd73b54fc387bcb60e675f56b3ab0706a30d22baec1461197",
+    "outputs/reacher_structured_v1/training/seed_2/maml_final.pt": "ef8819dda2d440b5ec9ce04cdef5e6b980c216fa8c17fe2439cf05dcfb4bbd59",
+    "outputs/reacher_structured_v1/training/seed_2/maml_training.jsonl": "e45adb067f9c69144e6b97ad9fd565b2ffb731697ffa6b932fa8c46afbdb1ea8",
+    "outputs/reacher_structured_v1/training/seed_2/metadata.json": "8b2d79998451cb4db4b115a344382206a8f83e995ce969cc2ab0f0bbd6e27fe9",
+    "outputs/reacher_structured_v1/training/seed_2/pretrained.pt": "4a3c6942a94619a3fd2a825410f2a9aaf511725338039738127f47914739679e",
+    "outputs/reacher_structured_v1/training/seed_2/pretrained_final.pt": "893b93c8ead0dbae18ae96c32e3b74a34f7f963433d81bf31b2a9c6f6f174f14",
+    "outputs/reacher_structured_v1/training/seed_2/pretrained_training.jsonl": "590cf24660ce46211feab8e0cbac4ee3318fc8f933ab16dcf7b99ca0bfb9bf7c",
+    "outputs/reacher_structured_v1/training/seed_2/random_init.pt": "baf7899e2e4789c7eb822b0be46f44bcd095fbf85147f7ebcbdd3c2b556cb643"
+  },
+  "code_hashes": {
+    "adaptation.py": "80c98d6f05dd40a19e624f4349513b65d478d4163c4cc9679a8c44b4f200da94",
+    "boundary.py": "1f3b57e37e71bdef9f72e8a52dc78765a2bb26386f511740b7f5c2fa43705b36",
+    "boundary_run.py": "14502c8d608e30024adfeb3ea79c805916143749506f71bf1fc888ed6bf01eae",
+    "budget_diagnostic.py": "e990b52933b8b41c1c813253d298896f831ac9e2ba6eeba9aeb29d2a6cf239d7",
+    "cartpole_fairness.py": "98a23827a63bb8cccca249dd0487f94eed3bc1140bd047c13bdc9cd7a72337c3",
+    "cli.py": "5ec0ec4526e70159369c05c3b0784d730d8699c447f10eb23e54f01b337b2a15",
+    "config.py": "cf5b81fae71a0ee39e13969c595bc05469f161a01fa3c06e089fcec695d4b42a",
+    "conservative.py": "da1d7f9606be51fa2d8825e98a661f428d240144b23d9af2076a845deae22a8b",
+    "context.py": "fbae4133bfb2f3893106332de6d4de68ffe202d095b7bf3de09337dbe66a883e",
+    "context_run.py": "e84e381d0a44e4b06650b3453df03ea0b7716fde02d6c1c82e73befc2db6776a",
+    "data.py": "0811a294bcece3e5f4e28232cdb066ba6251b86e48f65773dca8d7d257d88890",
+    "diversity.py": "b217ca65c4f8c633d4adcaa2eccbf4f7d0bb44f0a3e16f30b3ec9455328fa9b9",
+    "diversity_run.py": "a0ea9eb683d64a82dfbe97c6b56aca1b255f52a7b096f12986431caeff9948b5",
+    "environments.py": "6bbd68a96e3b7d7e622e3e97c4d5b5422f81c9fe1e87bf21d04bcb9440011368",
+    "evaluation.py": "c466221f7a73ee883a93fda4649a3d7fc4e1a8607ce0fca6bd738efa5972f875",
+    "identification.py": "5df8667443eafa286c876db5aa7349dc02a0e255b56a2f8ffb29853bd13a5e21",
+    "identification_run.py": "35a6a349a135ceed7778848a1b3f67af620cfdeb15fcb836dfb2ac402977666d",
+    "models.py": "0cd388f912921b73d80709ee7ed09d3ae776078aa1776ab3cdfc56745b0fbfbd",
+    "plotting.py": "edbde6d8409b218cd48f0abd51ed6529f3931ee2cf4c4f8f30bad35b1c88e980",
+    "reacher_budget.py": "0e1985541e9e630c80e0cdda1182bd62fc66c0a5e927c417551d32bb2ce97e7e",
+    "reacher_geometry.py": "fd55d5b2ca2e7e7aa59ef10f3180794290797b6abd6d35f61a7860459e9f9c89",
+    "reacher_pilot.py": "d2549f94586b24077e5291913459fda03b7a619248401ab7a2326ae8a05ec6ca",
+    "reacher_revalidation.py": "3b69c175f00dbf59f03b78a430b4c2bec25a2df74fa96b69747b28cc720b4386",
+    "reacher_structured.py": "e3958873f635dc64df1a6b185a286c72e0b83bfab8d368616a419c8b060930d5",
+    "replication.py": "c4b50ed6f91af3b50938be6cd5aa388b14f122fb1c62f5fcd961f86e575352aa",
+    "revalidation.py": "f73be8ae04853d265309f0f134cce230db0564651fc1f92ab2f02af532dccaf9",
+    "sinusoid.py": "2cfa806fa54e1fe7e3f391afebbc31fab8d03cf83e30dd07f72d41d6f650494a",
+    "stability.py": "46a908c912b180362190f1c1c71ff7e7a884668dbbd1c5c2d82a267d22c3c70f",
+    "training.py": "291e251e9372af785433df422b0dda3e065b7b0d975e4663c7c92dddac2c2c30",
+    "__init__.py": "f648ddd2bb1aded127082e5b3f85c62749b4fe03a8a397363dd996dca531ba87"
+  },
+  "source_commit": "85d51c678f14d28001271b57145004fdbdeb6ddb",
+  "interpretation": "All choices and inputs locked before collecting or observing the fresh test."
+}

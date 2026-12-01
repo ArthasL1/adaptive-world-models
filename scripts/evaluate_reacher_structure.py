@@ -51,11 +51,22 @@ def seal_inputs(config):
     cells, _, _ = summarize_arms(read_gzip(ARCHIVE / "validation/metrics.csv.gz"))
     choices, _ = choose(cells, protocol)
     assert choices == structured["choices"]
+    for seed in config["seeds"]:
+        for method in ("maml", "pretrained"):
+            old_state = torch.load(
+                Path(f"outputs/reacher_budget_v1/training/seed_{seed}/{method}.pt"),
+                weights_only=True,
+            )["state_dict"]
+            new_state = torch.load(
+                ROOT / "training" / f"seed_{seed}/{method}.pt", weights_only=True
+            )["state_dict"]
+            for name in ("state_mean", "state_std", "delta_mean", "delta_std"):
+                assert torch.equal(old_state[name], new_state[name]), (seed, method, name)
     # The old settings remain fixed for all three post-hoc views.
     selected = {"original": original["choices"]["updates1500"], "structured": choices}
     paths = [
         Path("configs/reacher_structure_test.json"),
-        Path(__file__),
+        Path("scripts/evaluate_reacher_structure.py"),
         Path("scripts/specify_reacher_structure_test.py"),
         ARCHIVE / "validation/selection_seal.json",
         ARCHIVE / "validation/metrics.csv.gz",
