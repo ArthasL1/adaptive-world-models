@@ -1,0 +1,27 @@
+{
+  "sources": {
+    "base": {
+      "file": "CSCI5150_Few_Shot_Dynamics_Adaptation_v14.pptx",
+      "sha256": "1066f146bc36f4d4281c6cb71375088cdeee40eae68b9a4d6c03946efe398695"
+    },
+    "current": {
+      "file": "CSCI5150_Few_Shot_Dynamics_Adaptation_v17.pptx",
+      "sha256": "0ce52e9d3efb86e5be7e835e02e1600c6bfafcea69a004dc28bd7aa714ad8fc8"
+    },
+    "teammate": {
+      "file": "CSCI5150_Few_Shot_Dynamics_Adaptation_v14(1).pptx",
+      "sha256": "dbdac1cf51065437ffcdf47ded2cfb7dfd14c823c1e3b3b26216c03c6e2071f4"
+    }
+  },
+  "slide_count": 14,
+  "merged_narration_slides": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "strategy": "Keep every V17 visible slide. Replace only the spoken narration before Delivery cue on slides 5-8 with the teammate version. Preserve all V17 delivery cues, sources, detailed notes, page references, and Q&A material.",
+  "three_way_review": "The teammate branch has no rendered slide changes relative to V14. Its substantive changes are shortened narration on slides 5-8. Additional empty shape text paragraphs and a table object name are save metadata without visible effect.",
+  "conflict_resolution": "No overlapping substantive changes. The V17 opening, H100 definition, updated Reacher budget narration, conclusion narration, and page references remain current.",
+  "approximate_spoken_words": 1402
+}
