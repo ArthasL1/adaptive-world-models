@@ -1,0 +1,22 @@
+{
+  "source_url": "https://arxiv.org/pdf/2110.03363",
+  "reference": "Byravan et al. (2021). Evaluating Model-Based Planning and Planner Amortization for Continuous Control. arXiv:2110.03363v1. Subsequently published at ICLR 2022.",
+  "source_pdf_sha256": "8e31498f59d3ac90aa124891c1b039a10223844cf2de21b0ab3da6dd4caecdd6",
+  "figure": "Figure 5, upper forward-dynamics network detail",
+  "pdf_page_one_based": 19,
+  "crop_points_top_left": [
+    113,
+    85,
+    380,
+    159
+  ],
+  "dpi": 600,
+  "dimensions_pixels": [
+    2225,
+    617
+  ],
+  "output": "presentation/figures/forward_dynamics_original.png",
+  "output_sha256": "ae64fa9181cbd2831a807aa0a71afbb0a9e088a1b2f7a9df4a4f69c5464e8fbb",
+  "transformation": "Direct rasterization of one original PDF region. No redrawing, recoloring, relabeling, or rearrangement. The lower kinematics panel, layer legend, explanatory prose, and article caption are outside the crop. Slide attribution identifies the network detail.",
+  "scope": "A published example of state-and-action prediction. Its separate 256-unit MLPs, per-observation grouping, and timestep scaling are source-architecture details. Our study uses a shared residual MLP with two 64-unit tanh hidden layers and evaluates prediction adaptation."
+}

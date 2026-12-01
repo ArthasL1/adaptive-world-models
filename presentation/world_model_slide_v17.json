@@ -1,0 +1,14 @@
+{
+  "number": 3,
+  "title": "World Models in Changing Environments",
+  "script": "A state-based world model learns how physical states change in response to actions. Its dynamics model predicts the next state from the current state and action. This published network illustrates that mapping directly. The inputs on the left include physical measurements, such as joint angles and velocities, together with an action. The network predicts a change, which is added to the current observation to produce the next-state prediction on the right. Repeating predictions produces a future trajectory that can support planning and control. Now imagine that a motor becomes weaker or damping increases. The same action can produce different motion, reducing the accuracy of the learned predictor. We ask whether twenty or one hundred new motion examples can help it adapt. Each example records a state, an action, and the resulting next state. Ordinary pretraining can be fine-tuned on these examples. MAML instead trains the starting parameters specifically for rapid adaptation.",
+  "cue": "Read the original diagram from physical measurements and action on the left to the predicted observation on the right. Explain that this is a published example of the prediction mapping. Connect changed physics to the small-data adaptation question, then introduce MAML on the next page.",
+  "sources": [
+    "Byravan et al. (2021), Evaluating Model-Based Planning and Planner Amortization for Continuous Control, Figure 5 upper network detail, arXiv:2110.03363v1, https://arxiv.org/abs/2110.03363",
+    "Original PDF: https://arxiv.org/pdf/2110.03363, page 19. Subsequently published at ICLR 2022.",
+    "Nagabandi et al. (2019), Learning to Adapt in Dynamic, Real-World Environments Through Meta-Reinforcement Learning, https://arxiv.org/abs/1803.11347",
+    "presentation/forward_dynamics_figure_manifest.json",
+    "paper/main.tex: Introduction and Task definition"
+  ],
+  "note": "The figure is a rectangular crop of the original forward-dynamics network in Figure 5. It preserves the authors' input and output labels, layer widths, colors, and residual connection. Proprio observations are physical measurements of the robot. obs_k denotes one observation group, rather than the full state vector. The source uses separate 256-unit MLPs for observation groups and scales changes by the task timestep; these details describe the published example. Our predictor is a shared residual MLP with two 64-unit tanh hidden layers. Our study evaluates observed-state prediction and recursive trajectories, rather than control returns. K counts the transition labels used in adaptation; the candidate support pool contains 400 transitions. Physical parameters stay fixed within each support/query task."
+}
