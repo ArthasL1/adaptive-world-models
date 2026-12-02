@@ -8,7 +8,7 @@
 - Version: reacher_structured_v1
 - Protocol: `docs/reacher_structured_plan.md`
 - Test decisions published before collection: commit `45b9daa093ee26739b2980b4e3cbba3adad60c4c`
-- Manuscript, presentation and speaker script: unchanged; any integration remains a separate discussion
+- Report integration: complete; see the [course report](../paper/report_draft.pdf) and [results guide](results.md)
 
 ## Main finding
 
@@ -74,15 +74,13 @@ The completed evidence supports a course-project contribution consisting of a ge
 
 The results support improvement over original MAML and a conditional MAML advantage, not dominance across all controls. Recursive projection retains lower K=20 compositional mean/p95 and single-axis p95 than structured MAML. At K=100 out-of-range, projected fine-tuning retains lower p95 than structured MAML despite a higher mean. Three training seeds provide descriptive evidence only. The experiment measures state prediction under action sequences, not learned-control return or visual world modeling.
 
-The next useful action is to discuss integrating this completed experiment into the report within the page limit. No additional model search is planned from these test outcomes, and no report or slide has been edited.
-
 ## Verification and reproduction
 
 - Six targeted tests pass, including a finite-difference check of the second-order meta-gradient, source-normalization consistency, unit-circle preservation after adaptation and 100 recursive steps, and query-label independence.
 - All six trained models match historical sample-stream digests and draw counts. Training logs verify 1,500 updates and the minimum-validation-score checkpoint.
 - All 3,888 validation diagnostic records exactly replay corresponding archived candidate/intervention records.
 - All 7,776 test records were audited against saved predicted states and original query targets. Within-cell p95 values, data hashes, checkpoint hashes, and support identities were checked.
-- Historical report, slides, source datasets, and checkpoints remain unchanged.
+- The experiment preserved the then-current report and slides, as well as source datasets and checkpoints.
 
 Commands use the project `.venv` and run from the repository root:
 

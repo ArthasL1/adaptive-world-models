@@ -4,11 +4,13 @@
 
 Zeqi Li, Shengnan Cai, and Zhaotan Lin
 
-The current local deck is `CSCI5150_Few_Shot_Dynamics_Adaptation_v21.pptx`, with 14 slides. Slide 2 introduces the Cartpole and Reacher control goals and challenges alongside the original simulator images, then presents world models as one established approach to planning and control. Slide 3 connects that approach to the project's dynamics prediction component and adaptation under physical change. The compact conclusion table reports 24.85% and 10.68% lower mean error in the specified Cartpole and Reacher settings with 100 support transitions. The teammate's shorter narration on slides 5-8 is preserved.
+The course presentation is complete. These materials document the presentation stage; the [report](../paper/report_draft.pdf) also includes the subsequent angular-increment study.
+
+The latest preserved local deck is `CSCI5150_Few_Shot_Dynamics_Adaptation_v21.pptx`, with 14 slides. Slide 2 introduces the Cartpole and Reacher control goals and challenges alongside the original simulator images, then presents world models as one established approach to planning and control. Slide 3 connects that approach to the project's dynamics prediction component and adaptation under physical change. The compact conclusion table reports 24.85% and 10.68% lower mean error in the specified Cartpole and Reacher settings with 100 support transitions. The teammate's shorter narration on slides 5-8 is preserved.
 
 Use the [version-21 English script](speaker_script_v21.md) and [complete speaker notes](speaker_notes_v21.json). The [conclusion source](conclusion_v20.json) records the displayed claims, narration, and evidence. The [revised opening source](opening_v21.json) records the benchmark captions, world-model transition, narration, and attribution for slides 2-3. The [original world-model narration](world_model_slide_v17.json) retains the figure background. Slide 2 uses direct simulator renders; slide 3 uses the original forward-dynamics network detail from Figure 5 of Byravan et al. (2021); slide 4 uses original Figure 1 from Finn et al. The third slide illustrates physical-state and action inputs producing a next-state prediction. Its label identifies the architecture as a published example, while the notes distinguish it from our shared residual MLP. See the [figure provenance](forward_dynamics_figure_manifest.json) and [direct PDF extraction script](extract_forward_dynamics_figure.py).
 
-The reproducible [V20 revision script](revise_v20.mjs) imports the saved V20 deck, checks its source hash, and updates slides 2-3 and their speaker notes. It preserves the original images, their aspect ratios, and the remaining slides. Set `RUNTIME_NODE_MODULES` to the bundled Node packages before running it. It writes a private draft and previews; final delivery also requires the presentation finalizer. The English script contains approximately 1,545 spoken words. Timing remains provisional.
+The reproducible [V20 revision script](revise_v20.mjs) imports the saved V20 deck, checks its source hash, and updates slides 2-3 and their speaker notes. It preserves the original images, their aspect ratios, and the remaining slides. Set `RUNTIME_NODE_MODULES` to the bundled Node packages before running it. It writes a private draft and previews; exporting a rebuilt deck also requires the presentation finalizer. The English script contains approximately 1,545 spoken words.
 
 | V21 slides | Purpose |
 | --- | --- |
@@ -24,7 +26,7 @@ V20 removed the repeated K=20 comparison from the conclusion and its spoken narr
 
 ## Historical V13 builder
 
-The material below documents the version-13 source builder and its 12-slide structure. Running `prepare_deck.py` or `build_slides.mjs` reproduces that historical version, not the teammate's subsequent layout edits. The versioned local PowerPoint and script above are the current rehearsal materials.
+The material below documents the version-13 source builder and its 12-slide structure. Running `prepare_deck.py` or `build_slides.mjs` reproduces that historical version, not the teammate's subsequent layout edits. The local PowerPoint and versioned script above are the preserved presentation materials.
 
 - [English speaker script](speaker_script.md): narration and figure-reading cues.
 - [Question preparation](qa_notes.md): likely questions and metric definitions.

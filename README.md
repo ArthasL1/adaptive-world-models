@@ -62,7 +62,7 @@ the recorded dependency lock, and the complete sine experiment.
 | Location | Contents |
 | --- | --- |
 | [paper/](paper/README.md) | English report, LaTeX source, bibliography, figures, and evidence manifest |
-| [presentation/](presentation/README.md) | Nine-minute English talk, speaker script, Q&A preparation, and editable slide source |
+| [presentation/](presentation/README.md) | Course presentation materials, English speaker script, Q&A notes, and editable slide source |
 | [src/adaptive_world_models/](src/adaptive_world_models) | Shared MAML, training, evaluation, simulation, and experiment runners |
 | [configs/](configs) | Experiment protocols, task splits, seeds, and budgets |
 | [scripts/](scripts) | Result analysis and manuscript asset generation |
@@ -94,5 +94,5 @@ and builds on the [DeepMind Control Suite](https://github.com/google-deepmind/dm
 application. See the [literature matrix](docs/literature_matrix.md) and
 [report bibliography](paper/references.bib) for the full related-work context.
 
-The report is a course-project draft. Its preparation disclosure is included in
-the manuscript.
+The completed course-project study is documented in the report, which includes
+its preparation disclosure.

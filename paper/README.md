@@ -14,8 +14,8 @@ against residual models, output-only projection, recursive projection, and
 ordinary fine-tuning. General limitations are collected in the Discussion;
 measured advantages and their conditions remain in the corresponding results.
 
-The 1 December 2026 revision integrates the completed three-seed structure
-experiment, including 24 fresh test tasks and three independent collections.
+The report integrates the completed three-seed angular-model experiment,
+including 24 fresh test tasks and three independent collections.
 The earlier Reacher budget test and the newer structure test remain distinct.
 
 ## Build the report
@@ -66,6 +66,5 @@ remain versioned. The current report uses `tables/cartpole_summary.tex`,
 `tables/reacher_structure.tex`, and `figures/reacher_structure.pdf` alongside
 the unchanged sine table.
 
-The manuscript is an AI-assisted course draft awaiting final author review.
-The PDF contains its preparation disclosure. Repository organization changes do
-not alter the report or its experimental conclusions.
+The report includes its AI-assistance disclosure. Final author confirmation and
+course submission remain.

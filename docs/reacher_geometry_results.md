@@ -7,11 +7,12 @@
 - Status: completed, audited validation experiment
 - Version: reacher_geometry_v1
 - Source protocol: `docs/reacher_geometry_plan.md`
-- Manuscript and presentation: unchanged, verified by file hashes
+- At experiment completion: manuscript and presentation unchanged, verified by file hashes
+- Current reporting status: included in the [course report](../paper/report_draft.pdf)
 
 ## Question and result
 
-Preserving angle geometry during recursive feedback improves the existing adapted dynamics predictors on the independent validation tasks. Both support budgets pass the predetermined gate for a structured-training experiment.
+Preserving angle geometry during recursive feedback improves the existing adapted dynamics predictors on the independent validation tasks. Both support budgets passed the predetermined gate for the subsequent angular-model experiment.
 
 The experiment uses the existing 1,500-update checkpoints, seeds 0/1/2, 12 validation tasks, three trajectory collections, and frozen historical adaptation choices. No source training or projection tuning is performed. At K=20 on out-of-range tasks, MAML's H100 mean falls from 0.57235 to 0.43473 (24.04%) and p95 from 1.50229 to 1.09976 (26.79%). H100 mean improves in all three seed averages and all three collection averages. The corresponding K=100 reductions are 16.27% and 7.58%.
 
@@ -40,12 +41,12 @@ Output-only projection corrects the reported angular coordinates while retaining
 
 Fine-tuning also improves with recursive projection, by 6.28%/5.66% in H100 mean/p95 at K=20 and 6.43%/6.64% at K=100. The representation intervention therefore benefits both learners. At K=20, fine-tuning retains lower absolute mean and p95 under the matched projection; at K=100, MAML retains lower values. Improvement over a learner's own raw prediction and superiority to another learner are separate comparisons.
 
-## Verification and next stage
+## Verification and subsequent study
 
 - All 864 unmodified per-task records exactly reproduce archived validation metrics, including every query episode's H100 value.
 - All 2,592 intervention records were reconstructed from saved trace arrays by `scripts/audit_reacher_geometry.py`; pooled cell p95 values were independently verified.
 - No near-zero angle-pair fallback was used. Support hashes, raw arrays, dependencies, configuration, source revision, and model/data/report hashes are recorded.
 - Unit tests verify valid geometry, unchanged velocities under output-only correction, equal H1 projections, and independence of recursive predictions from future query labels.
-- Both declared K gates passed. The next bounded experiment is specified in `docs/reacher_structured_plan.md`. These validation findings are not final-test results and do not justify a new-algorithm novelty claim.
+- Both declared K gates passed. The subsequent angular-model experiment is complete; see its [protocol](reacher_structured_plan.md) and [results](reacher_structured_results.md). These validation findings are not final-test results and do not justify a new-algorithm novelty claim.
 
 Reproduce with `.venv/Scripts/python.exe -m adaptive_world_models.reacher_geometry` in a fresh output workspace, then `.venv/Scripts/python.exe scripts/audit_reacher_geometry.py`. Existing run directories are never overwritten.
