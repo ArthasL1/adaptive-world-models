@@ -270,8 +270,8 @@
   "undefined_references": 0,
   "overfull_boxes": 0,
   "appendix": false,
-  "pdf_sha256": "c33a4dff1aabc52ce5c2ea401d9b82b57e7075fc857e0eff9d27549eff9ba1d5",
-  "manuscript_sha256": "5b6f27db75398001ebeb057278723f7a800b651a3946b44fddb890d328038568",
+  "pdf_sha256": "5f987b136afd19345a00469ee55fb89e88733efa8aa45167b36fbc6387c089e3",
+  "manuscript_sha256": "72ddf5c3b719e7ad79211a0f77795ce00ae6fff3c84a7dcec96541c0681640f3",
   "experiment_revision_checks": {
     "status": "passed",
     "baseline_revision": "d420155c88e8d23c1088d1b5c6638406baac1c22",
@@ -288,8 +288,6 @@
     "numerical_omissions": "Internal check counts and redundant extreme-value examples removed from prose; source results remain unchanged.",
     "numerical_rounding": "Component and example NMSE values use three decimal places; relative percentage comparisons retain two."
   },
-  "discussion_revision_scope_verified": true,
-  "abstract_and_sections_outside_discussion_byte_unchanged": true,
   "discussion_revision_checks": {
     "status": "passed",
     "baseline_revision": "31dea87c641fd606188d7a173faa20eb8d194516",
@@ -304,5 +302,22 @@
     "training_draw_allocation_and_runtime_rechecked": true,
     "pages_1_to_7_render_byte_identical": true,
     "prior_numeric_audit_reuse": "The 33 percentage calculations, 62 table cells, and nine sine comparisons were verified in the preceding Experiment revision. Their manuscript text, tables, and evidence hashes remain unchanged; this editorial revision rechecks Discussion-specific claims."
+  },
+  "conclusion_revision_scope_verified": true,
+  "abstract_and_sections_outside_conclusion_byte_unchanged": true,
+  "conclusion_revision_checks": {
+    "status": "passed",
+    "baseline_revision": "58e80b9db31d8c6b8b3bf37b7044ae7a89dd3d88",
+    "scope": "Conclusion and the adjacent AI-assistance wording only",
+    "abstract_and_all_other_sections_byte_unchanged": true,
+    "numerical_tables_figure_assets_bibliography_and_style_unchanged": true,
+    "new_experiments": false,
+    "registered_ars_revision_bundle": false,
+    "before_section_whitespace_words": 128,
+    "after_section_whitespace_words": 144,
+    "conditional_mean_and_tail_directions_rechecked": true,
+    "recursive_projection_velocity_effect_rechecked": true,
+    "pages_1_to_7_render_byte_identical": true,
+    "prior_numeric_audit_reuse": "The 33 percentage calculations, 62 table cells, and nine sine comparisons were verified in the preceding Experiment revision. Their manuscript text, tables, and evidence hashes remain unchanged; this editorial revision rechecks Conclusion-specific claims."
   }
 }

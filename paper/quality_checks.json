@@ -1,10 +1,10 @@
 {
   "date": "2026-12-02",
-  "status": "Discussion revision complete; scope, claim directions, runtime, source hashes, compilation, and visual checks passed; section-by-section author review continues",
+  "status": "Conclusion revision complete; scope, result directions, source hashes, compilation, and visual checks passed; Abstract review remains",
   "canonical_source": "main.tex",
   "output": "report_draft.pdf",
-  "pdf_sha256": "c33a4dff1aabc52ce5c2ea401d9b82b57e7075fc857e0eff9d27549eff9ba1d5",
-  "manuscript_sha256": "5b6f27db75398001ebeb057278723f7a800b651a3946b44fddb890d328038568",
+  "pdf_sha256": "5f987b136afd19345a00469ee55fb89e88733efa8aa45167b36fbc6387c089e3",
+  "manuscript_sha256": "72ddf5c3b719e7ad79211a0f77795ce00ae6fff3c84a7dcec96541c0681640f3",
   "format": {
     "style": "Official unmodified NeurIPS 2025, preprint option",
     "pages_including_references": 9,
@@ -33,8 +33,8 @@
       8,
       9
     ],
-    "scope": "Pages 1-7 match the previously reviewed Experiment-revision renders by SHA-256. Pages 8-9 were rendered at 110 dpi and inspected after the Discussion revision.",
-    "result": "No clipped text, overlap, missing glyphs, or overflow observed. The nine-page layout and official style remain unchanged."
+    "scope": "Pages 1-7 match the previously reviewed Discussion-revision renders by SHA-256. Pages 8-9 were rendered at 110 dpi and inspected after the Conclusion revision.",
+    "result": "No clipped text, overlap, missing glyphs, or overflow observed. The report remains nine pages in the unmodified official style."
   },
   "evidence": {
     "baseline_experiment_revision": "da9d622cb103ffc4914b8c3627cd6a0f1e3dc093",
@@ -88,7 +88,7 @@
     "ruff_format_check": "Passed",
     "experiment_code_changed_in_this_revision": false,
     "test_suite": "Not rerun for this prose-only revision; experiment code and results are unchanged.",
-    "new_validation_scope": "Exact preservation outside Discussion; conditional mean, tail, and component-error directions; source-draw allocation and runtime; 32 source and six trace hashes; 799 preserved artifacts; citation consistency; compilation; and rendered-page inspection. The preceding numerical and table audits are retained with unchanged source evidence."
+    "new_validation_scope": "Exact preservation outside Conclusion and the adjacent AI-assistance wording; residual versus angular MAML and same-architecture MAML versus fine-tuning result directions; recursive-projection velocity effect; 32 source and six trace hashes; 799 preserved artifacts; citation consistency; compilation; and rendered-page inspection. Prior numerical and table audits are retained with unchanged evidence."
   },
   "review_limits": [
     "No external or blind peer review was performed.",
@@ -98,10 +98,10 @@
     "The study measures state prediction under fixed task parameters, not closed-loop control performance."
   ],
   "acronym_advisory": {
-    "scope": "Discussion with preceding sections as definition context",
+    "scope": "Conclusion with preceding sections as definition context",
     "coverage": "Manual",
     "findings": 0,
-    "manual_follow_up": "No new technical acronym introduced; MAML, H10/H100, and p95 retain the preceding definitions. CPU is used in its standard hardware sense."
+    "manual_follow_up": "MAML is defined earlier; angular predictor terminology is consistent with Methodology. The Conclusion uses no new method acronym."
   },
   "revision_history": [
     {
@@ -228,28 +228,50 @@
         "mean_and_tail_result_conditions_verified": true
       },
       "validation_scope": "Exact preservation outside Experiment, 33 percentage-claim calculations, 62 table cells, nine sine seed/support comparisons, fixed-setting controls, conditional result directions, 32 source and six trace hashes, 799 preserved artifacts, citations, compilation, and rendered-page inspection. Existing figure assets were verified unchanged."
+    },
+    {
+      "kind": "User-approved Discussion refinement following sentence-by-sentence review",
+      "baseline_revision": "31dea87c641fd606188d7a173faa20eb8d194516",
+      "scope": "Discussion including Limitations only",
+      "abstract_regenerated": false,
+      "abstract_and_all_other_sections_byte_unchanged": true,
+      "experimental_data_code_numerical_tables_figure_assets_and_bibliography_unchanged": true,
+      "new_experiments": false,
+      "before_section_whitespace_words": 422,
+      "after_section_whitespace_words": 382,
+      "editorial_changes": [
+        "Explain the distinct roles of initialization, training and support budgets, and state parameterization.",
+        "Connect recursive state feedback to the projection controls and the angular model component-error results.",
+        "Qualify ordinary fine-tuning gains as lower out-of-range mean but higher p95, and state the same-architecture MAML comparison at each support size.",
+        "Clarify support versus query draws, full training runtime, and exposure at validation-selected checkpoints.",
+        "Concentrate limitations on simulator and task scope, three-seed variability, state constraints, and evaluation objectives.",
+        "Remove internal experiment chronology, repeated audit reminders, and unrelated lists of unimplemented capabilities.",
+        "Preserve closed-loop control as a future evaluation rather than an established benefit."
+      ],
+      "numeric_audit_reuse": "The 33 percentage calculations, 62 table cells, and nine sine comparisons were verified in the preceding Experiment revision. Their manuscript text, tables, and evidence hashes remain unchanged; this editorial revision rechecks Discussion-specific claims.",
+      "validation_scope": "Exact preservation outside Discussion; conditional mean, tail, and component-error directions; source-draw allocation and runtime; 32 source and six trace hashes; 799 preserved artifacts; citation consistency; compilation; and rendered-page inspection. The preceding numerical and table audits are retained with unchanged source evidence."
     }
   ],
   "current_revision": {
-    "kind": "User-approved Discussion refinement following sentence-by-sentence review",
-    "baseline_revision": "31dea87c641fd606188d7a173faa20eb8d194516",
-    "scope": "Discussion including Limitations only",
+    "kind": "User-approved Conclusion refinement following sentence-by-sentence review",
+    "baseline_revision": "58e80b9db31d8c6b8b3bf37b7044ae7a89dd3d88",
+    "scope": "Conclusion and the adjacent AI-assistance wording only",
     "abstract_regenerated": false,
     "abstract_and_all_other_sections_byte_unchanged": true,
     "experimental_data_code_numerical_tables_figure_assets_and_bibliography_unchanged": true,
     "new_experiments": false,
-    "before_section_whitespace_words": 422,
-    "after_section_whitespace_words": 382,
+    "before_section_whitespace_words": 128,
+    "after_section_whitespace_words": 144,
     "editorial_changes": [
-      "Explain the distinct roles of initialization, training and support budgets, and state parameterization.",
-      "Connect recursive state feedback to the projection controls and the angular model component-error results.",
-      "Qualify ordinary fine-tuning gains as lower out-of-range mean but higher p95, and state the same-architecture MAML comparison at each support size.",
-      "Clarify support versus query draws, full training runtime, and exposure at validation-selected checkpoints.",
-      "Concentrate limitations on simulator and task scope, three-seed variability, state constraints, and evaluation objectives.",
-      "Remove internal experiment chronology, repeated audit reminders, and unrelated lists of unimplemented capabilities.",
-      "Preserve closed-loop control as a future evaluation rather than an established benefit."
+      "Identify integration of an angular-increment predictor with MAML as the technical contribution.",
+      "Separate the recursive-projection evidence from the learned-predictor result.",
+      "Specify held-out out-of-range Reacher configurations, 100-step metrics, support sizes, and residual or same-angular-architecture baselines.",
+      "Remove the repeated K=20 fine-tuning comparison from Conclusion while preserving it unchanged in Experiment and Discussion.",
+      "Replace structured MAML and matched-resource shorthand with precise predictor and evaluation descriptions.",
+      "End with joint evaluation of initialization and state parameterization under the intended budgets and horizon.",
+      "Clarify that AI assistance included running experiments and checking their outputs; retain the author-responsibility statement."
     ],
-    "numeric_audit_reuse": "The 33 percentage calculations, 62 table cells, and nine sine comparisons were verified in the preceding Experiment revision. Their manuscript text, tables, and evidence hashes remain unchanged; this editorial revision rechecks Discussion-specific claims.",
-    "validation_scope": "Exact preservation outside Discussion; conditional mean, tail, and component-error directions; source-draw allocation and runtime; 32 source and six trace hashes; 799 preserved artifacts; citation consistency; compilation; and rendered-page inspection. The preceding numerical and table audits are retained with unchanged source evidence."
+    "numeric_audit_reuse": "The 33 percentage calculations, 62 table cells, and nine sine comparisons were verified in the preceding Experiment revision. Their manuscript text, tables, and evidence hashes remain unchanged; this editorial revision rechecks Conclusion-specific claims.",
+    "validation_scope": "Exact preservation outside Conclusion and the adjacent AI-assistance wording; residual versus angular MAML and same-architecture MAML versus fine-tuning result directions; recursive-projection velocity effect; 32 source and six trace hashes; 799 preserved artifacts; citation consistency; compilation; and rendered-page inspection. Prior numerical and table audits are retained with unchanged evidence."
   }
 }
