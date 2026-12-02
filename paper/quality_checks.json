@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-01",
-  "status": "Methodology revision complete; scope, implementation, numerical, compilation, and visual checks passed; section-by-section author review continues",
+  "date": "2026-12-02",
+  "status": "Experiment revision complete; scope, numerical, table, source-hash, compilation, and visual checks passed; section-by-section author review continues",
   "canonical_source": "main.tex",
   "output": "report_draft.pdf",
-  "pdf_sha256": "18cc323b60adc9499dd5a52ce64fd7e62a3e4ddcb79041be863ef72a94b3ffef",
-  "manuscript_sha256": "5f30b2ccce42acf6ce9e2c889ec00db92382c079eac235467bef67bc8520b391",
+  "pdf_sha256": "cab8280c0532b5abe2fd1ee7a0b3b9f20669462e2baed9167bf7160b98f1fb7c",
+  "manuscript_sha256": "a91d4285437cfcc968726d19eb8a99f221c9bc3c5210d42980976717e122ad94",
   "format": {
     "style": "Official unmodified NeurIPS 2025, preprint option",
     "pages_including_references": 9,
@@ -33,8 +33,8 @@
       8,
       9
     ],
-    "scope": "Page 1 matches the previously reviewed render by SHA-256. Pages 2-9 were rendered at 110 dpi and inspected after the Methodology revision.",
-    "result": "No clipped text, overlaps, broken tables, missing glyphs, or equation overflow observed. Normal paragraph continuation across pages remains; all nine pages satisfy the unchanged official layout."
+    "scope": "Pages 1-3 match the previously reviewed Methodology-revision renders by SHA-256. Pages 4-9 were rendered at 110 dpi and inspected after the Experiment revision.",
+    "result": "No clipped text, overlap, broken tables, missing glyphs, or equation overflow observed. The three result tables and scientific figure remain legible within the unchanged nine-page layout."
   },
   "evidence": {
     "baseline_experiment_revision": "da9d622cb103ffc4914b8c3627cd6a0f1e3dc093",
@@ -43,7 +43,7 @@
     "source_file_hashes_verified": 32,
     "structured_trace_and_index_hashes_verified": 6,
     "preserved_experiment_and_presentation_files": 799,
-    "new_percentage_claims_recomputed": 20,
+    "new_percentage_claims_recomputed": 33,
     "numeric_audit": "claim_checks.json",
     "tables_in_report": 3,
     "scientific_figures_in_report": 1,
@@ -54,7 +54,8 @@
     "geometry_validation_separate_from_fresh_test": true,
     "three_seeds_not_treated_as_nine_independent_models": true,
     "source_exposure_and_selected_iteration_limits_disclosed": true,
-    "historical_numeric_assets_preserved": true
+    "historical_numeric_assets_preserved": true,
+    "table_mean_sd_cells_verified": 62
   },
   "references": {
     "primary_works": 11,
@@ -86,8 +87,8 @@
     "ruff_check": "Passed",
     "ruff_format_check": "Passed",
     "experiment_code_changed_in_this_revision": false,
-    "test_suite": "Not rerun for this manuscript revision. The historical pipeline's 95 correctness tests and six later structure-specific tests are reported as prior experimental checks, not new validation runs.",
-    "new_validation_scope": "Source and trace hashes, numerical claim reconstruction, figure endpoint agreement, citations and cross-references, official-style integrity, unchanged experimental artifacts, compilation, and rendered-page inspection"
+    "test_suite": "Not rerun for this manuscript revision. Historical correctness and structure-specific tests remain in the repository; no new experiment or training run was performed.",
+    "new_validation_scope": "Exact preservation outside Experiment, 33 percentage-claim calculations, 62 table cells, nine sine seed/support comparisons, fixed-setting controls, conditional result directions, 32 source and six trace hashes, 799 preserved artifacts, citations, compilation, and rendered-page inspection. Existing figure assets were verified unchanged."
   },
   "review_limits": [
     "No external or blind peer review was performed.",
@@ -97,10 +98,10 @@
     "The study measures state prediction under fixed task parameters, not closed-loop control performance."
   ],
   "acronym_advisory": {
-    "scope": "Methodology and relocated Experimental setup, with Introduction and Related Work as definition context",
-    "coverage": "Complete for the supplied body excerpt; equations omitted",
+    "scope": "Experiment with the preceding Introduction, Related Work, and Methodology as definition context",
+    "coverage": "Partial: the checker does not recognize the mixed-case ReLU expansion",
     "findings": 0,
-    "manual_follow_up": "MAML is expanded in the Introduction and allowlisted because the checker cannot parse its hyphenated expansion. NMSE and SDs are defined in Methodology. No new unexplained acronym found."
+    "manual_follow_up": "ReLU is explicitly expanded as rectified linear unit; MSE is expanded in the sine-table caption. MAML and FT were allowlisted after manual confirmation of their definitions. NMSE and SDs are defined in Methodology."
   },
   "revision_history": [
     {
@@ -167,36 +168,66 @@
         "Remove the redundant benchmark paragraph; environment attribution remains in the Introduction and task construction remains in Methodology."
       ],
       "validation_scope": "Exact section-boundary byte comparison, primary-source claim alignment from the approved review, bibliography and cross-references, existing evidence checks, compilation, rendered-page inspection"
+    },
+    {
+      "kind": "User-approved Methodology refinement following sentence-by-sentence review",
+      "baseline_revision": "12410333a8d77d336466eb783f29a6727fb7e2cc",
+      "scope": "Methodology and relocation of environment, sampling, training-budget, and selection details to Experimental setup",
+      "abstract_regenerated": false,
+      "abstract_byte_unchanged": true,
+      "introduction_and_related_work_byte_unchanged": true,
+      "existing_results_discussion_conclusion_and_references_byte_unchanged": true,
+      "title_and_authors_unchanged": true,
+      "experimental_data_code_figures_tables_and_bibliography_unchanged": true,
+      "new_experiments": false,
+      "editorial_changes": [
+        "Introduce states, actions, physical tasks, support/query sets, inner steps, and learning rates before their use.",
+        "Separate the MAML inner update and outer objective with distinct equation numbers; explain the shared predictive loss and the different training procedures.",
+        "Distinguish state, physical-increment, and four-dimensional decoder statistics; make unchanged actions and training-only normalization explicit.",
+        "Explain rotation decoding, numerical fallback, wrapped increments, output dimensions, and identical hidden layers.",
+        "Separate prediction-time projection controls from trained architectures and clarify their effects on recursive inputs and velocities.",
+        "Define H10, H100, p95, component errors, circle defect, and aggregation before validation-selection rules.",
+        "Preserve the 400-transition candidate pool, nested K budgets, disjoint episodes, draw-count definition, and three independently trained models.",
+        "Relocate experimental settings and replace historical process labels with the comparison design; retain all numerical results and evidence boundaries."
+      ],
+      "implementation_alignment": [
+        "models.py and adaptation.py: normalized-state inputs, unscaled actions, increment decoding, loss, and differentiable adaptation",
+        "reacher_structured.py: 8-64-64-4 architecture, wrapped increments, four-dimensional statistics, and six-dimensional physical loss",
+        "reacher_geometry.py: norm threshold/fallback, projection trajectories, joint-averaged defects, and percentile aggregation",
+        "evaluation.py and diversity.py: Reacher H100 and Cartpole H10 checkpoint selection",
+        "cartpole_fairness.json and reacher protocols: draw budgets, validation grid, group harm guard, and paired supports"
+      ],
+      "validation_scope": "Bounded native LaTeX diff, exact preservation outside the approved section and relocated setup, implementation checks, 20 numerical claim reconstructions, 32 source and six trace hashes, 799 preserved artifacts, citations, compilation, and all-page visual coverage"
     }
   ],
   "current_revision": {
-    "kind": "User-approved Methodology refinement following sentence-by-sentence review",
-    "baseline_revision": "12410333a8d77d336466eb783f29a6727fb7e2cc",
-    "scope": "Methodology and relocation of environment, sampling, training-budget, and selection details to Experimental setup",
+    "kind": "User-approved Experiment refinement following sentence-by-sentence review",
+    "baseline_revision": "d420155c88e8d23c1088d1b5c6638406baac1c22",
+    "scope": "Experiment prose, organization, and table/figure captions only",
     "abstract_regenerated": false,
-    "abstract_byte_unchanged": true,
-    "introduction_and_related_work_byte_unchanged": true,
-    "existing_results_discussion_conclusion_and_references_byte_unchanged": true,
-    "title_and_authors_unchanged": true,
-    "experimental_data_code_figures_tables_and_bibliography_unchanged": true,
+    "abstract_and_all_other_sections_byte_unchanged": true,
+    "experimental_data_code_numerical_tables_figure_assets_and_bibliography_unchanged": true,
     "new_experiments": false,
+    "before_section_whitespace_words": 1775,
+    "after_section_whitespace_words": 1901,
     "editorial_changes": [
-      "Introduce states, actions, physical tasks, support/query sets, inner steps, and learning rates before their use.",
-      "Separate the MAML inner update and outer objective with distinct equation numbers; explain the shared predictive loss and the different training procedures.",
-      "Distinguish state, physical-increment, and four-dimensional decoder statistics; make unchanged actions and training-only normalization explicit.",
-      "Explain rotation decoding, numerical fallback, wrapped increments, output dimensions, and identical hidden layers.",
-      "Separate prediction-time projection controls from trained architectures and clarify their effects on recursive inputs and velocities.",
-      "Define H10, H100, p95, component errors, circle defect, and aggregation before validation-selection rules.",
-      "Preserve the 400-transition candidate pool, nested K budgets, disjoint episodes, draw-count definition, and three independently trained models.",
-      "Relocate experimental settings and replace historical process labels with the comparison design; retain all numerical results and evidence boundaries."
+      "Identify the common setup as dynamics-specific; consolidate task construction, data collection, test-set separation, and reproducibility details.",
+      "State that sine learning rates are selected only on 200 validation functions, followed by evaluation on 600 held-out functions.",
+      "Distinguish adaptation gains, budget gains, learner comparisons, and representation comparisons by naming each reference condition.",
+      "Report training-budget improvements for both MAML and ordinary fine-tuning using existing saved results.",
+      "Lead the geometry experiment with representation gains and the same-architecture MAML versus fine-tuning comparison.",
+      "Retain fixed-adaptation controls, component errors, unit-circle fidelity, and zero-update comparisons as explanatory evidence.",
+      "Preserve the K=20, in-range, and mean-versus-tail boundaries without repeated defensive conclusions.",
+      "Remove internal gates, training replay narratives, software-check counts, and redundant extreme-value examples from prose; all source records remain in the repository.",
+      "Reduce example/component NMSE precision to three decimal places; retain percentage comparisons and clarify captions."
     ],
-    "implementation_alignment": [
-      "models.py and adaptation.py: normalized-state inputs, unscaled actions, increment decoding, loss, and differentiable adaptation",
-      "reacher_structured.py: 8-64-64-4 architecture, wrapped increments, four-dimensional statistics, and six-dimensional physical loss",
-      "reacher_geometry.py: norm threshold/fallback, projection trajectories, joint-averaged defects, and percentile aggregation",
-      "evaluation.py and diversity.py: Reacher H100 and Cartpole H10 checkpoint selection",
-      "cartpole_fairness.json and reacher protocols: draw budgets, validation grid, group harm guard, and paired supports"
-    ],
-    "validation_scope": "Bounded native LaTeX diff, exact preservation outside the approved section and relocated setup, implementation checks, 20 numerical claim reconstructions, 32 source and six trace hashes, 799 preserved artifacts, citations, compilation, and all-page visual coverage"
+    "newly_reported_existing_result": "Increasing Reacher training from 300 to 1,500 updates reduces ordinary fine-tuning H100 means by 9.73-24.67 percent across the existing groups and support sizes.",
+    "numeric_checks": {
+      "percentage_claims_recomputed": 33,
+      "table_mean_sd_cells_verified": 62,
+      "sine_seed_support_comparisons_verified": 9,
+      "mean_and_tail_result_conditions_verified": true
+    },
+    "validation_scope": "Exact preservation outside Experiment, 33 percentage-claim calculations, 62 table cells, nine sine seed/support comparisons, fixed-setting controls, conditional result directions, 32 source and six trace hashes, 799 preserved artifacts, citations, compilation, and rendered-page inspection. Existing figure assets were verified unchanged."
   }
 }

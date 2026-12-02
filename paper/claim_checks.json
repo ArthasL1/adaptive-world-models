@@ -2,7 +2,7 @@
   "status": "passed",
   "pages": 9,
   "citations": 11,
-  "new_percentage_claims_recomputed": 20,
+  "new_percentage_claims_recomputed": 33,
   "claims": [
     {
       "study": "fresh_structure_test",
@@ -151,20 +151,143 @@
       "budget": 100,
       "metric": "h100_velocity_nmse",
       "reduction_percent": 3.002593856545266
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "exposure_selected",
+      "group": "ood",
+      "budget": 20,
+      "metric": "h100_nmse",
+      "reduction_percent": 0.787339090968131,
+      "seed_agreement": 2
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "exposure_selected",
+      "group": "ood",
+      "budget": 20,
+      "metric": "h100_p95",
+      "reduction_percent": -2.979880484006836,
+      "seed_agreement": 0
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "maml_vs_matched",
+      "group": "composition",
+      "budget": 100,
+      "metric": "h100_nmse",
+      "reduction_percent": 24.84587610410358,
+      "seed_agreement": 3
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "maml_vs_matched",
+      "group": "composition",
+      "budget": 100,
+      "metric": "h100_p95",
+      "reduction_percent": 8.787809702931193,
+      "seed_agreement": 3
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "adaptation_maml",
+      "group": "composition",
+      "budget": 100,
+      "metric": "h100_nmse",
+      "reduction_percent": 75.49720267481186,
+      "seed_agreement": 3
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "adaptation_maml",
+      "group": "composition",
+      "budget": 100,
+      "metric": "h100_p95",
+      "reduction_percent": 70.8525169246685,
+      "seed_agreement": 3
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "maml_vs_matched",
+      "group": "ood",
+      "budget": 100,
+      "metric": "h100_nmse",
+      "reduction_percent": 6.207421138954317,
+      "seed_agreement": 2
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "maml_vs_matched",
+      "group": "ood",
+      "budget": 100,
+      "metric": "h100_p95",
+      "reduction_percent": -52.65257625243116,
+      "seed_agreement": 0
+    },
+    {
+      "study": "reacher_budget",
+      "method": "maml",
+      "metric": "h100_nmse",
+      "range_boundary": "minimum",
+      "reduction_percent": 47.41150548241178
+    },
+    {
+      "study": "reacher_budget",
+      "method": "maml",
+      "metric": "h100_nmse",
+      "range_boundary": "maximum",
+      "reduction_percent": 66.19781494162086
+    },
+    {
+      "study": "reacher_budget",
+      "method": "finetune",
+      "metric": "h100_nmse",
+      "range_boundary": "minimum",
+      "reduction_percent": 9.727593189837602
+    },
+    {
+      "study": "reacher_budget",
+      "method": "finetune",
+      "metric": "h100_nmse",
+      "range_boundary": "maximum",
+      "reduction_percent": 24.669888401091576
+    },
+    {
+      "study": "reacher_budget",
+      "contrast": "maml_vs_finetune",
+      "group": "ood",
+      "budget": 100,
+      "metric": "h100_nmse",
+      "reduction_percent": 10.682686550746755
     }
   ],
   "experiment_and_presentation_files_unchanged": 799,
   "evidence_sources_verified": 32,
   "trace_files_verified": 6,
   "same_k100_maml_adaptation_verified": true,
-  "task_definition_rewritten_without_protocol_change": true,
-  "methodology_and_relocated_setup_revision_scope_verified": true,
-  "abstract_introduction_related_work_and_existing_results_byte_unchanged": true,
+  "experiment_revision_scope_verified": true,
+  "abstract_and_sections_outside_experiment_byte_unchanged": true,
   "title_and_official_style_unchanged": true,
   "missing_citations": 0,
   "undefined_references": 0,
   "overfull_boxes": 0,
   "appendix": false,
-  "pdf_sha256": "18cc323b60adc9499dd5a52ce64fd7e62a3e4ddcb79041be863ef72a94b3ffef",
-  "manuscript_sha256": "5f30b2ccce42acf6ce9e2c889ec00db92382c079eac235467bef67bc8520b391"
+  "pdf_sha256": "cab8280c0532b5abe2fd1ee7a0b3b9f20669462e2baed9167bf7160b98f1fb7c",
+  "manuscript_sha256": "a91d4285437cfcc968726d19eb8a99f221c9bc3c5210d42980976717e122ad94",
+  "experiment_revision_checks": {
+    "status": "passed",
+    "baseline_revision": "d420155c88e8d23c1088d1b5c6638406baac1c22",
+    "scope": "Experiment only, including its table and figure captions",
+    "abstract_and_all_other_sections_byte_unchanged": true,
+    "numerical_tables_figure_assets_and_bibliography_unchanged": true,
+    "new_experiments": false,
+    "registered_ars_revision_bundle": false,
+    "before_section_whitespace_words": 1775,
+    "after_section_whitespace_words": 1901,
+    "table_mean_sd_cells_verified": 62,
+    "sine_seed_support_comparisons_verified": 9,
+    "budget_range_claims_recomputed_for_both_learners": true,
+    "numerical_omissions": "Internal check counts and redundant extreme-value examples removed from prose; source results remain unchanged.",
+    "numerical_rounding": "Component and example NMSE values use three decimal places; relative percentage comparisons retain two."
+  }
 }
