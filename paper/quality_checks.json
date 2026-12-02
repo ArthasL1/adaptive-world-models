@@ -1,10 +1,10 @@
 {
   "date": "2026-12-02",
-  "status": "User-approved section-by-section refinement completed through Abstract; scope, numerical, source-hash, compilation, and visual checks passed; final author review and submission remain",
+  "status": "Global review complete: numerical, format, reference, and visual checks passed; minor reproducibility and editorial recommendations recorded in final_review.json",
   "canonical_source": "main.tex",
   "output": "report_draft.pdf",
-  "pdf_sha256": "28c651082b52d58b3ed114adb94cfdbeb760e91efdce785ea3cc5fd3777880e8",
-  "manuscript_sha256": "625329c8960746b1c5c13dab177a3b24decc5f101011229f717e7473ff888f7c",
+  "pdf_sha256": "5a027b75dffed1aa8be77bb52691fcc0cc17ae1d11e99a65633c6bb027f33e36",
+  "manuscript_sha256": "ae643d231f02f5617ecb4dc8e4d363914dc01061e2a57086a6ded765a16971f2",
   "format": {
     "style": "Official unmodified NeurIPS 2025, preprint option",
     "pages_including_references": 9,
@@ -33,8 +33,8 @@
       8,
       9
     ],
-    "scope": "Page 1 was rendered at 110 dpi and inspected after the Abstract revision. Pages 2-9 match the previously reviewed Conclusion-revision renders by SHA-256.",
-    "result": "No clipped text, overlap, missing glyphs, or overflow observed. The revised Abstract occupies the same page area; the report remains nine pages in the unmodified official style."
+    "scope": "All nine pages freshly rendered at 110 dpi and inspected during the global review.",
+    "result": "No clipping, overlap, broken formulas, missing glyphs, or unreadable tables observed. The scientific figure is legible. The official nine-page layout is unchanged."
   },
   "evidence": {
     "baseline_experiment_revision": "da9d622cb103ffc4914b8c3627cd6a0f1e3dc093",
@@ -81,6 +81,13 @@
       ],
       "new_bibliography_entries": 0,
       "benchmark_citation_retained_in_introduction": true
+    },
+    "global_metadata_review": {
+      "date": "2026-12-02",
+      "entries_checked": 11,
+      "scope": "Primary bibliographic records and relevant abstracts",
+      "correction": "Protect DeepMind capitalization in the benchmark title.",
+      "details": "final_review.json"
     }
   },
   "code_checks": {
@@ -88,8 +95,8 @@
     "ruff_check": "Passed",
     "ruff_format_check": "Passed",
     "experiment_code_changed_in_this_revision": false,
-    "test_suite": "Not rerun for this prose-only revision; experiment code and results are unchanged.",
-    "new_validation_scope": "Exact preservation outside Abstract; six Abstract percentages and all twelve relevant mean/tail comparison directions; 32 source and six trace hashes; 799 preserved artifacts; table, figure, bibliography, and style preservation; citation consistency; compilation; and rendered-page inspection. The prior body numerical and table audits are retained with unchanged evidence."
+    "test_suite": "No training or experiment execution. Existing saved evidence was checked; implementation tests were not rerun for date and bibliography capitalization changes.",
+    "new_validation_scope": "Full manuscript review; 33 body and six Abstract percentages recomputed; 62 mean/SD table cells, nine sine comparisons, 144 curve endpoints, 32 source and six trace hashes, and 799 preserved artifacts verified; official style downloaded and hash-matched; references and all nine rendered pages checked."
   },
   "review_limits": [
     "No external or blind peer review was performed.",
@@ -273,29 +280,43 @@
       ],
       "numeric_audit_reuse": "The 33 percentage calculations, 62 table cells, and nine sine comparisons were verified in the preceding Experiment revision. Their manuscript text, tables, and evidence hashes remain unchanged; this editorial revision rechecks Conclusion-specific claims.",
       "validation_scope": "Exact preservation outside Conclusion and the adjacent AI-assistance wording; residual versus angular MAML and same-architecture MAML versus fine-tuning result directions; recursive-projection velocity effect; 32 source and six trace hashes; 799 preserved artifacts; citation consistency; compilation; and rendered-page inspection. Prior numerical and table audits are retained with unchanged evidence."
+    },
+    {
+      "kind": "User-approved Abstract refinement following sentence-by-sentence review",
+      "baseline_revision": "0577d48f5b7b48b36b04a2a4ec210daaf36f2c8a",
+      "scope": "Abstract only",
+      "abstract_regenerated": true,
+      "all_text_outside_abstract_byte_unchanged": true,
+      "experimental_data_code_numerical_tables_figure_assets_and_bibliography_unchanged": true,
+      "new_experiments": false,
+      "before_section_whitespace_words": 160,
+      "after_section_whitespace_words": 162,
+      "editorial_changes": [
+        "Focus the motivation on few-shot adaptation of state-based world models under physical change.",
+        "Explain MAML initialization and the predictor mechanism: rotating sine-cosine pairs preserves the unit-circle constraint.",
+        "Summarize the sine and dynamics comparisons without internal experiment chronology or source-exposure shorthand.",
+        "Describe scoring-only versus recursive angle normalization by function, and distinguish training seeds from trajectory collections.",
+        "Name held-out Reacher configurations beyond training parameter ranges and clarify that the principal error is measured at prediction step 100.",
+        "Retain all six percentage improvements with their residual or same-angular-architecture baselines.",
+        "Preserve the concise K=20 fine-tuning boundary without repeating defensive explanations.",
+        "Connect state geometry and adaptation sample size to world-model prediction."
+      ],
+      "numeric_audit_reuse": "The body retains the previously verified 33 percentage calculations, 62 table cells, and nine sine comparisons. Its text, tables, and evidence hashes are unchanged; all six Abstract percentages and their comparison directions are rechecked here.",
+      "validation_scope": "Exact preservation outside Abstract; six Abstract percentages and all twelve relevant mean/tail comparison directions; 32 source and six trace hashes; 799 preserved artifacts; table, figure, bibliography, and style preservation; citation consistency; compilation; and rendered-page inspection. The prior body numerical and table audits are retained with unchanged evidence."
     }
   ],
   "current_revision": {
-    "kind": "User-approved Abstract refinement following sentence-by-sentence review",
-    "baseline_revision": "0577d48f5b7b48b36b04a2a4ec210daaf36f2c8a",
-    "scope": "Abstract only",
-    "abstract_regenerated": true,
-    "all_text_outside_abstract_byte_unchanged": true,
-    "experimental_data_code_numerical_tables_figure_assets_and_bibliography_unchanged": true,
+    "kind": "User-requested final global report review",
+    "baseline_revision": "5e23b73be9dd429dcb3762146dc2a05bd326d369",
+    "scope": "Global review; only report date and DeepMind bibliography capitalization changed",
+    "abstract_regenerated": false,
+    "scientific_text_and_results_unchanged": true,
     "new_experiments": false,
-    "before_section_whitespace_words": 160,
-    "after_section_whitespace_words": 162,
-    "editorial_changes": [
-      "Focus the motivation on few-shot adaptation of state-based world models under physical change.",
-      "Explain MAML initialization and the predictor mechanism: rotating sine-cosine pairs preserves the unit-circle constraint.",
-      "Summarize the sine and dynamics comparisons without internal experiment chronology or source-exposure shorthand.",
-      "Describe scoring-only versus recursive angle normalization by function, and distinguish training seeds from trajectory collections.",
-      "Name held-out Reacher configurations beyond training parameter ranges and clarify that the principal error is measured at prediction step 100.",
-      "Retain all six percentage improvements with their residual or same-angular-architecture baselines.",
-      "Preserve the concise K=20 fine-tuning boundary without repeating defensive explanations.",
-      "Connect state geometry and adaptation sample size to world-model prediction."
+    "open_recommendations": [
+      "F1: Repository URL and access",
+      "F2: Test-shift magnitudes",
+      "F3: Optional unused maximum-aggregation explanation"
     ],
-    "numeric_audit_reuse": "The body retains the previously verified 33 percentage calculations, 62 table cells, and nine sine comparisons. Its text, tables, and evidence hashes are unchanged; all six Abstract percentages and their comparison directions are rechecked here.",
-    "validation_scope": "Exact preservation outside Abstract; six Abstract percentages and all twelve relevant mean/tail comparison directions; 32 source and six trace hashes; 799 preserved artifacts; table, figure, bibliography, and style preservation; citation consistency; compilation; and rendered-page inspection. The prior body numerical and table audits are retained with unchanged evidence."
+    "details": "final_review.json"
   }
 }

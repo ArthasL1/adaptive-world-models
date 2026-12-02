@@ -1,0 +1,468 @@
+{
+  "status": "Technical checks passed; minor reproducibility and editorial follow-ups identified",
+  "date": "2026-12-02",
+  "baseline_revision": "5e23b73be9dd429dcb3762146dc2a05bd326d369",
+  "body_percentage_claims_recomputed": 33,
+  "abstract_percentage_claims_recomputed": 6,
+  "table_mean_sd_cells_verified": 62,
+  "sine_seed_support_comparisons_verified": 9,
+  "figure_curve_endpoints_verified": 144,
+  "evidence_sources_verified": 32,
+  "trace_files_verified": 6,
+  "preserved_artifacts_verified": 799,
+  "citations": 11,
+  "pages": 9,
+  "new_experiments": false,
+  "claims": [
+    {
+      "study": "fresh_structure_test",
+      "budget": 20,
+      "contrast": "structured_maml_vs_raw_maml",
+      "metric": "h100_nmse",
+      "reduction_percent": 28.280700961078498,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 20,
+      "contrast": "structured_maml_vs_raw_maml",
+      "metric": "h100_p95",
+      "reduction_percent": 19.250789041326712,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 20,
+      "contrast": "structured_maml_vs_projected_maml",
+      "metric": "h100_nmse",
+      "reduction_percent": 12.040785071748994,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 20,
+      "contrast": "structured_maml_vs_projected_maml",
+      "metric": "h100_p95",
+      "reduction_percent": 8.325581689940641,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 20,
+      "contrast": "structured_maml_adaptation_vs_frozen",
+      "metric": "h100_nmse",
+      "reduction_percent": 38.63884554482624,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 100,
+      "contrast": "structured_maml_vs_raw_maml",
+      "metric": "h100_nmse",
+      "reduction_percent": 28.955084611667026,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 100,
+      "contrast": "structured_maml_vs_raw_maml",
+      "metric": "h100_p95",
+      "reduction_percent": 11.968706102207861,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 100,
+      "contrast": "structured_maml_vs_projected_maml",
+      "metric": "h100_nmse",
+      "reduction_percent": 16.517153646766058,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 100,
+      "contrast": "structured_maml_vs_projected_maml",
+      "metric": "h100_p95",
+      "reduction_percent": 2.563741037603451,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 100,
+      "contrast": "structured_maml_adaptation_vs_frozen",
+      "metric": "h100_nmse",
+      "reduction_percent": 66.02775704359499,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 100,
+      "contrast": "structured_maml_vs_structured_finetune",
+      "metric": "h100_nmse",
+      "reduction_percent": 7.516441765114335,
+      "seed_agreement": 2
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 100,
+      "contrast": "structured_maml_vs_structured_finetune",
+      "metric": "h100_p95",
+      "reduction_percent": 8.59520042779991,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 20,
+      "contrast": "structured_maml_historical_vs_raw_maml",
+      "metric": "h100_nmse",
+      "reduction_percent": 20.421426072796677,
+      "seed_agreement": 3
+    },
+    {
+      "study": "fresh_structure_test",
+      "budget": 20,
+      "contrast": "structured_maml_historical_vs_raw_maml",
+      "metric": "h100_p95",
+      "reduction_percent": 11.639299764028221,
+      "seed_agreement": 3
+    },
+    {
+      "study": "geometry_validation",
+      "budget": 20,
+      "metric": "h100_nmse",
+      "reduction_percent": 24.043283860148655
+    },
+    {
+      "study": "geometry_validation",
+      "budget": 20,
+      "metric": "h100_p95",
+      "reduction_percent": 26.794490143066906
+    },
+    {
+      "study": "geometry_validation",
+      "budget": 20,
+      "metric": "h100_velocity_nmse",
+      "reduction_percent": 3.4232675925942035
+    },
+    {
+      "study": "geometry_validation",
+      "budget": 100,
+      "metric": "h100_nmse",
+      "reduction_percent": 16.271790696898346
+    },
+    {
+      "study": "geometry_validation",
+      "budget": 100,
+      "metric": "h100_p95",
+      "reduction_percent": 7.577319418104356
+    },
+    {
+      "study": "geometry_validation",
+      "budget": 100,
+      "metric": "h100_velocity_nmse",
+      "reduction_percent": 3.002593856545266
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "exposure_selected",
+      "group": "ood",
+      "budget": 20,
+      "metric": "h100_nmse",
+      "reduction_percent": 0.787339090968131,
+      "seed_agreement": 2
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "exposure_selected",
+      "group": "ood",
+      "budget": 20,
+      "metric": "h100_p95",
+      "reduction_percent": -2.979880484006836,
+      "seed_agreement": 0
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "maml_vs_matched",
+      "group": "composition",
+      "budget": 100,
+      "metric": "h100_nmse",
+      "reduction_percent": 24.84587610410358,
+      "seed_agreement": 3
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "maml_vs_matched",
+      "group": "composition",
+      "budget": 100,
+      "metric": "h100_p95",
+      "reduction_percent": 8.787809702931193,
+      "seed_agreement": 3
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "adaptation_maml",
+      "group": "composition",
+      "budget": 100,
+      "metric": "h100_nmse",
+      "reduction_percent": 75.49720267481186,
+      "seed_agreement": 3
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "adaptation_maml",
+      "group": "composition",
+      "budget": 100,
+      "metric": "h100_p95",
+      "reduction_percent": 70.8525169246685,
+      "seed_agreement": 3
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "maml_vs_matched",
+      "group": "ood",
+      "budget": 100,
+      "metric": "h100_nmse",
+      "reduction_percent": 6.207421138954317,
+      "seed_agreement": 2
+    },
+    {
+      "study": "cartpole_fairness",
+      "contrast": "maml_vs_matched",
+      "group": "ood",
+      "budget": 100,
+      "metric": "h100_p95",
+      "reduction_percent": -52.65257625243116,
+      "seed_agreement": 0
+    },
+    {
+      "study": "reacher_budget",
+      "method": "maml",
+      "metric": "h100_nmse",
+      "range_boundary": "minimum",
+      "reduction_percent": 47.41150548241178
+    },
+    {
+      "study": "reacher_budget",
+      "method": "maml",
+      "metric": "h100_nmse",
+      "range_boundary": "maximum",
+      "reduction_percent": 66.19781494162086
+    },
+    {
+      "study": "reacher_budget",
+      "method": "finetune",
+      "metric": "h100_nmse",
+      "range_boundary": "minimum",
+      "reduction_percent": 9.727593189837602
+    },
+    {
+      "study": "reacher_budget",
+      "method": "finetune",
+      "metric": "h100_nmse",
+      "range_boundary": "maximum",
+      "reduction_percent": 24.669888401091576
+    },
+    {
+      "study": "reacher_budget",
+      "contrast": "maml_vs_finetune",
+      "group": "ood",
+      "budget": 100,
+      "metric": "h100_nmse",
+      "reduction_percent": 10.682686550746755
+    }
+  ],
+  "abstract_comparisons": [
+    {
+      "budget": 20,
+      "contrast": "structured_maml_vs_raw_maml",
+      "metric": "h100_nmse",
+      "reduction_percent": 28.280700961078498,
+      "numeric_claim_in_abstract": true
+    },
+    {
+      "budget": 20,
+      "contrast": "structured_maml_vs_raw_maml",
+      "metric": "h100_p95",
+      "reduction_percent": 19.250789041326712,
+      "numeric_claim_in_abstract": true
+    },
+    {
+      "budget": 20,
+      "contrast": "structured_maml_vs_projected_maml",
+      "metric": "h100_nmse",
+      "reduction_percent": 12.040785071748994,
+      "numeric_claim_in_abstract": false
+    },
+    {
+      "budget": 20,
+      "contrast": "structured_maml_vs_projected_maml",
+      "metric": "h100_p95",
+      "reduction_percent": 8.325581689940641,
+      "numeric_claim_in_abstract": false
+    },
+    {
+      "budget": 20,
+      "contrast": "structured_maml_vs_structured_finetune",
+      "metric": "h100_nmse",
+      "reduction_percent": -28.443953810589417,
+      "numeric_claim_in_abstract": false
+    },
+    {
+      "budget": 20,
+      "contrast": "structured_maml_vs_structured_finetune",
+      "metric": "h100_p95",
+      "reduction_percent": -31.659306482656024,
+      "numeric_claim_in_abstract": false
+    },
+    {
+      "budget": 100,
+      "contrast": "structured_maml_vs_raw_maml",
+      "metric": "h100_nmse",
+      "reduction_percent": 28.955084611667026,
+      "numeric_claim_in_abstract": true
+    },
+    {
+      "budget": 100,
+      "contrast": "structured_maml_vs_raw_maml",
+      "metric": "h100_p95",
+      "reduction_percent": 11.968706102207861,
+      "numeric_claim_in_abstract": true
+    },
+    {
+      "budget": 100,
+      "contrast": "structured_maml_vs_projected_maml",
+      "metric": "h100_nmse",
+      "reduction_percent": 16.517153646766058,
+      "numeric_claim_in_abstract": false
+    },
+    {
+      "budget": 100,
+      "contrast": "structured_maml_vs_projected_maml",
+      "metric": "h100_p95",
+      "reduction_percent": 2.563741037603451,
+      "numeric_claim_in_abstract": false
+    },
+    {
+      "budget": 100,
+      "contrast": "structured_maml_vs_structured_finetune",
+      "metric": "h100_nmse",
+      "reduction_percent": 7.516441765114335,
+      "numeric_claim_in_abstract": true
+    },
+    {
+      "budget": 100,
+      "contrast": "structured_maml_vs_structured_finetune",
+      "metric": "h100_p95",
+      "reduction_percent": 8.59520042779991,
+      "numeric_claim_in_abstract": true
+    }
+  ],
+  "pdf_sha256": "5a027b75dffed1aa8be77bb52691fcc0cc17ae1d11e99a65633c6bb027f33e36",
+  "manuscript_sha256": "ae643d231f02f5617ecb4dc8e4d363914dc01061e2a57086a6ded765a16971f2",
+  "scope": "Global review of course compliance, narrative, method/code correspondence, numerical claims, tables, figure endpoints, bibliography, and all PDF pages",
+  "official_style": {
+    "official_url": "https://media.neurips.cc/Conferences/NeurIPS2025/Styles.zip",
+    "member": "Styles/neurips_2025.sty",
+    "official_style_sha256": "67a960f35da6fecb5a0ce0202fa400459f4c8bb6c294f1a3fdd82fbbd39244c2",
+    "local_style_sha256": "67a960f35da6fecb5a0ce0202fa400459f4c8bb6c294f1a3fdd82fbbd39244c2",
+    "identical_except_possible_line_endings": true
+  },
+  "course_requirements": {
+    "source": "D:/CUHK/Research/CSCI5150/csci5150_courseProj.pdf",
+    "maximum_pages_including_references": 9,
+    "appendix_allowed": false,
+    "required_sections_present": true,
+    "maximum_group_members": 3,
+    "authors_listed": 3,
+    "deadline": "2026-12-06",
+    "submission_format": "PDF"
+  },
+  "mechanical_corrections": [
+    "Update report version date from 1 to 2 December 2026.",
+    "Protect the proper noun DeepMind from BibTeX sentence-case conversion."
+  ],
+  "scientific_text_and_results_unchanged": true,
+  "repository_access": {
+    "url": "https://github.com/ArthasL1/adaptive-world-models",
+    "visibility": "private",
+    "visibility_verified_with": "GitHub connector repository metadata",
+    "professor_access": "Unknown; no permission or visibility change performed",
+    "full_replay_artifacts": "Raw trajectories and weights are not distributed in the repository; docs/reproduction.md documents the required historical artifacts."
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "priority": "recommended_before_submission",
+      "category": "reproducibility",
+      "location": "main.tex:118",
+      "finding": "The manuscript refers to the repository but gives no repository URL. The repository is private, and full replay requires historical artifacts not distributed in the clone.",
+      "recommendation": "Provide a short code URL or submission attachment reference, confirm intended reader access, and accurately describe artifact availability.",
+      "requires_new_experiment": false
+    },
+    {
+      "id": "F2",
+      "priority": "recommended_before_submission",
+      "category": "evaluation_scope",
+      "location": "main.tex:104",
+      "finding": "Training parameter ranges and the meaning of out-of-range tasks are defined, but actual test-shift magnitudes are not reported in the PDF.",
+      "recommendation": "Add compact task-group counts and parameter ranges or reference an accessible exact task list. Keep the budget and angular-model Reacher test sets distinct.",
+      "evidence": {
+        "cartpole_ood_task_count": 8,
+        "cartpole_ood_actuator_values": [
+          0.4486,
+          1.5986,
+          1.8986
+        ],
+        "cartpole_ood_damping_values": [
+          0.2986,
+          0.4486
+        ],
+        "reacher_budget_ood_gain_extrema": [
+          0.44,
+          1.64
+        ],
+        "reacher_angular_ood_gain_extrema": [
+          0.402925,
+          1.589372
+        ]
+      },
+      "requires_new_experiment": false
+    },
+    {
+      "id": "F3",
+      "priority": "optional_editorial",
+      "category": "unused_definition",
+      "location": "main.tex:95",
+      "finding": "The sentence about mean cell maximum distinguishes a maximum aggregation that is not used in the retained results.",
+      "recommendation": "Remove the unused maximum-aggregation sentence when making the final compact reproducibility additions. Keep the mean and p95 definitions.",
+      "requires_new_experiment": false
+    }
+  ],
+  "manual_review": {
+    "motivation_and_contribution_consistent": true,
+    "world_model_scope_consistent": "Observed-state dynamics prediction; no closed-loop control benefit claimed.",
+    "maml_versus_finetuning_conditions_consistent": true,
+    "selected_test_cohorts_kept_distinct": true,
+    "meta_gradient_and_decoder_equations_match_inspected_code": true,
+    "all_nine_pdf_pages_visually_inspected": true,
+    "visible_layout_defects": 0,
+    "citations_with_missing_keys": 0,
+    "bibliography_metadata_checked_entries": 11,
+    "citation_review_scope": "Primary bibliographic records and relevant abstracts checked; earlier section-specific method checks remain documented. This is not a new exhaustive literature review.",
+    "figure_endpoint_scope": "144 archived per-seed curve endpoints, including predictor variants not displayed in the final figure."
+  },
+  "primary_reference_records": [
+    "https://proceedings.mlr.press/v70/finn17a.html",
+    "https://arxiv.org/abs/1810.09502",
+    "https://iclr.cc/virtual_2020/poster_rkgMkCEtPB.html",
+    "https://arxiv.org/abs/1803.11347",
+    "https://proceedings.mlr.press/v119/lee20g.html",
+    "https://arxiv.org/abs/1803.10122",
+    "https://doi.org/10.1038/s41586-025-08744-2",
+    "https://proceedings.neurips.cc/paper_files/paper/2018/hash/3de568f8597b94bda53149c7d7f5958c-Abstract.html",
+    "https://proceedings.neurips.cc/paper/2019/hash/5faf461eff3099671ad63c6f3f094f7f-Abstract.html",
+    "https://arxiv.org/abs/1801.00690",
+    "https://proceedings.mlr.press/v211/duruisseaux23a.html"
+  ],
+  "assessment": "No contradiction or format violation requiring new experiments was identified. The remaining recommendations concern reproducibility access, reporting test-shift magnitude, and one unused metric explanation."
+}

@@ -270,8 +270,8 @@
   "undefined_references": 0,
   "overfull_boxes": 0,
   "appendix": false,
-  "pdf_sha256": "28c651082b52d58b3ed114adb94cfdbeb760e91efdce785ea3cc5fd3777880e8",
-  "manuscript_sha256": "625329c8960746b1c5c13dab177a3b24decc5f101011229f717e7473ff888f7c",
+  "pdf_sha256": "5a027b75dffed1aa8be77bb52691fcc0cc17ae1d11e99a65633c6bb027f33e36",
+  "manuscript_sha256": "ae643d231f02f5617ecb4dc8e4d363914dc01061e2a57086a6ded765a16971f2",
   "experiment_revision_checks": {
     "status": "passed",
     "baseline_revision": "d420155c88e8d23c1088d1b5c6638406baac1c22",
@@ -318,8 +318,6 @@
     "pages_1_to_7_render_byte_identical": true,
     "prior_numeric_audit_reuse": "The 33 percentage calculations, 62 table cells, and nine sine comparisons were verified in the preceding Experiment revision. Their manuscript text, tables, and evidence hashes remain unchanged; this editorial revision rechecks Conclusion-specific claims."
   },
-  "abstract_revision_scope_verified": true,
-  "all_text_outside_abstract_byte_unchanged": true,
   "abstract_revision_checks": {
     "status": "passed",
     "baseline_revision": "0577d48f5b7b48b36b04a2a4ec210daaf36f2c8a",
@@ -431,5 +429,15 @@
       1
     ],
     "prior_numeric_audit_reuse": "The body retains the previously verified 33 percentage calculations, 62 table cells, and nine sine comparisons. Its text, tables, and evidence hashes are unchanged; all six Abstract percentages and their comparison directions are rechecked here."
+  },
+  "global_review": {
+    "date": "2026-12-02",
+    "details": "final_review.json",
+    "status": "Numerical and technical checks passed; three minor follow-ups recorded",
+    "body_percentage_claims_recomputed": 33,
+    "abstract_percentage_claims_recomputed": 6,
+    "table_mean_sd_cells_verified": 62,
+    "figure_curve_endpoints_verified": 144,
+    "scientific_text_and_results_unchanged": true
   }
 }
