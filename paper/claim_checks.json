@@ -270,8 +270,8 @@
   "undefined_references": 0,
   "overfull_boxes": 0,
   "appendix": false,
-  "pdf_sha256": "5f987b136afd19345a00469ee55fb89e88733efa8aa45167b36fbc6387c089e3",
-  "manuscript_sha256": "72ddf5c3b719e7ad79211a0f77795ce00ae6fff3c84a7dcec96541c0681640f3",
+  "pdf_sha256": "28c651082b52d58b3ed114adb94cfdbeb760e91efdce785ea3cc5fd3777880e8",
+  "manuscript_sha256": "625329c8960746b1c5c13dab177a3b24decc5f101011229f717e7473ff888f7c",
   "experiment_revision_checks": {
     "status": "passed",
     "baseline_revision": "d420155c88e8d23c1088d1b5c6638406baac1c22",
@@ -303,8 +303,6 @@
     "pages_1_to_7_render_byte_identical": true,
     "prior_numeric_audit_reuse": "The 33 percentage calculations, 62 table cells, and nine sine comparisons were verified in the preceding Experiment revision. Their manuscript text, tables, and evidence hashes remain unchanged; this editorial revision rechecks Discussion-specific claims."
   },
-  "conclusion_revision_scope_verified": true,
-  "abstract_and_sections_outside_conclusion_byte_unchanged": true,
   "conclusion_revision_checks": {
     "status": "passed",
     "baseline_revision": "58e80b9db31d8c6b8b3bf37b7044ae7a89dd3d88",
@@ -319,5 +317,119 @@
     "recursive_projection_velocity_effect_rechecked": true,
     "pages_1_to_7_render_byte_identical": true,
     "prior_numeric_audit_reuse": "The 33 percentage calculations, 62 table cells, and nine sine comparisons were verified in the preceding Experiment revision. Their manuscript text, tables, and evidence hashes remain unchanged; this editorial revision rechecks Conclusion-specific claims."
+  },
+  "abstract_revision_scope_verified": true,
+  "all_text_outside_abstract_byte_unchanged": true,
+  "abstract_revision_checks": {
+    "status": "passed",
+    "baseline_revision": "0577d48f5b7b48b36b04a2a4ec210daaf36f2c8a",
+    "scope": "Abstract only",
+    "all_text_outside_abstract_byte_unchanged": true,
+    "numerical_tables_figure_assets_bibliography_and_style_unchanged": true,
+    "new_experiments": false,
+    "registered_ars_revision_bundle": false,
+    "before_section_whitespace_words": 160,
+    "after_section_whitespace_words": 162,
+    "abstract_percentage_claims_recomputed": 6,
+    "conditional_comparisons_rechecked": [
+      {
+        "budget": 20,
+        "contrast": "structured_maml_vs_raw_maml",
+        "metric": "h100_nmse",
+        "reduction_percent": 28.280700961078498,
+        "numeric_claim_in_abstract": true
+      },
+      {
+        "budget": 20,
+        "contrast": "structured_maml_vs_raw_maml",
+        "metric": "h100_p95",
+        "reduction_percent": 19.250789041326712,
+        "numeric_claim_in_abstract": true
+      },
+      {
+        "budget": 20,
+        "contrast": "structured_maml_vs_projected_maml",
+        "metric": "h100_nmse",
+        "reduction_percent": 12.040785071748994,
+        "numeric_claim_in_abstract": false
+      },
+      {
+        "budget": 20,
+        "contrast": "structured_maml_vs_projected_maml",
+        "metric": "h100_p95",
+        "reduction_percent": 8.325581689940641,
+        "numeric_claim_in_abstract": false
+      },
+      {
+        "budget": 20,
+        "contrast": "structured_maml_vs_structured_finetune",
+        "metric": "h100_nmse",
+        "reduction_percent": -28.443953810589417,
+        "numeric_claim_in_abstract": false
+      },
+      {
+        "budget": 20,
+        "contrast": "structured_maml_vs_structured_finetune",
+        "metric": "h100_p95",
+        "reduction_percent": -31.659306482656024,
+        "numeric_claim_in_abstract": false
+      },
+      {
+        "budget": 100,
+        "contrast": "structured_maml_vs_raw_maml",
+        "metric": "h100_nmse",
+        "reduction_percent": 28.955084611667026,
+        "numeric_claim_in_abstract": true
+      },
+      {
+        "budget": 100,
+        "contrast": "structured_maml_vs_raw_maml",
+        "metric": "h100_p95",
+        "reduction_percent": 11.968706102207861,
+        "numeric_claim_in_abstract": true
+      },
+      {
+        "budget": 100,
+        "contrast": "structured_maml_vs_projected_maml",
+        "metric": "h100_nmse",
+        "reduction_percent": 16.517153646766058,
+        "numeric_claim_in_abstract": false
+      },
+      {
+        "budget": 100,
+        "contrast": "structured_maml_vs_projected_maml",
+        "metric": "h100_p95",
+        "reduction_percent": 2.563741037603451,
+        "numeric_claim_in_abstract": false
+      },
+      {
+        "budget": 100,
+        "contrast": "structured_maml_vs_structured_finetune",
+        "metric": "h100_nmse",
+        "reduction_percent": 7.516441765114335,
+        "numeric_claim_in_abstract": true
+      },
+      {
+        "budget": 100,
+        "contrast": "structured_maml_vs_structured_finetune",
+        "metric": "h100_p95",
+        "reduction_percent": 8.59520042779991,
+        "numeric_claim_in_abstract": true
+      }
+    ],
+    "render_byte_identical_pages": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "render_changed_pages": [
+      1
+    ],
+    "prior_numeric_audit_reuse": "The body retains the previously verified 33 percentage calculations, 62 table cells, and nine sine comparisons. Its text, tables, and evidence hashes are unchanged; all six Abstract percentages and their comparison directions are rechecked here."
   }
 }
