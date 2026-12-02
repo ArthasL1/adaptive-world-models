@@ -94,5 +94,4 @@ and builds on the [DeepMind Control Suite](https://github.com/google-deepmind/dm
 application. See the [literature matrix](docs/literature_matrix.md) and
 [report bibliography](paper/references.bib) for the full related-work context.
 
-The completed course-project study is documented in the report, which includes
-its preparation disclosure.
+The completed course-project study is documented in the report.

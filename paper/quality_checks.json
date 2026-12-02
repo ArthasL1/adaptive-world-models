@@ -1,10 +1,10 @@
 {
   "date": "2026-12-02",
-  "status": "Global review and all three reporting follow-ups complete; numerical, format, hyperlink, and visual checks passed",
+  "status": "Requested paragraph removal complete; scientific content unchanged; compilation and visual checks passed",
   "canonical_source": "main.tex",
   "output": "report_draft.pdf",
-  "pdf_sha256": "15a16da898e92c48bcb6ca60c4282bb089e7b4f3d394cbfb77c65f2ae654cd86",
-  "manuscript_sha256": "249a45527e06e5b5476c8d972f2b8ca8ecd1e8017103ab67e9cb9ccfcfac650d",
+  "pdf_sha256": "65243808e046e1d23a676619b1c50fae5d0368f27b91572bb2ecce079c5e4eb6",
+  "manuscript_sha256": "6989e5e4882970b96d8239f9e6b5ad1aa6c336c9059ca4ce58ae2f54897b03f4",
   "format": {
     "style": "Official unmodified NeurIPS 2025, preprint option",
     "pages_including_references": 9,
@@ -33,8 +33,8 @@
       8,
       9
     ],
-    "scope": "Pages 4-5 freshly rendered at 110 dpi and inspected; pages 1-3 and 6-9 match the previously inspected global-review renders by SHA-256.",
-    "result": "The repository URL is visible and clickable. Added parameter extrema fit within the unchanged nine-page official layout. No clipping, overlap, broken formulas, or missing glyphs observed."
+    "scope": "Page 9 freshly rendered and inspected; pages 1-8 are byte-identical to the previously inspected renders.",
+    "result": "AI assistance paragraph removed. Conclusion and all eleven bibliography entries remain legible, with no clipping or overlap."
   },
   "evidence": {
     "baseline_experiment_revision": "da9d622cb103ffc4914b8c3627cd6a0f1e3dc093",
@@ -95,13 +95,13 @@
     "ruff_check": "Passed",
     "ruff_format_check": "Passed",
     "experiment_code_changed_in_this_revision": false,
-    "test_suite": "No training or experiment execution. Existing saved evidence was checked; implementation tests were not rerun for date and bibliography capitalization changes.",
-    "new_validation_scope": "Rechecked all global numeric and evidence checks; verified added parameter extrema against three exact task configs, the PDF repository link annotation, public repository visibility, and the scope of the three edited paragraphs."
+    "test_suite": "No implementation tests or experiments rerun for this paragraph deletion. Exact manuscript comparison preserves all scientific text and prior evidence checks.",
+    "new_validation_scope": "Exact source comparison confirms removal of only the requested paragraph. Recompiled PDF, verified paragraph absence, citations, page count, and log; visually inspected page 9 and matched pages 1-8 to the prior reviewed renders. Prior numerical checks retained; no model execution or new numerical audit."
   },
   "review_limits": [
     "No external or blind peer review was performed.",
     "This is not certification of a complete academic-research-suite pipeline.",
-    "Final author review, contribution attribution, disclosure confirmation, and submission remain.",
+    "Final author confirmation and course submission remain.",
     "Three training seeds provide descriptive variability and agreement, not a statistical-significance claim.",
     "The study measures state prediction under fixed task parameters, not closed-loop control performance."
   ],
@@ -317,22 +317,46 @@
         "F3: Optional unused maximum-aggregation explanation"
       ],
       "details": "final_review.json"
+    },
+    {
+      "kind": "User-approved reproducibility follow-up to the global review",
+      "baseline_revision": "3daad492a9adb9fd6ba8acb91150e0cd51bee479",
+      "scope": "Metric aggregation, task-shift description, and repository entry point only",
+      "abstract_regenerated": false,
+      "abstract_results_discussion_conclusion_tables_figures_and_bibliography_unchanged": true,
+      "experimental_results_unchanged": true,
+      "new_experiments": false,
+      "resolved_recommendations": [
+        "F1: Repository URL and access",
+        "F2: Test-shift magnitudes",
+        "F3: Unused maximum-aggregation explanation"
+      ],
+      "open_recommendations": [],
+      "details": "final_review.json"
     }
   ],
   "current_revision": {
-    "kind": "User-approved reproducibility follow-up to the global review",
-    "baseline_revision": "3daad492a9adb9fd6ba8acb91150e0cd51bee479",
-    "scope": "Metric aggregation, task-shift description, and repository entry point only",
-    "abstract_regenerated": false,
+    "kind": "User-requested removal of the AI assistance paragraph",
+    "date": "2026-12-02",
+    "baseline_revision": "282fbf2debedfe49b2adef70f202ac60d6cc6938",
+    "scope": "Remove the AI assistance paragraph and its README references",
+    "scientific_text_and_results_unchanged": true,
     "abstract_results_discussion_conclusion_tables_figures_and_bibliography_unchanged": true,
-    "experimental_results_unchanged": true,
     "new_experiments": false,
-    "resolved_recommendations": [
-      "F1: Repository URL and access",
-      "F2: Test-shift magnitudes",
-      "F3: Unused maximum-aggregation explanation"
+    "pages": 9,
+    "changed_render_pages": [
+      9
     ],
-    "open_recommendations": [],
-    "details": "final_review.json"
+    "unchanged_render_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "validation_scope": "Exact source comparison confirms removal of only the requested paragraph. Recompiled PDF, verified paragraph absence, citations, page count, and log; visually inspected page 9 and matched pages 1-8 to the prior reviewed renders. Prior numerical checks retained; no model execution or new numerical audit."
   }
 }

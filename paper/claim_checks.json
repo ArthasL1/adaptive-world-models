@@ -270,8 +270,8 @@
   "undefined_references": 0,
   "overfull_boxes": 0,
   "appendix": false,
-  "pdf_sha256": "15a16da898e92c48bcb6ca60c4282bb089e7b4f3d394cbfb77c65f2ae654cd86",
-  "manuscript_sha256": "249a45527e06e5b5476c8d972f2b8ca8ecd1e8017103ab67e9cb9ccfcfac650d",
+  "pdf_sha256": "65243808e046e1d23a676619b1c50fae5d0368f27b91572bb2ecce079c5e4eb6",
+  "manuscript_sha256": "6989e5e4882970b96d8239f9e6b5ad1aa6c336c9059ca4ce58ae2f54897b03f4",
   "experiment_revision_checks": {
     "status": "passed",
     "baseline_revision": "d420155c88e8d23c1088d1b5c6638406baac1c22",
@@ -474,5 +474,29 @@
     },
     "all_global_numeric_checks_passed": true,
     "details": "final_review.json"
+  },
+  "requested_paragraph_removal": {
+    "kind": "User-requested removal of the AI assistance paragraph",
+    "date": "2026-12-02",
+    "baseline_revision": "282fbf2debedfe49b2adef70f202ac60d6cc6938",
+    "scope": "Remove the AI assistance paragraph and its README references",
+    "scientific_text_and_results_unchanged": true,
+    "abstract_results_discussion_conclusion_tables_figures_and_bibliography_unchanged": true,
+    "new_experiments": false,
+    "pages": 9,
+    "changed_render_pages": [
+      9
+    ],
+    "unchanged_render_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "validation_scope": "Exact source comparison confirms removal of only the requested paragraph. Recompiled PDF, verified paragraph absence, citations, page count, and log; visually inspected page 9 and matched pages 1-8 to the prior reviewed renders. Prior numerical checks retained; no model execution or new numerical audit."
   }
 }

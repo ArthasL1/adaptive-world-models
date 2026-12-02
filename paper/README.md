@@ -66,5 +66,4 @@ remain versioned. The current report uses `tables/cartpole_summary.tex`,
 `tables/reacher_structure.tex`, and `figures/reacher_structure.pdf` alongside
 the unchanged sine table.
 
-The report includes its AI-assistance disclosure. Final author confirmation and
-course submission remain.
+Final author confirmation and course submission remain.
