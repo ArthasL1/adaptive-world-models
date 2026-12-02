@@ -1,5 +1,5 @@
 {
-  "status": "Technical checks passed; minor reproducibility and editorial follow-ups identified",
+  "status": "Global technical checks passed; all three reporting recommendations addressed",
   "date": "2026-12-02",
   "baseline_revision": "5e23b73be9dd429dcb3762146dc2a05bd326d369",
   "body_percentage_claims_recomputed": 33,
@@ -357,8 +357,8 @@
       "numeric_claim_in_abstract": true
     }
   ],
-  "pdf_sha256": "5a027b75dffed1aa8be77bb52691fcc0cc17ae1d11e99a65633c6bb027f33e36",
-  "manuscript_sha256": "ae643d231f02f5617ecb4dc8e4d363914dc01061e2a57086a6ded765a16971f2",
+  "pdf_sha256": "15a16da898e92c48bcb6ca60c4282bb089e7b4f3d394cbfb77c65f2ae654cd86",
+  "manuscript_sha256": "249a45527e06e5b5476c8d972f2b8ca8ecd1e8017103ab67e9cb9ccfcfac650d",
   "scope": "Global review of course compliance, narrative, method/code correspondence, numerical claims, tables, figure endpoints, bibliography, and all PDF pages",
   "official_style": {
     "official_url": "https://media.neurips.cc/Conferences/NeurIPS2025/Styles.zip",
@@ -381,12 +381,12 @@
     "Update report version date from 1 to 2 December 2026.",
     "Protect the proper noun DeepMind from BibTeX sentence-case conversion."
   ],
-  "scientific_text_and_results_unchanged": true,
+  "scientific_text_and_results_unchanged": false,
   "repository_access": {
     "url": "https://github.com/ArthasL1/adaptive-world-models",
-    "visibility": "private",
-    "visibility_verified_with": "GitHub connector repository metadata",
-    "professor_access": "Unknown; no permission or visibility change performed",
+    "visibility": "public",
+    "visibility_verified_with": "GitHub connector repository metadata rechecked on 2026-12-02 after the user confirmed public visibility",
+    "professor_access": "Repository is public; the report contains a verified clickable URL. No repository settings were changed by this revision.",
     "full_replay_artifacts": "Raw trajectories and weights are not distributed in the repository; docs/reproduction.md documents the required historical artifacts."
   },
   "findings": [
@@ -397,7 +397,9 @@
       "location": "main.tex:118",
       "finding": "The manuscript refers to the repository but gives no repository URL. The repository is private, and full replay requires historical artifacts not distributed in the clone.",
       "recommendation": "Provide a short code URL or submission attachment reference, confirm intended reader access, and accurately describe artifact availability.",
-      "requires_new_experiment": false
+      "requires_new_experiment": false,
+      "status": "resolved",
+      "resolution": "Added the visible, clickable public repository URL and a concise pointer to replay instructions for historical trajectories and checkpoints. Public visibility was confirmed with the GitHub connector."
     },
     {
       "id": "F2",
@@ -426,7 +428,9 @@
           1.589372
         ]
       },
-      "requires_new_experiment": false
+      "requires_new_experiment": false,
+      "status": "resolved",
+      "resolution": "Added Cartpole out-of-range gain extrema and maximum damping increment, plus distinct Reacher gain extrema for the training-budget and angular-model studies. Exact and rounded values were checked against their respective saved configs."
     },
     {
       "id": "F3",
@@ -435,7 +439,9 @@
       "location": "main.tex:95",
       "finding": "The sentence about mean cell maximum distinguishes a maximum aggregation that is not used in the retained results.",
       "recommendation": "Remove the unused maximum-aggregation sentence when making the final compact reproducibility additions. Keep the mean and p95 definitions.",
-      "requires_new_experiment": false
+      "requires_new_experiment": false,
+      "status": "resolved",
+      "resolution": "Removed the unused maximum-aggregation definition and the maximum from the retained metric list; mean and p95 definitions are unchanged."
     }
   ],
   "manual_review": {
@@ -449,7 +455,10 @@
     "citations_with_missing_keys": 0,
     "bibliography_metadata_checked_entries": 11,
     "citation_review_scope": "Primary bibliographic records and relevant abstracts checked; earlier section-specific method checks remain documented. This is not a new exhaustive literature review.",
-    "figure_endpoint_scope": "144 archived per-seed curve endpoints, including predictor variants not displayed in the final figure."
+    "figure_endpoint_scope": "144 archived per-seed curve endpoints, including predictor variants not displayed in the final figure.",
+    "repository_hyperlink_verified": true,
+    "ood_parameter_extrema_verified": true,
+    "latest_visual_scope": "Pages 4-5 rendered and inspected after the follow-up. Pages 1-3 and 6-9 are byte-identical to the previously inspected global-review renders."
   },
   "primary_reference_records": [
     "https://proceedings.mlr.press/v70/finn17a.html",
@@ -464,5 +473,41 @@
     "https://arxiv.org/abs/1801.00690",
     "https://proceedings.mlr.press/v211/duruisseaux23a.html"
   ],
-  "assessment": "No contradiction or format violation requiring new experiments was identified. The remaining recommendations concern reproducibility access, reporting test-shift magnitude, and one unused metric explanation."
+  "assessment": "The global review recommendations are addressed. No further experimental or report-content change was identified as necessary by this check; final author submission remains.",
+  "experimental_results_unchanged": true,
+  "latest_follow_up": {
+    "baseline_revision": "3daad492a9adb9fd6ba8acb91150e0cd51bee479",
+    "date": "2026-12-02",
+    "scope": "Repository entry point, observed out-of-range parameter extrema, and removal of an unused maximum-aggregation definition",
+    "scope_checks": {
+      "status": "passed",
+      "changed_source_lines": [
+        96,
+        104,
+        118
+      ],
+      "all_other_manuscript_text_unchanged": true,
+      "ood_extrema_verified": true,
+      "reacher_angular_exact_extrema": [
+        0.402925,
+        1.589372
+      ],
+      "repository_hyperlink_verified": "https://github.com/ArthasL1/adaptive-world-models",
+      "render_unchanged_pages": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9
+      ],
+      "render_changed_pages": [
+        4,
+        5
+      ]
+    },
+    "new_experiments": false,
+    "abstract_results_discussion_and_conclusion_unchanged": true
+  }
 }

@@ -1,10 +1,10 @@
 {
   "date": "2026-12-02",
-  "status": "Global review complete: numerical, format, reference, and visual checks passed; minor reproducibility and editorial recommendations recorded in final_review.json",
+  "status": "Global review and all three reporting follow-ups complete; numerical, format, hyperlink, and visual checks passed",
   "canonical_source": "main.tex",
   "output": "report_draft.pdf",
-  "pdf_sha256": "5a027b75dffed1aa8be77bb52691fcc0cc17ae1d11e99a65633c6bb027f33e36",
-  "manuscript_sha256": "ae643d231f02f5617ecb4dc8e4d363914dc01061e2a57086a6ded765a16971f2",
+  "pdf_sha256": "15a16da898e92c48bcb6ca60c4282bb089e7b4f3d394cbfb77c65f2ae654cd86",
+  "manuscript_sha256": "249a45527e06e5b5476c8d972f2b8ca8ecd1e8017103ab67e9cb9ccfcfac650d",
   "format": {
     "style": "Official unmodified NeurIPS 2025, preprint option",
     "pages_including_references": 9,
@@ -33,8 +33,8 @@
       8,
       9
     ],
-    "scope": "All nine pages freshly rendered at 110 dpi and inspected during the global review.",
-    "result": "No clipping, overlap, broken formulas, missing glyphs, or unreadable tables observed. The scientific figure is legible. The official nine-page layout is unchanged."
+    "scope": "Pages 4-5 freshly rendered at 110 dpi and inspected; pages 1-3 and 6-9 match the previously inspected global-review renders by SHA-256.",
+    "result": "The repository URL is visible and clickable. Added parameter extrema fit within the unchanged nine-page official layout. No clipping, overlap, broken formulas, or missing glyphs observed."
   },
   "evidence": {
     "baseline_experiment_revision": "da9d622cb103ffc4914b8c3627cd6a0f1e3dc093",
@@ -96,7 +96,7 @@
     "ruff_format_check": "Passed",
     "experiment_code_changed_in_this_revision": false,
     "test_suite": "No training or experiment execution. Existing saved evidence was checked; implementation tests were not rerun for date and bibliography capitalization changes.",
-    "new_validation_scope": "Full manuscript review; 33 body and six Abstract percentages recomputed; 62 mean/SD table cells, nine sine comparisons, 144 curve endpoints, 32 source and six trace hashes, and 799 preserved artifacts verified; official style downloaded and hash-matched; references and all nine rendered pages checked."
+    "new_validation_scope": "Rechecked all global numeric and evidence checks; verified added parameter extrema against three exact task configs, the PDF repository link annotation, public repository visibility, and the scope of the three edited paragraphs."
   },
   "review_limits": [
     "No external or blind peer review was performed.",
@@ -303,20 +303,36 @@
       ],
       "numeric_audit_reuse": "The body retains the previously verified 33 percentage calculations, 62 table cells, and nine sine comparisons. Its text, tables, and evidence hashes are unchanged; all six Abstract percentages and their comparison directions are rechecked here.",
       "validation_scope": "Exact preservation outside Abstract; six Abstract percentages and all twelve relevant mean/tail comparison directions; 32 source and six trace hashes; 799 preserved artifacts; table, figure, bibliography, and style preservation; citation consistency; compilation; and rendered-page inspection. The prior body numerical and table audits are retained with unchanged evidence."
+    },
+    {
+      "kind": "User-requested final global report review",
+      "baseline_revision": "5e23b73be9dd429dcb3762146dc2a05bd326d369",
+      "scope": "Global review; only report date and DeepMind bibliography capitalization changed",
+      "abstract_regenerated": false,
+      "scientific_text_and_results_unchanged": true,
+      "new_experiments": false,
+      "open_recommendations": [
+        "F1: Repository URL and access",
+        "F2: Test-shift magnitudes",
+        "F3: Optional unused maximum-aggregation explanation"
+      ],
+      "details": "final_review.json"
     }
   ],
   "current_revision": {
-    "kind": "User-requested final global report review",
-    "baseline_revision": "5e23b73be9dd429dcb3762146dc2a05bd326d369",
-    "scope": "Global review; only report date and DeepMind bibliography capitalization changed",
+    "kind": "User-approved reproducibility follow-up to the global review",
+    "baseline_revision": "3daad492a9adb9fd6ba8acb91150e0cd51bee479",
+    "scope": "Metric aggregation, task-shift description, and repository entry point only",
     "abstract_regenerated": false,
-    "scientific_text_and_results_unchanged": true,
+    "abstract_results_discussion_conclusion_tables_figures_and_bibliography_unchanged": true,
+    "experimental_results_unchanged": true,
     "new_experiments": false,
-    "open_recommendations": [
+    "resolved_recommendations": [
       "F1: Repository URL and access",
       "F2: Test-shift magnitudes",
-      "F3: Optional unused maximum-aggregation explanation"
+      "F3: Unused maximum-aggregation explanation"
     ],
+    "open_recommendations": [],
     "details": "final_review.json"
   }
 }

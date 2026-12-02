@@ -270,8 +270,8 @@
   "undefined_references": 0,
   "overfull_boxes": 0,
   "appendix": false,
-  "pdf_sha256": "5a027b75dffed1aa8be77bb52691fcc0cc17ae1d11e99a65633c6bb027f33e36",
-  "manuscript_sha256": "ae643d231f02f5617ecb4dc8e4d363914dc01061e2a57086a6ded765a16971f2",
+  "pdf_sha256": "15a16da898e92c48bcb6ca60c4282bb089e7b4f3d394cbfb77c65f2ae654cd86",
+  "manuscript_sha256": "249a45527e06e5b5476c8d972f2b8ca8ecd1e8017103ab67e9cb9ccfcfac650d",
   "experiment_revision_checks": {
     "status": "passed",
     "baseline_revision": "d420155c88e8d23c1088d1b5c6638406baac1c22",
@@ -439,5 +439,40 @@
     "table_mean_sd_cells_verified": 62,
     "figure_curve_endpoints_verified": 144,
     "scientific_text_and_results_unchanged": true
+  },
+  "reproducibility_follow_up": {
+    "date": "2026-12-02",
+    "status": "passed",
+    "baseline_revision": "3daad492a9adb9fd6ba8acb91150e0cd51bee479",
+    "scope_checks": {
+      "status": "passed",
+      "changed_source_lines": [
+        96,
+        104,
+        118
+      ],
+      "all_other_manuscript_text_unchanged": true,
+      "ood_extrema_verified": true,
+      "reacher_angular_exact_extrema": [
+        0.402925,
+        1.589372
+      ],
+      "repository_hyperlink_verified": "https://github.com/ArthasL1/adaptive-world-models",
+      "render_unchanged_pages": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9
+      ],
+      "render_changed_pages": [
+        4,
+        5
+      ]
+    },
+    "all_global_numeric_checks_passed": true,
+    "details": "final_review.json"
   }
 }
