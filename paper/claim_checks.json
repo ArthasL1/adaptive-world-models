@@ -265,15 +265,13 @@
   "evidence_sources_verified": 32,
   "trace_files_verified": 6,
   "same_k100_maml_adaptation_verified": true,
-  "experiment_revision_scope_verified": true,
-  "abstract_and_sections_outside_experiment_byte_unchanged": true,
   "title_and_official_style_unchanged": true,
   "missing_citations": 0,
   "undefined_references": 0,
   "overfull_boxes": 0,
   "appendix": false,
-  "pdf_sha256": "cab8280c0532b5abe2fd1ee7a0b3b9f20669462e2baed9167bf7160b98f1fb7c",
-  "manuscript_sha256": "a91d4285437cfcc968726d19eb8a99f221c9bc3c5210d42980976717e122ad94",
+  "pdf_sha256": "c33a4dff1aabc52ce5c2ea401d9b82b57e7075fc857e0eff9d27549eff9ba1d5",
+  "manuscript_sha256": "5b6f27db75398001ebeb057278723f7a800b651a3946b44fddb890d328038568",
   "experiment_revision_checks": {
     "status": "passed",
     "baseline_revision": "d420155c88e8d23c1088d1b5c6638406baac1c22",
@@ -289,5 +287,22 @@
     "budget_range_claims_recomputed_for_both_learners": true,
     "numerical_omissions": "Internal check counts and redundant extreme-value examples removed from prose; source results remain unchanged.",
     "numerical_rounding": "Component and example NMSE values use three decimal places; relative percentage comparisons retain two."
+  },
+  "discussion_revision_scope_verified": true,
+  "abstract_and_sections_outside_discussion_byte_unchanged": true,
+  "discussion_revision_checks": {
+    "status": "passed",
+    "baseline_revision": "31dea87c641fd606188d7a173faa20eb8d194516",
+    "scope": "Discussion including Limitations only",
+    "abstract_and_all_other_sections_byte_unchanged": true,
+    "numerical_tables_figure_assets_bibliography_and_style_unchanged": true,
+    "new_experiments": false,
+    "registered_ars_revision_bundle": false,
+    "before_section_whitespace_words": 422,
+    "after_section_whitespace_words": 382,
+    "conditional_mean_and_tail_directions_rechecked": true,
+    "training_draw_allocation_and_runtime_rechecked": true,
+    "pages_1_to_7_render_byte_identical": true,
+    "prior_numeric_audit_reuse": "The 33 percentage calculations, 62 table cells, and nine sine comparisons were verified in the preceding Experiment revision. Their manuscript text, tables, and evidence hashes remain unchanged; this editorial revision rechecks Discussion-specific claims."
   }
 }
